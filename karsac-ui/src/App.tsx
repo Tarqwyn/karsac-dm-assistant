@@ -9,6 +9,7 @@ import type {
   ChapterPlan,
   ChapterScene,
   ChapterSummary,
+  ProposalSummary,
   ProposalType,
   ReadMode,
   WorldThread,
@@ -87,7 +88,47 @@ function typeClassName(type: string | undefined): string {
 
 function validationClassName(status: string | undefined): string {
   const normalized = String(status || 'unknown').trim().toLowerCase()
-  return `status-chip validation-${normalized}`
+  return `chip chip-${normalized === 'warning' ? 'warn' : normalized}`
+}
+
+function typeGlyph(type: string | undefined): string {
+  const normalized = String(type || '').trim().toLowerCase()
+  if (normalized === 'chapter-outline') return 'CH'
+  if (normalized === 'session-outline') return 'SS'
+  if (normalized === 'state-update') return 'ST'
+  if (normalized === 'adversary') return 'AD'
+  if (normalized === 'encounter') return 'EN'
+  if (normalized === 'handout') return 'HO'
+  if (normalized === 'faction') return 'FA'
+  if (normalized === 'scene') return 'SC'
+  if (normalized === 'place') return 'PL'
+  if (normalized === 'item') return 'IT'
+  if (normalized === 'clue') return 'CL'
+  if (normalized === 'npc') return 'NP'
+  return normalized.slice(0, 2).toUpperCase() || '??'
+}
+
+function sourceChipClassName(source: string | undefined): string {
+  return source === 'planning' ? 'chip chip-source-planning' : 'chip chip-source-canon'
+}
+
+function entityCardClassName(source: string | undefined, active: boolean): string {
+  return `entity-card ${source === 'planning' ? 'source-planning-card' : 'source-collections-card'}${active ? ' active' : ''}`
+}
+
+function proposalLifecycle(proposal: ProposalSummary): 'promoted' | 'reviewed' | 'proposed' | 'rejected' {
+  if (proposal.status === 'promoted') return 'promoted'
+  if (proposal.status === 'rejected') return 'rejected'
+  if (proposal.review?.reviewed || proposal.review?.review_status === 'approved') return 'reviewed'
+  return 'proposed'
+}
+
+function proposalCardClassName(proposal: ProposalSummary, active: boolean): string {
+  return `proposal-card status-${proposalLifecycle(proposal)}${active ? ' active' : ''}`
+}
+
+function proposalStatusClassName(proposal: ProposalSummary): string {
+  return `chip chip-${proposalLifecycle(proposal)}`
 }
 
 function percentLabel(value: unknown): string {
@@ -978,17 +1019,15 @@ export default function App(): JSX.Element {
                   {visibleEntities.length ? visibleEntities.map((entity) => (
                     <button
                       key={entity.id}
-                      className={selectedCorpusId === entity.id ? 'entity-card active' : 'entity-card'}
+                      className={entityCardClassName(entity.source, selectedCorpusId === entity.id)}
                       onClick={() => setSelectedCorpusId(entity.id)}
                     >
                       <div className="entity-card-top">
                         <div>
                           <strong>{entity.title}</strong>
                           <div className="proposal-chip-row">
-                            <span className={typeClassName(entity.type)}>{entity.type}</span>
-                            <span className={entity.source === 'planning' ? 'source-chip source-planning' : 'source-chip source-collections'}>
-                              {entity.source}
-                            </span>
+                            <span className="type-glyph" title={entity.type}>{typeGlyph(entity.type)}</span>
+                            <span className={sourceChipClassName(entity.source)}>{entity.source}</span>
                           </div>
                         </div>
                       </div>
@@ -1009,10 +1048,8 @@ export default function App(): JSX.Element {
                           <div className={typeClassName(corpusDetail.type)}>{corpusDetail.type}</div>
                         </div>
                         <div className="proposal-chip-row">
-                          <div className="status-chip subtle">{corpusDetail.canonical || 'unknown'}</div>
-                          <div className={corpusDetail.source === 'planning' ? 'source-chip source-planning' : 'source-chip source-collections'}>
-                            {corpusDetail.source}
-                          </div>
+                          <div className="chip chip-subtle">{corpusDetail.canonical || 'unknown'}</div>
+                          <div className={sourceChipClassName(corpusDetail.source)}>{corpusDetail.source}</div>
                         </div>
                       </div>
                       <div className="detail-grid">
@@ -1072,7 +1109,7 @@ export default function App(): JSX.Element {
                   <option value="fail">fail</option>
                 </select>
                 <button
-                  className="nav-item"
+                  className="action-btn"
                   onClick={() => { setProposalFormMode('create'); setProposalFormError('') }}
                 >
                   New proposal
@@ -1083,15 +1120,15 @@ export default function App(): JSX.Element {
                   {visibleProposals.length ? visibleProposals.map((proposal) => (
                     <button
                       key={proposal.id}
-                      className={selectedProposalId === proposal.id ? 'proposal-card active' : 'proposal-card'}
+                      className={proposalCardClassName(proposal, selectedProposalId === proposal.id)}
                       onClick={() => { setSelectedProposalId(proposal.id); setProposalFormMode('view') }}
                     >
                       <div className="entity-card-top">
                         <strong>{proposal.title}</strong>
-                        <span className={typeClassName(proposal.proposalType)}>{proposal.proposalType}</span>
+                        <span className="type-glyph" title={proposal.proposalType}>{typeGlyph(proposal.proposalType)}</span>
                       </div>
                       <div className="proposal-chip-row">
-                        <span className="status-chip">{proposal.status}</span>
+                        <span className={proposalStatusClassName(proposal)}>{proposalLifecycle(proposal)}</span>
                         <span className={validationClassName(proposal.validation.status)}>{proposal.validation.status}</span>
                       </div>
                       <div className="entity-id">{proposal.id}</div>
@@ -1139,20 +1176,20 @@ export default function App(): JSX.Element {
                         <div><span>Validation</span><strong>{proposalDetail.validation.issues.length ? `${proposalDetail.validation.issues.length} issue(s)` : 'clean'}</strong></div>
                       </div>
                       <div className="proposal-actions">
-                        <button className="nav-item" onClick={() => reviewMutation.mutate()} disabled={reviewMutation.isPending}>
+                        <button className="action-btn" onClick={() => reviewMutation.mutate()} disabled={reviewMutation.isPending}>
                           Mark reviewed
                         </button>
-                        <button className="nav-item" onClick={() => promoteMutation.mutate(false)} disabled={promoteMutation.isPending}>
+                        <button className="action-btn" onClick={() => promoteMutation.mutate(false)} disabled={promoteMutation.isPending}>
                           Promote
                         </button>
                         {proposalForceReady && (
-                          <button className="nav-item" onClick={() => promoteMutation.mutate(true)} disabled={promoteMutation.isPending}>
+                          <button className="action-btn" onClick={() => promoteMutation.mutate(true)} disabled={promoteMutation.isPending}>
                             Force promote
                           </button>
                         )}
                         {proposalDetail.status !== 'promoted' && (
                           <button
-                            className="nav-item"
+                            className="action-btn"
                             onClick={() => { setProposalFormMode('edit'); setProposalFormError('') }}
                           >
                             Edit
@@ -1495,27 +1532,27 @@ export default function App(): JSX.Element {
                       </div>
                       <div className="proposal-actions">
                         <button
-                          className="nav-item"
+                          className="action-btn"
                           disabled={trackerBusyKey !== '' || !campaignQuery.data?.clock}
                           onClick={() => void runTrackerAction('clock-down', () => setClock((Number(campaignQuery.data?.clock?.value) || 0) - 1, trackerMode))}
                         >
                           Clock -1
                         </button>
                         <button
-                          className="nav-item"
+                          className="action-btn"
                           disabled={trackerBusyKey !== '' || !campaignQuery.data?.clock}
                           onClick={() => void runTrackerAction('clock-up', () => setClock((Number(campaignQuery.data?.clock?.value) || 0) + 1, trackerMode))}
                         >
                           Clock +1
                         </button>
                       </div>
-                      <div className="content-block markdown-block">
+                      <div className="tracker-section markdown-block">
                         <h4>Checkpoints</h4>
                         <div className="proposal-actions">
                           {trackerCheckpoints.map((checkpoint) => (
                             <button
                               key={checkpoint.id || checkpoint.index}
-                              className={chapterDetail.progress?.currentCheckpoint?.index === checkpoint.index ? 'nav-item active' : 'nav-item'}
+                              className={chapterDetail.progress?.currentCheckpoint?.index === checkpoint.index ? 'action-btn active' : 'action-btn'}
                               disabled={trackerBusyKey !== ''}
                               onClick={() => void runTrackerAction(`checkpoint-${checkpoint.index}`, () => setCheckpoint(chapterDetail.chapterId, checkpoint.index ?? 0, trackerMode))}
                             >
@@ -1526,7 +1563,7 @@ export default function App(): JSX.Element {
                       </div>
                       <div className="tracker-sections">
                         <div className="tracker-section-column">
-                          <div className="content-block markdown-block">
+                          <div className="tracker-section markdown-block">
                             <h4>Facts</h4>
                             {chapterFacts.length ? chapterFacts.map((fact) => (
                               <div key={fact.id} className="chapter-drill-card">
@@ -1546,7 +1583,7 @@ export default function App(): JSX.Element {
                               </div>
                             )) : <div className="placeholder-card">No facts for this chapter.</div>}
                           </div>
-                          <div className="content-block markdown-block">
+                          <div className="tracker-section markdown-block">
                             <h4>Handouts</h4>
                             {chapterHandouts.length ? chapterHandouts.map((handout) => (
                               <div key={handout.id} className="chapter-drill-card">
@@ -1566,7 +1603,7 @@ export default function App(): JSX.Element {
                               </div>
                             )) : <div className="placeholder-card">No handouts for this chapter.</div>}
                           </div>
-                          <div className="content-block markdown-block">
+                          <div className="tracker-section markdown-block">
                             <h4>Beats</h4>
                             {chapterBeats.length ? chapterBeats.map((beat) => (
                               <div key={beat.id} className="chapter-drill-card">
@@ -1588,7 +1625,7 @@ export default function App(): JSX.Element {
                           </div>
                         </div>
                         <div className="tracker-section-column">
-                          <div className="content-block markdown-block">
+                          <div className="tracker-section markdown-block">
                             <h4>World Threads</h4>
                             {worldThreads.length ? worldThreads.map((thread: WorldThread) => (
                               <div key={thread.id} className="chapter-drill-card">
@@ -1601,7 +1638,7 @@ export default function App(): JSX.Element {
                                   {['hot', 'simmering', 'dormant', 'closed', 'abandoned'].map((status) => (
                                     <button
                                       key={status}
-                                      className={thread.currentStatus === status ? 'nav-item active' : 'nav-item'}
+                                      className={thread.currentStatus === status ? 'action-btn active' : 'action-btn'}
                                       disabled={trackerBusyKey !== ''}
                                       onClick={() => void runTrackerAction(`thread-${thread.id}-${status}`, () => setThreadStatus(chapterDetail.chapterId, thread.id, status, trackerMode))}
                                     >
@@ -1650,7 +1687,7 @@ export default function App(): JSX.Element {
                     <div><span>Clock</span><strong>{sessionClosePreviewQuery.data.summary.clock.value}/{sessionClosePreviewQuery.data.summary.clock.max}</strong></div>
                     <div><span>Open threads</span><strong>{sessionClosePreviewQuery.data.summary.openThreads.length}</strong></div>
                   </div>
-                  <div className="content-block markdown-block">
+                  <div className="tracker-section markdown-block">
                     <h4>Export Preview</h4>
                     <ul>
                       <li>Facts: {sessionClosePreviewQuery.data.summary.coverage.facts.completed}/{sessionClosePreviewQuery.data.summary.coverage.facts.total}</li>
@@ -1672,15 +1709,15 @@ export default function App(): JSX.Element {
                   </div>
                   <div className="proposal-actions">
                     {!sessionCloseConfirming ? (
-                      <button className="nav-item" disabled={trackerBusyKey !== ''} onClick={() => setSessionCloseConfirming(true)}>
+                      <button className="action-btn" disabled={trackerBusyKey !== ''} onClick={() => setSessionCloseConfirming(true)}>
                         Start Session Close
                       </button>
                     ) : (
                       <>
-                        <button className="nav-item active" disabled={trackerBusyKey !== ''} onClick={() => void handleSessionClose()}>
+                        <button className="action-btn active" disabled={trackerBusyKey !== ''} onClick={() => void handleSessionClose()}>
                           Confirm Session Close Export
                         </button>
-                        <button className="nav-item" disabled={trackerBusyKey !== ''} onClick={() => setSessionCloseConfirming(false)}>
+                        <button className="action-btn" disabled={trackerBusyKey !== ''} onClick={() => setSessionCloseConfirming(false)}>
                           Cancel
                         </button>
                       </>

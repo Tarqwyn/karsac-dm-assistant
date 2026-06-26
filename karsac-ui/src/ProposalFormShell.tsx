@@ -82,7 +82,7 @@ export function ProposalFormShell(props: ProposalFormShellProps) {
     <form className="proposal-form" onSubmit={handleSubmit}>
       <div className="proposal-form-head">
         <h4>{isEdit ? 'Edit proposal' : 'New proposal'}</h4>
-        <button type="button" className="nav-item" onClick={props.onCancel}>
+        <button type="button" className="action-btn" onClick={props.onCancel}>
           Cancel
         </button>
       </div>
@@ -191,7 +191,7 @@ export function ProposalFormShell(props: ProposalFormShellProps) {
       )}
 
       <div className="proposal-form-actions">
-        <button type="submit" className="nav-item" disabled={props.isPending}>
+        <button type="submit" className="action-btn" disabled={props.isPending}>
           {props.isPending
             ? isEdit ? 'Saving...' : authMethod === 'ai' ? 'Generating...' : 'Creating...'
             : isEdit ? 'Save' : authMethod === 'ai' ? 'Generate' : 'Create'}

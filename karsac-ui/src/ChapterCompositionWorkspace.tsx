@@ -108,16 +108,17 @@ function proposalRefStatus(proposal: ProposalSummary | undefined): 'promoted' | 
 
 function proposalStatusClass(status: string): string {
   return status === 'promoted'
-    ? 'status-chip proposal-promoted'
+    ? 'chip chip-promoted'
     : status === 'reviewed'
-      ? 'status-chip proposal-reviewed'
+      ? 'chip chip-reviewed'
       : status === 'proposed'
-        ? 'status-chip proposal-proposed'
-        : 'status-chip proposal-missing'
+        ? 'chip chip-proposed'
+        : 'chip chip-missing'
 }
 
 function proposalValidationClass(status: string): string {
-  return `status-chip validation-${status || 'warning'}`
+  const normalized = status === 'warning' ? 'warn' : status || 'warn'
+  return `chip chip-${normalized}`
 }
 
 function proposalSlug(value: string): string {
