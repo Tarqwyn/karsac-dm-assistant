@@ -831,8 +831,17 @@ h4,
 }
 
 .corpus-entity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   overflow: auto;
   padding-top: 0;
+}
+
+.corpus-entity-list .corpus-list-head,
+.corpus-entity-list .entity-card,
+.corpus-entity-list .placeholder-card {
+  flex: 0 0 auto;
 }
 
 .proposal-list {
@@ -892,7 +901,9 @@ h4,
 }
 
 .entity-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
   width: 100%;
   min-height: 66px;
   text-align: left;
