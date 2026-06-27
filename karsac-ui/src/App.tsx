@@ -136,7 +136,7 @@ function proposalLifecycle(proposal: ProposalSummary): 'promoted' | 'reviewed' |
 }
 
 function proposalCardClassName(proposal: ProposalSummary, active: boolean): string {
-  return `proposal-card status-${proposalLifecycle(proposal)}${active ? ' active' : ''}`
+  return `proposal-card status-${proposalLifecycle(proposal)} type-card-${typeTokenClass(proposal.proposalType).replace(/^type-/, '')}${active ? ' active' : ''}`
 }
 
 function proposalStatusClassName(proposal: ProposalSummary): string {
@@ -846,6 +846,13 @@ export default function App(): JSX.Element {
     return true
   })
 
+  const proposalTypeCounts = proposals.reduce<Record<string, number>>((counts, proposal) => {
+    const type = proposal.proposalType || 'unknown'
+    counts[type] = (counts[type] || 0) + 1
+    return counts
+  }, {})
+  const proposalTypes = Object.keys(proposalTypeCounts).sort()
+
   const corpusDetail = corpusDetailQuery.data?.entity || null
   const proposalDetail = proposalDetailQuery.data?.proposal || null
   const chapterDetail = chapterDetailQuery.data || null
@@ -1222,19 +1229,27 @@ export default function App(): JSX.Element {
                 </div>
               )}
               <div className="corpus-toolbar">
+                <div className="corpus-type-filters proposal-type-filters" aria-label="Filter proposal types">
+                  <button className={proposalTypeFilter === 'all' ? 'type-filter-pill active' : 'type-filter-pill'} onClick={() => setProposalTypeFilter('all')}>
+                    All <span>{proposals.length}</span>
+                  </button>
+                  {proposalTypes.map((type) => (
+                    <button
+                      key={type}
+                      className={`${typeClassName(type)} type-filter-pill${proposalTypeFilter === type ? ' active' : ''}`}
+                      onClick={() => setProposalTypeFilter(type)}
+                    >
+                      {type} <span>{proposalTypeCounts[type]}</span>
+                    </button>
+                  ))}
+                </div>
                 <input
-                  className="search-input"
+                  className="search-input corpus-search-input"
                   type="search"
                   placeholder="Search proposals"
                   value={proposalQuery}
                   onChange={(event) => setProposalQuery(event.target.value)}
                 />
-                <select className="select" value={proposalTypeFilter} onChange={(e) => setProposalTypeFilter(e.target.value)}>
-                  <option value="all">All types</option>
-                  {PROPOSAL_TYPES.map((t) => (
-                    <option key={t} value={t}>{t}</option>
-                  ))}
-                </select>
                 <select className="select" value={proposalStatusFilter} onChange={(e) => setProposalStatusFilter(e.target.value)}>
                   <option value="all">All statuses</option>
                   <option value="proposed">proposed</option>
@@ -1256,6 +1271,10 @@ export default function App(): JSX.Element {
               </div>
               <div className="proposal-grid">
                 <div className="proposal-list">
+                  <div className="proposal-list-head">
+                    <span>Proposals</span>
+                    <span className="meta-pill">{proposalListQuery.isLoading ? 'Loading' : `${visibleProposals.length}/${proposals.length}`}</span>
+                  </div>
                   {visibleProposals.length ? visibleProposals.map((proposal) => (
                     <button
                       key={proposal.id}
@@ -1263,12 +1282,14 @@ export default function App(): JSX.Element {
                       onClick={() => { setSelectedProposalId(proposal.id); setProposalFormMode('view') }}
                     >
                       <div className="entity-card-top">
-                        <strong>{proposal.title}</strong>
-                        <span className="type-glyph" title={proposal.proposalType}>{typeGlyph(proposal.proposalType)}</span>
-                      </div>
-                      <div className="proposal-chip-row">
-                        <span className={proposalStatusClassName(proposal)}>{proposalLifecycle(proposal)}</span>
-                        <span className={validationClassName(proposal.validation.status)}>{proposal.validation.status}</span>
+                        <div>
+                          <strong>{proposal.title}</strong>
+                          <div className="proposal-chip-row">
+                            <span className="type-glyph" title={proposal.proposalType}>{typeGlyph(proposal.proposalType)}</span>
+                            <span className={proposalStatusClassName(proposal)}>{proposalLifecycle(proposal)}</span>
+                            <span className={validationClassName(proposal.validation.status)}>{proposal.validation.status}</span>
+                          </div>
+                        </div>
                       </div>
                       <div className="entity-id">{proposal.id}</div>
                       <div className="entity-summary">{proposal.summary}</div>
@@ -1277,7 +1298,7 @@ export default function App(): JSX.Element {
                     <div className="placeholder-card">No proposals matched the current filters.</div>
                   )}
                 </div>
-                <div className="entity-detail">
+                <div className="entity-detail proposal-detail">
                   {proposalFormMode === 'create' ? (
                     <ProposalFormPage
                       mode="create"
@@ -1300,13 +1321,15 @@ export default function App(): JSX.Element {
                     />
                   ) : proposalDetail ? (
                     <>
-                      <div className="entity-detail-head">
+                      <div className={`entity-detail-head type-card-${typeTokenClass(proposalDetail.proposalType).replace(/^type-/, '')}`}>
                         <div>
-                          <div className="workspace-kicker">{proposalDetail.proposalType}</div>
                           <h3>{proposalDetail.title}</h3>
                           <div className={typeClassName(proposalDetail.proposalType)}>{proposalDetail.proposalType}</div>
                         </div>
-                        <div className={validationClassName(proposalDetail.validation.status)}>{proposalDetail.validation.status}</div>
+                        <div className="proposal-chip-row">
+                          <div className={proposalStatusClassName(proposalDetail)}>{proposalLifecycle(proposalDetail)}</div>
+                          <div className={validationClassName(proposalDetail.validation.status)}>{proposalDetail.validation.status}</div>
+                        </div>
                       </div>
                       <div className="detail-grid">
                         <div><span>Status</span><strong>{proposalDetail.status}</strong></div>
