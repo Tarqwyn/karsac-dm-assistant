@@ -1366,28 +1366,31 @@ export default function App(): JSX.Element {
                           </div>
                         </div>
                       </div>
-                      <div className="corpus-detail-meta proposal-detail-meta">
+                      <div className="corpus-detail-meta proposal-detail-meta proposal-readiness-meta">
                         <span><strong>Status</strong>{proposalDetail.status}</span>
                         <span><strong>Review</strong>{proposalDetail.review.review_status}</span>
                         <span><strong>Promote target</strong>{proposalDetail.promoteTarget || 'n/a'}</span>
                         <span><strong>Validation</strong>{proposalDetail.validation.issues.length ? `${proposalDetail.validation.issues.length} issue(s)` : 'clean'}</span>
                       </div>
-                      <div className="corpus-detail-meta proposal-detail-meta">
-                        <span><strong>Source prompt</strong>{proposalDetail.sourcePrompt || 'n/a'}</span>
-                        <span><strong>Path</strong>{proposalDetail.path}</span>
-                      </div>
-                      <div className="content-block markdown-block">
+                      <div className="content-block markdown-block proposal-body-block">
                         {renderMarkdown(proposalDetail.body || 'No proposal body loaded.')}
                       </div>
-                      <div className="content-block markdown-block">
-                        <h4>Frontmatter</h4>
-                        <pre><code>{JSON.stringify(proposalDetail.frontmatter || {}, null, 2)}</code></pre>
-                      </div>
                       {proposalDetail.validation.issues.length > 0 && (
-                        <div className="content-block markdown-block">
+                        <div className="content-block markdown-block proposal-validation-block">
                           {renderMarkdown(`## Validation\n${proposalDetail.validation.issues.map((issue) => `- ${issue}`).join('\n')}`)}
                         </div>
                       )}
+                      <details className="proposal-diagnostics">
+                        <summary>Diagnostics</summary>
+                        <div className="corpus-detail-meta proposal-detail-meta proposal-diagnostics-meta">
+                          <span><strong>Source prompt</strong>{proposalDetail.sourcePrompt || 'n/a'}</span>
+                          <span><strong>Path</strong>{proposalDetail.path}</span>
+                        </div>
+                        <div className="content-block markdown-block proposal-frontmatter-block">
+                          <h4>Frontmatter</h4>
+                          <pre><code>{JSON.stringify(proposalDetail.frontmatter || {}, null, 2)}</code></pre>
+                        </div>
+                      </details>
                     </>
                   ) : proposalDetailQuery.isLoading ? (
                     <div className="placeholder-card">Loading proposal detail…</div>

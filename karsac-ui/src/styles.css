@@ -1819,6 +1819,9 @@ h4,
 }
 
 .proposal-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   height: 100%;
   min-height: 0;
   overflow: auto;
@@ -2147,6 +2150,52 @@ h4,
 .proposal-detail-meta {
   margin-top: 0;
   padding-bottom: 0;
+}
+
+.proposal-readiness-meta {
+  flex: 0 0 auto;
+}
+
+.proposal-body-block {
+  flex: 0 0 auto;
+  max-height: none;
+}
+
+.proposal-validation-block {
+  flex: 0 0 auto;
+  border-left: 4px solid var(--fail);
+}
+
+.proposal-diagnostics {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 0;
+}
+
+.proposal-diagnostics summary {
+  cursor: pointer;
+  padding: 7px 9px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.proposal-diagnostics[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.proposal-diagnostics-meta {
+  padding: 8px 9px 0;
+}
+
+.proposal-frontmatter-block {
+  margin: 8px 9px 9px;
+  max-height: 260px;
 }
 
 .entity-detail-head .entity-type {
