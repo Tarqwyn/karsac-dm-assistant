@@ -1372,9 +1372,9 @@ export default function App(): JSX.Element {
                         <span><strong>Promote target</strong>{proposalDetail.promoteTarget || 'n/a'}</span>
                         <span><strong>Validation</strong>{proposalDetail.validation.issues.length ? `${proposalDetail.validation.issues.length} issue(s)` : 'clean'}</span>
                       </div>
-                      <div className="detail-grid">
-                        <div><span>Source prompt</span><strong>{proposalDetail.sourcePrompt || 'n/a'}</strong></div>
-                        <div><span>Path</span><strong>{proposalDetail.path}</strong></div>
+                      <div className="corpus-detail-meta proposal-detail-meta">
+                        <span><strong>Source prompt</strong>{proposalDetail.sourcePrompt || 'n/a'}</span>
+                        <span><strong>Path</strong>{proposalDetail.path}</span>
                       </div>
                       <div className="content-block markdown-block">
                         {renderMarkdown(proposalDetail.body || 'No proposal body loaded.')}
