@@ -1131,40 +1131,35 @@ export default function App(): JSX.Element {
                   {visibleEntities.length ? visibleEntities.map((entity) => {
                     const expanded = expandedCorpusEntityIds.includes(entity.id)
                     return (
-                      <article
+                      <button
                         key={entity.id}
+                        type="button"
                         className={`${entityCardClassName(entity.source, entity.type, selectedCorpusId === entity.id)}${expanded ? ' expanded' : ''}`}
+                        onClick={() => {
+                          setSelectedCorpusId(entity.id)
+                          toggleCorpusEntityExpanded(entity.id)
+                        }}
+                        aria-expanded={expanded}
                       >
-                        <button className="entity-card-select" onClick={() => setSelectedCorpusId(entity.id)}>
-                          <div className="entity-card-top">
-                            <div>
-                              <strong>{entity.title}</strong>
-                              <div className="proposal-chip-row">
-                                <span className="type-glyph" title={entity.type}>{typeGlyph(entity.type)}</span>
-                                <span className={sourceChipClassName(entity.source)}>{entity.source}</span>
-                              </div>
+                        <div className="entity-card-top">
+                          <div>
+                            <strong>{entity.title}</strong>
+                            <div className="proposal-chip-row">
+                              <span className="type-glyph" title={entity.type}>{typeGlyph(entity.type)}</span>
+                              <span className={sourceChipClassName(entity.source)}>{entity.source}</span>
                             </div>
                           </div>
-                        </button>
-                        <button
-                          type="button"
-                          className="entity-expand-btn"
-                          onClick={(event) => {
-                            event.stopPropagation()
-                            toggleCorpusEntityExpanded(entity.id)
-                          }}
-                          aria-expanded={expanded}
-                          aria-label={`${expanded ? 'Collapse' : 'Expand'} ${entity.title}`}
-                        >
+                          <span className="entity-expand-label">
                           {expanded ? 'Less' : 'More'}
-                        </button>
+                          </span>
+                        </div>
                         {expanded ? (
                           <div className="entity-card-expanded">
                             <div className="entity-id">{entity.id}</div>
                             <div className="entity-summary">{entity.summary || 'No summary available.'}</div>
                           </div>
                         ) : null}
-                      </article>
+                      </button>
                     )
                   }) : (
                     <div className="placeholder-card">No corpus entities matched the current filters.</div>

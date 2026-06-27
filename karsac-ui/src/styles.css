@@ -892,18 +892,17 @@ h4,
 }
 
 .entity-card {
-  position: relative;
   display: block;
-  gap: 0;
+  width: 100%;
   min-height: 66px;
   text-align: left;
   border: 1px solid var(--border);
   border-left: 3px solid var(--proposed);
   border-radius: 6px;
   background: var(--surface-2);
-  padding: 0;
+  padding: 9px 11px;
   color: var(--text);
-  overflow: hidden;
+  cursor: pointer;
   font-size: var(--text-md);
   transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
 }
@@ -971,40 +970,17 @@ h4,
   background: var(--accent-soft);
 }
 
-.entity-card-select {
-  display: block;
-  appearance: none;
-  width: 100%;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  min-height: 64px;
-  padding: 9px 56px 9px 11px;
-  text-align: left;
-  line-height: 1.3;
-}
-
-.entity-card-select:hover {
-  background: transparent;
-}
-
-.entity-card-select:focus-visible,
-.entity-expand-btn:focus-visible {
+.entity-card:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
-.entity-expand-btn {
-  position: absolute;
-  top: 9px;
-  right: 8px;
-  z-index: 2;
+.entity-expand-label {
+  flex: 0 0 auto;
   border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--surface);
   color: var(--muted);
-  cursor: pointer;
   font-family: var(--font-ui);
   font-size: 10px;
   font-weight: 700;
@@ -1013,7 +989,7 @@ h4,
   text-transform: uppercase;
 }
 
-.entity-expand-btn:hover {
+.entity-card:hover .entity-expand-label {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
@@ -1023,7 +999,8 @@ h4,
   display: grid;
   gap: 4px;
   border-top: 1px solid var(--border);
-  padding: 2px 11px 10px;
+  margin-top: 9px;
+  padding-top: 8px;
 }
 
 .entity-card .proposal-chip-row {
