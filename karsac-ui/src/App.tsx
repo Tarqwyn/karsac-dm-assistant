@@ -1146,9 +1146,8 @@ export default function App(): JSX.Element {
                 <div className="entity-detail">
                   {corpusDetail ? (
                     <>
-                      <div className="entity-detail-head">
+                      <div className={`entity-detail-head type-card-${typeTokenClass(corpusDetail.type).replace(/^type-/, '')}`}>
                         <div>
-                          <div className="workspace-kicker">{corpusDetail.type}</div>
                           <h3>{corpusDetail.title}</h3>
                           <div className={typeClassName(corpusDetail.type)}>{corpusDetail.type}</div>
                         </div>
@@ -1157,11 +1156,10 @@ export default function App(): JSX.Element {
                           <div className={sourceChipClassName(corpusDetail.source)}>{corpusDetail.source}</div>
                         </div>
                       </div>
-                      <div className="detail-grid">
-                        <div><span>Source</span><strong>{corpusDetail.source}</strong></div>
-                        <div><span>Visibility</span><strong>{corpusDetail.visibility || 'n/a'}</strong></div>
-                        <div><span>Path</span><strong>{corpusDetail.path}</strong></div>
-                        <div><span>Related</span><strong>{Object.entries(corpusDetail.related || {}).filter(([, value]) => Array.isArray(value) && value.length).map(([key]) => key).join(', ') || 'none'}</strong></div>
+                      <div className="corpus-detail-meta">
+                        <span><strong>Visibility</strong>{corpusDetail.visibility || 'n/a'}</span>
+                        <span><strong>Path</strong>{corpusDetail.path}</span>
+                        <span><strong>Related</strong>{Object.entries(corpusDetail.related || {}).filter(([, value]) => Array.isArray(value) && value.length).map(([key]) => key).join(', ') || 'none'}</span>
                       </div>
                       <div className="content-block markdown-block">
                         {renderMarkdown(corpusDetail.content || 'No content loaded.')}

@@ -540,50 +540,50 @@ h4,
 .type-filter-pill.type-npc,
 .type-npc,
 .type-card-npc {
-  --type-color: #2e7d56;
-  --type-bg: rgba(46, 125, 86, 0.12);
+  --type-color: #167447;
+  --type-bg: rgba(22, 116, 71, 0.2);
 }
 
 .type-filter-pill.type-place,
 .type-place,
 .type-card-place {
-  --type-color: #2f6f9f;
-  --type-bg: rgba(47, 111, 159, 0.12);
+  --type-color: #17679b;
+  --type-bg: rgba(23, 103, 155, 0.2);
 }
 
 .type-filter-pill.type-item,
 .type-item,
 .type-card-item {
-  --type-color: #9d6b16;
-  --type-bg: rgba(157, 107, 22, 0.14);
+  --type-color: #9a5a05;
+  --type-bg: rgba(154, 90, 5, 0.22);
 }
 
 .type-filter-pill.type-faction,
 .type-faction,
 .type-card-faction {
-  --type-color: #7c4d7e;
-  --type-bg: rgba(124, 77, 126, 0.13);
+  --type-color: #7b3f82;
+  --type-bg: rgba(123, 63, 130, 0.2);
 }
 
 .type-filter-pill.type-event,
 .type-event,
 .type-card-event {
-  --type-color: #9b4636;
-  --type-bg: rgba(155, 70, 54, 0.13);
+  --type-color: #a33d2d;
+  --type-bg: rgba(163, 61, 45, 0.22);
 }
 
 .type-filter-pill.type-clue,
 .type-clue,
 .type-card-clue {
-  --type-color: #697a24;
-  --type-bg: rgba(105, 122, 36, 0.14);
+  --type-color: #61720f;
+  --type-bg: rgba(97, 114, 15, 0.22);
 }
 
 .type-filter-pill.type-adversary,
 .type-adversary,
 .type-card-adversary {
-  --type-color: #b83030;
-  --type-bg: rgba(184, 48, 48, 0.12);
+  --type-color: #b82020;
+  --type-bg: rgba(184, 32, 32, 0.22);
 }
 
 .type-filter-pill.type-scene,
@@ -593,19 +593,19 @@ h4,
 .type-encounter,
 .type-card-encounter {
   --type-color: #5d6d2e;
-  --type-bg: rgba(93, 109, 46, 0.13);
+  --type-bg: rgba(93, 109, 46, 0.22);
 }
 
 .type-filter-pill.type-thread,
 .type-thread,
 .type-card-thread {
-  --type-color: #8a5a22;
-  --type-bg: rgba(138, 90, 34, 0.13);
+  --type-color: #8a5216;
+  --type-bg: rgba(138, 82, 22, 0.22);
 }
 
 .type-filter-pill.entity-type {
   background: var(--type-bg, var(--surface));
-  border-color: color-mix(in srgb, var(--type-color, var(--border)) 25%, var(--border));
+  border-color: color-mix(in srgb, var(--type-color, var(--border)) 48%, var(--border));
   color: var(--type-color, var(--muted));
 }
 
@@ -1748,10 +1748,50 @@ h4,
   position: sticky;
   top: -8px;
   z-index: 2;
-  background: var(--surface);
+  background: linear-gradient(90deg, var(--type-bg, var(--surface-2)), var(--surface));
+  border-left: 4px solid var(--type-color, var(--accent));
   border-bottom: 1px solid var(--border);
   margin-inline: -10px;
-  padding: 8px 10px;
+  padding: 10px 12px;
+}
+
+.corpus-grid .entity-detail-head h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.corpus-grid .entity-detail-head .entity-type {
+  margin-top: 7px;
+}
+
+.corpus-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: -4px;
+}
+
+.corpus-detail-meta span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.25;
+  padding: 3px 6px;
+}
+
+.corpus-detail-meta strong {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .entity-detail-head .entity-type {
