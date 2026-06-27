@@ -1147,8 +1147,12 @@ export default function App(): JSX.Element {
                           </div>
                         </button>
                         <button
+                          type="button"
                           className="entity-expand-btn"
-                          onClick={() => toggleCorpusEntityExpanded(entity.id)}
+                          onClick={(event) => {
+                            event.stopPropagation()
+                            toggleCorpusEntityExpanded(entity.id)
+                          }}
                           aria-expanded={expanded}
                           aria-label={`${expanded ? 'Collapse' : 'Expand'} ${entity.title}`}
                         >
