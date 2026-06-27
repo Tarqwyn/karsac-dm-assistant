@@ -1331,11 +1331,11 @@ export default function App(): JSX.Element {
                           <div className={validationClassName(proposalDetail.validation.status)}>{proposalDetail.validation.status}</div>
                         </div>
                       </div>
-                      <div className="detail-grid">
-                        <div><span>Status</span><strong>{proposalDetail.status}</strong></div>
-                        <div><span>Review</span><strong>{proposalDetail.review.review_status}</strong></div>
-                        <div><span>Promote target</span><strong>{proposalDetail.promoteTarget || 'n/a'}</strong></div>
-                        <div><span>Validation</span><strong>{proposalDetail.validation.issues.length ? `${proposalDetail.validation.issues.length} issue(s)` : 'clean'}</strong></div>
+                      <div className="corpus-detail-meta proposal-detail-meta">
+                        <span><strong>Status</strong>{proposalDetail.status}</span>
+                        <span><strong>Review</strong>{proposalDetail.review.review_status}</span>
+                        <span><strong>Promote target</strong>{proposalDetail.promoteTarget || 'n/a'}</span>
+                        <span><strong>Validation</strong>{proposalDetail.validation.issues.length ? `${proposalDetail.validation.issues.length} issue(s)` : 'clean'}</span>
                       </div>
                       <div className="proposal-actions">
                         <button className="action-btn" onClick={() => reviewMutation.mutate()} disabled={reviewMutation.isPending}>

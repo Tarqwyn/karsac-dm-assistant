@@ -2116,6 +2116,11 @@ h4,
   text-transform: uppercase;
 }
 
+.proposal-detail-meta {
+  margin-top: 0;
+  padding-bottom: 0;
+}
+
 .entity-detail-head .entity-type {
   margin-top: 5px;
 }
