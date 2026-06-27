@@ -585,6 +585,22 @@ h4,
   --type-card-bg: #fff5f0;
 }
 
+.type-filter-pill.type-concept,
+.type-concept,
+.type-card-concept {
+  --type-color: #0d9488;
+  --type-bg: #ccfbf1;
+  --type-card-bg: #effdfa;
+}
+
+.type-filter-pill.type-entity-card,
+.type-entity-card,
+.type-card-entity-card {
+  --type-color: #ea580c;
+  --type-bg: #fed7aa;
+  --type-card-bg: #fff7ed;
+}
+
 .type-filter-pill.type-clue,
 .type-clue,
 .type-card-clue {
@@ -593,12 +609,36 @@ h4,
   --type-card-bg: #fbfde9;
 }
 
+.type-filter-pill.type-force,
+.type-force,
+.type-card-force {
+  --type-color: #b91c1c;
+  --type-bg: #fecaca;
+  --type-card-bg: #fff1f2;
+}
+
 .type-filter-pill.type-adversary,
 .type-adversary,
 .type-card-adversary {
   --type-color: #c5162f;
   --type-bg: #ffd7de;
   --type-card-bg: #fff0f3;
+}
+
+.type-filter-pill.type-monster,
+.type-monster,
+.type-card-monster {
+  --type-color: #991b1b;
+  --type-bg: #fecdd3;
+  --type-card-bg: #fff1f2;
+}
+
+.type-filter-pill.type-pc,
+.type-pc,
+.type-card-pc {
+  --type-color: #16a34a;
+  --type-bg: #bbf7d0;
+  --type-card-bg: #f0fdf4;
 }
 
 .type-filter-pill.type-scene,
@@ -631,6 +671,30 @@ h4,
   --type-color: #008579;
   --type-bg: #ccefeb;
   --type-card-bg: #effbf9;
+}
+
+.type-filter-pill.type-mechanic,
+.type-mechanic,
+.type-card-mechanic {
+  --type-color: #0f5f99;
+  --type-bg: #bae6fd;
+  --type-card-bg: #f0f9ff;
+}
+
+.type-filter-pill.type-rule,
+.type-rule,
+.type-card-rule {
+  --type-color: #4338ca;
+  --type-bg: #ddd6fe;
+  --type-card-bg: #f5f3ff;
+}
+
+.type-filter-pill.type-meta,
+.type-meta,
+.type-card-meta {
+  --type-color: #52525b;
+  --type-bg: #e4e4e7;
+  --type-card-bg: #fafafa;
 }
 
 .type-filter-pill.type-chapter-outline,
