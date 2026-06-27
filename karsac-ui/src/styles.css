@@ -893,8 +893,9 @@ h4,
 
 .entity-card {
   position: relative;
-  display: grid;
+  display: block;
   gap: 0;
+  min-height: 66px;
   text-align: left;
   border: 1px solid var(--border);
   border-left: 3px solid var(--proposed);
@@ -967,14 +968,17 @@ h4,
 }
 
 .entity-card-select {
+  display: block;
+  appearance: none;
   width: 100%;
   border: 0;
   background: transparent;
   color: inherit;
   cursor: pointer;
-  min-height: 58px;
+  min-height: 64px;
   padding: 9px 56px 9px 11px;
   text-align: left;
+  line-height: 1.3;
 }
 
 .entity-card-select:hover {
