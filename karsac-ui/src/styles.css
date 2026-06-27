@@ -824,7 +824,15 @@ h4,
 .corpus-entity-list {
   height: 100%;
   min-height: 0;
+}
+
+.corpus-grid .entity-detail {
+  overflow: hidden;
+}
+
+.corpus-entity-list {
   overflow: auto;
+  padding-top: 0;
 }
 
 .proposal-list {
@@ -1550,6 +1558,7 @@ h4,
 .corpus-grid .entity-detail {
   grid-template-rows: auto auto minmax(0, 1fr);
   align-content: stretch;
+  gap: 8px;
 }
 
 .detail-grid {
@@ -1602,7 +1611,8 @@ h4,
 }
 
 .corpus-grid .content-block.markdown-block {
-  height: 100%;
+  align-self: stretch;
+  height: auto;
   max-height: none;
   min-height: 0;
 }
@@ -1785,7 +1795,7 @@ h4,
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin-top: -4px;
+  margin-top: 0;
 }
 
 .corpus-detail-meta span {
