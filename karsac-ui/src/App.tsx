@@ -1143,7 +1143,7 @@ export default function App(): JSX.Element {
                     <div className="placeholder-card">No corpus entities matched the current filters.</div>
                   )}
                 </div>
-                <div className="entity-detail">
+                <div className="entity-detail corpus-detail">
                   {corpusDetail ? (
                     <>
                       <div className={`entity-detail-head type-card-${typeTokenClass(corpusDetail.type).replace(/^type-/, '')}`}>
@@ -1161,7 +1161,7 @@ export default function App(): JSX.Element {
                         <span><strong>Path</strong>{corpusDetail.path}</span>
                         <span><strong>Related</strong>{Object.entries(corpusDetail.related || {}).filter(([, value]) => Array.isArray(value) && value.length).map(([key]) => key).join(', ') || 'none'}</span>
                       </div>
-                      <div className="content-block markdown-block">
+                      <div className="content-block markdown-block corpus-content-block">
                         {renderMarkdown(corpusDetail.content || 'No content loaded.')}
                       </div>
                     </>
