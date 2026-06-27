@@ -972,7 +972,8 @@ h4,
   background: transparent;
   color: inherit;
   cursor: pointer;
-  padding: 7px 47px 7px 9px;
+  min-height: 58px;
+  padding: 9px 56px 9px 11px;
   text-align: left;
 }
 
@@ -988,18 +989,18 @@ h4,
 
 .entity-expand-btn {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: 9px;
+  right: 8px;
   border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--surface);
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-ui);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1;
-  padding: 4px 5px;
+  padding: 5px 6px;
   text-transform: uppercase;
 }
 
@@ -1013,7 +1014,17 @@ h4,
   display: grid;
   gap: 4px;
   border-top: 1px solid var(--border);
-  padding: 0 9px 8px;
+  padding: 2px 11px 10px;
+}
+
+.entity-card .proposal-chip-row {
+  margin-top: 7px;
+}
+
+.entity-card .type-glyph {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
 }
 
 .chapter-card {
@@ -1816,7 +1827,15 @@ h4,
   word-break: break-word;
 }
 
-.entity-card-top strong,
+.entity-card-top strong {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.25;
+}
+
 .entity-detail-head h3 {
   font-family: var(--font-title);
   font-size: 12px;
