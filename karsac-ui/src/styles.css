@@ -478,6 +478,25 @@ h4,
   min-height: 30px;
 }
 
+.corpus-collapse-btn {
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 0 9px;
+  white-space: nowrap;
+}
+
+.corpus-collapse-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .corpus-type-filters {
   display: flex;
   flex-wrap: wrap;
@@ -653,6 +672,10 @@ h4,
   border-radius: 9px;
   overflow: hidden;
   background: var(--surface);
+}
+
+.corpus-grid-collapsed {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .proposal-grid {
@@ -833,6 +856,10 @@ h4,
 .corpus-entity-list {
   overflow: auto;
   padding-top: 0;
+}
+
+.corpus-grid-collapsed .corpus-entity-list {
+  display: none;
 }
 
 .proposal-list {

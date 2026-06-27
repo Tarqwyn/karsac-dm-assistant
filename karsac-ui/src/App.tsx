@@ -481,6 +481,7 @@ export default function App(): JSX.Element {
   const [readMode, setReadMode] = useState<ReadMode>(() => currentMode())
   const [query, setQuery] = useState('')
   const [entityType, setEntityType] = useState('all')
+  const [corpusListCollapsed, setCorpusListCollapsed] = useState(false)
   const [proposalQuery, setProposalQuery] = useState('')
   const [selectedCorpusId, setSelectedCorpusId] = useState('')
   const [selectedProposalId, setSelectedProposalId] = useState('')
@@ -1114,9 +1115,17 @@ export default function App(): JSX.Element {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                 />
+                <button
+                  className="corpus-collapse-btn"
+                  onClick={() => setCorpusListCollapsed((collapsed) => !collapsed)}
+                  aria-expanded={!corpusListCollapsed}
+                  aria-controls="corpus-entity-list"
+                >
+                  {corpusListCollapsed ? 'Show list' : 'Hide list'}
+                </button>
               </div>
-              <div className="corpus-grid">
-                <div className="entity-list corpus-entity-list">
+              <div className={corpusListCollapsed ? 'corpus-grid corpus-grid-collapsed' : 'corpus-grid'}>
+                <div id="corpus-entity-list" className="entity-list corpus-entity-list">
                   <div className="corpus-list-head">
                     <span>Corpus entities</span>
                     <span className="meta-pill">{corpusListQuery.isLoading ? 'Loading' : `${visibleEntities.length}/${corpusEntities.length}`}</span>
