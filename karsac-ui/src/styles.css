@@ -468,11 +468,12 @@ h4,
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 6px;
 }
 
 .corpus-search-input {
-  flex: 0 1 220px;
+  flex: 0 1 190px;
   min-height: 30px;
 }
 
@@ -534,6 +535,88 @@ h4,
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
+}
+
+.type-filter-pill.type-npc,
+.type-npc,
+.type-card-npc {
+  --type-color: #2e7d56;
+  --type-bg: rgba(46, 125, 86, 0.12);
+}
+
+.type-filter-pill.type-place,
+.type-place,
+.type-card-place {
+  --type-color: #2f6f9f;
+  --type-bg: rgba(47, 111, 159, 0.12);
+}
+
+.type-filter-pill.type-item,
+.type-item,
+.type-card-item {
+  --type-color: #9d6b16;
+  --type-bg: rgba(157, 107, 22, 0.14);
+}
+
+.type-filter-pill.type-faction,
+.type-faction,
+.type-card-faction {
+  --type-color: #7c4d7e;
+  --type-bg: rgba(124, 77, 126, 0.13);
+}
+
+.type-filter-pill.type-event,
+.type-event,
+.type-card-event {
+  --type-color: #9b4636;
+  --type-bg: rgba(155, 70, 54, 0.13);
+}
+
+.type-filter-pill.type-clue,
+.type-clue,
+.type-card-clue {
+  --type-color: #697a24;
+  --type-bg: rgba(105, 122, 36, 0.14);
+}
+
+.type-filter-pill.type-adversary,
+.type-adversary,
+.type-card-adversary {
+  --type-color: #b83030;
+  --type-bg: rgba(184, 48, 48, 0.12);
+}
+
+.type-filter-pill.type-scene,
+.type-scene,
+.type-card-scene,
+.type-filter-pill.type-encounter,
+.type-encounter,
+.type-card-encounter {
+  --type-color: #5d6d2e;
+  --type-bg: rgba(93, 109, 46, 0.13);
+}
+
+.type-filter-pill.type-thread,
+.type-thread,
+.type-card-thread {
+  --type-color: #8a5a22;
+  --type-bg: rgba(138, 90, 34, 0.13);
+}
+
+.type-filter-pill.entity-type {
+  background: var(--type-bg, var(--surface));
+  border-color: color-mix(in srgb, var(--type-color, var(--border)) 25%, var(--border));
+  color: var(--type-color, var(--muted));
+}
+
+.type-filter-pill.entity-type.active {
+  background: var(--type-color, var(--accent));
+  border-color: var(--type-color, var(--accent));
+  color: #fff;
+}
+
+.entity-card[class*='type-card-'] {
+  border-left-color: var(--type-color, var(--proposed));
 }
 
 .search-input,
@@ -779,7 +862,7 @@ h4,
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin: -8px -10px 2px;
+  margin: 0 -10px 2px;
   padding: 8px 10px 7px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -1637,6 +1720,15 @@ h4,
 
 .markdown-block tr:nth-child(even) td {
   background: var(--surface-2);
+}
+
+.metadata-table th {
+  width: 132px;
+}
+
+.metadata-table td {
+  color: var(--text-2);
+  word-break: break-word;
 }
 
 .entity-card-top strong,

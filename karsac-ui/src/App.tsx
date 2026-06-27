@@ -82,8 +82,12 @@ function sectionFromPath(pathname: string): SectionId {
 }
 
 function typeClassName(type: string | undefined): string {
+  return `entity-type ${typeTokenClass(type)}`
+}
+
+function typeTokenClass(type: string | undefined): string {
   const normalized = String(type || 'unknown').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')
-  return `entity-type type-${normalized || 'unknown'}`
+  return `type-${normalized || 'unknown'}`
 }
 
 function validationClassName(status: string | undefined): string {
@@ -112,8 +116,8 @@ function sourceChipClassName(source: string | undefined): string {
   return source === 'planning' ? 'chip chip-source-planning' : 'chip chip-source-canon'
 }
 
-function entityCardClassName(source: string | undefined, active: boolean): string {
-  return `entity-card ${source === 'planning' ? 'source-planning-card' : 'source-collections-card'}${active ? ' active' : ''}`
+function entityCardClassName(source: string | undefined, type: string | undefined, active: boolean): string {
+  return `entity-card ${source === 'planning' ? 'source-planning-card' : 'source-collections-card'} type-card-${typeTokenClass(type).replace(/^type-/, '')}${active ? ' active' : ''}`
 }
 
 function proposalLifecycle(proposal: ProposalSummary): 'promoted' | 'reviewed' | 'proposed' | 'rejected' {
@@ -185,6 +189,25 @@ function markdownTableCells(line: string): string[] {
   return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((cell) => cell.trim())
 }
 
+function parseYamlMetadataRows(lines: string[]): Array<{ key: string; value: string }> {
+  const rows: Array<{ key: string; value: string }> = []
+
+  for (const line of lines) {
+    const topLevel = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/)
+    const child = line.match(/^\s+([A-Za-z0-9_-]+):\s*(.*)$/)
+    if (topLevel) {
+      rows.push({ key: topLevel[1], value: topLevel[2] || '' })
+    } else if (child && rows.length) {
+      const prefix = rows[rows.length - 1].value ? `${rows[rows.length - 1].value}; ` : ''
+      rows[rows.length - 1].value = `${prefix}${child[1]}: ${child[2]}`
+    } else if (line.trim() && rows.length) {
+      rows[rows.length - 1].value = `${rows[rows.length - 1].value} ${line.trim()}`.trim()
+    }
+  }
+
+  return rows
+}
+
 function renderMarkdown(content: string | undefined): JSX.Element[] {
   const lines = String(content || '').replace(/\r\n/g, '\n').split('\n')
   const blocks: JSX.Element[] = []
@@ -221,6 +244,32 @@ function renderMarkdown(content: string | undefined): JSX.Element[] {
       const tagName = `h${Math.min(level + 1, 6)}`
       blocks.push(createElement(tagName, { key: `heading-${blocks.length}` }, renderInlineMarkdown(text)))
       i += 1
+      continue
+    }
+
+    if (trimmed === '---' && blocks.length === 0) {
+      const frontmatterLines: string[] = []
+      i += 1
+      while (i < lines.length && lines[i].trim() !== '---') {
+        frontmatterLines.push(lines[i])
+        i += 1
+      }
+      if (i < lines.length && lines[i].trim() === '---') i += 1
+      const rows = parseYamlMetadataRows(frontmatterLines)
+      if (rows.length) {
+        blocks.push(
+          <table key={`metadata-${blocks.length}`} className="metadata-table">
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.key}>
+                  <th>{row.key}</th>
+                  <td>{renderInlineMarkdown(row.value || 'n/a')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>,
+        )
+      }
       continue
     }
 
@@ -1044,13 +1093,6 @@ export default function App(): JSX.Element {
                 </div>
               )}
               <div className="corpus-toolbar">
-                <input
-                  className="search-input corpus-search-input"
-                  type="search"
-                  placeholder="Search entities"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                />
                 <div className="corpus-type-filters" aria-label="Filter corpus entity types">
                   <button className={entityType === 'all' ? 'type-filter-pill active' : 'type-filter-pill'} onClick={() => setEntityType('all')}>
                     All <span>{corpusEntities.length}</span>
@@ -1065,6 +1107,13 @@ export default function App(): JSX.Element {
                     </button>
                   ))}
                 </div>
+                <input
+                  className="search-input corpus-search-input"
+                  type="search"
+                  placeholder="Search entities"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                />
               </div>
               <div className="corpus-grid">
                 <div className="entity-list corpus-entity-list">
@@ -1075,7 +1124,7 @@ export default function App(): JSX.Element {
                   {visibleEntities.length ? visibleEntities.map((entity) => (
                     <button
                       key={entity.id}
-                      className={entityCardClassName(entity.source, selectedCorpusId === entity.id)}
+                      className={entityCardClassName(entity.source, entity.type, selectedCorpusId === entity.id)}
                       onClick={() => setSelectedCorpusId(entity.id)}
                     >
                       <div className="entity-card-top">
