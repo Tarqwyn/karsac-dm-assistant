@@ -2079,6 +2079,17 @@ h4,
   padding: 10px 12px;
 }
 
+.proposal-detail-head-actions {
+  display: grid;
+  gap: 5px;
+  justify-items: end;
+  max-width: min(360px, 48%);
+}
+
+.proposal-header-actions {
+  justify-content: flex-end;
+}
+
 .corpus-grid .entity-detail-head h3 {
   font-size: 20px;
   font-weight: 700;

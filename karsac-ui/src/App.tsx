@@ -617,6 +617,7 @@ export default function App(): JSX.Element {
 
   const corpusEntities = corpusListQuery.data?.entities || []
   const proposals = proposalListQuery.data?.proposals || []
+  const proposalQueue = useMemo(() => proposals.filter((proposal) => proposal.status !== 'promoted'), [proposals])
   const chapters = chapterListQuery.data?.chapters || []
 
   useEffect(() => {
@@ -631,13 +632,17 @@ export default function App(): JSX.Element {
 
   useEffect(() => {
     if (activeSection !== 'proposals') return
-    const ids = proposals.map((proposal) => proposal.id)
+    const ids = proposalQueue.map((proposal) => proposal.id)
     if (!ids.length) {
       setSelectedProposalId('')
       return
     }
     setSelectedProposalId((current) => (ids.includes(current) ? current : ids[0]))
-  }, [activeSection, proposals])
+  }, [activeSection, proposalQueue])
+
+  useEffect(() => {
+    setProposalForceReady(false)
+  }, [selectedProposalId])
 
   useEffect(() => {
     if (activeSection !== 'chapters' && activeSection !== 'tracker') return
@@ -837,7 +842,7 @@ export default function App(): JSX.Element {
   }, {})
   const corpusTypes = Object.keys(corpusTypeCounts).sort()
 
-  const visibleProposals = proposals.filter((proposal) => {
+  const visibleProposals = proposalQueue.filter((proposal) => {
     const q = proposalQuery.trim().toLowerCase()
     if (q && ![proposal.id, proposal.title, proposal.proposalType, proposal.status, proposal.summary].join(' ').toLowerCase().includes(q)) return false
     if (proposalTypeFilter !== 'all' && proposal.proposalType !== proposalTypeFilter) return false
@@ -846,7 +851,7 @@ export default function App(): JSX.Element {
     return true
   })
 
-  const proposalTypeCounts = proposals.reduce<Record<string, number>>((counts, proposal) => {
+  const proposalTypeCounts = proposalQueue.reduce<Record<string, number>>((counts, proposal) => {
     const type = proposal.proposalType || 'unknown'
     counts[type] = (counts[type] || 0) + 1
     return counts
@@ -855,6 +860,10 @@ export default function App(): JSX.Element {
 
   const corpusDetail = corpusDetailQuery.data?.entity || null
   const proposalDetail = proposalDetailQuery.data?.proposal || null
+  const proposalDetailLifecycle = proposalDetail ? proposalLifecycle(proposalDetail) : 'proposed'
+  const proposalCanReview = Boolean(proposalDetail && proposalDetail.status !== 'promoted' && proposalDetail.status !== 'rejected' && proposalDetailLifecycle !== 'reviewed')
+  const proposalCanPromote = Boolean(proposalDetail && proposalDetail.status !== 'promoted' && proposalDetailLifecycle === 'reviewed' && proposalDetail.validation.status === 'pass')
+  const proposalCanEdit = Boolean(proposalDetail && proposalDetail.status !== 'promoted')
   const chapterDetail = chapterDetailQuery.data || null
   const selectedChapterSummary = chapters.find((chapter) => chapter.id === selectedChapterId)
     || chapters.find((chapter) => chapter.current)
@@ -1220,7 +1229,7 @@ export default function App(): JSX.Element {
             <div className="panel">
               <p className="lede">{subtitle}</p>
               <div className="meta-row">
-                <span className="meta-pill">{proposalListQuery.isLoading ? 'Loading proposals' : `${visibleProposals.length} proposals`}</span>
+                <span className="meta-pill">{proposalListQuery.isLoading ? 'Loading proposals' : `${visibleProposals.length} active proposals`}</span>
                 <span className="meta-pill">{proposalDetail?.review?.review_status || 'pending review'}</span>
               </div>
               {(proposalListQuery.error || proposalDetailQuery.error || proposalActionError) && (
@@ -1231,7 +1240,7 @@ export default function App(): JSX.Element {
               <div className="corpus-toolbar">
                 <div className="corpus-type-filters proposal-type-filters" aria-label="Filter proposal types">
                   <button className={proposalTypeFilter === 'all' ? 'type-filter-pill active' : 'type-filter-pill'} onClick={() => setProposalTypeFilter('all')}>
-                    All <span>{proposals.length}</span>
+                    All <span>{proposalQueue.length}</span>
                   </button>
                   {proposalTypes.map((type) => (
                     <button
@@ -1253,7 +1262,6 @@ export default function App(): JSX.Element {
                 <select className="select" value={proposalStatusFilter} onChange={(e) => setProposalStatusFilter(e.target.value)}>
                   <option value="all">All statuses</option>
                   <option value="proposed">proposed</option>
-                  <option value="promoted">promoted</option>
                   <option value="rejected">rejected</option>
                 </select>
                 <select className="select" value={proposalValidationFilter} onChange={(e) => setProposalValidationFilter(e.target.value)}>
@@ -1273,7 +1281,7 @@ export default function App(): JSX.Element {
                 <div className="proposal-list">
                   <div className="proposal-list-head">
                     <span>Proposals</span>
-                    <span className="meta-pill">{proposalListQuery.isLoading ? 'Loading' : `${visibleProposals.length}/${proposals.length}`}</span>
+                    <span className="meta-pill">{proposalListQuery.isLoading ? 'Loading' : `${visibleProposals.length}/${proposalQueue.length}`}</span>
                   </div>
                   {visibleProposals.length ? visibleProposals.map((proposal) => (
                     <button
@@ -1326,9 +1334,36 @@ export default function App(): JSX.Element {
                           <h3>{proposalDetail.title}</h3>
                           <div className={typeClassName(proposalDetail.proposalType)}>{proposalDetail.proposalType}</div>
                         </div>
-                        <div className="proposal-chip-row">
-                          <div className={proposalStatusClassName(proposalDetail)}>{proposalLifecycle(proposalDetail)}</div>
-                          <div className={validationClassName(proposalDetail.validation.status)}>{proposalDetail.validation.status}</div>
+                        <div className="proposal-detail-head-actions">
+                          <div className="proposal-chip-row">
+                            <div className={proposalStatusClassName(proposalDetail)}>{proposalDetailLifecycle}</div>
+                            <div className={validationClassName(proposalDetail.validation.status)}>{proposalDetail.validation.status}</div>
+                          </div>
+                          <div className="proposal-actions proposal-header-actions">
+                            {proposalCanReview && (
+                              <button className="action-btn" onClick={() => reviewMutation.mutate()} disabled={reviewMutation.isPending}>
+                                Mark reviewed
+                              </button>
+                            )}
+                            {proposalCanPromote && (
+                              <button className="action-btn" onClick={() => promoteMutation.mutate(false)} disabled={promoteMutation.isPending}>
+                                Promote
+                              </button>
+                            )}
+                            {proposalForceReady && proposalCanEdit && (
+                              <button className="action-btn" onClick={() => promoteMutation.mutate(true)} disabled={promoteMutation.isPending}>
+                                Force promote
+                              </button>
+                            )}
+                            {proposalCanEdit && (
+                              <button
+                                className="action-btn"
+                                onClick={() => { setProposalFormMode('edit'); setProposalFormError('') }}
+                              >
+                                Edit
+                              </button>
+                            )}
+                          </div>
                         </div>
                       </div>
                       <div className="corpus-detail-meta proposal-detail-meta">
@@ -1336,27 +1371,6 @@ export default function App(): JSX.Element {
                         <span><strong>Review</strong>{proposalDetail.review.review_status}</span>
                         <span><strong>Promote target</strong>{proposalDetail.promoteTarget || 'n/a'}</span>
                         <span><strong>Validation</strong>{proposalDetail.validation.issues.length ? `${proposalDetail.validation.issues.length} issue(s)` : 'clean'}</span>
-                      </div>
-                      <div className="proposal-actions">
-                        <button className="action-btn" onClick={() => reviewMutation.mutate()} disabled={reviewMutation.isPending}>
-                          Mark reviewed
-                        </button>
-                        <button className="action-btn" onClick={() => promoteMutation.mutate(false)} disabled={promoteMutation.isPending}>
-                          Promote
-                        </button>
-                        {proposalForceReady && (
-                          <button className="action-btn" onClick={() => promoteMutation.mutate(true)} disabled={promoteMutation.isPending}>
-                            Force promote
-                          </button>
-                        )}
-                        {proposalDetail.status !== 'promoted' && (
-                          <button
-                            className="action-btn"
-                            onClick={() => { setProposalFormMode('edit'); setProposalFormError('') }}
-                          >
-                            Edit
-                          </button>
-                        )}
                       </div>
                       <div className="detail-grid">
                         <div><span>Source prompt</span><strong>{proposalDetail.sourcePrompt || 'n/a'}</strong></div>
