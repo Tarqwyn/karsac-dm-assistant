@@ -548,99 +548,113 @@ h4,
 .type-filter-pill.type-character,
 .type-character,
 .type-card-character {
-  --type-color: #147a4b;
-  --type-bg: rgba(20, 122, 75, 0.2);
+  --type-color: #008a4a;
+  --type-bg: #d7f4e4;
+  --type-card-bg: #f1fbf5;
 }
 
 .type-filter-pill.type-place,
 .type-place,
 .type-card-place {
-  --type-color: #1c6ea4;
-  --type-bg: rgba(28, 110, 164, 0.2);
+  --type-color: #006db6;
+  --type-bg: #d8efff;
+  --type-card-bg: #f0f8ff;
 }
 
 .type-filter-pill.type-item,
 .type-item,
 .type-card-item {
-  --type-color: #b66500;
-  --type-bg: rgba(182, 101, 0, 0.22);
+  --type-color: #c76a00;
+  --type-bg: #ffead0;
+  --type-card-bg: #fff8ef;
 }
 
 .type-filter-pill.type-faction,
 .type-faction,
 .type-card-faction {
-  --type-color: #7b4ab0;
-  --type-bg: rgba(123, 74, 176, 0.2);
+  --type-color: #8f3fc7;
+  --type-bg: #f0dcff;
+  --type-card-bg: #fbf4ff;
 }
 
 .type-filter-pill.type-event,
 .type-event,
 .type-card-event {
-  --type-color: #c24a1a;
-  --type-bg: rgba(194, 74, 26, 0.2);
+  --type-color: #d84a16;
+  --type-bg: #ffe0d3;
+  --type-card-bg: #fff5f0;
 }
 
 .type-filter-pill.type-clue,
 .type-clue,
 .type-card-clue {
-  --type-color: #6f7d00;
-  --type-bg: rgba(111, 125, 0, 0.22);
+  --type-color: #7f8f00;
+  --type-bg: #eef5b7;
+  --type-card-bg: #fbfde9;
 }
 
 .type-filter-pill.type-adversary,
 .type-adversary,
 .type-card-adversary {
-  --type-color: #b42318;
-  --type-bg: rgba(180, 35, 24, 0.2);
+  --type-color: #c5162f;
+  --type-bg: #ffd7de;
+  --type-card-bg: #fff0f3;
 }
 
 .type-filter-pill.type-scene,
 .type-scene,
 .type-card-scene {
-  --type-color: #4f46c8;
-  --type-bg: rgba(79, 70, 200, 0.18);
+  --type-color: #5145e8;
+  --type-bg: #e3e0ff;
+  --type-card-bg: #f5f4ff;
 }
 
 .type-filter-pill.type-encounter,
 .type-encounter,
 .type-card-encounter {
-  --type-color: #be185d;
-  --type-bg: rgba(190, 24, 93, 0.18);
+  --type-color: #d21772;
+  --type-bg: #ffd7ea;
+  --type-card-bg: #fff0f7;
 }
 
 .type-filter-pill.type-thread,
 .type-thread,
 .type-card-thread {
-  --type-color: #8b5e1f;
-  --type-bg: rgba(139, 94, 31, 0.22);
+  --type-color: #9b5d00;
+  --type-bg: #f7e2ba;
+  --type-card-bg: #fff7e8;
 }
 
 .type-filter-pill.type-handout,
 .type-handout,
 .type-card-handout {
-  --type-color: #0f766e;
-  --type-bg: rgba(15, 118, 110, 0.2);
+  --type-color: #008579;
+  --type-bg: #ccefeb;
+  --type-card-bg: #effbf9;
 }
 
 .type-filter-pill.type-chapter-outline,
 .type-chapter-outline,
 .type-card-chapter-outline {
-  --type-color: #475569;
-  --type-bg: rgba(71, 85, 105, 0.18);
+  --type-color: #46576d;
+  --type-bg: #e1e8f1;
+  --type-card-bg: #f5f7fa;
 }
 
 .type-filter-pill.type-session-outline,
 .type-session-outline,
 .type-card-session-outline {
-  --type-color: #0891b2;
-  --type-bg: rgba(8, 145, 178, 0.18);
+  --type-color: #0095b8;
+  --type-bg: #d2f4fb;
+  --type-card-bg: #f0fcff;
 }
 
 .type-filter-pill.type-state-update,
 .type-state-update,
 .type-card-state-update {
-  --type-color: #6d28d9;
-  --type-bg: rgba(109, 40, 217, 0.18);
+  --type-color: #6f2ddb;
+  --type-bg: #e9d9ff;
+  --type-card-bg: #f8f2ff;
 }
 
 .type-filter-pill.type-chapter,
@@ -649,27 +663,30 @@ h4,
 .type-filter-pill.type-volume,
 .type-volume,
 .type-card-volume {
-  --type-color: #475569;
-  --type-bg: rgba(71, 85, 105, 0.18);
+  --type-color: #46576d;
+  --type-bg: #e1e8f1;
+  --type-card-bg: #f5f7fa;
 }
 
 .type-filter-pill.type-proposal,
 .type-proposal,
 .type-card-proposal {
-  --type-color: #2563eb;
-  --type-bg: rgba(37, 99, 235, 0.18);
+  --type-color: #1766f0;
+  --type-bg: #dce9ff;
+  --type-card-bg: #f2f7ff;
 }
 
 .type-filter-pill.type-unknown,
 .type-unknown,
 .type-card-unknown {
   --type-color: #64748b;
-  --type-bg: rgba(100, 116, 139, 0.18);
+  --type-bg: #e5eaf0;
+  --type-card-bg: #f7f9fb;
 }
 
 .type-filter-pill.entity-type {
   background: var(--type-bg, var(--surface));
-  border-color: color-mix(in srgb, var(--type-color, var(--border)) 48%, var(--border));
+  border-color: color-mix(in srgb, var(--type-color, var(--border)) 68%, var(--border));
   color: var(--type-color, var(--muted));
 }
 
@@ -681,7 +698,8 @@ h4,
 
 .entity-card[class*='type-card-'] {
   border-left-color: var(--type-color, var(--proposed));
-  border-left-width: 4px;
+  border-left-width: 5px;
+  background: linear-gradient(90deg, var(--type-card-bg, var(--surface-2)) 0%, var(--surface-2) 58%);
 }
 
 .search-input,
@@ -1150,10 +1168,10 @@ h4,
   place-items: center;
   width: 25px;
   height: 21px;
-  border: 1px solid color-mix(in srgb, var(--type-color, var(--border)) 48%, var(--border));
+  border: 1px solid var(--type-color, var(--border));
   border-radius: 4px;
-  background: var(--type-bg, var(--surface-3));
-  color: var(--type-color, var(--text-2));
+  background: var(--type-color, var(--surface-3));
+  color: #fff;
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
@@ -1164,7 +1182,7 @@ h4,
 
 .entity-type {
   background: var(--type-bg, var(--surface-2));
-  border-color: color-mix(in srgb, var(--type-color, var(--border)) 36%, var(--border));
+  border-color: color-mix(in srgb, var(--type-color, var(--border)) 68%, var(--border));
   color: var(--type-color, var(--muted));
 }
 
