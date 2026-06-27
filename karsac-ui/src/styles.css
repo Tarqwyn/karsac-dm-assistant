@@ -544,68 +544,127 @@ h4,
 
 .type-filter-pill.type-npc,
 .type-npc,
-.type-card-npc {
-  --type-color: #167447;
-  --type-bg: rgba(22, 116, 71, 0.2);
+.type-card-npc,
+.type-filter-pill.type-character,
+.type-character,
+.type-card-character {
+  --type-color: #147a4b;
+  --type-bg: rgba(20, 122, 75, 0.2);
 }
 
 .type-filter-pill.type-place,
 .type-place,
 .type-card-place {
-  --type-color: #17679b;
-  --type-bg: rgba(23, 103, 155, 0.2);
+  --type-color: #1c6ea4;
+  --type-bg: rgba(28, 110, 164, 0.2);
 }
 
 .type-filter-pill.type-item,
 .type-item,
 .type-card-item {
-  --type-color: #9a5a05;
-  --type-bg: rgba(154, 90, 5, 0.22);
+  --type-color: #b66500;
+  --type-bg: rgba(182, 101, 0, 0.22);
 }
 
 .type-filter-pill.type-faction,
 .type-faction,
 .type-card-faction {
-  --type-color: #7b3f82;
-  --type-bg: rgba(123, 63, 130, 0.2);
+  --type-color: #7b4ab0;
+  --type-bg: rgba(123, 74, 176, 0.2);
 }
 
 .type-filter-pill.type-event,
 .type-event,
 .type-card-event {
-  --type-color: #a33d2d;
-  --type-bg: rgba(163, 61, 45, 0.22);
+  --type-color: #c24a1a;
+  --type-bg: rgba(194, 74, 26, 0.2);
 }
 
 .type-filter-pill.type-clue,
 .type-clue,
 .type-card-clue {
-  --type-color: #61720f;
-  --type-bg: rgba(97, 114, 15, 0.22);
+  --type-color: #6f7d00;
+  --type-bg: rgba(111, 125, 0, 0.22);
 }
 
 .type-filter-pill.type-adversary,
 .type-adversary,
 .type-card-adversary {
-  --type-color: #b82020;
-  --type-bg: rgba(184, 32, 32, 0.22);
+  --type-color: #b42318;
+  --type-bg: rgba(180, 35, 24, 0.2);
 }
 
 .type-filter-pill.type-scene,
 .type-scene,
-.type-card-scene,
+.type-card-scene {
+  --type-color: #4f46c8;
+  --type-bg: rgba(79, 70, 200, 0.18);
+}
+
 .type-filter-pill.type-encounter,
 .type-encounter,
 .type-card-encounter {
-  --type-color: #5d6d2e;
-  --type-bg: rgba(93, 109, 46, 0.22);
+  --type-color: #be185d;
+  --type-bg: rgba(190, 24, 93, 0.18);
 }
 
 .type-filter-pill.type-thread,
 .type-thread,
 .type-card-thread {
-  --type-color: #8a5216;
-  --type-bg: rgba(138, 82, 22, 0.22);
+  --type-color: #8b5e1f;
+  --type-bg: rgba(139, 94, 31, 0.22);
+}
+
+.type-filter-pill.type-handout,
+.type-handout,
+.type-card-handout {
+  --type-color: #0f766e;
+  --type-bg: rgba(15, 118, 110, 0.2);
+}
+
+.type-filter-pill.type-chapter-outline,
+.type-chapter-outline,
+.type-card-chapter-outline {
+  --type-color: #475569;
+  --type-bg: rgba(71, 85, 105, 0.18);
+}
+
+.type-filter-pill.type-session-outline,
+.type-session-outline,
+.type-card-session-outline {
+  --type-color: #0891b2;
+  --type-bg: rgba(8, 145, 178, 0.18);
+}
+
+.type-filter-pill.type-state-update,
+.type-state-update,
+.type-card-state-update {
+  --type-color: #6d28d9;
+  --type-bg: rgba(109, 40, 217, 0.18);
+}
+
+.type-filter-pill.type-chapter,
+.type-chapter,
+.type-card-chapter,
+.type-filter-pill.type-volume,
+.type-volume,
+.type-card-volume {
+  --type-color: #475569;
+  --type-bg: rgba(71, 85, 105, 0.18);
+}
+
+.type-filter-pill.type-proposal,
+.type-proposal,
+.type-card-proposal {
+  --type-color: #2563eb;
+  --type-bg: rgba(37, 99, 235, 0.18);
+}
+
+.type-filter-pill.type-unknown,
+.type-unknown,
+.type-card-unknown {
+  --type-color: #64748b;
+  --type-bg: rgba(100, 116, 139, 0.18);
 }
 
 .type-filter-pill.entity-type {
@@ -622,6 +681,7 @@ h4,
 
 .entity-card[class*='type-card-'] {
   border-left-color: var(--type-color, var(--proposed));
+  border-left-width: 4px;
 }
 
 .search-input,
@@ -1050,9 +1110,9 @@ h4,
 }
 
 .entity-card .type-glyph {
-  width: 20px;
-  height: 20px;
-  font-size: 11px;
+  width: 25px;
+  height: 21px;
+  font-size: 10px;
 }
 
 .chapter-card {
@@ -1088,68 +1148,24 @@ h4,
 .type-glyph {
   display: inline-grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--text-2);
+  width: 25px;
+  height: 21px;
+  border: 1px solid color-mix(in srgb, var(--type-color, var(--border)) 48%, var(--border));
+  border-radius: 4px;
+  background: var(--type-bg, var(--surface-3));
+  color: var(--type-color, var(--text-2));
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
-  opacity: 0.5;
+  opacity: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
-.type-npc,
-.type-adversary,
-.type-character {
-  background: rgba(46, 125, 86, 0.12);
-  border-color: transparent;
-  color: var(--promoted);
-}
-
-.type-item {
-  background: rgba(176, 108, 34, 0.12);
-  border-color: transparent;
-  color: var(--reviewed);
-}
-
-.type-place,
-.type-scene {
-  background: rgba(46, 125, 86, 0.1);
-  border-color: transparent;
-  color: var(--accent);
-}
-
-.type-chapter,
-.type-chapter-outline,
-.type-volume {
-  background: rgba(176, 108, 34, 0.1);
-  border-color: transparent;
-  color: var(--reviewed);
-}
-
-.type-faction,
-.type-thread {
-  background: rgba(138, 122, 110, 0.12);
-  border-color: transparent;
-  color: var(--proposed);
-}
-
-.type-event,
-.type-clue,
-.type-proposal {
-  background: rgba(184, 48, 48, 0.1);
-  border-color: transparent;
-  color: var(--fail);
-}
-
-.type-unknown {
-  background: var(--surface-2);
-  border-color: var(--border);
-  color: var(--muted);
+.entity-type {
+  background: var(--type-bg, var(--surface-2));
+  border-color: color-mix(in srgb, var(--type-color, var(--border)) 36%, var(--border));
+  color: var(--type-color, var(--muted));
 }
 
 .chapter-scene-grid {
