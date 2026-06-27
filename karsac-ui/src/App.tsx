@@ -175,6 +175,16 @@ function renderInlineMarkdown(text: string): Array<string | JSX.Element> | strin
   return segments.length ? segments : text
 }
 
+function isMarkdownTableSeparator(line: string | undefined): boolean {
+  if (!line) return false
+  const cells = line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|')
+  return cells.length > 1 && cells.every((cell) => /^:?-{3,}:?$/.test(cell.trim()))
+}
+
+function markdownTableCells(line: string): string[] {
+  return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((cell) => cell.trim())
+}
+
 function renderMarkdown(content: string | undefined): JSX.Element[] {
   const lines = String(content || '').replace(/\r\n/g, '\n').split('\n')
   const blocks: JSX.Element[] = []
@@ -217,6 +227,37 @@ function renderMarkdown(content: string | undefined): JSX.Element[] {
     if (trimmed === '---' || trimmed === '***' || trimmed === '___') {
       blocks.push(<hr key={`hr-${blocks.length}`} />)
       i += 1
+      continue
+    }
+
+    if (trimmed.includes('|') && isMarkdownTableSeparator(lines[i + 1])) {
+      const headers = markdownTableCells(trimmed)
+      const rows: string[][] = []
+      i += 2
+      while (i < lines.length && lines[i].trim().includes('|') && lines[i].trim()) {
+        rows.push(markdownTableCells(lines[i]))
+        i += 1
+      }
+      blocks.push(
+        <table key={`table-${blocks.length}`}>
+          <thead>
+            <tr>
+              {headers.map((header, index) => (
+                <th key={index}>{renderInlineMarkdown(header)}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, rowIndex) => (
+              <tr key={rowIndex}>
+                {headers.map((_, cellIndex) => (
+                  <td key={cellIndex}>{renderInlineMarkdown(row[cellIndex] || '')}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>,
+      )
       continue
     }
 
@@ -725,6 +766,13 @@ export default function App(): JSX.Element {
     return matchesQuery && matchesType
   })
 
+  const corpusTypeCounts = corpusEntities.reduce<Record<string, number>>((counts, entity) => {
+    const type = entity.type || 'unknown'
+    counts[type] = (counts[type] || 0) + 1
+    return counts
+  }, {})
+  const corpusTypes = Object.keys(corpusTypeCounts).sort()
+
   const visibleProposals = proposals.filter((proposal) => {
     const q = proposalQuery.trim().toLowerCase()
     if (q && ![proposal.id, proposal.title, proposal.proposalType, proposal.status, proposal.summary].join(' ').toLowerCase().includes(q)) return false
@@ -990,10 +1038,6 @@ export default function App(): JSX.Element {
           {activeSection === 'corpus' ? (
             <div className="panel">
               <p className="lede">{subtitle}</p>
-              <div className="meta-row">
-                <span className="meta-pill">{corpusListQuery.isLoading ? 'Loading corpus' : `${visibleEntities.length} entities`}</span>
-                <span className="meta-pill">{campaignQuery.isLoading ? 'Loading campaign' : `Chapter ${campaignQuery.data?.currentChapter ?? 'n/a'}`}</span>
-              </div>
               {(corpusListQuery.error || corpusDetailQuery.error || campaignQuery.error) && (
                 <div className="error-card">
                   {errorMessage(corpusListQuery.error || corpusDetailQuery.error || campaignQuery.error, 'Failed to load corpus.')}
@@ -1001,21 +1045,33 @@ export default function App(): JSX.Element {
               )}
               <div className="corpus-toolbar">
                 <input
-                  className="search-input"
+                  className="search-input corpus-search-input"
                   type="search"
                   placeholder="Search entities"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                 />
-                <select className="select" value={entityType} onChange={(event) => setEntityType(event.target.value)}>
-                  <option value="all">All types</option>
-                  {Array.from(new Set(corpusEntities.map((entity) => entity.type).filter(Boolean))).sort().map((type) => (
-                    <option key={type} value={type}>{type}</option>
+                <div className="corpus-type-filters" aria-label="Filter corpus entity types">
+                  <button className={entityType === 'all' ? 'type-filter-pill active' : 'type-filter-pill'} onClick={() => setEntityType('all')}>
+                    All <span>{corpusEntities.length}</span>
+                  </button>
+                  {corpusTypes.map((type) => (
+                    <button
+                      key={type}
+                      className={`${typeClassName(type)} type-filter-pill${entityType === type ? ' active' : ''}`}
+                      onClick={() => setEntityType(type)}
+                    >
+                      {type} <span>{corpusTypeCounts[type]}</span>
+                    </button>
                   ))}
-                </select>
+                </div>
               </div>
               <div className="corpus-grid">
-                <div className="entity-list">
+                <div className="entity-list corpus-entity-list">
+                  <div className="corpus-list-head">
+                    <span>Corpus entities</span>
+                    <span className="meta-pill">{corpusListQuery.isLoading ? 'Loading' : `${visibleEntities.length}/${corpusEntities.length}`}</span>
+                  </div>
                   {visibleEntities.length ? visibleEntities.map((entity) => (
                     <button
                       key={entity.id}
