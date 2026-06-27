@@ -1860,6 +1860,23 @@ h4,
   gap: 5px;
 }
 
+.proposal-detail .proposal-actions {
+  align-items: center;
+  gap: 4px;
+}
+
+.proposal-detail .proposal-actions .action-btn {
+  border-radius: 4px;
+  padding: 4px 8px;
+  min-height: 24px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
 .content-block {
   margin: 0;
   padding: 9px;
