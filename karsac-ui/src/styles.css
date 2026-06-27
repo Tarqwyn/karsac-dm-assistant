@@ -913,7 +913,6 @@ h4,
   background: var(--surface-2);
   padding: 9px 11px;
   color: var(--text);
-  cursor: pointer;
   font-size: var(--text-md);
   transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
 }
@@ -981,10 +980,10 @@ h4,
   background: var(--accent-soft);
 }
 
-.entity-card-toggle {
+.entity-card-select {
   display: block;
-  width: 100%;
-  min-height: 64px;
+  flex: 1 1 auto;
+  min-width: 0;
   border: 0;
   background: transparent;
   color: inherit;
@@ -993,26 +992,42 @@ h4,
   text-align: left;
 }
 
-.entity-card-toggle:focus-visible {
+.entity-card-select:focus-visible,
+.entity-disclosure-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.entity-expand-label {
+.entity-disclosure-btn {
+  display: inline-grid;
+  place-items: center;
   flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
   border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--surface);
   color: var(--muted);
+  cursor: pointer;
   font-family: var(--font-ui);
-  font-size: 10px;
+  font-size: 21px;
   font-weight: 700;
   line-height: 1;
-  padding: 5px 6px;
-  text-transform: uppercase;
+  padding: 0;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
 }
 
-.entity-card:hover .entity-expand-label {
+.entity-disclosure-btn span {
+  display: block;
+  transform: rotate(0deg);
+  transition: transform 0.12s ease;
+}
+
+.entity-disclosure-btn[aria-expanded='true'] span {
+  transform: rotate(90deg);
+}
+
+.entity-disclosure-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);

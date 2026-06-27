@@ -1135,16 +1135,12 @@ export default function App(): JSX.Element {
                         key={entity.id}
                         className={`${entityCardClassName(entity.source, entity.type, selectedCorpusId === entity.id)}${expanded ? ' expanded' : ''}`}
                       >
-                        <button
-                          type="button"
-                          className="entity-card-toggle"
-                          onClick={() => {
-                            setSelectedCorpusId(entity.id)
-                            toggleCorpusEntityExpanded(entity.id)
-                          }}
-                          aria-expanded={expanded}
-                        >
-                          <div className="entity-card-top">
+                        <div className="entity-card-top">
+                          <button
+                            type="button"
+                            className="entity-card-select"
+                            onClick={() => setSelectedCorpusId(entity.id)}
+                          >
                             <div>
                               <strong>{entity.title}</strong>
                               <div className="proposal-chip-row">
@@ -1152,11 +1148,17 @@ export default function App(): JSX.Element {
                                 <span className={sourceChipClassName(entity.source)}>{entity.source}</span>
                               </div>
                             </div>
-                            <span className="entity-expand-label">
-                              {expanded ? 'Less' : 'More'}
-                            </span>
-                          </div>
-                        </button>
+                          </button>
+                          <button
+                            type="button"
+                            className="entity-disclosure-btn"
+                            onClick={() => toggleCorpusEntityExpanded(entity.id)}
+                            aria-expanded={expanded}
+                            aria-label={`${expanded ? 'Collapse' : 'Expand'} ${entity.title}`}
+                          >
+                            <span aria-hidden="true">›</span>
+                          </button>
+                        </div>
                         {expanded ? (
                           <div className="entity-card-expanded">
                             <div className="entity-id">{entity.id}</div>
