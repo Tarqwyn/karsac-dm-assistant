@@ -40,7 +40,6 @@
     "sceneSpine": {
       "type": "array",
       "minItems": 3,
-      "maxItems": 6,
       "items": { "$ref": "#/$defs/chapterOutlineScene" }
     },
     "suggestedStateUpdatesAfterPlay": {

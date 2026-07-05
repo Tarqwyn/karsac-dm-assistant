@@ -6,6 +6,7 @@ import { buildIndex } from '../build-index.js'
 import type { ProposalType } from './proposalTypes.js'
 import { validateDesignObject } from '../designSchemaValidator.js'
 import { buildChapterSeedFromOutline } from '../state/chapterSeedFromOutline.js'
+import { mergeChapterPlanJoins } from './mergeChapterPlanJoins.js'
 
 export interface PromoteResult {
   sourcePath: string
@@ -90,10 +91,35 @@ export async function promoteProposal(
   // 6. Create target directory
   mkdirSync(dirname(targetPath), { recursive: true })
 
-  // 7. Build promoted frontmatter
+  // 7. Merge chapter-plan joins into related before promoting
+  const proposalId = fm.id as string | undefined
+  let mergedRelated = (fm.related ?? {}) as Record<string, unknown>
+  if (proposalId && fm.related) {
+    const { related, mergedFrom } = mergeChapterPlanJoins(
+      proposalId,
+      fm.related as any,
+      projectRoot,
+    )
+    mergedRelated = related as Record<string, unknown>
+    if (mergedFrom.length > 0) {
+      console.log(`  Merged chapter-plan joins from: ${mergedFrom.map(p => relative(projectRoot, p)).join(', ')}`)
+    }
+  }
+
+  // 8. Build promoted frontmatter
   const relativeSource = relative(projectRoot, proposalPath)
+  // Derive corpus entity ID: strip "proposals/" prefix and folder segment if present
+  // e.g. "proposals/places/the-road-north" → "places/the-road-north"
+  const rawId = String(fm.id ?? '')
+  const corpusId = rawId.startsWith('proposals/')
+    ? rawId.replace(/^proposals\/([^/]+\/)?/, `${fm.proposal_type ?? 'unknown'}/`)
+    : rawId
   const promotedFm: Record<string, unknown> = {
     ...fm,
+    id: corpusId,
+    name: fm.name ?? fm.title,
+    type: fm.type ?? fm.proposal_type,
+    related: mergedRelated,
     status: 'promoted',
     canonical: 'provisional',
     promoted_from: relativeSource,
@@ -104,7 +130,7 @@ export async function promoteProposal(
   const promotedContent = matter.stringify(body, promotedFm)
   writeFileSync(targetPath, promotedContent, { encoding: 'utf-8' })
 
-  // 8. Update original in-place: mark as promoted
+  // 9. Update original in-place: mark as promoted
   const updatedFm: Record<string, unknown> = {
     ...fm,
     status: 'promoted',
@@ -140,7 +166,7 @@ export async function promoteProposal(
     }
   }
 
-  // 9. Rebuild entity index so the promoted entity is immediately findable
+  // 10. Rebuild entity index so the promoted entity is immediately findable
   await buildIndex()
   result.indexRebuilt = true
 

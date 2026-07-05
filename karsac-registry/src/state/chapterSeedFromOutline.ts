@@ -19,6 +19,22 @@ export interface ChapterSeedScene {
   meta: string
   title: string
   summary: string
+  subscenes?: Array<{
+    id: string
+    label: string
+    summary: string
+    order: number
+    purpose: string
+    location: string
+    pressure: string
+    choices: string[]
+    clues: string[]
+    failure: string
+    exitState: string
+    beats: string[]
+    facts: string[]
+    handouts: string[]
+  }>
   facts: string[]
   handouts: string[]
   beats: string[]
@@ -165,6 +181,56 @@ function buildEntityLinkCards(doc: PlanningSceneDocument): Array<Record<string, 
   return cards
 }
 
+function buildSceneNotesMd(outline: ChapterOutlineStructure, scene: ChapterOutlineStructure['sceneSpine'][number]): string {
+  return [
+    '# Scene Notes',
+    '',
+    '## Chapter Purpose',
+    '',
+    outline.chapterPurpose,
+    '',
+    '## Starting State',
+    '',
+    outline.startingState,
+    '',
+    '## Player Knowledge',
+    '',
+    ...outline.playerKnowledge.map((line) => `- ${line}`),
+    '',
+    '## Core Pressure',
+    '',
+    outline.corePressure,
+    '',
+    '## Scene Purpose',
+    '',
+    scene.purpose,
+    '',
+    '## Location',
+    '',
+    scene.location,
+    '',
+    '## Pressure',
+    '',
+    scene.pressure,
+    '',
+    '## Choices',
+    '',
+    ...scene.choices.map((line) => `- ${line}`),
+    '',
+    '## Clues',
+    '',
+    ...scene.clues.map((line) => `- ${line}`),
+    '',
+    '## Failure',
+    '',
+    scene.failure,
+    '',
+    '## Exit State',
+    '',
+    scene.exitState,
+  ].join('\n').trim()
+}
+
 function buildRelatedReferenceBlocks(
   outline: ChapterOutlineStructure,
   related: ChapterSeedRelatedEntity,
@@ -244,6 +310,7 @@ export function buildChapterSeedFromOutline(
         bodyHtml: `<strong>Location:</strong> ${escapeHtml(scene.location)}<br><strong>Purpose:</strong> ${escapeHtml(scene.purpose)}<br><strong>Pressure:</strong> ${escapeHtml(scene.pressure)}`,
       },
     ]
+    const subsceneId = `${scene.id}-subscene`
 
     const supportDoc = findPlanningSceneDocument(scene.name, planningSceneDocs)
     if (supportDoc) {
@@ -321,11 +388,27 @@ export function buildChapterSeedFromOutline(
       meta: `Chapter ${chapterNumber} · ${scene.location}`,
       title: scene.name,
       summary: `${scene.purpose} ${scene.exitState}`.trim(),
+      subscenes: [{
+        id: subsceneId,
+        label: scene.name,
+        summary: `${scene.purpose} ${scene.exitState}`.trim(),
+        order: (index + 1) * 10,
+        purpose: scene.purpose,
+        location: scene.location,
+        pressure: scene.pressure,
+        choices: scene.choices,
+        clues: scene.clues,
+        failure: scene.failure,
+        exitState: scene.exitState,
+        beats: [beatId],
+        facts: [],
+        handouts: [],
+      }],
       facts: [],
       handouts: [],
       beats: [beatId],
       blocks,
-      notesMd: scene.notes ?? null,
+      notesMd: buildSceneNotesMd(outline, scene),
     }
   })
 

@@ -18,7 +18,7 @@
       "type": "world",
       "origin": "ch1",
       "defaultStatus": "hot",
-      "currentStatus": "hot",
+      "currentStatus": "simmering",
       "summary": "The bone disc left by the dead Shadow-Walker matches nothing in Serris's archive. Floki said 'impossible.' Nobody has examined it closely yet.",
       "players": [
         "korvann",
@@ -43,7 +43,7 @@
           "setStatus": "hot"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "pryzi-key-gone",
@@ -51,7 +51,7 @@
       "type": "world",
       "origin": "ch1",
       "defaultStatus": "hot",
-      "currentStatus": "hot",
+      "currentStatus": "simmering",
       "summary": "Two Shadow-Walkers departed Halvash carrying the Pryzi Mountain vault key. The vault can now be opened. The manifest, which may describe its contents, is with the company — but they can't fully read it.",
       "players": [],
       "npcs": [
@@ -68,7 +68,7 @@
           "setStatus": "hot"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "manifest-locked",
@@ -113,7 +113,7 @@
       "type": "world",
       "origin": "ch1",
       "defaultStatus": "simmering",
-      "currentStatus": "simmering",
+      "currentStatus": "dormant",
       "summary": "Erwing Smallfoot is en route, carrying a coded message from the dying Cobalt monk to Serris. He doesn't know what it says. When decoded: 'Get word to the Cleric. I am discovered. Trust no one. Continue the work.'",
       "players": [
         "erwing_pc"
@@ -126,7 +126,7 @@
       "pokeWhen": "When the party returns toward Halvash, or when Serris mentions the courier hasn't arrived yet. This lands in a future session — keep simmering until then.",
       "closesWhen": "Message decoded and Serris understands the instruction — though 'the Cleric' will still be a mystery to him.",
       "autoTriggers": [],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "deepwhale-followed",
@@ -134,7 +134,7 @@
       "type": "world",
       "origin": "ch1",
       "defaultStatus": "dormant",
-      "currentStatus": "simmering",
+      "currentStatus": "dormant",
       "summary": "A Deepwhale followed the Windmere both crossings of the Glasswake. It recognised something aboard the ship. Not hunger — interest.",
       "players": [
         "xyrrath"
@@ -149,7 +149,7 @@
           "setStatus": "simmering"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "vishara-maw-torweg",
@@ -157,7 +157,7 @@
       "type": "world",
       "origin": "ch2",
       "defaultStatus": "dormant",
-      "currentStatus": "hot",
+      "currentStatus": "simmering",
       "summary": "The Maw is an embedded Yantravaq presence in Torweg, coordinating Vishara's slow influence. Not a single entity but an organisation — they smell. When the party first hears of Ashfen, they are glimpsing its edge.",
       "players": [],
       "npcs": [
@@ -184,7 +184,7 @@
           "setStatus": "hot"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "brix-ashfen-influence",
@@ -192,7 +192,7 @@
       "type": "world",
       "origin": "ch2",
       "defaultStatus": "simmering",
-      "currentStatus": "hot",
+      "currentStatus": "closed",
       "summary": "Brix has watched Tor Ashfen change since he went back to Torweg. Asks different questions, doesn't remember old jokes. Not possessed — reoriented. This is the first visible evidence of Vishara working at scale on real people.",
       "players": [],
       "npcs": [
@@ -208,7 +208,7 @@
           "setStatus": "hot"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "duvash-extract",
@@ -216,7 +216,7 @@
       "type": "world",
       "origin": "ch2",
       "defaultStatus": "simmering",
-      "currentStatus": "hot",
+      "currentStatus": "closed",
       "summary": "Duvash is a merchant in Torweg's upper market. He has been receiving consignments of old objects moving north toward Yngondi. Erik's note told him to 'stay and tell the truth to whoever comes.' Vane's people want him dead.",
       "players": [],
       "npcs": [
@@ -238,7 +238,7 @@
           "setStatus": "hot"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "mathr-arithmetic",
@@ -246,7 +246,7 @@
       "type": "world",
       "origin": "ch2",
       "defaultStatus": "simmering",
-      "currentStatus": "hot",
+      "currentStatus": "simmering",
       "summary": "Mathr has served on the Lösweg council for sixty years and does not appear to have aged. Vane has been in his service for fifteen years following his father who served before him. Nobody has done the arithmetic.",
       "players": [],
       "npcs": [
@@ -267,7 +267,7 @@
           "setStatus": "hot"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "vane-token-mathr",
@@ -275,7 +275,7 @@
       "type": "world",
       "origin": "ch2",
       "defaultStatus": "hot",
-      "currentStatus": "hot",
+      "currentStatus": "closed",
       "summary": "The token the household warriors used at the end of Session 1 is Jarl Mathr's personal token, not Vane's. Floki recognised it. Vane does not use his own token — he acts as Mathr's extension, not independently. The evidence points past Vane to Mathr.",
       "players": [],
       "npcs": [
@@ -302,7 +302,7 @@
           "setStatus": "closed"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "operation-mathr",
@@ -310,7 +310,7 @@
       "type": "world",
       "origin": "ch2",
       "defaultStatus": "dormant",
-      "currentStatus": "simmering",
+      "currentStatus": "hot",
       "summary": "To bring down Mathr's influence without destroying Lösweg requires a complete case: the token, the arithmetic, the Shadow-Walker arrangement, Beorn's trust. Each fact the party discovers is a brick in the wall.",
       "players": [],
       "npcs": [
@@ -333,7 +333,7 @@
           "setStatus": "simmering"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "brynja-record",
@@ -341,7 +341,7 @@
       "type": "world",
       "origin": "ch2",
       "defaultStatus": "dormant",
-      "currentStatus": "hot",
+      "currentStatus": "simmering",
       "summary": "Brynja is an archivist in Torweg whose records contain the document that traces where Jarl Mathr's family came from. Nobody has connected this to Serris's flagged 'family with no origin story' yet. The party doesn't know Brynja exists.",
       "players": [],
       "npcs": [
@@ -367,7 +367,7 @@
           "setStatus": "hot"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "aeorian-note-ashvein",
@@ -375,7 +375,7 @@
       "type": "world",
       "origin": "ch2",
       "defaultStatus": "dormant",
-      "currentStatus": "hot",
+      "currentStatus": "simmering",
       "summary": "A note found in the Torweg scenes references Aeorian materials and mentions Ashvein — the black volcanic glass-metal mined only beneath Halvash. Xyrrath's phial is made of Ashvein. He was already standing over the source and didn't know.",
       "players": [
         "xyrrath"
@@ -400,7 +400,7 @@
           "setStatus": "hot"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "korvann-rune-disc",
@@ -408,7 +408,7 @@
       "type": "player",
       "origin": "ch1",
       "defaultStatus": "hot",
-      "currentStatus": "hot",
+      "currentStatus": "simmering",
       "summary": "Korvann has been following corrupted copies of the bone disc markings for ten years. The original is in the party's possession right now. The moment he sees it — really looks — will reframe a decade of his life.",
       "players": [
         "korvann"
@@ -427,7 +427,7 @@
           "setStatus": "hot"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "ragnfridd-tradition-shadow",
@@ -435,7 +435,7 @@
       "type": "player",
       "origin": "ch1",
       "defaultStatus": "hot",
-      "currentStatus": "hot",
+      "currentStatus": "simmering",
       "summary": "The Shadow-Walker markings correspond to the oldest sections of the Lösweg oral histories that Ragnfridd carries. Something in Karsac recognised the words he spoke at the archive. The tradition is responding to things he has never encountered before.",
       "players": [
         "ragnfridd"
@@ -454,7 +454,7 @@
           "setStatus": "hot"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "xyrrath-phial-ashvein",
@@ -490,7 +490,7 @@
       "type": "player",
       "origin": "ch1",
       "defaultStatus": "simmering",
-      "currentStatus": "hot",
+      "currentStatus": "simmering",
       "summary": "The Crow has appeared to Rowan since boyhood, to him alone. Karsac is where the debt begins to be paid. His ancestor Rowahn is in the history books of Khôràna. Rowan does not know the name Rowahn, does not know they share it, does not know his ancestor died here.",
       "players": [
         "rowan"
@@ -507,7 +507,7 @@
           "setStatus": "hot"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     }
   ]
 }

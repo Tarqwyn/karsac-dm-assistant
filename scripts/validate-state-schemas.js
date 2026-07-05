@@ -24,6 +24,7 @@ const DIRECTORY_TARGETS = [
 ];
 
 const CHAPTER_FILE_SCHEMAS = [
+  ["plan.json", "chapters/chapter-plan.json"],
   ["progress.json", "chapters/chapter-progress.json"],
   ["facts.json", "chapters/chapter-facts.json"],
   ["handouts.json", "chapters/chapter-handouts.json"],

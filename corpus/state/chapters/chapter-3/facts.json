@@ -3,7 +3,104 @@
   "type": "chapter-facts",
   "campaign": "karsac",
   "chapterId": "chapter-3",
-  "source": "chapter-state seed",
-  "importStatus": "seeded",
-  "facts": []
+  "source": "chapter-plan",
+  "importStatus": "live",
+  "facts": [
+    {
+      "id": "scene-12-subscene-3-fact-1",
+      "label": "The Whispers are not a reliable resource... No one truly understands them, not even Xyrrath",
+      "scene": "scene-12",
+      "desc": "The Whispers are not a reliable resource... No one truly understands them, not even Xyrrath",
+      "knowledgeStatus": "available",
+      "revealed": false,
+      "type": "chapter-fact",
+      "chapter": "chapter-3",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "scene-1-subscene-2-fact-1",
+      "label": "What was happening in Torweg is happening elsewhere",
+      "scene": "scene-1",
+      "desc": "What was happening in Torweg is happening elsewhere",
+      "knowledgeStatus": "available",
+      "revealed": false,
+      "type": "chapter-fact",
+      "chapter": "chapter-3",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "scene-1-subscene-3-fact-1",
+      "label": "The waystone network scattered along this road and the carving found at the Törweg Maw are the same system",
+      "scene": "scene-1",
+      "desc": "The waystone network scattered along this road and the carving found at the Törweg Maw are the same system",
+      "knowledgeStatus": "available",
+      "revealed": false,
+      "type": "chapter-fact",
+      "chapter": "chapter-3",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "fact-1",
+      "label": "Ragnfrid: You know the top mark. It's the same sigil from the housecarl tokens in Törweg — Mathr's. Cut beneath it is a second rune, smaller, plainer: a boundary cut, the kind used to mark tenant land",
+      "scene": "scene-2",
+      "desc": "Ragnfrid: You know the top mark. It's the same sigil from the housecarl tokens in Törweg — Mathr's. Cut beneath it is a second rune, smaller, plainer: a boundary cut, the kind used to mark tenant land",
+      "knowledgeStatus": "available",
+      "revealed": false,
+      "type": "chapter-fact",
+      "chapter": "chapter-3",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "scene-2-subscene-2-fact-1",
+      "label": "Not all of Lösweg is under Mathr's or the thinning influence",
+      "scene": "scene-2",
+      "desc": "Not all of Lösweg is under Mathr's or the thinning influence",
+      "knowledgeStatus": "available",
+      "revealed": false,
+      "type": "chapter-fact",
+      "chapter": "chapter-3",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "scene-2-subscene-4-fact-1",
+      "label": "something with Shadow-Walker signature is near them",
+      "scene": "scene-2",
+      "desc": "something with Shadow-Walker signature is near them",
+      "knowledgeStatus": "available",
+      "revealed": false,
+      "type": "chapter-fact",
+      "chapter": "chapter-3",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "scene-2-subscene-3-fact-1",
+      "label": "They're being tracked/assessed by a system, not just observed by one man — atmosphere, not fact.",
+      "scene": "scene-2",
+      "desc": "They're being tracked/assessed by a system, not just observed by one man — atmosphere, not fact.",
+      "knowledgeStatus": "available",
+      "revealed": false,
+      "type": "chapter-fact",
+      "chapter": "chapter-3",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "scene-3-subscene-4-fact-1",
+      "label": "They didn't attack at random. They knew exactly which two people to target.",
+      "scene": "scene-3",
+      "desc": "They didn't attack at random. They knew exactly which two people to target.",
+      "knowledgeStatus": "available",
+      "revealed": false,
+      "type": "chapter-fact",
+      "chapter": "chapter-3",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    }
+  ]
 }

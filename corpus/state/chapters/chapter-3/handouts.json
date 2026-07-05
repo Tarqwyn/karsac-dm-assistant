@@ -3,7 +3,47 @@
   "type": "chapter-handouts",
   "campaign": "karsac",
   "chapterId": "chapter-3",
-  "source": "chapter-state seed",
-  "importStatus": "seeded",
-  "handouts": []
+  "source": "chapter-plan",
+  "importStatus": "live",
+  "handouts": [
+    {
+      "id": "scene-1-subscene-1-handout-1",
+      "label": "Brynja's Map",
+      "scene": "scene-1",
+      "desc": "Brynja's Map",
+      "artifactRef": "proposals/a-map-of-loweg-gifted-by-brynja-copied-from-an-old-survey-b",
+      "posted": false,
+      "visibility": "player-facing-when-posted",
+      "type": "chapter-handout",
+      "chapter": "chapter-3",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "scene-1-subscene-2-handout-1",
+      "label": "Waystone/Shrine",
+      "scene": "scene-1",
+      "desc": "Waystone/Shrine",
+      "artifactRef": "proposals/handouts/waystones-and-shrines-of-the-north-road",
+      "posted": false,
+      "visibility": "player-facing-when-posted",
+      "type": "chapter-handout",
+      "chapter": "chapter-3",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "scene-3-subscene-4-handout-1",
+      "label": "Tally slip",
+      "scene": "scene-3",
+      "desc": "Tally slip",
+      "artifactRef": "proposals/id-proposalstorn-tally-slip-proposaltype-handout-tit",
+      "posted": false,
+      "visibility": "player-facing-when-posted",
+      "type": "chapter-handout",
+      "chapter": "chapter-3",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    }
+  ]
 }

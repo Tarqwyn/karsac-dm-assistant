@@ -59,14 +59,24 @@ related:
   sessions: []
   factions:
     - shadow-walkers
+    - factions/shadow-walkers
   places:
     - valweg
+    - places/torweg/south-dock
+    - places/pryzi-mountain-vault
+    - places/kroshonok
   npcs:
     - jarl-beorn
     - jarl-mathr
+    - npcs/the-sea-hag
+    - npcs/threshold-bound-echo
+    - npcs/serris
   items:
     - the-pryzi-key
     - the-bone-disc
+    - items/the-coded-message
+    - items/the-pryzi-key
+    - items/ashvein
   scenes:
     - scene-6
   adversaries:
@@ -76,6 +86,9 @@ related:
     - maw-named
   events:
     - south-dock-confrontation
+    - events/south-dock-confrontation
+    - events/halvash-alley-fight
+    - events/stormwatch-vault-opening
 promote_target: corpus/planning/scenes
 summary: Mountain Ambush
 promoted_from: corpus/proposals/encounters/mountain-ambush.proposed.md

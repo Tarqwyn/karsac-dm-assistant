@@ -95,17 +95,27 @@ export interface ProposalPromotionResponse {
   proposal: ProposalDetail
 }
 
+export interface ProposalDeleteResponse {
+  mode: ReadMode
+  id: string
+  deleted: true
+}
+
 export const PROPOSAL_TYPES = [
   'adversary', 'encounter', 'chapter-outline', 'session-outline',
   'scene', 'npc', 'place', 'item', 'clue', 'handout', 'faction', 'state-update',
 ] as const
 
 export type ProposalType = typeof PROPOSAL_TYPES[number]
+export type LlmMode = 'local' | 'edge'
 
 export interface ProposalCreateRequest {
   type: ProposalType
   title: string
   summary?: string
+  body?: string
+  related?: Record<string, string[]>
+  corpusAnchorEntity?: string
   context?: ProposalContextRequest
 }
 
@@ -119,6 +129,7 @@ export interface ProposalUpdateRequest {
 export interface ProposalGenerateRequest {
   type: ProposalType
   prompt: string
+  llmMode?: LlmMode
   context?: ProposalContextRequest
 }
 
@@ -184,6 +195,44 @@ export interface ChapterProgressState {
   coverage?: ChapterCoverage
 }
 
+export type ChapterArtifactSuggestionKind = 'vtt-scene' | 'battle-map' | 'token' | 'handout' | 'scene-art'
+export type ChapterArtifactSuggestionPriority = 'high' | 'medium' | 'low'
+export type ChapterArtifactSuggestionScope = 'scene' | 'subscene' | 'encounter'
+
+export interface ChapterArtifactSuggestion {
+  kind: ChapterArtifactSuggestionKind
+  label: string
+  reason: string
+  tableUse: string
+  prompt: string
+  negativePrompt?: string
+  priority: ChapterArtifactSuggestionPriority
+  artifactRef?: string | null
+}
+
+export interface ChapterArtifactSuggestionUnit {
+  id: string
+  scopeType: ChapterArtifactSuggestionScope
+  scopeId: string
+  scopeLabel: string
+  sourceHash: string
+  version: number
+  suggestions: ChapterArtifactSuggestion[]
+}
+
+export interface ChapterArtifactSuggestionsState {
+  id: string
+  type: 'chapter-artifact-suggestions'
+  campaign: string
+  chapterId: string
+  source: string
+  importStatus: string
+  version: number
+  generatedAt: string
+  model: string
+  units: ChapterArtifactSuggestionUnit[]
+}
+
 export interface ChapterFact {
   id: string
   knowledgeStatus?: string
@@ -196,6 +245,7 @@ export interface ChapterHandout {
   label?: string
   desc?: string
   source?: string
+  artifactRef?: string | null
   posted?: boolean
   [key: string]: unknown
 }
@@ -205,6 +255,7 @@ export interface ChapterBeat {
   label?: string
   desc?: string
   completed?: boolean
+  prose?: string
   [key: string]: unknown
 }
 
@@ -215,6 +266,65 @@ export interface ChapterScene {
   label?: string
   title?: string
   summary?: string
+  bodyMd?: string | null
+  completed?: boolean
+  artifactRef?: string | null
+  checkpoint?: {
+    label?: string
+    pauseLabel?: string | null
+  } | null
+  npcs?: string[]
+  places?: string[]
+  adversaries?: string[]
+  items?: string[]
+  clueRefs?: string[]
+  handoutRefs?: string[]
+  factionRefs?: string[]
+  beats?: string[]
+  facts?: string[]
+  handouts?: string[]
+  subscenes?: Array<{
+    id: string
+    label: string
+    summary: string
+    order: number
+    purpose: string
+    location: string
+    pressure: string
+    choices: string[]
+    clues: string[]
+    failure: string
+    exitState: string
+    npcs?: string[]
+    adversaries?: string[]
+    places?: string[]
+    items?: string[]
+    beats: string[]
+    facts: string[]
+    handouts: string[]
+    completed?: boolean
+  }>
+  encounters?: Array<{
+    id: string
+    label: string
+    summary: string
+    order: number
+    purpose: string
+    location: string
+    pressure: string
+    choices: string[]
+    clues: string[]
+    failure: string
+    exitState: string
+    npcs?: string[]
+    adversaries?: string[]
+    places?: string[]
+    items?: string[]
+    beats: string[]
+    facts: string[]
+    handouts: string[]
+    completed?: boolean
+  }>
   [key: string]: unknown
 }
 
@@ -224,6 +334,7 @@ export interface ChapterPlanBeat {
   id: string
   label: string
   desc: string
+  prose?: string
 }
 
 export interface ChapterPlanFact {
@@ -236,7 +347,31 @@ export interface ChapterPlanHandout {
   id: string
   label: string
   desc?: string
+  artifactRef?: string | null
 }
+
+export interface ChapterPlanSubscene {
+  id: string
+  label: string
+  summary: string
+  order: number
+  purpose: string
+  location: string
+  pressure: string
+  choices: string[]
+  clues: string[]
+  failure: string
+  exitState: string
+  npcs?: string[]
+  adversaries?: string[]
+  places?: string[]
+  items?: string[]
+  beats: ChapterPlanBeat[]
+  facts: ChapterPlanFact[]
+  handouts: ChapterPlanHandout[]
+}
+
+export interface ChapterPlanEncounter extends ChapterPlanSubscene {}
 
 export type ChapterPlanTriggerEvent = 'fact' | 'beat' | 'handout'
 export type ThreadStatus = 'hot' | 'simmering' | 'dormant' | 'closed' | 'abandoned'
@@ -254,7 +389,13 @@ export interface ChapterPlanScene {
   kind: string
   order: number
   summary: string
+  bodyMd?: string | null
+  notesMd?: string | null
   artifactRef?: string | null
+  checkpoint?: {
+    label?: string
+    pauseLabel?: string | null
+  } | null
   npcs?: string[]
   places?: string[]
   adversaries?: string[]
@@ -262,6 +403,11 @@ export interface ChapterPlanScene {
   clueRefs?: string[]
   handoutRefs?: string[]
   factionRefs?: string[]
+  encounterRefs?: string[]
+  conceptRefs?: string[]
+  forceRefs?: string[]
+  subscenes: ChapterPlanSubscene[]
+  encounters: ChapterPlanEncounter[]
   beats: ChapterPlanBeat[]
   facts: ChapterPlanFact[]
   handouts: ChapterPlanHandout[]
@@ -318,6 +464,10 @@ export interface ChapterPlanMaterializeResponse {
   writtenFiles: string[]
 }
 
+export interface ChapterPlanMaterializeRequest {
+  sceneIds?: string[]
+}
+
 export interface ChapterSceneRelationship {
   readonly relatedKey: string
   readonly planField: keyof ChapterPlanScene
@@ -331,8 +481,11 @@ export const CHAPTER_SCENE_RELATIONSHIPS: readonly ChapterSceneRelationship[] = 
   { relatedKey: 'adversaries', planField: 'adversaries', proposalType: 'adversary', label: 'Adversaries' },
   { relatedKey: 'items',       planField: 'items',       proposalType: 'item',      label: 'Items' },
   { relatedKey: 'clues',       planField: 'clueRefs',    proposalType: 'clue',      label: 'Clues' },
-  { relatedKey: 'handouts',    planField: 'handoutRefs', proposalType: 'handout',   label: 'Handout Refs' },
-  { relatedKey: 'factions',    planField: 'factionRefs', proposalType: 'faction',   label: 'Factions' },
+  { relatedKey: 'handouts',    planField: 'handoutRefs',   proposalType: 'handout',   label: 'Handout Refs' },
+  { relatedKey: 'factions',    planField: 'factionRefs',   proposalType: 'faction',   label: 'Factions' },
+  { relatedKey: 'encounters',  planField: 'encounterRefs', proposalType: 'encounter', label: 'Encounters' },
+  { relatedKey: 'concepts',    planField: 'conceptRefs',   proposalType: 'concept',   label: 'Concepts' },
+  { relatedKey: 'forces',      planField: 'forceRefs',     proposalType: 'force',     label: 'Forces' },
 ]
 
 export type ProposalResolveState = 'proposal' | 'promoted' | 'missing' | 'ambiguous'
@@ -396,6 +549,7 @@ export interface ChapterBundle {
   title?: string
   summary?: string
   progress?: ChapterProgressState
+  artifactSuggestions?: ChapterArtifactSuggestionsState
   facts?: ChapterFactsState
   handouts?: ChapterHandoutsState
   beats?: ChapterBeatsState
@@ -444,6 +598,10 @@ export interface SetCurrentChapterResult {
   chapterList: ChapterSummary[]
   worldThreads: WorldThreadsState
   playerKnowledge: Record<string, unknown>
+}
+
+export interface SetCurrentSessionResult {
+  campaign: CampaignState
 }
 
 export interface SetChapterLockResult {

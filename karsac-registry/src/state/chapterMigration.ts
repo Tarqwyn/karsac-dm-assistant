@@ -27,6 +27,7 @@ type SessionHandout = {
   label: string
   scene: string | null
   desc: string | null
+  artifactRef?: string | null
   posted: boolean
   visibility: string
   source: string
@@ -91,6 +92,7 @@ type ChapterSeedData = {
     label: string
     scene: string | null
     desc: string | null
+    artifactRef?: string | null
     posted?: boolean
     visibility?: string
   }>
@@ -671,6 +673,7 @@ export function buildChapterHandouts(input: {
         label: handout.label,
         scene: handout.scene,
         desc: handout.desc,
+        artifactRef: handout.artifactRef ?? null,
         posted: handout.posted,
         visibility: handout.visibility,
         type: 'chapter-handout',
@@ -683,6 +686,7 @@ export function buildChapterHandouts(input: {
         label: handout.label,
         scene: handout.scene,
         desc: handout.desc,
+        artifactRef: handout.artifactRef ?? null,
         posted: !!handout.posted,
         visibility: handout.visibility ?? 'player-facing-when-posted',
         type: 'chapter-handout',

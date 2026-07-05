@@ -130,6 +130,46 @@ describe('gateway proposal authoring api', () => {
       expect(payload.proposal.frontmatter.related.scenes).toEqual(['proposals/scenes/the-market-inspection'])
     })
 
+    it('seeds a hand-authored NPC proposal from a collection base', async () => {
+      mkdirSync(resolve(root, 'corpus/collections/npcs'), { recursive: true })
+      writeFileSync(
+        resolve(root, 'corpus/collections/npcs/spy.md'),
+        `---\nid: collections/npcs/spy\ntitle: Spy\ntype: npc\ncollection: karsac-npcs\nsummary: A simple spy base.\nrelated:\n  npcs: []\n---\n\n# Spy\n\nA collection base used for proposal scaffolding.\n\n## Hooks\n- Watches doors.\n- Trades names.\n`,
+        'utf-8',
+      )
+
+      const reindexResponse = await fetch(`${baseUrl}/api/v1/corpus/reindex`, {
+        method: 'POST',
+        headers: authHeaders,
+      })
+      expect(reindexResponse.status).toBe(200)
+
+      const res = await fetch(`${baseUrl}/api/v1/proposals?mode=live`, {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({
+          type: 'npc',
+          title: 'Spy Handler',
+          summary: 'An NPC seeded from the Spy collection base.',
+          corpusAnchorEntity: 'collections/npcs/spy',
+        }),
+      })
+
+      expect(res.status).toBe(201)
+      const payload = await res.json() as {
+        proposal: {
+          frontmatter: { corpus_anchor_entity?: string; corpus_named?: boolean }
+          body: string
+        }
+      }
+      expect(payload.proposal.frontmatter.corpus_anchor_entity).toBe('collections/npcs/spy')
+      expect(payload.proposal.frontmatter.corpus_named).toBe(true)
+      expect(payload.proposal.body).toContain('## Base Corpus Seed')
+      expect(payload.proposal.body).toContain('## Schema Outline')
+      expect(payload.proposal.body).toContain('Title: Spy')
+      expect(payload.proposal.body).toContain('## Role')
+    })
+
     it('returns 422 for unknown contextual relationship slots', async () => {
       const res = await fetch(`${baseUrl}/api/v1/proposals?mode=live`, {
         method: 'POST',

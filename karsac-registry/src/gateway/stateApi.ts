@@ -21,6 +21,14 @@ type BeatMutationPayload = {
   beatId?: string
 }
 
+type SceneMutationPayload = {
+  chapterId?: string
+  sceneId?: string
+  subsceneId?: string
+  encounterId?: string
+  completed?: boolean
+}
+
 type ThreadMutationPayload = {
   chapterId?: string
   threadId?: string
@@ -39,6 +47,15 @@ type ClockPayload = {
 type ChapterSelectionPayload = {
   chapterId?: string
   lockCurrent?: boolean
+}
+
+type SessionSelectionPayload = {
+  sessionId?: number | null
+}
+
+type ArtifactSuggestionPayload = {
+  chapterId?: string
+  sceneIds?: string[]
 }
 
 type ChapterLockPayload = {
@@ -76,6 +93,16 @@ function isBeatMutationPayload(value: unknown): value is BeatMutationPayload {
   return typeof candidate.chapterId === 'string' && typeof candidate.beatId === 'string'
 }
 
+function isSceneMutationPayload(value: unknown): value is SceneMutationPayload {
+  if (!value || typeof value !== 'object') return false
+  const candidate = value as SceneMutationPayload
+  return typeof candidate.chapterId === 'string'
+    && typeof candidate.sceneId === 'string'
+    && typeof candidate.completed === 'boolean'
+    && (candidate.subsceneId === undefined || typeof candidate.subsceneId === 'string')
+    && (candidate.encounterId === undefined || typeof candidate.encounterId === 'string')
+}
+
 function isThreadMutationPayload(value: unknown): value is ThreadMutationPayload {
   if (!value || typeof value !== 'object') return false
   const candidate = value as ThreadMutationPayload
@@ -100,10 +127,23 @@ function isChapterSelectionPayload(value: unknown): value is ChapterSelectionPay
   return typeof candidate.chapterId === 'string' && (candidate.lockCurrent === undefined || typeof candidate.lockCurrent === 'boolean')
 }
 
+function isSessionSelectionPayload(value: unknown): value is SessionSelectionPayload {
+  if (!value || typeof value !== 'object') return false
+  const candidate = value as SessionSelectionPayload
+  return candidate.sessionId === undefined || candidate.sessionId === null || typeof candidate.sessionId === 'number'
+}
+
 function isChapterLockPayload(value: unknown): value is ChapterLockPayload {
   if (!value || typeof value !== 'object') return false
   const candidate = value as ChapterLockPayload
   return typeof candidate.chapterId === 'string' && (candidate.locked === undefined || typeof candidate.locked === 'boolean')
+}
+
+function isArtifactSuggestionPayload(value: unknown): value is ArtifactSuggestionPayload {
+  if (!value || typeof value !== 'object') return false
+  const candidate = value as ArtifactSuggestionPayload
+  return typeof candidate.chapterId === 'string'
+    && (candidate.sceneIds === undefined || (Array.isArray(candidate.sceneIds) && candidate.sceneIds.every((id) => typeof id === 'string')))
 }
 
 export async function handleStateApiRequest(
@@ -139,6 +179,14 @@ export async function handleStateApiRequest(
 
     if (req.method === 'GET' && isStatePath(path, '/chapters')) {
       sendJson(res, 200, { chapters: stateService.readChapterList() })
+      return true
+    }
+
+    const artifactSuggestionMatch = req.method === 'GET'
+      ? path.match(/^\/api\/(?:v1\/)?state\/chapters\/(chapter-[A-Za-z0-9._-]+)\/artifact-suggestions$/)
+      : null
+    if (artifactSuggestionMatch) {
+      sendJson(res, 200, stateService.readArtifactSuggestions(artifactSuggestionMatch[1]))
       return true
     }
 
@@ -195,6 +243,37 @@ export async function handleStateApiRequest(
       return true
     }
 
+    if (req.method === 'POST' && isStatePath(path, '/scenes/set')) {
+      const body = await readJsonBody(req)
+      const chapterId = typeof body?.chapterId === 'string'
+        ? body.chapterId
+        : new URL(req.url, 'http://localhost').searchParams.get('chapterId') ?? undefined
+      const candidate = body && typeof body === 'object'
+        ? { ...body, chapterId }
+        : body
+      if (!isSceneMutationPayload(candidate)) {
+        sendError(res, 400, 'Invalid scene mutation payload.')
+        return true
+      }
+
+      sendJson(res, 200, stateService.setSceneCompletion(candidate.chapterId!, candidate.sceneId!, candidate.completed!, candidate.subsceneId, candidate.encounterId))
+      return true
+    }
+
+    const artifactSuggestionGenerateMatch = req.method === 'POST'
+      ? path.match(/^\/api\/(?:v1\/)?state\/chapters\/(chapter-[A-Za-z0-9._-]+)\/artifact-suggestions\/generate$/)
+      : null
+    if (artifactSuggestionGenerateMatch) {
+      const body = await readJsonBody(req)
+      if (!isArtifactSuggestionPayload(body)) {
+        sendError(res, 400, 'Invalid artifact suggestion payload.')
+        return true
+      }
+      const result = await stateService.generateArtifactSuggestions(artifactSuggestionGenerateMatch[1], body.sceneIds)
+      sendJson(res, 200, result)
+      return true
+    }
+
     if (req.method === 'POST' && isStatePath(path, '/threads/set')) {
       const body = await readJsonBody(req)
       if (!isThreadMutationPayload(body)) {
@@ -237,6 +316,17 @@ export async function handleStateApiRequest(
       }
 
       sendJson(res, 200, stateService.setCurrentChapter(body.chapterId!, !!body.lockCurrent))
+      return true
+    }
+
+    if (req.method === 'POST' && isStatePath(path, '/campaign/session')) {
+      const body = await readJsonBody(req)
+      if (!isSessionSelectionPayload(body)) {
+        sendError(res, 400, 'Invalid session selection payload.')
+        return true
+      }
+
+      sendJson(res, 200, stateService.setCurrentSession(body.sessionId ?? null))
       return true
     }
 

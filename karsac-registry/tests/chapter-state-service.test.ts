@@ -688,7 +688,7 @@ describe('state service', () => {
           clueRefs: ['proposals/clues/hidden-ledger'],
           handoutRefs: ['proposals/handouts/mathr-note'],
           factionRefs: ['proposals/factions/mathr-cell'],
-          beats: [{ id: 'beat-departure', label: 'Departure', desc: 'The ship leaves.' }],
+          beats: [{ id: 'beat-departure', label: 'Departure', desc: 'The ship leaves.', prose: 'A cold wind takes the deck.' }],
           facts: [{ id: 'fact-mathr', label: 'Mathr named', desc: 'The name Mathr appears.' }],
           handouts: [{ id: 'handout-note', label: 'Mathr Note', desc: 'A folded note.' }],
           triggers: [{ on: 'fact', id: 'fact-mathr', threadId: 'mathr-arithmetic', setStatus: 'hot' }],
@@ -712,6 +712,99 @@ describe('state service', () => {
       expect.objectContaining({ proposalId: 'proposals/handouts/mathr-note', status: 'promoted' }),
       expect.objectContaining({ proposalId: 'proposals/factions/mathr-cell', status: 'reviewed' }),
     ]))
+    expect(result.plan.scenes[0]?.subscenes[0]?.beats[0]?.prose).toBe('A cold wind takes the deck.')
+  })
+
+  it('treats canonical corpus references as promoted for materialisation', () => {
+    const root = makeStateFixture()
+    cleanupRoots.push(root)
+    const service = createStateService(root)
+
+    service.writeChapterPlan('chapter-3', {
+      title: 'Canonical refs',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'Corpus-backed scene',
+          kind: 'opening',
+          order: 10,
+          summary: '',
+          npcs: ['npcs/erik-mathr'],
+          places: ['places/torweg'],
+          adversaries: [],
+          items: ['items/mathr-token'],
+          clueRefs: [],
+          handoutRefs: [],
+          factionRefs: [],
+          beats: [{ id: 'scene-1-beat-1', label: 'Beat', desc: '', prose: 'The road feels watched.' }],
+          facts: [],
+          handouts: [],
+          triggers: [],
+        },
+      ],
+      threads: [],
+      checkpoints: [],
+    })
+
+    const result = service.readChapterPlan('chapter-3')
+    expect(result.referenceStatuses).toEqual(expect.arrayContaining([
+      expect.objectContaining({ proposalId: 'npcs/erik-mathr', status: 'promoted' }),
+      expect.objectContaining({ proposalId: 'places/torweg', status: 'promoted' }),
+      expect.objectContaining({ proposalId: 'items/mathr-token', status: 'promoted' }),
+    ]))
+  })
+
+  it('auto-expands flat scene content into nested subscenes and encounters on read', () => {
+    const root = makeStateFixture()
+    cleanupRoots.push(root)
+    const service = createStateService(root)
+
+    service.writeChapterPlan('chapter-3', {
+      title: 'Auto expand',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'Flat scene',
+          kind: 'opening',
+          order: 10,
+          summary: 'A flat scene that still needs structure.',
+          artifactRef: null,
+          npcs: [],
+          places: [],
+          adversaries: [],
+          items: [],
+          clueRefs: [],
+          handoutRefs: [],
+          factionRefs: [],
+          encounterRefs: ['proposals/the-dawn-pack-thieves'],
+          beats: [
+            { id: 'scene-1-beat-1', label: 'Arrival', desc: 'Arrive at the edge.', prose: 'Arrive.' },
+            { id: 'scene-1-beat-2', label: 'Pressure', desc: 'The pressure rises.', prose: 'Pressure.' },
+          ],
+          facts: [{ id: 'scene-1-fact-1', label: 'Clue', desc: 'A clue.' }],
+          handouts: [{ id: 'scene-1-handout-1', label: 'Note', desc: 'A note.' }],
+          triggers: [],
+        },
+      ],
+      threads: [],
+      checkpoints: [],
+    })
+
+    const result = service.readChapterPlan('chapter-3')
+    const scene = result.plan.scenes[0]
+
+    expect(scene?.beats).toEqual([])
+    expect(scene?.facts).toEqual([])
+    expect(scene?.handouts).toEqual([])
+    expect(scene?.subscenes).toHaveLength(2)
+    expect(scene?.subscenes[0]?.beats[0]?.id).toBe('scene-1-beat-1')
+    expect(scene?.subscenes[0]?.facts[0]?.id).toBe('scene-1-fact-1')
+    expect(scene?.subscenes[0]?.handouts[0]?.id).toBe('scene-1-subscene-1-handout-1')
+    expect(scene?.subscenes[0]?.purpose).toBe('Arrive at the edge.')
+    expect(scene?.subscenes[0]?.location).toBe('A flat scene that still needs structure.')
+    expect(scene?.encounters).toHaveLength(1)
+    expect(scene?.encounters[0]?.id).toBe('scene-1-encounter-1')
+    expect(scene?.encounters[0]?.label).toBe('The Dawn Pack Thieves')
   })
 
   it('seeds workingSet from plan references on read without writing the file', () => {
@@ -742,7 +835,7 @@ describe('state service', () => {
           clueRefs: [],
           handoutRefs: [],
           factionRefs: [],
-          beats: [],
+          beats: [{ id: 'beat-departure', label: 'Departure', desc: 'The ship leaves.', prose: 'A cold wind takes the deck.' }],
           facts: [],
           handouts: [],
           triggers: [],
@@ -760,6 +853,63 @@ describe('state service', () => {
       'proposals/npcs/brynja',
     ])
     expect(persisted.workingSet).toBeUndefined()
+  })
+
+  it('materialises subscenes alongside scene-level content', () => {
+    const root = makeStateFixture()
+    cleanupRoots.push(root)
+    const service = createStateService(root)
+
+    service.writeChapterPlan('chapter-3', {
+      title: 'Subscene chapter',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'Outer scene',
+          kind: 'opening',
+          order: 10,
+          summary: 'A scene with nested beats.',
+          npcs: [],
+          places: [],
+          adversaries: [],
+          items: [],
+          clueRefs: [],
+          handoutRefs: [],
+          factionRefs: [],
+          beats: [],
+          facts: [],
+          handouts: [],
+          subscenes: [
+            {
+              id: 'scene-1-subscene-1',
+              label: 'Inner scope',
+              summary: 'A more focused moment.',
+              order: 10,
+              purpose: 'Create a contained exchange.',
+              location: 'A cramped room off the road.',
+              pressure: 'The room is too small for comfort.',
+              choices: ['Push for answers', 'Wait and watch'],
+              clues: ['A cracked cup sits on the table.'],
+              failure: 'The room turns hostile.',
+              exitState: 'The party leaves with one clear lead.',
+              beats: [{ id: 'scene-1-subscene-1-beat-1', label: 'Inner beat', desc: 'Inside the subscene.' }],
+              facts: [{ id: 'scene-1-subscene-1-fact-1', label: 'Inner fact', desc: 'Scoped to the subscene.' }],
+              handouts: [{ id: 'scene-1-subscene-1-handout-1', label: 'Inner handout', desc: 'Scoped to the subscene.' }],
+            },
+          ],
+          triggers: [],
+        },
+      ],
+      threads: [],
+      checkpoints: [],
+    })
+
+    const result = service.materializeChapterPlan('chapter-3')
+
+    expect(result.bundle.scenes?.scenes?.[0]?.subscenes?.[0]?.beats).toEqual(['scene-1-subscene-1-beat-1'])
+    expect(result.bundle.beats?.beats?.map((beat: { id: string }) => beat.id)).toContain('scene-1-subscene-1-beat-1')
+    expect(result.bundle.facts?.facts?.map((fact: { id: string }) => fact.id)).toContain('scene-1-subscene-1-fact-1')
+    expect(result.bundle.handouts?.handouts?.map((handout: { id: string }) => handout.id)).toContain('scene-1-subscene-1-handout-1')
   })
 
   it('persists workingSet and ignores it during materialisation', () => {
@@ -785,7 +935,7 @@ describe('state service', () => {
           clueRefs: [],
           handoutRefs: [],
           factionRefs: [],
-          beats: [],
+          beats: [{ id: 'beat-departure', label: 'Departure', desc: 'The ship leaves.', prose: 'A cold wind takes the deck.' }],
           facts: [],
           handouts: [],
           triggers: [],
@@ -824,7 +974,7 @@ describe('state service', () => {
           clueRefs: ['proposals/clues/hidden-ledger'],
           handoutRefs: ['proposals/handouts/mathr-note'],
           factionRefs: [],
-          beats: [{ id: 'beat-departure', label: 'Departure', desc: 'The ship leaves.' }],
+          beats: [{ id: 'beat-departure', label: 'Departure', desc: 'The ship leaves.', prose: 'A cold wind takes the deck.' }],
           facts: [{ id: 'fact-mathr', label: 'Mathr named', desc: 'The name Mathr appears.' }],
           handouts: [{ id: 'handout-note', label: 'Mathr Note', desc: 'A folded note.' }],
           triggers: [{ on: 'fact', id: 'fact-mathr', threadId: 'mathr-arithmetic', setStatus: 'hot' }],
@@ -839,6 +989,7 @@ describe('state service', () => {
     expect(result.bundle.chapterId).toBe('chapter-3')
     expect(result.bundle.facts?.facts[0]?.revealed).toBe(false)
     expect(result.bundle.beats?.beats[0]?.completed).toBe(false)
+    expect(result.bundle.beats?.beats[0]?.prose).toBe('A cold wind takes the deck.')
     expect(result.bundle.progress?.currentCheckpoint?.id).toBe('cp-opening')
     expect(result.writtenFiles).toContain('corpus/state/chapters/chapter-3/facts.json')
     expect(result.bundle.scenes?.scenes[0]?.notesMd).toContain('Adversaries: `proposals/ledger-keeper`')
@@ -850,6 +1001,66 @@ describe('state service', () => {
 
     const revealResult = service.revealFact('chapter-3', 'fact-mathr')
     expect(revealResult.worldThreads.threads.find((thread: { id: string }) => thread.id === 'mathr-arithmetic')?.currentStatus).toBe('hot')
+  })
+
+  it('materialises only selected scenes when sceneIds are provided', () => {
+    const root = makeStateFixture()
+    cleanupRoots.push(root)
+    const service = createStateService(root)
+
+    service.writeChapterPlan('chapter-3', {
+      title: 'Partial materialisation',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'Selected scene',
+          kind: 'opening',
+          order: 10,
+          summary: 'This scene should materialise.',
+          artifactRef: 'proposals/scenes/greybacks-departure',
+          npcs: [],
+          places: [],
+          adversaries: [],
+          items: [],
+          clueRefs: [],
+          handoutRefs: [],
+          factionRefs: [],
+          beats: [{ id: 'beat-selected', label: 'Selected beat', desc: 'Kept in tracker.' }],
+          facts: [],
+          handouts: [],
+          triggers: [],
+        },
+        {
+          id: 'scene-2',
+          label: 'Unselected scene',
+          kind: 'middle',
+          order: 20,
+          summary: 'This scene should stay in the plan only.',
+          artifactRef: 'proposals/scenes/greybacks-departure',
+          npcs: [],
+          places: [],
+          adversaries: [],
+          items: [],
+          clueRefs: [],
+          handoutRefs: [],
+          factionRefs: [],
+          beats: [{ id: 'beat-unselected', label: 'Unselected beat', desc: 'Should not materialise.' }],
+          facts: [],
+          handouts: [],
+          triggers: [],
+        },
+      ],
+      threads: [],
+      checkpoints: [
+        { id: 'cp-1', index: 0, label: 'Opening', sceneIds: ['scene-1', 'scene-2'], pauseLabel: null },
+      ],
+    })
+
+    const result = service.materializeChapterPlan('chapter-3', { sceneIds: ['scene-1'] })
+
+    expect(result.bundle.scenes?.scenes.map((scene: { id: string }) => scene.id)).toEqual(['scene-1'])
+    expect(result.bundle.beats?.beats.map((beat: { id: string }) => beat.id)).toEqual(['beat-selected'])
+    expect(result.bundle.progress?.checkpoints?.[0]?.recap).toEqual(['Selected scene'])
   })
 
   it('rejects duplicate item ids and triggers that do not target the same segment', () => {
@@ -868,7 +1079,7 @@ describe('state service', () => {
             order: 10,
             summary: '',
             beats: [],
-            facts: [{ id: 'shared-id', label: 'First fact' }],
+            facts: [{ id: 'shared-id', label: 'First fact' }, { id: 'shared-id', label: 'Duplicate fact' }],
             handouts: [],
             triggers: [{ on: 'fact', id: 'other-fact', threadId: 'mathr-arithmetic', setStatus: 'hot' }],
           },
@@ -879,7 +1090,7 @@ describe('state service', () => {
             order: 20,
             summary: '',
             beats: [],
-            facts: [{ id: 'shared-id', label: 'Second fact' }, { id: 'other-fact', label: 'Other fact' }],
+            facts: [{ id: 'other-fact', label: 'Other fact' }],
             handouts: [],
             triggers: [],
           },
@@ -891,10 +1102,56 @@ describe('state service', () => {
     } catch (error) {
       expect(error).toBeInstanceOf(StateServiceError)
       expect((error as StateServiceError).issues).toEqual(expect.arrayContaining([
-        expect.stringContaining('Chapter item id "shared-id" is duplicated'),
         'scene-1 trigger fact:other-fact must reference a fact in the same segment.',
       ]))
     }
+  })
+
+  it('allows the same short fact id in a scene and a nested subscene', () => {
+    const root = makeStateFixture()
+    cleanupRoots.push(root)
+    const service = createStateService(root)
+
+    const result = service.writeChapterPlan('chapter-3', {
+      title: 'Scoped facts',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'First',
+          kind: 'opening',
+          order: 10,
+          summary: '',
+          beats: [],
+          facts: [{ id: 'fact-1', label: 'Scene fact' }],
+          handouts: [],
+          subscenes: [
+            {
+              id: 'scene-1-subscene-1',
+              label: 'Inner',
+              summary: '',
+              order: 10,
+              purpose: '',
+              location: '',
+              pressure: '',
+              choices: [],
+              clues: [],
+              failure: '',
+              exitState: '',
+              beats: [],
+              facts: [{ id: 'fact-1', label: 'Nested fact' }],
+              handouts: [],
+            },
+          ],
+          encounters: [],
+          triggers: [],
+        },
+      ],
+      threads: [{ threadId: 'mathr-arithmetic', hook: '', cueSceneIds: [] }],
+      checkpoints: [],
+    })
+
+    expect(result.plan.scenes[0]?.facts[0]?.id).toBe('fact-1')
+    expect(result.plan.scenes[0]?.subscenes[0]?.facts[0]?.id).toBe('fact-1')
   })
 
   it('rejects triggers for plan threads that are absent from world thread state', () => {

@@ -8,7 +8,7 @@ related:
   places: [halvash, torweg]
   npcs: [floki, brynja-thorgrimsdotter]
 summary: "Optional dwarf PC; provisional inclusion; present if the player attends; Brynja's hook is to guard the cargo while the others walk the city"
-last_updated: 2026-05-26
+last_updated: 2026-06-29
 ---
 
 # Urdid
@@ -17,6 +17,10 @@ last_updated: 2026-05-26
 **Retrieval Summary:** Optional dwarf PC; provisional inclusion; present if the player attends; Brynja's hook is to guard the cargo while the others walk the city.
 
 > Optional dwarf PC; present at the table if the player attends; Brynja's hook is to stay with the cargo.
+
+## Status
+
+Present. Dormant. Player inactive. Do not build scenes around this character until player re-engages. Maintain in party roster.
 
 ## Overview
 

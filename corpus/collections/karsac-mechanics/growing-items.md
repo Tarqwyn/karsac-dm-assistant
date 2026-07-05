@@ -5,10 +5,10 @@ visibility: dm-only
 canonical: canon
 tags: [mechanics, growing-items, artefacts, rowan, xyrrathh, korvann, ragnfrid]
 related:
-  items: [ragnfrids-arm-ring, the-dark-vessel]
+  items: [ravenwake, the-black-question, caeli-vigil, ragnfrids-arm-ring]
   pcs: [rowan, xyrrathh, korvann, ragnfrid]
 summary: "Design principles and growth tables for the four PC growing artefacts; level opens the door, story turns the key; Ravenwake, The Black Question, Caeli's Vigil, The Oath-Ring of Veyr"
-last_updated: 2026-05-26
+last_updated: 2026-06-29
 ---
 
 # Growing Magic Items — PC Artefacts

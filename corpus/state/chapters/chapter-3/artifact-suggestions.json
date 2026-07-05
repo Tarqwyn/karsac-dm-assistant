@@ -1,0 +1,497 @@
+{
+  "id": "chapter-3-artifact-suggestions",
+  "type": "chapter-artifact-suggestions",
+  "campaign": "karsac",
+  "chapterId": "chapter-3",
+  "source": "chapter-plan",
+  "importStatus": "live",
+  "version": 1,
+  "generatedAt": "2026-07-04T19:19:26.290Z",
+  "model": "claude-sonnet-4-6",
+  "units": [
+    {
+      "id": "scene:scene-12",
+      "scopeType": "scene",
+      "scopeId": "scene-12",
+      "scopeLabel": "Prelude - The Cliff's Vigil",
+      "sourceHash": "bd0d4257f3eb13d087f0cf3dd6a5dedfc676015155562dbe5b76df7433f0b164",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "The Cliff's Edge - Atmospheric Anchor",
+          "reason": "Subscene 2 explicitly calls for atmospheric third-person description of a cold Scandinavian cliff morning. A visual mood anchor will help the GM establish the emotional weight of this vulnerable moment and give players a shared visual reference for the scene's isolation and exposure.",
+          "tableUse": "Display during the cliff encounter to ground the party in the bleak, windswept setting and reinforce the emotional disconnection Xyrrath is experiencing.",
+          "prompt": "Cold Scandinavian cliff edge at dawn, rocky outcropping overlooking a grey bay with mist-shrouded islands. Waves crashing below. Wind-swept, desolate, exposed. A solitary figure standing at the edge facing north. Overcast sky, spray in the air, sense of isolation and weight.",
+          "negativePrompt": "No people in close detail, no bright colors, no summer setting, no cheerful mood",
+          "priority": "high",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-12-subscene-1",
+      "scopeType": "subscene",
+      "scopeId": "scene-12-subscene-1",
+      "scopeLabel": "The Search",
+      "sourceHash": "2e0c1114ecdcec41cd691d6fb662177f5a9bb4def829cb1ed6eda5a32b77b707",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "The Saltbourn Inn - Morning After",
+          "reason": "The party wakes to discover a companion missing. A visual anchor of the inn's interior establishes the scene's emotional weight and grounds the investigation.",
+          "tableUse": "Display during the opening moments to set mood and location, helping players orient to the morning-after atmosphere.",
+          "prompt": "Interior of a weathered coastal inn at dawn, morning light through salt-stained windows, empty chair at the table where Xyrrath sat, locals nursing drinks with concerned expressions",
+          "priority": "medium",
+          "artifactRef": null
+        },
+        {
+          "kind": "scene-art",
+          "label": "The Cliff Edge - Dangerous Rocks Below",
+          "reason": "The cliff path is a key location with inherent danger and visual stakes. A striking image of the rocky coastline reinforces the physical threat and urgency.",
+          "tableUse": "Display when the party reaches or approaches the cliff edge, making the danger visceral and the search location concrete.",
+          "prompt": "Jagged coastal cliffs at dawn, dark rocks and churning water far below, narrow dangerous path along cliff face, mist rising from the sea",
+          "negativePrompt": "no people, no figures on the cliff",
+          "priority": "high",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-12-subscene-2",
+      "scopeType": "subscene",
+      "scopeId": "scene-12-subscene-2",
+      "scopeLabel": "The Cliff's Edge",
+      "sourceHash": "fb74fc04ea0d7ecaceadaedada5dcb90ef2148f391838cc25bd5b222930b62cb",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "The Cliff's Edge - Mood Anchor",
+          "reason": "This is an emotionally charged moment of disconnection and vulnerability. A visual anchor helps the table settle into the somber, exposed atmosphere and reinforces the isolation Xyrrath feels. The setting (rocks, cliff, spray, wind) is atmospheric and benefits from a shared visual reference.",
+          "tableUse": "Display during the subscene to establish mood and help players understand the physical and emotional landscape they're entering. Supports the non-combat, introspective nature of the encounter.",
+          "prompt": "Desolate rocky cliff edge overlooking turbulent sea at dusk, heavy spray and wind, figure sitting alone on rocks, grey-blue tones, isolated and exposed, melancholic atmosphere",
+          "negativePrompt": "no people in foreground, no bright colors, no calm water, no clear sky",
+          "priority": "high",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-12-subscene-3",
+      "scopeType": "subscene",
+      "scopeId": "scene-12-subscene-3",
+      "scopeLabel": "The Return",
+      "sourceHash": "fd519768df374ffb7b8a55eb1c688c6a0b1972c9d98b962e74c889f9c993a8bc",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "The Halvash Inn - Morning After",
+          "reason": "This subscene marks a critical emotional and narrative pivot. The party regroups after Xyrrath's absence, and the mood—uncertainty, tension, vulnerability—needs a visual anchor. The inn setting is familiar but the atmosphere has shifted. A mood image helps the table feel the weight of the moment.",
+          "tableUse": "Display during the opening of the subscene to establish tone and location. Reference throughout the debrief and planning phases.",
+          "prompt": "Interior of a worn coastal inn common room, morning light through salt-stained windows, half-empty tables, a sense of waiting and unease. Muted colors, shadows in corners.",
+          "negativePrompt": "No combat, no bright cheerful atmosphere, no crowded tavern scenes",
+          "priority": "high",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "scene:scene-1",
+      "scopeType": "scene",
+      "scopeId": "scene-1",
+      "scopeLabel": "Departure from Torweg",
+      "sourceHash": "42fd04230ebb2ad36720c44080a9bfd6a334592f8eb8884b03bf3357ebe0585f",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "handout",
+          "label": "Brynja's Map of Loweg",
+          "reason": "Players need to reference the map during travel to understand waypoints, the north road route, and shrine locations. This is a physical prop they should hold and annotate.",
+          "tableUse": "Players consult during navigation decisions and when encountering waystone locations. Supports spatial awareness of their journey.",
+          "prompt": "Hand-drawn fantasy map of Loweg region showing north road from Torweg, waystones, shrines, sparse woodland and farmsteads. Old survey style, worn parchment.",
+          "priority": "high",
+          "artifactRef": null
+        },
+        {
+          "kind": "scene-art",
+          "label": "Torweg North Gate - Watched Departure",
+          "reason": "The pressure of being watched at the gate is central to the emotional tone. A visual anchor establishes the tension and the presence of Mathr's watcher without requiring description.",
+          "tableUse": "Sets mood during the departure subscene. Players see the quiet, the watcher's stillness, the weight of observation.",
+          "prompt": "Medieval town north gate at dawn, quiet and tense. A single motionless figure in dark clothes bearing a sigil stands at the gate. Empty road beyond. Muted colors, heavy atmosphere.",
+          "priority": "high",
+          "artifactRef": null
+        },
+        {
+          "kind": "scene-art",
+          "label": "Shrine with Crow - Rowan's Appearance",
+          "reason": "The shrine encounter is charged with unseen energy and symbolic weight. A visual establishes the sacred space, the crow, and the uncanny feeling of Rowan's arrival.",
+          "tableUse": "Anchors the third subscene emotionally. Players see the shrine's design, the crow's presence, and the sense of charged atmosphere before roleplay begins.",
+          "prompt": "Isolated stone shrine on roadside, weathered and ancient. A black crow perches on the roof. Faint warmth emanates from within. Carvings of crows visible on stone. Twilight, eerie and liminal.",
+          "priority": "medium",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-1-subscene-1",
+      "scopeType": "subscene",
+      "scopeId": "scene-1-subscene-1",
+      "scopeLabel": "Dawn Departure",
+      "sourceHash": "3319758d6c61e141fe62a3711129795e2a62b878ad9938ea5508a2cd9617046e",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "Törweg North Gate - Dawn Departure",
+          "reason": "The subscene relies on atmospheric tension and 'unspoken observation.' A visual anchor establishes the mood of quiet scrutiny and the symbolic weight of the gate crossing. This is the emotional core of the moment.",
+          "tableUse": "Display during the departure sequence to ground players in the location and reinforce the pressure of being watched without dialogue.",
+          "prompt": "Medieval stone gate at dawn, mist-laden. A solitary figure in dark clothes stands motionless by the gatehouse, hand resting on a token or emblem. Empty road stretches north. Quiet, tense, observed.",
+          "negativePrompt": "No action, no combat, no crowds. Avoid dramatic lighting or obvious villainy. Keep it mundane and unsettling.",
+          "priority": "high",
+          "artifactRef": null
+        },
+        {
+          "kind": "token",
+          "label": "Mathr's Watcher",
+          "reason": "The man at the gate is a recurring narrative element (Mathr's network assembling information). A token allows the GM to place him visually and track his presence/absence, making the surveillance tangible.",
+          "tableUse": "Place on map or scene to show the watcher's position. Useful if players attempt to identify, follow, or engage him.",
+          "prompt": "A lean man in nondescript dark clothing, middle-aged, bearing a small token or sigil on his chest. Calm, watchful expression. Standing still, hands visible.",
+          "priority": "medium",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-1-subscene-2",
+      "scopeType": "subscene",
+      "scopeId": "scene-1-subscene-2",
+      "scopeLabel": "Whispers of the Road",
+      "sourceHash": "9f02d6b59506aacef8336831fd7927f41661149b0e3763f0271d424e7be84084",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "North Road Atmosphere",
+          "reason": "The subscene's core purpose is establishing unease and a sense of being watched. A visual mood anchor will help the table internalize the pervasive atmosphere and reinforce the emotional tone during roleplay.",
+          "tableUse": "Display during the subscene to set tone and help players feel the environment's oppressive quality as they travel.",
+          "prompt": "Sparse woodland road stretching north, late afternoon light filtering through bare branches. Distant farmsteads visible but isolated. Overcast sky. Sense of emptiness and watchfulness. Medieval fantasy setting.",
+          "negativePrompt": "No combat, no monsters, no bright or cheerful lighting. Avoid populated scenes.",
+          "priority": "high",
+          "artifactRef": null
+        },
+        {
+          "kind": "handout",
+          "label": "Vishara's Sigil (Discarded)",
+          "reason": "The clue of a discarded symbol is a tangible prop that players can physically examine, discuss, and reference. This makes the discovery memorable and gives them something concrete to investigate.",
+          "tableUse": "Hand to players when they discover the symbol. Allows them to study it, speculate, and retain it as evidence.",
+          "prompt": "A worn, discarded symbol resembling Vishara's sigil. Carved or etched into wood or stone. Weathered, partially obscured. Approximately palm-sized. Medieval fantasy aesthetic.",
+          "priority": "medium",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-1-subscene-3",
+      "scopeType": "subscene",
+      "scopeId": "scene-1-subscene-3",
+      "scopeLabel": "Rowan's Echo",
+      "sourceHash": "bcfe8709a72edbe833cdcd6cf7b8369fd38fa7fb9c58cf107615a0bc13edd7b8",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "Rowan's Echo - Shrine Atmosphere",
+          "reason": "The subscene relies heavily on establishing an unsettling, charged atmosphere with visual details (crow carvings, faint warmth, sense of familiarity). A mood image anchors the table's emotional experience and helps players internalize the supernatural pressure.",
+          "tableUse": "Display during Rowan's appearance to establish tone and reinforce the otherworldly nature of the encounter.",
+          "prompt": "Isolated shrine on a northern road at dusk, weathered stone structure with crow carvings, faint ethereal warmth emanating from within, overgrown with moss, mysterious and unsettling atmosphere",
+          "negativePrompt": "bright, cheerful, populated, modern elements",
+          "priority": "high",
+          "artifactRef": null
+        },
+        {
+          "kind": "token",
+          "label": "Rowan Token",
+          "reason": "Rowan is a named NPC who appears unexpectedly and will likely be referenced multiple times during this encounter and potentially beyond. A consistent visual representation helps players track his presence and remember him.",
+          "tableUse": "Place on map or reference during dialogue to maintain visual continuity of Rowan's position and presence.",
+          "prompt": "Rowan, a figure with haunted eyes and tattered robes, bearing an uncanny familiarity, standing in a mystical pose with hints of crow symbolism or otherworldly connection",
+          "priority": "medium",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "scene:scene-2",
+      "scopeType": "scene",
+      "scopeId": "scene-2",
+      "scopeLabel": "The Road North",
+      "sourceHash": "d61ed8adce6899464656275c95b1e2818f501a240e94044427412d9097fee838",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "The Road North - Ambient Texture",
+          "reason": "This scene's core purpose is establishing atmospheric texture and the creeping sense of being watched. A visual anchor showing the open farmland with distant watchers will help the table internalize the mood of subtle surveillance and isolation.",
+          "tableUse": "Display during the opening of the scene to set tone. Reference throughout as players move between subscenes to maintain the oppressive, observed atmosphere.",
+          "prompt": "A long dirt road stretching north through open farmland under grey sky. A distant shepherd with sheep on a hillside. Treeline visible at horizon. Overcast, muted colors. Sense of exposure and distance. Medieval Nordic setting.",
+          "negativePrompt": "No combat, no dramatic action, no bright colors. Avoid populated villages or settlements.",
+          "priority": "high",
+          "artifactRef": null
+        },
+        {
+          "kind": "token",
+          "label": "Mathr Patrol Rider - Leader",
+          "reason": "The patrol encounter (D3) requires the party to read the leader's assessing gaze and subtle signals. A token showing the rider's bearing and armor will help the table track this NPC's presence and reinforce the professionalism and discipline that makes them threatening.",
+          "tableUse": "Display when the patrol passes. Use to anchor the party's attention on the leader's lingering observation and the signal between riders.",
+          "prompt": "A single mounted Lösweg patrol rider, leader, meticulously maintained armor, assessing expression, hand raised in subtle signal. Medieval Nordic aesthetic. Professional, cold demeanor.",
+          "priority": "medium",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-2-subscene-1",
+      "scopeType": "subscene",
+      "scopeId": "scene-2-subscene-1",
+      "scopeLabel": "D1: The Shepherd’s Glance",
+      "sourceHash": "08f7db6cd4298ec435b455176b041e7e316f24ee8449ae53a14da6e26301902f",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "Open Farmland - Early Morning",
+          "reason": "The subscene relies heavily on establishing 'ambient texture' and an unsettling atmosphere of being watched. A visual anchor showing open farmland with a distant shepherd figure will help the table internalize the exposed, vulnerable feeling the scene demands.",
+          "tableUse": "Display during the subscene to ground the party's sense of isolation and exposure in the landscape, reinforcing the pressure of observation.",
+          "prompt": "Open farmland at early morning, mist-touched grass, distant figure of a shepherd with flock, overcast sky, sense of exposure and distance, realistic pastoral landscape",
+          "negativePrompt": "no buildings, no close-up details, no dramatic weather, no threatening creatures",
+          "priority": "high",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-2-subscene-2",
+      "scopeType": "subscene",
+      "scopeId": "scene-2-subscene-2",
+      "scopeLabel": "D2: The Roadside Shrine",
+      "sourceHash": "6de79087dd0507a2eb62c2e6731594d7baab1af107c95c4e5e29bdb500b34c13",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "The Roadside Shrine",
+          "reason": "This subscene is built entirely on atmospheric texture and the contrast between forgotten tradition and current control. A visual anchor is essential to establish the mood of eerie abandonment and subtle defiance that drives the scene's purpose.",
+          "tableUse": "Display during the shrine encounter to ground players in the location's uncanny, overgrown quality and help them feel the tension between old faith and new order.",
+          "prompt": "Overgrown stone shrine beside a northern road, weathered and moss-covered, with fresh flower offerings at its base. Archaic carved symbols. Isolated, quiet, slightly unsettling. Dusk light. Sense of being watched from the road.",
+          "negativePrompt": "Modern, clean, well-maintained, cheerful, crowded, obvious religious iconography",
+          "priority": "high",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-2-subscene-4",
+      "scopeType": "subscene",
+      "scopeId": "scene-2-subscene-4",
+      "scopeLabel": "D2: Dusk in the Treeline",
+      "sourceHash": "5dd5d39388f223d46074745f949eb12eb9ef3a603483a5ea6fa05efd73f6a8ae",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "Treeline at Dusk - Watcher's Perspective",
+          "reason": "The subscene's core tension relies on visual atmosphere: dusk lighting, forest shadows, and the unsettling sense of being observed. A mood-setting image anchors the table's attention and reinforces the creeping unease that drives the scene's pressure.",
+          "tableUse": "Display during the subscene to establish the ambient texture and help players internalize the vulnerability of their position at the forest edge.",
+          "prompt": "Dense treeline at dusk, shadows deepening between conifers, a narrow road visible in foreground, cool metallic light filtering through branches, sense of movement in darkness, atmospheric and ominous",
+          "negativePrompt": "bright daylight, cheerful colors, clear visibility, no shadows",
+          "priority": "high",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-2-subscene-3",
+      "scopeType": "subscene",
+      "scopeId": "scene-2-subscene-3",
+      "scopeLabel": "D3: The Patrol’s Passage",
+      "sourceHash": "a954752f95da1351e2ac33c7a78824d6e42c1b580b25849a51c15dda8b21b4dc",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "Lösweg Patrol on the Road North",
+          "reason": "The subscene's core purpose is to establish atmosphere and the sensation of being watched. A visual anchor showing the patrol's professional bearing and the open road setting will help the table internalize the ambient texture and tension.",
+          "tableUse": "Display during the patrol's approach and passage to ground the moment and reinforce the feeling of detached, cataloguing observation.",
+          "prompt": "A disciplined patrol of mounted riders in meticulously maintained armor moving along a straight northern road in daylight. Their leader's gaze is sharp and assessing. The road is open and exposed. Atmosphere: professional, watchful, slightly menacing through competence rather than aggression.",
+          "negativePrompt": "Do not show hostility, aggression, or direct threat. Avoid crowded or chaotic composition. Keep focus on the riders' discipline and the exposed nature of the road.",
+          "priority": "high",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "scene:scene-3",
+      "scopeType": "scene",
+      "scopeId": "scene-3",
+      "scopeLabel": "The Wrong Inn",
+      "sourceHash": "3ad347ca22ad1b4c4ccc747485beee1754536a0f381f6522db91e30208f643a4",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "battle-map",
+          "label": "Dawn Ambush - Road North",
+          "reason": "Subscene 3 and 4 involve tactical combat with positioned ambushers (ranged and melee thugs, half cover positioning, escape routes). Spatial layout directly affects player tactical choices and encounter difficulty.",
+          "tableUse": "Players need to see thug positions, cover, road terrain, and escape vectors to make informed combat decisions. Ranged suppression and pack-grab mechanics require clear sightlines.",
+          "prompt": "Dawn on a northern road: dirt track with low scrub brush on both sides, two thugs positioned for ambush—one with mace near the party's path, one with bow on higher ground with partial rock cover. Overcast light, long shadows. Party approaching from south.",
+          "priority": "high",
+          "artifactRef": null
+        },
+        {
+          "kind": "token",
+          "label": "Mathr's Bronze Disc Token",
+          "reason": "The disc is a recurring visual identifier for Mathr's agents throughout the scene. Players need to recognize it consistently across subscenes 1-2 to build threat awareness.",
+          "tableUse": "GM holds or displays when warriors enter. Players reference it to identify faction affiliation and understand surveillance escalation.",
+          "prompt": "Flat bronze disc, palm-sized, worn at collar on leather thong. Simple, martial, weathered. Jarl Mathr's sigil.",
+          "priority": "medium",
+          "artifactRef": null
+        },
+        {
+          "kind": "handout",
+          "label": "Tally Slip (Torn)",
+          "reason": "Referenced in subscene 4 handouts and clue refs. Players should physically hold this evidence to understand the hired-muscle payment chain and anonymous intermediary pattern.",
+          "tableUse": "Players discover on thug or at scene. Tangible prop that anchors the 'Smoothing pattern' revelation and creates questions about who hired them.",
+          "prompt": "Torn scrap of parchment with partial accounting marks: '5 gp upfront / 10 gp on success / Road North / Dawn / Pack.' Weathered, ink slightly smudged.",
+          "priority": "medium",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-3-subscene-1",
+      "scopeType": "subscene",
+      "scopeId": "scene-3-subscene-1",
+      "scopeLabel": "Arrival & Observation",
+      "sourceHash": "2ff985bba0491af380298f53e12ecc383248697940993d24c5f0e9f5ddd419f0",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "The Wrong Inn - Atmosphere",
+          "reason": "The subscene relies heavily on establishing a specific mood: well-appointed but tense, with subtle surveillance creating unease. Visual mood anchoring helps the table immediately grasp the social pressure and watchful atmosphere without lengthy description.",
+          "tableUse": "Display during the arrival and observation phase to set tone and help players read the room's tension.",
+          "prompt": "Interior of a well-appointed medieval inn, warm candlelight, wooden beams. A few patrons at tables watching discreetly. Bronze-collared warriors at the bar, alert but not overtly threatening. Innkeeper behind counter with forced politeness. Atmosphere of polite tension and hidden scrutiny.",
+          "negativePrompt": "No obvious combat, no overt hostility, no dark or dungeon-like setting",
+          "priority": "high",
+          "artifactRef": null
+        },
+        {
+          "kind": "token",
+          "label": "Mathr's Warrior - Collar Token",
+          "reason": "The bronze disc collar token is a key visual identifier that players need to recognize repeatedly. Having a token showing this distinctive marker helps players spot Mathr's agents across scenes and reinforces the tracking threat.",
+          "tableUse": "Place on table when warriors are present; players can reference it to identify affiliated NPCs in future encounters.",
+          "prompt": "Close-up of a warrior's neck/chest showing a flat bronze disc token, palm-sized, with a single piercing hole, worn on a leather thong at the collar. Medieval warrior aesthetic, clear and recognizable.",
+          "priority": "medium",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-3-subscene-2",
+      "scopeType": "subscene",
+      "scopeId": "scene-3-subscene-2",
+      "scopeLabel": "Questioned Intentions",
+      "sourceHash": "a748b963f63d75f7c65e7159e69c7a334648ed38a5852948fe2b55c3144735d9",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "scene-art",
+          "label": "The Wrong Inn - Tense Atmosphere",
+          "reason": "The subscene relies on social pressure and intimidation. A visual anchor showing the inn's interior with Mathr's warriors present will help the table feel the threat and claustrophobia of being watched during questioning.",
+          "tableUse": "Display during the interrogation to reinforce the mood of vulnerability and surveillance. Helps players internalize the danger without needing detailed tactical positioning.",
+          "prompt": "Interior of a worn tavern, dimly lit. A table in the foreground where the party sits. Armored warriors in the background watching intently. Tense, claustrophobic atmosphere. Local patrons avoiding eye contact.",
+          "negativePrompt": "Avoid bright, welcoming tavern aesthetics. No combat action. Keep focus on surveillance and social tension.",
+          "priority": "high",
+          "artifactRef": null
+        },
+        {
+          "kind": "token",
+          "label": "Mathr's Interrogating Warrior",
+          "reason": "The warriors conducting the questioning will likely be referenced multiple times and may need visual identification if the party attempts to track or remember specific individuals for later.",
+          "tableUse": "Use if the party engages with a specific warrior NPC during questioning, or if they later try to identify or describe their interrogator to allies.",
+          "prompt": "A single armored warrior, stern-faced, bearing Mathr's insignia or colors. Intimidating but not cartoonish. Positioned as if conducting an interrogation.",
+          "priority": "medium",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-3-subscene-3",
+      "scopeType": "subscene",
+      "scopeId": "scene-3-subscene-3",
+      "scopeLabel": "Dawn Departure & Loss",
+      "sourceHash": "215733be87e5831d8ce27fcdda94025b4c00a111247b412e546bef462a3c0e0f",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "battle-map",
+          "label": "Road North Ambush Map",
+          "reason": "The subscene involves a targeted physical confrontation with spatial elements (poor visibility, potential ambush positioning, terrain for cover). Tactical movement and positioning will meaningfully affect how the combat plays out.",
+          "tableUse": "Players need to understand sight lines, approach vectors, and available cover during the dawn ambush. The map anchors positioning for both attackers and party.",
+          "prompt": "Dawn on a northern road: narrow dirt path through sparse woodland, mist/poor visibility, rocky outcrops and fallen logs for cover, road curves ahead. Overcast light, cool palette.",
+          "negativePrompt": "No settlements, no clear daylight, no wide open plains",
+          "priority": "high",
+          "artifactRef": null
+        },
+        {
+          "kind": "token",
+          "label": "Mathr's Hired Muscle Leader",
+          "reason": "The attackers need visual identification for repeated reference during the combat encounter. A distinctive token helps the table track who is giving orders and makes the threat feel concrete.",
+          "tableUse": "Players can identify the leader of the hired muscle group, making tactical decisions (target the leader vs. minions) more meaningful.",
+          "prompt": "Scarred mercenary in worn leather armor, bearing Mathr's colours (specify colour scheme from setting). Weathered, dangerous appearance, armed with sword or club.",
+          "priority": "medium",
+          "artifactRef": null
+        }
+      ]
+    },
+    {
+      "id": "subscene:scene-3-subscene-4",
+      "scopeType": "subscene",
+      "scopeId": "scene-3-subscene-4",
+      "scopeLabel": "The Dawn Pack Thieves",
+      "sourceHash": "1c5641d86463aea5fa0a5d06272219a55001ab8658c22fae8ca47cf51b86de31",
+      "version": 1,
+      "suggestions": [
+        {
+          "kind": "battle-map",
+          "label": "The Wrong Inn - Dawn Ambush Layout",
+          "reason": "The encounter involves spatial positioning (two thugs with different roles: melee ambusher vs. ranged suppressor), cover mechanics (steady thug has half cover), and escape routes. Tactical movement and positioning directly affect combat outcome and player choice.",
+          "tableUse": "Display during combat to clarify thug positions, cover, escape paths, and party positioning. Reduces ambiguity about range, suppression angles, and whether the party can cut off the escape.",
+          "prompt": "Overhead battle map of a roadside inn at dawn. Two thugs positioned for ambush: one near the party's pack (melee range), one with ranged weapon at distance with partial cover (tree, wall, or terrain feature). Inn building, road, open ground, and clear escape route marked. Grid 20x20 feet minimum.",
+          "negativePrompt": "No interior inn detail; focus on outdoor ambush setup only.",
+          "priority": "high",
+          "artifactRef": null
+        },
+        {
+          "kind": "token",
+          "label": "Lead Thug (Nervous) Token",
+          "reason": "The nervous thug's trembling hands and wild commitment are tactically and narratively distinct from the steady thug. Visual differentiation at the table helps players track which adversary is which and reinforces the character distinction during roleplay and combat.",
+          "tableUse": "Place on battle map to identify the melee-focused, impulsive thug. Helps players target and roleplay against the correct adversary.",
+          "prompt": "Dockside thug, nervous and trembling, holding a mace. Tense posture, sweating, wild-eyed. Torweg dockside hired muscle aesthetic. Rough clothes, scarred hands.",
+          "priority": "medium",
+          "artifactRef": null
+        },
+        {
+          "kind": "token",
+          "label": "Steady Thug (Calm) Token",
+          "reason": "The steady thug's calm demeanor, ranged weapon, and superior positioning are tactically distinct. Visual token helps players recognize the suppression threat and coordinate their response.",
+          "tableUse": "Place on battle map to identify the ranged, tactical thug. Helps players understand the suppression threat and plan positioning accordingly.",
+          "prompt": "Dockside thug, calm and composed, holding a crossbow or bow. Alert posture, steady aim, calculating expression. Torweg dockside hired muscle aesthetic. Rough clothes, scarred hands, professional bearing.",
+          "priority": "medium",
+          "artifactRef": null
+        }
+      ]
+    }
+  ]
+}

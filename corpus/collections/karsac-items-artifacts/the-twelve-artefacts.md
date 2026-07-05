@@ -11,8 +11,8 @@ related:
   items: [the-scroll-case, the-bone-disc, the-pierced-river-stone, brynjas-hidden-artefact]
   forces: [vishara]
   events: [stormwatch-vault-opening, south-dock-confrontation]
-summary: "Twelve objects from the sealed Stormwatch vault; components of the structure that anchors Vishara to material existence; seven were diverted to Halvash, five remain in and around Törweg"
-last_updated: 2026-05-26
+summary: "Twelve objects from the sealed Stormwatch vault; components of the structure that anchors Vishara to material existence; at Chapter 2 close the party returned the recovered pieces to the Maw (pattern partially restored); pieces south with Kohlmar not yet recovered"
+last_updated: 2026-06-29
 ---
 
 # The Twelve Artefacts
@@ -21,6 +21,10 @@ last_updated: 2026-05-26
 **Retrieval Summary:** Twelve objects from the sealed Stormwatch vault; components of the structure that anchors Vishara to material existence; seven were diverted to Halvash, five remain in and around Törweg.
 
 > Components of the binding that anchors Vishara to material existence; twelve total; seven diverted to Halvash; five remain in Törweg.
+
+## Current State
+
+At Chapter 2 close the party returned the artefacts in their possession to the Maw. This includes the seven carried back on the Greyback and the recoverable Törweg pieces. The pattern was partially restored — the chamber responded with a held-breath shift confirming the logic of return. The pattern remains incomplete: the pieces already moved south with Captain Kohlmar to Bruithwr cannot be restored until they are recovered. The returned artefacts are now under armed guard in the Maw — ten Lösweg commandos under the Truthspeaker's authority, commanded locally by Brynja Thorgrimsdotter. The "Seven on the Greyback" and "Five in Törweg" distribution recorded below describes the pre-return state. See `places/the-maw`, `events/chapter-2-close`.
 
 ## Overview
 

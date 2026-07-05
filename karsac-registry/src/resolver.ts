@@ -3091,7 +3091,7 @@ ${chapterSections.map((section) => {
   const heading = section.replace(/^##\s*/, '')
   if (heading === 'Scene Spine') {
     return `## Scene Spine
-[A suggested sequence of 3–6 scenes. Each scene must use this format:
+[A suggested sequence of scenes (minimum 3, no upper limit). Each scene must use this format:
 
 ### Scene 1 — [Name]
 - Purpose: [what this scene does]

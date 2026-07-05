@@ -3,7 +3,7 @@
   "type": "chapter-radar",
   "campaign": "karsac",
   "chapterId": "chapter-3",
-  "source": "chapter-state seed",
-  "importStatus": "seeded",
+  "source": "chapter-plan",
+  "importStatus": "live",
   "radar": []
 }

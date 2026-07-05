@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'fs'
+import { existsSync, mkdtempSync, mkdirSync, rmSync, rmdirSync, writeFileSync } from 'fs'
 import { resolve, join } from 'path'
 import { tmpdir } from 'os'
 
@@ -13,7 +13,8 @@ describe('gateway proposal api', () => {
   let server: import('http').Server | undefined
   let port = 0
   let baseUrl = ''
-  const promotedPath = resolve(process.cwd(), 'corpus/planning/npcs/gateway-ui-warden.md')
+  const generatedCorpusRoot = resolve(process.cwd(), 'karsac-registry/corpus')
+  const promotedPath = resolve(generatedCorpusRoot, 'planning/npcs/gateway-ui-warden.md')
 
   beforeAll(async () => {
     root = mkdtempSync(join(tmpdir(), 'karsac-proposal-api-'))
@@ -48,6 +49,13 @@ describe('gateway proposal api', () => {
   afterAll(() => {
     server?.close()
     rmSync(promotedPath, { force: true })
+    for (const dir of ['planning/npcs', 'planning', '']) {
+      try {
+        rmdirSync(resolve(generatedCorpusRoot, dir))
+      } catch {
+        // Leave non-empty directories alone.
+      }
+    }
     rmSync(root, { recursive: true, force: true })
   })
 
@@ -87,5 +95,27 @@ describe('gateway proposal api', () => {
     const promotePayload = await promoteResponse.json() as { result: { success: boolean; targetPath: string } }
     expect(promotePayload.result.success).toBe(true)
     expect(promotePayload.result.targetPath).toContain('corpus/planning/npcs/gateway-ui-warden.md')
+  })
+
+  it('deletes an unpromoted proposal', async () => {
+    const proposalPath = resolve(root, 'corpus/proposals/npcs/delete-me.proposed.md')
+    writeFileSync(
+      proposalPath,
+      `---\nid: proposals/delete-me\nproposal_type: npc\ntitle: Delete Me\nstatus: proposed\ncanonical: provisional\nvisibility: dm-only\nsummary: A proposal that should be removed.\npromote_target: corpus/planning/npcs\n---\n\n# Delete Me\n\nTemporary proposal.\n`,
+      'utf-8',
+    )
+
+    const deleteResponse = await fetch(`${baseUrl}/api/v1/proposals/${encodeURIComponent('proposals/delete-me')}/delete?mode=planning`, {
+      method: 'POST',
+      headers: authHeaders,
+    })
+    expect(deleteResponse.status).toBe(200)
+    const deletePayload = await deleteResponse.json() as { id: string; deleted: boolean }
+    expect(deletePayload.id).toBe('proposals/delete-me')
+    expect(deletePayload.deleted).toBe(true)
+    expect(existsSync(proposalPath)).toBe(false)
+
+    const detailResponse = await fetch(`${baseUrl}/api/v1/proposals/${encodeURIComponent('proposals/delete-me')}?mode=planning`, { headers: authHeaders })
+    expect(detailResponse.status).toBe(404)
   })
 })

@@ -6,11 +6,11 @@ canonical: provisional
 tags: [torweg, merchant, chapter-2, major-npc, thread-c]
 related:
   places: [torweg, torweg/pell-duvashs-trading-house]
-  npcs: [aldric-vane, erik-mathr, kohlmar]
+  npcs: [aldric-vane, erik-mathr, kohlmar, ubas-sigurdsson]
   items: [aldric-letter]
   events: [duvash-attack]
 summary: "Trading-house merchant; intermediary for three transactions of very old objects moving south; kept in place by a note from Erik; past softening"
-last_updated: 2026-05-26
+last_updated: 2026-06-29
 ---
 
 # Pell Duvash
@@ -19,6 +19,14 @@ last_updated: 2026-05-26
 **Retrieval Summary:** Trading-house merchant; intermediary for three transactions of very old objects moving south; kept in place by a note from Erik; past softening.
 
 > Trading-house merchant; intermediary for three artefact transactions; kept in place by a note from Erik Mathr; past the point of softening.
+
+## Status
+
+Alive. Recovered by party after Ubas Sigurdsson was bound and removed. Neck wound, treated. Still in possession of his records.
+
+## Session 3 Beat
+
+Was being held at knifepoint when party arrived. Did not speak during the confrontation. Sat in the street after recovery and said nothing for some time. Has not yet been asked his question — the Duvash interview did not complete due to Ubas's intervention. His records have not been recovered. This beat remains open.
 
 ## Overview
 

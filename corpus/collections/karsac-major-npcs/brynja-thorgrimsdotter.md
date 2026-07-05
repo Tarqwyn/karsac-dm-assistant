@@ -12,7 +12,7 @@ related:
   forces: [vishara, dhurvaq, the-holding]
   events: [torweg-arrival, brynjas-briefing, south-dock-confrontation]
 summary: "Sixty-two-year-old head of the Törweg council; on the council since her thirties; widowed forty-one years; has kept a private record for two years; holds one of the twelve artefacts behind a hearth stone; DM-only: not reached by Vishara's fog."
-last_updated: 2026-05-26
+last_updated: 2026-06-29
 ---
 
 # Brynja Thorgrimsdotter
@@ -24,6 +24,14 @@ last_updated: 2026-05-26
 **Do Not Confuse With:** House Mathr genealogy figures, House Vane-Mathr lineage entries, Brynjar Vane, Torvi Mathr, Vane-Mathr archive entries, Jarl Beorn, or Jarl Mathr.
 
 > Sixty-two; head of the Törweg council; Vishara's fog has not reached her; holds one of the twelve artefacts and does not know what it is.
+
+## Status
+
+Active. Törweg. Commands ten Lösweg commandos holding the Maw under council authority granted by the Truthspeaker.
+
+## Knowledge State
+
+Fully read into the conspiracy at the level the Truthspeaker has shared. Knows Mathr is the operative problem. Knows the artefact network and its broad purpose. Does not know the Yngondi dimension fully — the Truthspeaker held that detail back.
 
 ## Overview
 

@@ -3,13 +3,15 @@ id: concepts/the-thinning-of-the-particular
 type: concept
 visibility: player-safe
 canonical: canon
-tags: [vishara, thinning, the-quieting, the-forgetting, losweg, chapter-2]
+tags: [vishara, thinning, the-quieting, the-forgetting, the-smoothing, losweg, chapter-2]
 related:
   forces: [vishara, the-waking]
+  concepts: [the-smoothing]
   places: [torweg, losweg]
   npcs: [the-carver, brix, aldric-vane, brynja-thorgrimsdotter]
+  items: [ashvein]
 summary: "Vishara's signature at community scale: the Quieting, the Forgetting, the Smoothing; what Vishara does is not destroy but dilute; the tree is still there, the edge is what goes"
-last_updated: 2026-05-26
+last_updated: 2026-06-29
 ---
 
 # The Thinning of the Particular
@@ -27,7 +29,7 @@ The Thinning of the Particular is the term the storyarch gives to Vishara's sign
 
 **The Forgetting** — knowledge becoming folklore, folklore becoming superstition, superstition becoming silence. The specific name. The exact verse. The irreducible individual.
 
-**The Smoothing** — the gradual dissolution of the particular into the general. The Carver carves the same spiral and does not advance. Brix describes Ashfen as "gentler than he had been before" — gentleness as symptom. Aldric has never asked why.
+**The Smoothing** — the gradual dissolution of the particular into the general. The Carver carves the same spiral and does not advance. Brix describes Ashfen as "gentler than he had been before" — gentleness as symptom. Aldric has never asked why. The Smoothing is now developed as an explicit sub-concept in its own right, including the Session 3 theoretical position that it predates the arcane framework and can be applied deliberately as operational security. See `concepts/the-smoothing`.
 
 ## Observable Symptoms
 

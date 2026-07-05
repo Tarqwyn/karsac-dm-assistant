@@ -4,14 +4,15 @@ type: item
 subtype: growing-item
 visibility: mixed
 canonical: canon
-tags: [ragnfrid, arm-ring, oath-ring-of-veyr, skald, chapter-2, floki-grandmother]
+tags: [ragnfrid, arm-ring, oath-ring-of-veyr, skald, chapter-2, floki-grandmother, ashvein, ashvein-bearing]
 related:
   pcs: [ragnfrid]
   npcs: [floki, the-truthspeaker]
   factions: [skalds]
   mechanics: [growing-items]
-summary: "Old silver and whale-bone arm-ring; belonged to Floki's grandmother; given to Ragnfrid before Törweg; the Oath-Ring of Veyr; inscription: 'Hold what the sea returns. Name what the grave refuses.'"
-last_updated: 2026-05-26
+  items: [ashvein]
+summary: "Old silver and whale-bone arm-ring; belonged to Floki's grandmother; given to Ragnfrid before Törweg; the Oath-Ring of Veyr; inscription (Ashvein worked into the silver): 'Hold what the sea returns. Name what the grave refuses.'; Named stage at Chapter 2 close; non-registering to arcane detection"
+last_updated: 2026-06-29
 ---
 
 # Ragnfrid's Arm-Ring — The Oath-Ring of Veyr
@@ -31,7 +32,7 @@ It was colder than the air when Ragnfrid took it.
 
 ## The Inscription
 
-The runes on the inner curve are older than common hall-runes. Older than the marks carved on drinking horns. But close enough to the deep forms of Lösweg verse that the meaning comes through:
+The runes on the inner curve are older than common hall-runes. Older than the marks carved on drinking horns. On closer inspection the writing is not merely cut into the silver — it is Ashvein, worked into the old silver. This is what makes the ring an Ashvein-bearing item and why it does not register to arcane detection. See `items/ashvein`. But the forms are close enough to the deep forms of Lösweg verse that the meaning comes through:
 
 *Hold what the sea returns.*  
 *Name what the grave refuses.*  
@@ -42,8 +43,16 @@ The words are clear. Their meaning is not. The third silence is not yet explaine
 
 ## Resonance with the Truthspeaker
 
-Ragnfrid's tradition resonates wrongly with the Truthspeaker's tradition when they meet on the south dock. The arm-ring amplifies this tell — its sensitivity to the old oath-forms means Ragnfrid can hear the discrepancy between the Truthspeaker's correct formal cadence and the wrong weight beneath it. See `npcs/the-truthspeaker` and .
+Ragnfrid's tradition recognises the Truthspeaker's tradition as genuine when they meet on the south dock. The arm-ring amplifies this — its sensitivity to the old oath-forms means Ragnfrid can hear that the Truthspeaker's formal cadence is intact in both form and weight, with no discrepancy beneath it. There is nothing wrong to catch: the Truthspeaker's tradition is whole, which in a town this thinned is the striking thing rather than any fault. (DM-layer: his tradition is intact because the Ashvein pin of his office shields it; see `npcs/the-truthspeaker`, `items/ashvein`.)
 
 ## Growing Item Properties
 
 The arm-ring is the Oath-Ring of Veyr — a growing item. See `mechanics/growing-items` for the full growth table. Starting properties: Keeper of Names (advantage on oral history, lineage, oath-form checks); Word Before Steel (once per long rest, +1d4 to a roll); The Ring Listens (cold pressure when an oath is broken in its presence).
+
+## Awakening Stage
+
+Named. Reached Named stage at Chapter 2 close. (Growth ladder: Sleeping → Named [Lvl 5] → Stirred [Lvl 8/9] → Awakened [Lvl 11] → Ascendant [15+]; see `mechanics/growing-items`.)
+
+## Arcane Detection
+
+Confirmed non-registering to arcane detection in Session 3. Rowan reached for the ring and found the same absence as with Korvann's bow. The reason: the writing on the ring is Ashvein. On closer inspection, the runes on the inner curve are Ashvein worked into the old silver — so the ring is an Ashvein-bearing item, and like all Ashvein it predates the arcane category and does not register. See `items/ashvein`.

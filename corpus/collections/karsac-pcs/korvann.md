@@ -7,10 +7,10 @@ tags: [korvann, air-ashari, ranger, elf, zephrah, the-rune, chapter-2]
 related:
   pcs: [rowan]
   forces: [vishara, the-captains]
-  items: [the-bone-disc]
+  items: [the-bone-disc, caeli-vigil]
   places: [yngondi-wastes]
-summary: "Air Ashari Ranger; has been following Vishara's operational signature for ten years without knowing what it was; his settlement was destroyed to prevent access to something; the bone disc is the original of what he has been chasing"
-last_updated: 2026-05-26
+summary: "Air Ashari Ranger; has been following Vishara's operational signature for ten years without knowing what it was; his settlement was destroyed to prevent access to something; the bone disc is the original of what he has been chasing; carries Caeli's Vigil (his bow), confirmed non-registering to arcane detection"
+last_updated: 2026-06-29
 ---
 
 # Korvann
@@ -45,6 +45,10 @@ Brynja's hook for him goes directly to Thread A: *"The hunter. Saltbone Inn this
 Korvann knows: his unit was drawn out; the attack fell on the settlement; Caeli died; the rune has appeared in corrupted form for ten years. He does not know: the rune's origin (the oldest Vishara symbol from the proto-Yngondi cultures), what the intelligence behind the dead was, or what the Air Ashari hold that the attack was designed to prevent access to.
 
 The bone disc in the company's possession is the original of what he has been following for ten years. Discovering this — comparing the geometry — is the player-facing revelation. He may have already made that recognition, or be close to it.
+
+## Item Notes
+
+Korvann carries `items/caeli-vigil` — a bow, his growing artefact, named for his dead sister. Confirmed in Session 3 as non-registering to arcane detection: Rowan tested it directly and found the same absence he found with Ragnfrid's Oath-Ring. Same material logic as Ashvein — it predates the arcane framework. Korvann was not surprised by this finding. See `items/caeli-vigil`, `items/ashvein`.
 
 ## DM-Only
 

@@ -345,6 +345,9 @@
         "source": {
           "$ref": "#/$defs/nonEmptyString"
         },
+        "artifactRef": {
+          "type": ["string", "null"]
+        },
         "importStatus": {
           "$ref": "#/$defs/nonEmptyString"
         }
@@ -426,6 +429,9 @@
         "desc": {
           "$ref": "#/$defs/nonEmptyString"
         },
+        "prose": {
+          "type": "string"
+        },
         "completed": {
           "type": "boolean"
         },
@@ -481,7 +487,46 @@
           "$ref": "#/$defs/nonEmptyString"
         },
         "summary": {
-          "$ref": "#/$defs/nonEmptyString"
+          "type": "string"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "artifactRef": {
+          "type": ["string", "null"]
+        },
+        "checkpoint": {
+          "type": ["object", "null"],
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "pauseLabel": {
+              "$ref": "#/$defs/nullableString"
+            }
+          },
+          "additionalProperties": false
+        },
+        "npcs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "places": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "adversaries": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "items": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "clueRefs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "handoutRefs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "factionRefs": {
+          "$ref": "#/$defs/stringArray"
         },
         "facts": {
           "$ref": "#/$defs/stringArray"
@@ -491,6 +536,95 @@
         },
         "beats": {
           "$ref": "#/$defs/stringArray"
+        },
+        "subscenes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "summary",
+              "order",
+              "purpose",
+              "location",
+              "pressure",
+              "choices",
+              "clues",
+              "failure",
+              "exitState",
+              "beats",
+              "facts",
+              "handouts"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "label": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "pressure": {
+                "type": "string"
+              },
+              "choices": {
+                "$ref": "#/$defs/stringArray"
+              },
+              "clues": {
+                "$ref": "#/$defs/stringArray"
+              },
+              "failure": {
+                "type": "string"
+              },
+              "exitState": {
+                "type": "string"
+              },
+              "npcs": {
+                "$ref": "#/$defs/stringArray"
+              },
+              "adversaries": {
+                "$ref": "#/$defs/stringArray"
+              },
+              "places": {
+                "$ref": "#/$defs/stringArray"
+              },
+              "items": {
+                "$ref": "#/$defs/stringArray"
+              },
+              "beats": {
+                "$ref": "#/$defs/stringArray"
+              },
+              "facts": {
+                "$ref": "#/$defs/stringArray"
+              },
+              "handouts": {
+                "$ref": "#/$defs/stringArray"
+              },
+              "completed": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "encounters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/chapterSceneSubscene"
+          }
         },
         "blocks": {
           "type": "array",
@@ -510,6 +644,86 @@
         },
         "notesMd": {
           "$ref": "#/$defs/nullableString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "chapterSceneSubscene": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "summary",
+        "order",
+        "purpose",
+        "location",
+        "pressure",
+        "choices",
+        "clues",
+        "failure",
+        "exitState",
+        "beats",
+        "facts",
+        "handouts"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "pressure": {
+          "type": "string"
+        },
+        "choices": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "clues": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "failure": {
+          "type": "string"
+        },
+        "exitState": {
+          "type": "string"
+        },
+        "npcs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "adversaries": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "places": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "items": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "beats": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "facts": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "handouts": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "completed": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false

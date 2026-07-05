@@ -8,6 +8,7 @@ import {
   buildChapterScenesSeed,
   buildChapterTriggers,
 } from '../src/state/chapterMigration.js'
+import { buildChapterSeedFromOutline } from '../src/state/chapterSeedFromOutline.js'
 
 describe('chapter migration helpers', () => {
   it('maps session progress into chapter progress with manual checkpoint and derived coverage', () => {
@@ -208,5 +209,46 @@ describe('chapter migration helpers', () => {
     expect(beats.beats.map((beat) => beat.id)).toEqual(['chapter-3-beat'])
     expect(scenes.scenes.map((scene) => scene.id)).toEqual(['scene3'])
     expect(scenes.scenes[0].title).toBe('New Chapter')
+  })
+
+  it('builds chapter seed scenes with structured subscenes from the outline spine', () => {
+    const seed = buildChapterSeedFromOutline({
+      id: 'chapter-3',
+      title: 'The Weight of Witness',
+      chapterPurpose: 'Move the party north.',
+      startingState: 'They start in Törweg.',
+      playerKnowledge: [],
+      corePressure: 'Mathr is watching.',
+      startingEmotionalState: 'Uneasy.',
+      centralPressure: 'The road is under scrutiny.',
+      repeatedMotif: 'Watchful silence.',
+      midpointTurn: 'The truthspeaker moves by sea.',
+      endState: 'Valweg is unavoidable.',
+      whatThisChapterChanges: [],
+      sceneSpine: [
+        {
+          id: 'scene-1',
+          name: 'Departure from Törweg',
+          purpose: 'Introduce subtle encounters.',
+          location: 'North road outside Törweg.',
+          pressure: 'Travelers are guarded.',
+          choices: ['Engage in conversation', 'Observe the environment'],
+          clues: ['A farmer refuses to meet their gaze.'],
+          failure: 'Aggressive questioning alienates sources.',
+          exitState: 'The party feels watched and uneasy.',
+        },
+      ],
+    })
+
+    expect(seed.scenes[0]?.subscenes?.[0]).toMatchObject({
+      id: 'scene-1-subscene',
+      purpose: 'Introduce subtle encounters.',
+      location: 'North road outside Törweg.',
+      pressure: 'Travelers are guarded.',
+      choices: ['Engage in conversation', 'Observe the environment'],
+      clues: ['A farmer refuses to meet their gaze.'],
+      failure: 'Aggressive questioning alienates sources.',
+      exitState: 'The party feels watched and uneasy.',
+    })
   })
 })

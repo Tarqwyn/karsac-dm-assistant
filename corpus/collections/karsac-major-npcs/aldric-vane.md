@@ -11,7 +11,7 @@ related:
   items: [mathr-token, aldric-letter]
   events: [south-dock-confrontation]
 summary: "Housecarl-Captain of Törweg, fifteen years; loyal Lösweg housecarl serving Jarl Mathr without question; not a villain — exactly what he appears to be; on the south dock, beginning to ask"
-last_updated: 2026-05-26
+last_updated: 2026-06-29
 ---
 
 # Aldric Vane
@@ -20,6 +20,18 @@ last_updated: 2026-05-26
 **Retrieval Summary:** Housecarl-Captain of Törweg, fifteen years; loyal Lösweg housecarl serving Jarl Mathr without question; not a villain — exactly what he appears to be; on the south dock, beginning to ask.
 
 > Housecarl-Captain of Törweg, fifteen years; loyal; not a villain — exactly what he appears to be; the trail goes north, not through him.
+
+## Status
+
+Alive. Taken by the Truthspeaker following dock confrontation. Being honoured, retired, and quietly removed — as Brynja described. Not available as a witness. Location undisclosed.
+
+## Canonical Role
+
+Unwitting pawn. Served Mathr faithfully for fifteen years without questioning orders. Turned at the south dock after connecting four pieces of evidence: the quiet transit passengers, the wrong-hand letter, the Ashvein token worn by housecarls, and the logic of collection vs preservation. Did not fight. Stood down voluntarily.
+
+## Do Not Play As
+
+Do not play Vane as corrupted, complicit, or ideologically aligned with Mathr. He is a good man who served loyally and never asked why. His turn is the result of evidence, not conscience failure.
 
 ## Overview
 

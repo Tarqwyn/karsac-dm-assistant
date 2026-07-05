@@ -210,6 +210,9 @@ related:
     - house-vane-mathr
     - torweg-council
     - skalds
+    - factions/losweg-council-inner
+    - factions/skalds
+    - factions/torweg-council
   places:
     - torweg
     - torweg/brynjas-hall
@@ -217,6 +220,15 @@ related:
     - torweg/south-dock
     - valweg
     - losweg
+    - places/torweg/south-dock
+    - places/isle-of-mist
+    - places/torweg
+    - places/torweg/harbourmasters-tower
+    - places/torweg/council-archives
+    - places/losweg
+    - places/pryzi-mountain-vault
+    - places/kroshonok
+    - places/torweg/south-dock-warehouse
   npcs:
     - brynja-thorgrimsdotter
     - aldric-vane
@@ -227,6 +239,12 @@ related:
     - brix
     - floki
     - kohlmar
+    - npcs/the-truthspeaker
+    - npcs/aldric-vane
+    - npcs/the-sea-hag
+    - npcs/threshold-bound-echo
+    - npcs/kohlmar
+    - npcs/elder-maren
   items:
     - brynjas-ledger
     - folded-name-mathr
@@ -234,6 +252,11 @@ related:
     - aldric-letter
     - the-bone-disc
     - the-scroll-case
+    - items/the-coded-message
+    - items/aldric-letter
+    - items/the-pryzi-key
+    - items/mathr-token
+    - items/folded-name-mathr
   scenes:
     - scene1
     - scene2
@@ -259,6 +282,10 @@ related:
     - brynjas-briefing
     - south-dock-confrontation
     - duvash-attack
+    - events/south-dock-confrontation
+    - events/halvash-alley-fight
+    - events/chapter-2-close
+    - events/stormwatch-vault-opening
 promote_target: corpus/planning/chapters
 summary: The Weight of Witness
 structured_outline:
@@ -481,9 +508,14 @@ The party knows that Aldric Vane has been taken by the Truthspeaker, implying a 
 
 The pressure stems from the knowledge that pursuing Mathr will be difficult, not due to overt hostility, but due to the pervasive influence of his authority and the potential for official channels to be manipulated. The party must navigate a landscape where appearances of legitimacy can mask deeper corruption, and where speaking truth can have unforeseen consequences. The constant threat of being silenced or discredited looms large.
 
+Model note: each scene below is a container. Use subscenes for local transitions and encounters for discrete social or combat pressure inside that container. Beats, facts, and handouts should sit inside the narrowest relevant scope.
+
 ## Scene Spine
 
 ### Scene 1 — The Greyback's Departure (or Brynja's Last Room)
+- Scope: scene container
+- Subscenes: Törweg harbour departure, Brynja's last room
+- Encounters: none
 - Purpose: Establish the uneasy atmosphere of leaving Törweg and receiving the note naming Mathr.
 - Location: Törweg Harbour (or Brynja’s home)
 - Pressure: The unsettling normalcy of the departure; the lack of overt obstruction.
@@ -493,6 +525,9 @@ The pressure stems from the knowledge that pursuing Mathr will be difficult, not
 - Exit State: Aboard the Greyback, heading north, with the name "Mathr" weighing heavily. (Or, departing Brynja's home, feeling watched.)
 
 ### Scene 2 — The Ferryman’s Tale
+- Scope: scene container
+- Subscenes: river crossing, roadside pause
+- Encounters: ferryman conversation
 - Purpose: Introduce a seemingly harmless encounter that reveals the subtle control exerted by Mathr’s influence.
 - Location: A river ferry crossing on the route to Valweg.
 - Pressure: The ferryman’s evasive answers and veiled warnings about “trouble” and “respecting authority.”
@@ -502,6 +537,9 @@ The pressure stems from the knowledge that pursuing Mathr will be difficult, not
 - Exit State: Continuing north, with a reinforced sense of the pervasive influence of Mathr.
 
 ### Scene 3 — The Roadside Inn
+- Scope: scene container
+- Subscenes: arrival, common room, late-night pressure
+- Encounters: innkeeper questioning, patron overhear
 - Purpose: Provide a chance for rest and information gathering, but with the risk of being overheard or manipulated.
 - Location: A small, isolated inn along the road to Valweg.
 - Pressure: The innkeeper’s overly friendly demeanor and probing questions about their purpose.
@@ -511,6 +549,9 @@ The pressure stems from the knowledge that pursuing Mathr will be difficult, not
 - Exit State: Leaving the inn with a sense of being watched and a lingering suspicion about the innkeeper’s motives.
 
 ### Scene 4 — The Market Inspection
+- Scope: encounter container
+- Subscenes: approach to Akrafjall, market entry
+- Encounters: the inspection itself
 - Purpose: reinforce the growing sense of Vishara's influence, and subtly hint at Mathr’s longevity while creating a tense social encounter. This encounter forces the party to confront the consequences of their actions and highlights the increasing scrutiny they are under.
 - Location: Akrafjall
 - Pressure: Guard Captain Brynn wants to delay the party’s access to Duvash, subtly probe their cargo for anything unusual, and assess their overall demeanor. He's acting under pressure from an unknown source (Vane) to keep a close eye on activity in the market. He’s not looking for outright contraband, but for signs of disruption or illicit connections.
@@ -520,6 +561,9 @@ The pressure stems from the knowledge that pursuing Mathr will be difficult, not
 - Exit State: The party is quickly cleared and gains access to Duvash, learning his message
 
 ### Scene 5 — The Echo of Witness
+- Scope: scene container
+- Subscenes: village approach, skald exchange, private doubt
+- Encounters: witness test, elder conversation
 - Purpose: Ragnfridd's Skaldic identity is tested, highlighting the corruption of truth traditions.
 - Location: A small village known for its traditional Skaldic practices.
 - Pressure: The village’s reverence for tradition clashes with the party's pursuit of truth, creating a sense of dissonance.
@@ -529,6 +573,9 @@ The pressure stems from the knowledge that pursuing Mathr will be difficult, not
 - Exit State: Leaving the village with a deeper understanding of how truth can be manipulated and suppressed through tradition.
 
 ### Scene 6 — Mountain Ambush
+- Scope: encounter container
+- Subscenes: road to Valweg, ambush ground, aftermath
+- Encounters: Shadow-Walker assault
 - Purpose: To directly advance the "Pryzi key — gone east" hot thread by forcing a confrontation with Shadow-Walkers attempting to retrieve the Pryzi manifest and bone disc from the party. This encounter also introduces a tangible threat related to the Pryzi vault and hints at the wider scope of Vishara's influence.
 - Location: Just south of Valweg
 - Pressure: Threat and Combat.

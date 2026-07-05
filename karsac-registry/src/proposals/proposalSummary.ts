@@ -70,6 +70,13 @@ function detectAdversaryEmphasis(designIntent: string): string | null {
   return null
 }
 
+function extractBaseCorpusTitle(body: string): string | null {
+  const baseSection = extractSection(body, ['Base Corpus Seed'])
+  const titleMatch = baseSection.match(/(?:^|\n)\s*-\s*Title:\s*([^\n]+)/i)
+  if (titleMatch?.[1]) return cleanInlineMarkdown(titleMatch[1].trim())
+  return null
+}
+
 function extractPopulation(body: string): string | null {
   const established = extractSection(body, ['Established Proposal Facts'])
   const establishedMatch = established.match(/(?:^|\n)\s*[*-]?\s*Population:\s*([^\n]+)/i)
@@ -161,12 +168,14 @@ function summariseAdversary(frontmatter: ProposalFrontmatter, body: string): { s
       .slice(0, 3)
     : []
   const emphasis = detectAdversaryEmphasis(designIntent)
+  const baseTitle = extractBaseCorpusTitle(body)
 
   const highlights = [
     ...((factions[0] || fallbackFactionFromPrompt(frontmatter.source_prompt))
       ? [`Faction: ${factions[0] ?? fallbackFactionFromPrompt(frontmatter.source_prompt)}`]
       : []),
     ...(mechanicalBase ? [`Mechanical base: ${mechanicalBase}`] : []),
+    ...(baseTitle ? [`Base corpus: ${baseTitle}`] : []),
     ...(encounterRoles.length > 0 ? [`Role: ${encounterRoles.slice(0, 3).join(', ')}`] : []),
     ...(oppositionType.length > 0 ? [`Pressure profile: ${oppositionType.slice(0, 3).join(', ')}`] : []),
     ...(emphasis ? [`Emphasis: ${emphasis}`] : []),
@@ -250,8 +259,10 @@ function summariseNpc(frontmatter: ProposalFrontmatter, body: string): { summary
   const dramaticUtility = firstParagraph(extractSection(body, ['Dramatic Utility']))
   const playerSafe = firstParagraph(extractSection(body, ['player_safe']))
   const dmOnly = firstParagraph(extractSection(body, ['dm_only']))
+  const baseTitle = extractBaseCorpusTitle(body)
 
   const highlights = [
+    ...(baseTitle ? [`Base corpus: ${baseTitle}`] : []),
     ...(role ? [`Role: ${role}`] : []),
     ...(physicalBearing ? [`Physical bearing: ${physicalBearing}`] : []),
     ...(wants ? [`What they want: ${wants}`] : []),

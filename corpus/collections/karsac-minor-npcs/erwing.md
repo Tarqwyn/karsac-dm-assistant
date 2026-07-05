@@ -9,7 +9,7 @@ related:
   npcs: [serris, erik-mathr]
   items: [the-coded-message]
 summary: "Cobalt Soul halfling monk; arrives in Törweg by a separate vessel if the player attends; carries a coded message from a dying Cobalt monk for Serris; does not know what it says"
-last_updated: 2026-05-26
+last_updated: 2026-06-29
 ---
 
 # Erwing Smallfoot
@@ -18,6 +18,10 @@ last_updated: 2026-05-26
 **Retrieval Summary:** Cobalt Soul halfling monk; arrives in Törweg by a separate vessel if the player attends; carries a coded message from a dying Cobalt monk for Serris; does not know what it says.
 
 > Cobalt Soul halfling monk; carries a coded message for Serris; does not know what it says.
+
+## Status
+
+Present. Dormant. Player inactive. Do not build scenes around this character until player re-engages. Maintain in party roster.
 
 ## Overview
 

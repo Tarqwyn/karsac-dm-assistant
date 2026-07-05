@@ -46,20 +46,35 @@ related:
   factions:
     - house-mathr
     - torweg-council
+    - factions/shadow-walkers
   places:
     - torweg
     - torweg/pell-duvashs-trading-house
     - torweg/saltbone-inn
+    - places/torweg/south-dock
+    - places/middle-sea
+    - places/torweg/pell-duvashs-trading-house
+    - places/kroshonok
+    - places/pryzi-mountain-vault
   npcs:
     - brynja-thorgrimsdotter
     - pell-duvash
     - aldric-vane
     - the-truthspeaker
+    - npcs/pell-duvash
+    - npcs/the-sea-hag
+    - npcs/threshold-bound-echo
+    - npcs/kohlmar
+    - npcs/serris
   items:
     - brynjas-ledger
     - folded-name-mathr
     - aldric-letter
     - mathr-token
+    - items/the-coded-message
+    - items/the-pryzi-key
+    - items/the-bone-disc
+    - items/brynjas-ledger
   scenes:
     - scene-4
   adversaries:
@@ -74,6 +89,9 @@ related:
   events:
     - brynjas-briefing
     - duvash-attack
+    - events/south-dock-confrontation
+    - events/duvash-attack
+    - events/halvash-alley-fight
 promote_target: corpus/planning/scenes
 summary: The Market Inspection
 promoted_from: corpus/proposals/encounters/the-market-inspection.proposed.md

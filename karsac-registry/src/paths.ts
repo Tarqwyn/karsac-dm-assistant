@@ -4,6 +4,8 @@ import { fileURLToPath } from 'url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export const PROJECT_ROOT = resolve(__dirname, '..');
+// MONOREPO_ROOT is the workspace root (one level above karsac-registry/)
+export const MONOREPO_ROOT = resolve(__dirname, '../..');
 
 function resolveFromProject(defaultRelativePath: string, envValue: string | undefined): string {
   return resolve(PROJECT_ROOT, envValue ?? defaultRelativePath);

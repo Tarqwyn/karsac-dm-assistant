@@ -12,7 +12,7 @@ related:
   npcs: [the-carver, threshold-bound-echo]
   events: [stormwatch-vault-opening, maw-investigation]
 summary: "The site of stillness in the Stormwatch foothills above Törweg; the fracture that opened three months ago; the geometry continues the bone disc; the Threshold-Bound Echo guards the interior"
-last_updated: 2026-05-26
+last_updated: 2026-06-29
 ---
 
 # The Maw
@@ -21,6 +21,10 @@ last_updated: 2026-05-26
 **Retrieval Summary:** The site of stillness in the Stormwatch foothills above Törweg; the fracture that opened three months ago; the geometry continues the bone disc; the Threshold-Bound Echo guards the interior.
 
 > The site of stillness in the foothills above Törweg; the fracture that opened itself three months ago; something was taken; the taking left the pattern unfinished.
+
+## Current State
+
+Artefacts returned by party at Chapter 2 close. Pattern partially restored — chamber responded with held-breath shift confirming the logic of return. Pattern remains incomplete: pieces already south with Captain Kohlmar cannot be restored until recovered. Under armed guard by ten Lösweg commandos operating under the Truthspeaker's authority, commanded locally by Brynja Thorgrimsdotter.
 
 ## Overview
 
@@ -32,7 +36,7 @@ The shaft tilts down into the rock approximately thirty feet. The walls are scor
 
 ### The Aeorian Note
 
-Inside the fracture, missed by Vane's people: an Aeorian-period note on a fragment of worked stone. The same hand that wrote the scroll case margins. After two thousand years.
+Inside the fracture, missed by Vane's people: an Aeorian-period note on a scrap of paper, found near the entrance below a section of wall worked with more care than the surrounding symbols. The same hand that wrote the scroll case margins. After two thousand years.
 
 *"It is not a weapon. It is a condition. Available to be woken or to be held."*
 
@@ -47,6 +51,20 @@ The Carver's whittlings, produced every afternoon at the Cooperage without his u
 ### What Was Taken
 
 Something was removed from the Maw before Vane's people arrived — or perhaps by them, without knowing what they were taking. The removal left the pattern unfinished. This is visible to anyone examining the geometry carefully: the pattern has a gap. Something was here and is now gone.
+
+## The Inscription
+
+A scrap of paper found near the entrance in Session 3, below a section of wall worked with more care than the surrounding symbols. Old script — Ragnfrid read it twice, the first time reading, the second time understanding. Text: "It is not a weapon. It is a condition. Available to be woken, or to be held." Provenance unknown. Predates any current occupant of Lösweg.
+
+*(This is the same scrap of paper recorded above as **The Aeorian Note** — read by Serris when first found, and re-read here by Ragnfrid in Session 3.)*
+
+## The Carvings
+
+Geometric, deliberate, beginning at the entrance and covering walls, ceiling, and floor deeper into the chamber. Diamond forms, repeated and varied, with internal lines sharing a family of geometry with the bone disc — same root language or related language. Korvann's assessment: two languages from the same source, or one language at different stages of development. The carvings are not decorative. They are a system. (See also **The Geometry** above, which records the bone-disc continuation.)
+
+## The Presence
+
+At the back of the chamber, something large and dark — not the absence of light but the absorption of it. Much larger than a person. Did not move toward the party. Became perceptible only when the party came close enough to matter. Nature unknown. Session 3 ended at this point.
 
 ## Connections
 

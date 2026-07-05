@@ -1,9 +1,11 @@
 import type { IncomingMessage, ServerResponse } from 'http'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
-import { join } from 'path'
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'fs'
+import { basename, dirname, join, resolve } from 'path'
 import fg from 'fast-glob'
 import matter from 'gray-matter'
-import { PLANNING_ROOT, PROJECT_ROOT, PROPOSALS_ROOT } from '../paths.js'
+import { COLLECTIONS_ROOT, INDEX_DIR, MONOREPO_ROOT, PLANNING_ROOT, PROJECT_ROOT, PROPOSALS_ROOT } from '../paths.js'
+import { filterEntityIndexByReadMode, resolveCorpusFilePath } from '../corpusPaths.js'
+import type { AliasMap, EntityMap } from '../types.js'
 import { getProposalFolder, getPromoteTarget } from '../proposals/proposalContractsLoader.js'
 import { promoteProposal } from '../proposals/proposalPromoter.js'
 import { PROPOSAL_TYPE_VALUES } from '../proposals/proposalTypes.js'
@@ -11,6 +13,7 @@ import type { ProposalType } from '../proposals/proposalTypes.js'
 import { validateProposalFile } from '../proposals/proposalValidator.js'
 import { generateProposalFromPrompt } from './karsacRunner.js'
 import { readJsonBody, sendError, sendJson } from './httpUtils.js'
+import { runAiReview, applyRecommendation } from '../proposals/proposalReviewer.js'
 
 const VALID_PROPOSAL_TYPES = new Set<string>(PROPOSAL_TYPE_VALUES)
 const VALID_CONTEXT_RELATIONSHIPS = new Set([
@@ -279,6 +282,13 @@ function writeProposalFrontmatter(filePath: string, frontmatter: Record<string, 
   writeFileSync(filePath, output, 'utf-8')
 }
 
+function deleteProposalFile(filePath: string): 'deleted' | 'promoted' {
+  const { frontmatter } = readProposalBody(filePath)
+  if (String(frontmatter.status) === 'promoted') return 'promoted'
+  unlinkSync(filePath)
+  return 'deleted'
+}
+
 function toReviewPayload(value: unknown): ProposalReviewPayload | null {
   if (!value || typeof value !== 'object') return null
   const candidate = value as ProposalReviewPayload
@@ -305,8 +315,8 @@ type ProposalContext = {
   returnTo?: string
 }
 
-type ProposalGeneratePayload = { type: ProposalType; prompt: string; context?: ProposalContext }
-type ProposalCreatePayload = { type: ProposalType; title: string; summary?: string; context?: ProposalContext }
+type ProposalGeneratePayload = { type: ProposalType; prompt: string; llmMode?: 'local' | 'edge'; context?: ProposalContext }
+type ProposalCreatePayload = { type: ProposalType; title: string; summary?: string; body?: string; related?: Record<string, string[]>; corpusAnchorEntity?: string; context?: ProposalContext }
 type ProposalUpdatePayload = {
   title?: string
   summary?: string
@@ -332,7 +342,13 @@ function toGeneratePayload(value: unknown): ProposalGeneratePayload | null {
   const candidate = value as Record<string, unknown>
   if (typeof candidate.type !== 'string' || !VALID_PROPOSAL_TYPES.has(candidate.type)) return null
   if (typeof candidate.prompt !== 'string' || !candidate.prompt.trim()) return null
-  return { type: candidate.type as ProposalType, prompt: candidate.prompt.trim(), context: toContext(candidate.context) }
+  if (candidate.llmMode !== undefined && candidate.llmMode !== 'local' && candidate.llmMode !== 'edge') return null
+  return {
+    type: candidate.type as ProposalType,
+    prompt: candidate.prompt.trim(),
+    llmMode: candidate.llmMode as 'local' | 'edge' | undefined,
+    context: toContext(candidate.context),
+  }
 }
 
 function toCreatePayload(value: unknown): ProposalCreatePayload | null {
@@ -345,6 +361,18 @@ function toCreatePayload(value: unknown): ProposalCreatePayload | null {
     title: candidate.title.trim(),
   }
   if (typeof candidate.summary === 'string') payload.summary = candidate.summary
+  if (candidate.body !== undefined) {
+    if (typeof candidate.body !== 'string') return null
+    payload.body = candidate.body
+  }
+  if (candidate.related !== undefined) {
+    if (!isStringArrayRecord(candidate.related)) return null
+    payload.related = candidate.related
+  }
+  if (candidate.corpusAnchorEntity !== undefined) {
+    if (typeof candidate.corpusAnchorEntity !== 'string' || !candidate.corpusAnchorEntity.trim()) return null
+    payload.corpusAnchorEntity = candidate.corpusAnchorEntity.trim()
+  }
   payload.context = toContext(candidate.context)
   return payload
 }
@@ -381,6 +409,210 @@ function isStringArrayRecord(value: unknown): value is Record<string, string[]> 
   )
 }
 
+function loadJSON<T>(name: string): T {
+  const p = resolve(INDEX_DIR, name)
+  if (!existsSync(p)) {
+    throw new Error(`Index file not found: ${p}`)
+  }
+  return JSON.parse(readFileSync(p, { encoding: 'utf-8' })) as T
+}
+
+function findEntityById(id: string, entities: EntityMap): import('../types.js').Entity | null {
+  const exact = entities[id]
+  if (exact) return exact
+  const lower = id.toLowerCase()
+  return Object.values(entities).find((entity) => entity.id.toLowerCase() === lower) ?? null
+}
+
+function loadCorpusAnchorEntity(id: string, readMode: 'live' | 'planning'): { id: string; title: string; type: string; collection: string; summary: string; excerpt: string } | null {
+  const entities = loadJSON<EntityMap>('entities.json')
+  const aliases = loadJSON<AliasMap>('aliases.json')
+  const corpus = filterEntityIndexByReadMode(entities, aliases, readMode)
+  const entity = findEntityById(id, corpus.entities)
+  if (!entity) return null
+
+  const sourceRoots = { collections: COLLECTIONS_ROOT, planning: PLANNING_ROOT } as const
+  const contentPath = resolveCorpusFilePath(entity.path, sourceRoots)
+  if (!existsSync(contentPath)) return null
+
+  const parsed = matter(readFileSync(contentPath, 'utf-8'))
+  const excerpt = parsed.content
+    .trim()
+    .split(/\n\s*\n/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('\n\n')
+    .trim()
+
+  return {
+    id: entity.id,
+    title: entity.title,
+    type: entity.type,
+    collection: entity.collection,
+    summary: entity.summary,
+    excerpt: excerpt.length > 900 ? `${excerpt.slice(0, 900).trimEnd()}…` : excerpt,
+  }
+}
+
+function buildBaseSeedSection(base: { id: string; title: string; type: string; collection: string; summary: string; excerpt: string }): string {
+  const lines = [
+    '## Base Corpus Seed',
+    '',
+    `- Source: \`${base.id}\``,
+    `- Title: ${base.title}`,
+    `- Type: ${base.type}`,
+    `- Collection: ${base.collection}`,
+    `- Summary: ${base.summary || 'No summary available.'}`,
+  ]
+
+  if (base.excerpt) {
+    lines.push('', '### Excerpt', '', base.excerpt)
+  }
+
+  return lines.join('\n')
+}
+
+function buildManualProposalBody(
+  proposalType: ProposalType,
+  title: string,
+  base: { id: string; title: string; type: string; collection: string; summary: string; excerpt: string } | null,
+): string {
+  const sections: string[] = [`# ${title}`, '']
+
+  if (base) {
+    sections.push(buildBaseSeedSection(base), '')
+  }
+
+  sections.push('## Schema Outline', '')
+  if (proposalType === 'npc') {
+    sections.push(
+      '- Role',
+      '- Physical Bearing',
+      '- What They Want',
+      '- What They Hide',
+      '- can_know',
+      '- must_not_know',
+      '- Lines to Inhabit',
+      '- Dramatic Utility',
+      '- player_safe',
+      '- dm_only',
+      '',
+    )
+  } else if (proposalType === 'adversary') {
+    sections.push(
+      '- Doctrine',
+      '- Doctrine Under Pressure',
+      '- Behavioural Stages',
+      '- Tactical Notes',
+      '- Doctrine-Expressive Mechanics',
+      '- Stat Block',
+      '- Variant Options',
+      '- Player-Safe Description',
+      '- DM-Only Notes',
+      '',
+    )
+  }
+
+  if (proposalType === 'npc') {
+    sections.push(
+      '## Role',
+      '',
+      '- Describe the NPC\'s role in the scene or settlement.',
+      '',
+      '## Physical Bearing',
+      '',
+      '- Describe what a player would notice first.',
+      '',
+      '## What They Want',
+      '',
+      '- Describe the immediate goal.',
+      '',
+      '## What They Hide',
+      '',
+      '- Describe the deeper secret or tension.',
+      '',
+      '## can_know',
+      '',
+      '- What this person can safely know.',
+      '',
+      '## must_not_know',
+      '',
+      '- What they must not know.',
+      '',
+      '## Lines to Inhabit',
+      '',
+      '- Spoken cadence or dialogue fragments.',
+      '',
+      '## Dramatic Utility',
+      '',
+      '- What scene pressure they create.',
+      '',
+      '## player_safe',
+      '',
+      '- What the players can safely perceive.',
+      '',
+      '## dm_only',
+      '',
+      '- What only the DM should use.',
+    )
+    return sections.join('\n')
+  }
+
+  if (proposalType === 'adversary') {
+    sections.push(
+      '## Doctrine',
+      '',
+      '- Describe what the adversary is doing and why it exists.',
+      '',
+      '## Doctrine Under Pressure',
+      '',
+      '- Explain how it behaves when the party closes in.',
+      '',
+      '## Behavioural Stages',
+      '',
+      '- Stage 1, Stage 2, Stage 3.',
+      '',
+      '## Tactical Notes',
+      '',
+      '- How it survives contact with the party.',
+      '',
+      '## Doctrine-Expressive Mechanics',
+      '',
+      '- Mechanics that express the doctrine under pressure.',
+      '',
+      '## Stat Block',
+      '',
+      '- Complete stat block or mechanical chassis.',
+      '',
+      '## Variant Options',
+      '',
+      '- Alternate loadouts or variants.',
+      '',
+      '## Player-Safe Description',
+      '',
+      '- What the players can notice.',
+      '',
+      '## DM-Only Notes',
+      '',
+      '- Hidden truth or special handling notes.',
+    )
+    return sections.join('\n')
+  }
+
+  sections.push('<!-- Add proposal content here. -->')
+  return sections.join('\n')
+}
+
+function buildManualProposalBodyWithOutline(
+  proposalType: ProposalType,
+  title: string,
+  base: { id: string; title: string; type: string; collection: string; summary: string; excerpt: string } | null,
+  body?: string,
+): string {
+  if (body && body.trim()) return body
+  return buildManualProposalBody(proposalType, title, base)
+}
+
 function toUpdatePayload(value: unknown): ProposalUpdatePayload | null {
   if (!value || typeof value !== 'object') return null
   const candidate = value as Record<string, unknown>
@@ -404,7 +636,7 @@ function toUpdatePayload(value: unknown): ProposalUpdatePayload | null {
   return payload
 }
 
-function scaffoldProposal(payload: ProposalCreatePayload): { filePath: string; returnTo?: string } | { conflict: string } {
+function scaffoldProposal(payload: ProposalCreatePayload, readMode: 'live' | 'planning'): { filePath: string; returnTo?: string } | { conflict: string; error?: string } {
   const folder = getProposalFolder(payload.type)
   const slug = titleToSlug(payload.title)
   const id = `proposals/${folder}/${slug}`
@@ -417,7 +649,19 @@ function scaffoldProposal(payload: ProposalCreatePayload): { filePath: string; r
 
   mkdirSync(dir, { recursive: true })
 
+  const base = payload.corpusAnchorEntity
+    ? loadCorpusAnchorEntity(payload.corpusAnchorEntity, readMode)
+    : null
+  if (payload.corpusAnchorEntity && !base) {
+    return { conflict: `Could not resolve base corpus entity: ${payload.corpusAnchorEntity}` }
+  }
+
   const related: Record<string, string[]> = {}
+  if (payload.related) {
+    for (const [key, value] of Object.entries(payload.related)) {
+      related[key] = [...value]
+    }
+  }
   if (payload.context?.parentProposalId) {
     related.scenes = [payload.context.parentProposalId]
   }
@@ -432,10 +676,14 @@ function scaffoldProposal(payload: ProposalCreatePayload): { filePath: string; r
     created_at: new Date().toISOString(),
     promote_target: getPromoteTarget(payload.type) ?? '',
     summary: payload.summary ?? '',
+    ...(payload.corpusAnchorEntity ? {
+      corpus_anchor_entity: payload.corpusAnchorEntity,
+      corpus_named: true,
+    } : {}),
     ...(Object.keys(related).length ? { related } : {}),
   }
 
-  const body = `# ${payload.title}\n\n<!-- Add proposal content here. -->\n`
+  const body = buildManualProposalBodyWithOutline(payload.type, payload.title, base, payload.body)
   writeProposalFrontmatter(filePath, frontmatter, body)
   return { filePath, returnTo: payload.context?.returnTo }
 }
@@ -500,7 +748,7 @@ export async function handleProposalApiRequest(
         sendJson(res, 422, { error: { message: 'Invalid proposal context.', type: 'validation_error', issues } })
         return true
       }
-      const generated = await generateProposalFromPrompt(contextualPrompt(payload.prompt, payload.context), payload.type)
+      const generated = await generateProposalFromPrompt(contextualPrompt(payload.prompt, payload.context), payload.type, payload.llmMode)
       if (!generated.proposalPath) {
         sendError(res, 500, 'Proposal generation did not produce an output file.', 'server_error')
         return true
@@ -526,9 +774,9 @@ export async function handleProposalApiRequest(
         sendJson(res, 422, { error: { message: 'Invalid proposal context.', type: 'validation_error', issues } })
         return true
       }
-      const scaffold = scaffoldProposal(payload)
+      const scaffold = scaffoldProposal(payload, readMode)
       if ('conflict' in scaffold) {
-        sendError(res, 409, scaffold.conflict, 'conflict_error')
+        sendError(res, scaffold.error ? 400 : 409, scaffold.conflict, scaffold.error ? 'invalid_request_error' : 'conflict_error')
         return true
       }
       const responseBody: Record<string, unknown> = {
@@ -550,6 +798,20 @@ export async function handleProposalApiRequest(
       sendJson(res, 200, {
         mode: readMode,
         proposal: proposalDetailFrom(filePath),
+      })
+      return true
+    }
+
+    if ((req.method === 'DELETE' && proposalId && !action) || (req.method === 'POST' && proposalId && action === 'delete')) {
+      const result = deleteProposalFile(filePath)
+      if (result === 'promoted') {
+        sendError(res, 409, 'Cannot delete a promoted proposal.', 'invalid_request_error')
+        return true
+      }
+      sendJson(res, 200, {
+        mode: readMode,
+        id: proposalId,
+        deleted: true,
       })
       return true
     }
@@ -606,9 +868,67 @@ export async function handleProposalApiRequest(
       return true
     }
 
+    if (req.method === 'POST' && action === 'ai-review') {
+      try {
+        const { frontmatter, body } = readProposalBody(filePath)
+        const related = (frontmatter.related ?? {}) as Record<string, string[]>
+        const proposalType = String(frontmatter.proposal_type ?? 'unknown')
+        const validation = validateProposalFile(filePath)
+        const review = await runAiReview(body, proposalType, related, validation.issues)
+
+        const nextFrontmatter: Record<string, unknown> = { ...frontmatter, ai_review: review }
+        writeProposalFrontmatter(filePath, nextFrontmatter, body)
+        sendJson(res, 200, {
+          mode: readMode,
+          proposal: proposalDetailFrom(filePath),
+          review,
+        })
+      } catch (err) {
+        sendError(res, 500, err instanceof Error ? err.message : 'AI review failed.', 'server_error')
+      }
+      return true
+    }
+
+    if (req.method === 'POST' && action === 'ai-review-apply') {
+      const payload = await readJsonBody(req) as { recommendationIndex?: number }
+      const index = payload?.recommendationIndex
+      if (typeof index !== 'number') {
+        sendError(res, 400, 'Missing recommendationIndex.', 'invalid_request_error')
+        return true
+      }
+
+      const { frontmatter, body } = readProposalBody(filePath)
+      const review = frontmatter.ai_review as { recommendations?: unknown[] } | undefined
+      const rec = review?.recommendations?.[index]
+      if (!rec) {
+        sendError(res, 404, `No recommendation at index ${index}.`, 'not_found_error')
+        return true
+      }
+
+      const { body: newBody, frontmatter: newFm, applied, error } = applyRecommendation(body, frontmatter, rec as any)
+      if (!applied) {
+        sendError(res, 422, error || 'Could not apply recommendation.', 'invalid_request_error')
+        return true
+      }
+
+      // Mark recommendation applied in frontmatter
+      const updatedRecs = [...(review!.recommendations as any[])]
+      updatedRecs[index] = { ...updatedRecs[index], applied: true }
+      const finalFm: Record<string, unknown> = {
+        ...newFm,
+        ai_review: { ...review, recommendations: updatedRecs },
+      }
+      writeProposalFrontmatter(filePath, finalFm, newBody)
+      sendJson(res, 200, {
+        mode: readMode,
+        proposal: proposalDetailFrom(filePath),
+      })
+      return true
+    }
+
     if (req.method === 'POST' && action === 'promote') {
       const payload = toPromotePayload(await readJsonBody(req)) ?? {}
-      const result = await promoteProposal(filePath, PROJECT_ROOT, payload.overwrite ?? false, payload.force ?? false)
+      const result = await promoteProposal(filePath, MONOREPO_ROOT, payload.overwrite ?? false, payload.force ?? false)
 
       if (!result.success) {
         const statusCode = result.error?.toLowerCase().includes('validation failed') ? 409 : 400

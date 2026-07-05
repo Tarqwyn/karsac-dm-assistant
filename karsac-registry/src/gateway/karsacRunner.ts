@@ -285,8 +285,9 @@ function parseValidationStatus(output: string): 'pass' | 'warning' | 'fail' | un
 export async function generateProposalFromPrompt(
   prompt: string,
   type?: string,
+  llmMode?: 'local' | 'edge',
 ): Promise<{ proposalPath?: string; validationStatus?: 'pass' | 'warning' | 'fail'; stdout: string; stderr: string }> {
-  const args = ['--silent', 'run', 'karsac:propose', '--', ...(type ? ['--type', type] : []), prompt]
+  const args = ['--silent', 'run', 'karsac:propose', '--', ...(type ? ['--type', type] : []), ...(llmMode ? ['--llm', llmMode] : []), prompt]
   const result = await runNpmCommand(args)
   return {
     proposalPath: parseProposalPath(result.stderr),
@@ -494,5 +495,14 @@ export async function runKarsacRequest(input: RunKarsacInput): Promise<RunKarsac
   return {
     text: result.stdout,
     routeProfile: routeResult.profile,
+  }
+}
+
+export async function reindexCorpus(): Promise<{ entities: number; stdout: string }> {
+  const result = await runNpmCommand(['--silent', 'run', 'karsac:index'])
+  const match = result.stdout.match(/(\d+)\s+entities?\s+indexed/i)
+  return {
+    entities: match ? Number.parseInt(match[1], 10) : 0,
+    stdout: result.stdout,
   }
 }

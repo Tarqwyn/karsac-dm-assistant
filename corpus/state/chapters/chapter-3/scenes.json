@@ -3,872 +3,700 @@
   "type": "chapter-scenes",
   "campaign": "karsac",
   "chapterId": "chapter-3",
-  "source": "chapter-state migration seed",
-  "importStatus": "seeded",
+  "source": "chapter-plan",
+  "importStatus": "live",
   "scenes": [
     {
-      "id": "scene-1",
-      "label": "1 · The Greyback's Departure (or Brynja's Last Room)",
-      "kind": "opening",
+      "id": "scene-12",
+      "label": "Prelude - The Cliff's Vigil",
+      "kind": "prelude",
       "order": 10,
-      "meta": "Chapter chapters/the-weight-of-witness · Törweg Harbour (or Brynja’s home)",
-      "title": "The Greyback's Departure (or Brynja's Last Room)",
-      "summary": "Establish the uneasy atmosphere of leaving Törweg and receiving the note naming Mathr. Aboard the Greyback, heading north, with the name \"Mathr\" weighing heavily. (Or, departing Brynja's home, feeling watched.)",
-      "facts": [],
-      "handouts": [],
-      "beats": [
-        "scene-1-beat"
+      "meta": "prelude",
+      "title": "Prelude - The Cliff's Vigil",
+      "summary": "Xyrrath is missing after the south dock combat, and the party must decide how to find him.",
+      "artifactRef": "proposals/xyrrath-took-himself-off-the-coast-after-the-combat-on-the-s",
+      "completed": false,
+      "checkpoint": null,
+      "npcs": [
+        "npcs/brynja-thorgrimsdotter",
+        "npcs/floki"
       ],
-      "blocks": [
+      "adversaries": [],
+      "places": [
+        "places/torweg/south-dock-warehouse",
+        "places/torweg"
+      ],
+      "items": [
+        "items/the-bone-disc",
+        "items/caeli-vigil",
+        "items/ragnfrids-arm-ring",
+        "items/ravenwake",
+        "items/the-black-question",
+        "items/the-dark-vessel",
+        "items/the-scroll-case",
+        "items/mathr-token"
+      ],
+      "clueRefs": [],
+      "handoutRefs": [],
+      "factionRefs": [
+        "factions/cobalt-soul",
+        "factions/great-library",
+        "factions/shadow-walkers",
+        "factions/torweg-council"
+      ],
+      "subscenes": [
         {
-          "type": "heading",
-          "text": "The Greyback's Departure (or Brynja's Last Room)"
+          "id": "scene-12-subscene-1",
+          "label": "The Search",
+          "summary": "The party discovers Xyrrath is missing and must decide how to find him. The party locates Xyrrath on the rocks, or decides to move forward without him (which carries its own weight).",
+          "order": 10,
+          "purpose": "The party discovers Xyrrath is missing and must decide how to find him.",
+          "location": "The Saltbourn inn, morning after the dock combat.",
+          "pressure": "Time is passing. The Shadow-Walkers with the Pryzi key are moving east. The party has momentum and Xyrrath's absence breaks it. Innkeeper or locals may have seen him leave; the cliff edge is not far.",
+          "choices": [
+            "** Ask the innkeeper",
+            "search the docks",
+            "follow the cliff path",
+            "send someone to scout",
+            "wait for him to return",
+            "split the party."
+          ],
+          "clues": [
+            "** Someone saw a figure in dark clothes heading toward the cliffs at dusk. No one has seen him since. The cliff edge is accessible but dangerous."
+          ],
+          "failure": "The party wastes significant time searching the wrong locations. Xyrrath remains missing long enough that worry becomes anger.",
+          "exitState": "The party locates Xyrrath on the rocks, or decides to move forward without him (which carries its own weight).",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-12-subscene-1-beat-1"
+          ],
+          "facts": [],
+          "handouts": [],
+          "completed": false
         },
         {
-          "type": "paragraph",
-          "bodyHtml": "<strong>Location:</strong> Törweg Harbour (or Brynja’s home)<br><strong>Purpose:</strong> Establish the uneasy atmosphere of leaving Törweg and receiving the note naming Mathr.<br><strong>Pressure:</strong> The unsettling normalcy of the departure; the lack of overt obstruction."
+          "id": "scene-12-subscene-2",
+          "label": "The Cliff's Edge",
+          "summary": "The party finds Xyrrath and confronts the reality of his withdrawal. This is not a combat scene or a puzzle—it is a moment of genuine disconnection. Xyrrath returns to the inn with the party, or agrees to rejoin them. He is functional but diminished. The -2 Silence penalty remains active. The question of the Whispers' return is left open.",
+          "order": 20,
+          "purpose": "The party finds Xyrrath and confronts the reality of his withdrawal. This is not a combat scene or a puzzle—it is a moment of genuine disconnection.",
+          "location": "Rocks at the cliff edge, overlooking the Glasswake. Wind, spray, the sound of waves. The space is exposed and uncomfortable.",
+          "pressure": "Xyrrath does not immediately respond to them. He is present but not engaged. The Whispers' absence is a physical weight on him. He is -2 to all actions and cannot access the clarity they normally provide. The party must decide how to reach him.",
+          "choices": [
+            "** Sit with him in silence",
+            "ask direct questions",
+            "try to pull him back to the inn",
+            "leave him alone",
+            "offer food or water",
+            "share what happened at the dock",
+            "ask what he experienced."
+          ],
+          "clues": [
+            "** Xyrrath will speak",
+            "but slowly and without his usual precision. He will mention the pain",
+            "the sudden absence",
+            "the silence. He does not know if the Whispers are coming back. He does not know what he did wrong. He assumes the withdrawal is punishment",
+            "but he is wrong—it was chaotic and unplanned. The party may sense this wrongness if they listen carefully."
+          ],
+          "failure": "The party pushes too hard or leaves him behind. Xyrrath becomes more withdrawn. The Whispers' absence hardens into something that feels permanent. Trust fractures.",
+          "exitState": "Xyrrath returns to the inn with the party, or agrees to rejoin them. He is functional but diminished. The -2 Silence penalty remains active. The question of the Whispers' return is left open.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-12-subscene-2-beat-1"
+          ],
+          "facts": [],
+          "handouts": [],
+          "completed": false
         },
         {
-          "type": "list",
-          "heading": "Choices",
-          "style": "bullet",
-          "itemsHtml": [
-            "Depart quietly, investigate the Truthspeaker’s actions, attempt to gather more information in Törweg."
-          ]
-        },
-        {
-          "type": "list",
-          "heading": "Clues",
-          "style": "bullet",
-          "itemsHtml": [
-            "Observing subtle signs of surveillance or unusual behaviour amongst the townspeople."
-          ]
-        },
-        {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "Failure",
-          "bodyHtml": "Being subtly warned off by a seemingly innocuous individual, losing the opportunity to gather more information."
-        },
-        {
-          "type": "callout",
-          "variant": "conditional",
-          "label": "Exit State",
-          "bodyHtml": "Aboard the Greyback, heading north, with the name &quot;Mathr&quot; weighing heavily. (Or, departing Brynja&#39;s home, feeling watched.)"
-        },
-        {
-          "type": "actions",
-          "label": "Track the beat",
-          "actions": [
-            {
-              "kind": "beat",
-              "id": "scene-1-beat",
-              "label": "The Greyback's Departure (or Brynja's Last Room)"
-            }
-          ]
+          "id": "scene-12-subscene-3",
+          "label": "The Return",
+          "summary": "The party regroups at the inn. Xyrrath is present but not fully present. The chapter's larger pressures (the bone disc, the Pryzi key, the need to move toward Torweg) resume, but now with an undercurrent of uncertainty about Xyrrath's reliability. The party is ready to move into Chapter 3 proper, but with a new vulnerability. Xyrrath is with them, but the question of the Whispers' return is a live thread. The party knows now that the Whispers are not invulnerable, and that Xyrrath's connection to them is not guaranteed.",
+          "order": 30,
+          "purpose": "The party regroups at the inn. Xyrrath is present but not fully present. The chapter's larger pressures (the bone disc, the Pryzi key, the need to move toward Torweg) resume, but now with an undercurrent of uncertainty about Xyrrath's reliability.",
+          "location": "The Halvash inn, morning or early afternoon.",
+          "pressure": "Time is moving. The Shadow-Walkers are ahead of them. The party must decide what to do next: pursue the key, investigate the bone disc further, move toward Torweg, wait for Erwing. Xyrrath's presence is a reminder that the mysteries are not just external—they are embedded in the party itself.",
+          "choices": [
+            "** Debrief Xyrrath on what happened at the dock",
+            "plan the next move without him",
+            "ask him if he can travel",
+            "give him space",
+            "confront him about his absence",
+            "move forward."
+          ],
+          "clues": [
+            "** Xyrrath will confirm the Whispers withdrew during the combat. He will not have new information about the Shadow-Walkers or the key. He will be aware that his absence has cost the party time and momentum. This awareness will sit uncomfortably with him."
+          ],
+          "failure": "The party moves forward without resolving the tension. Xyrrath feels abandoned or blamed. The Whispers' absence becomes a wedge between him and the group.",
+          "exitState": "The party is ready to move into Chapter 3 proper, but with a new vulnerability. Xyrrath is with them, but the question of the Whispers' return is a live thread. The party knows now that the Whispers are not invulnerable, and that Xyrrath's connection to them is not guaranteed.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [],
+          "facts": [
+            "scene-12-subscene-3-fact-1"
+          ],
+          "handouts": [],
+          "completed": false
         }
       ],
-      "notesMd": null
+      "encounters": [],
+      "facts": [
+        "scene-12-subscene-3-fact-1"
+      ],
+      "handouts": [],
+      "beats": [
+        "scene-12-subscene-1-beat-1",
+        "scene-12-subscene-2-beat-1"
+      ],
+      "bodyMd": "# Chapter Outline: The Cliff's Vigil\n\n## Chapter Purpose\n\nThis is a prelude scene that resets Xyrrath's position in the party and establishes the Whispers' withdrawal as a live threat, not a resolved one. It introduces the cost of the south dock combat and plants the question: what do the Whispers want, and are they punishing him or simply absent? The scene should feel small, uncomfortable, and grounded—a moment of genuine disconnection before the party moves forward into the larger mysteries of Chapter 3.\n\n## Starting State\n\nXyrrath has not returned to the Saltborn inn after the south dock combat. The party rested overnight believing he would rejoin them. Morning has come. The Whispers withdrew during the combat in a moment of pain and chaos—not a calculated punishment, but a chaotic severance. Xyrrath interprets this as deliberate. He is sitting on rocks at the cliff edge, not meditating but simply present, unmoving, for hours. He has not eaten, drunk, or slept. Time has become unreliable to him. The -2 Silence penalty is active from the start of the scene.\n\n## Player Knowledge\n\n- Xyrrath is missing from the inn when the party wakes.\n- No one knows where he went after the dock combat.\n- The party will need to search or ask around to find him.\n- When they locate him, he will be distant, withdrawn, and difficult to reach—not hostile, but absent in a way that feels new.\n\n## Core Pressure\n\n**The Whispers are gone.** Not dead, not permanently severed, but absent in a way Xyrrath has never experienced. He cannot hear them, cannot feel their presence, cannot access the clarity they provide. What he feels instead is the weight of his own mind, unfiltered and loud. The silence is punishment—or so he believes. The party sees a character who has been the most invested in solving the mystery now unable to function at his baseline. This creates immediate friction: the person who should be driving forward is stalled.\n\n## Scene Spine\n\n### Scene 1 — The Search\n- **Purpose:** The party discovers Xyrrath is missing and must decide how to find him.\n- **Location:** The Saltbourn inn, morning after the dock combat.\n- **Pressure:** Time is passing. The Shadow-Walkers with the Pryzi key are moving east. The party has momentum and Xyrrath's absence breaks it. Innkeeper or locals may have seen him leave; the cliff edge is not far.\n- **Choices:** Ask the innkeeper, search the docks, follow the cliff path, send someone to scout, wait for him to return, split the party.\n- **Clues:** Someone saw a figure in dark clothes heading toward the cliffs at dusk. No one has seen him since. The cliff edge is accessible but dangerous.\n- **Failure:** The party wastes significant time searching the wrong locations. Xyrrath remains missing long enough that worry becomes anger.\n- **Exit State:** The party locates Xyrrath on the rocks, or decides to move forward without him (which carries its own weight).\n\n### Scene 2 — The Cliff's Edge\n- **Purpose:** The party finds Xyrrath and confronts the reality of his withdrawal. This is not a combat scene or a puzzle—it is a moment of genuine disconnection.\n- **Location:** Rocks at the cliff edge, overlooking the Glasswake. Wind, spray, the sound of waves. The space is exposed and uncomfortable.\n- **Pressure:** Xyrrath does not immediately respond to them. He is present but not engaged. The Whispers' absence is a physical weight on him. He is -2 to all actions and cannot access the clarity they normally provide. The party must decide how to reach him.\n- **Choices:** Sit with him in silence, ask direct questions, try to pull him back to the inn, leave him alone, offer food or water, share what happened at the dock, ask what he experienced.\n- **Clues:** Xyrrath will speak, but slowly and without his usual precision. He will mention the pain, the sudden absence, the silence. He does not know if the Whispers are coming back. He does not know what he did wrong. He assumes the withdrawal is punishment, but he is wrong—it was chaotic and unplanned. The party may sense this wrongness if they listen carefully.\n- **Failure:** The party pushes too hard or leaves him behind. Xyrrath becomes more withdrawn. The Whispers' absence hardens into something that feels permanent. Trust fractures.\n- **Exit State:** Xyrrath returns to the inn with the party, or agrees to rejoin them. He is functional but diminished. The -2 Silence penalty remains active. The question of the Whispers' return is left open.\n\n### Scene 3 — The Return\n- **Purpose:** The party regroups at the inn. Xyrrath is present but not fully present. The chapter's larger pressures (the bone disc, the Pryzi key, the need to move toward Torweg) resume, but now with an undercurrent of uncertainty about Xyrrath's reliability.\n- **Location:** The Halvash inn, morning or early afternoon.\n- **Pressure:** Time is moving. The Shadow-Walkers are ahead of them. The party must decide what to do next: pursue the key, investigate the bone disc further, move toward Torweg, wait for Erwing. Xyrrath's presence is a reminder that the mysteries are not just external—they are embedded in the party itself.\n- **Choices:** Debrief Xyrrath on what happened at the dock, plan the next move without him, ask him if he can travel, give him space, confront him about his absence, move forward.\n- **Clues:** Xyrrath will confirm the Whispers withdrew during the combat. He will not have new information about the Shadow-Walkers or the key. He will be aware that his absence has cost the party time and momentum. This awareness will sit uncomfortably with him.\n- **Failure:** The party moves forward without resolving the tension. Xyrrath feels abandoned or blamed. The Whispers' absence becomes a wedge between him and the group.\n- **Exit State:** The party is ready to move into Chapter 3 proper, but with a new vulnerability. Xyrrath is with them, but the question of the Whispers' return is a live thread. The party knows now that the Whispers are not invulnerable, and that Xyrrath's connection to them is not guaranteed.\n\n## End Conditions\n\n- Xyrrath is located and returns to the party (or the party accepts his absence and moves forward without him).\n- The party understands that the Whispers have withdrawn and that Xyrrath is operating at a reduced capacity.\n- The party is ready to move into the larger Chapter 3 action: \n- The question of the Whispers' motivation is planted: punishment or chaos? Deliberate or accidental? This remains unresolved.\n\n## Suggested State Updates After Play\n\n- **Xyrrath's Silence:** The -2 penalty should remain active until the Whispers return or until Xyrrath finds another way to stabilize. This is not a mechanical penalty that resolves quickly—it is a live cost.\n- **Party Knowledge:** The party now knows the Whispers can withdraw. They are not a guaranteed resource. This changes how they plan and what they assume about Xyrrath's availability.\n- **Xyrrath's Wrongness:** The party may sense that Xyrrath is interpreting the Whispers' withdrawal as deliberate punishment. This is worth exploring in later scenes—the wrongness of his assumption, the actual chaos of their departure, the gap between what he believes and what happened.\n- **Time Pressure:** If this scene takes significant time, the Shadow-Walkers with the Pryzi key move further east. The clock ticks.\n\n## Starting Emotional State\n\n**Xyrrath:** Withdrawn, numb, angry in a way he doesn't fully understand. The Whispers' absence is a void he has never experienced. He is not meditating—he is simply present, unmoving, because moving requires a kind of functioning he cannot access right now. The -2 Silence penalty is active from the moment the scene begins. He is aware that something is wrong with him, and he is interpreting it as punishment.\n\n**The Party:** Concerned, frustrated, uncertain. They have momentum and Xyrrath's absence breaks it. They may feel abandoned or unsupported. They do not yet understand the depth of his disconnection.\n\n## Central Pressure\n\nThe Whispers are gone. Not dead, not permanently severed, but absent in a way that forces Xyrrath to confront his own mind without their mediation. The party must decide whether to wait for him, pull him back, or move forward without him. This is a moment of genuine vulnerability—not a combat encounter or a puzzle, but a human cost of the mysteries they are pursuing.\n\n## Repeated Motif\n\n**Silence as a weapon.** The Whispers' withdrawal is experienced as silence—a void where there was always noise. This silence is not peaceful; it is punishing. It is also a space where Xyrrath must confront what is his and what is theirs. This motif will recur as the party investigates the Whispers' nature and as Xyrrath learns to function without them.\n\n## Midpoint Turn\n\nThe moment when the party finds Xyrrath and realizes he is not coming back to the inn on his own. This is the turn from \"where is he?\" to \"what do we do about this?\" It is the moment when the party must actively choose to engage with his withdrawal rather than simply waiting for him to return.\n\n## End State\n\nXyrrath is with the party, but diminished. The Whispers' absence is a live thread. The party understands that the mysteries they are pursuing have costs—not just external costs (danger, time, resources) but internal costs (trust, reliability, the stability of their own group). They are ready to move into Chapter 3 proper, but with a new awareness of vulnerability.\n\n## What This Chapter Changes\n\n- **Xyrrath's Role:** He is no longer a guaranteed source of clarity or insight. His connection to the Whispers is revealed as contingent and fragile.\n- **Party Dynamics:** The group must now account for Xyrrath's reduced capacity. This creates new pressures and new dependencies.\n- **The Whispers' Nature:** They are revealed as something other than a stable presence. They can withdraw. They can be chaotic. They are not fully under Xyrrath's control.\n- **The Cost of the Mystery:** The party learns that pursuing these threads has costs beyond the obvious ones. It costs them internally, in the stability of their own group.\n\n## Scene Purpose\n\nThis scene resets Xyrrath’s role in the party, emphasizing the visceral cost of the south dock combat and the Whispers’ withdrawal as an unresolved, haunting absence. It forces the group to confront the internal fracture caused by Xyrrath’s isolation, framing the Whispers’ silence not as a tool of clarity but as a void that fractures his agency. The scene’s core tension lies in the party’s choice: to wait for Xyrrath to rejoin them on his terms or to pull him back into the group’s rhythm, even as his mind remains unmoored by the Whispers’ chaotic abandonment.\n\n## Opening Image\n\nThe morning sun glints off the sea, but the waves’ roar is the only sound—no Whispers, no guidance. Xyrrath sits motionless on a weathered rock at the cliff’s edge, his legs splayed awkwardly, hands clenched into his lap. His clothes are damp, though the tide is far; he hasn’t moved since the night before. The salt air stings his unshaven jaw, but he doesn’t flinch. His eyes are fixed on the horizon, but his mind is elsewhere: a void where the Whispers once hummed.\n\n## Dramatic Question\n\nAre the Whispers punishing Xyrrath for something he doesn’t understand—or did their withdrawal happen in a moment of chaos, leaving him stranded in a silence that is not his own?\n\n## Escalation\n\nThe party’s frustration grows as hours pass without Xyrrath’s return. The Whispers’ absence feels like a wound, not a tool. Xyrrath’s physical state deteriorates—his thirst gnawing at him, his hunger sharpening into a gnawing ache—but he remains unmoving, as if the cliff’s edge is the only place where he can exist without the Whispers’ noise. Meanwhile, the Shadow-Walkers’ movements grow bolder, and the party’s momentum stalls. Xyrrath’s silence becomes a metronome: *tick* (another hour lost), *tick* (another decision delayed).\n\n## Turn\n\nWhen the party finds Xyrrath, they realize he won’t return to the inn on his own. His mind is a storm of “what if?” and “why?”—questions the Whispers never answered. The party must choose: to leave him in his self-imposed exile or to force him back into the group’s orbit, even as his thoughts spiral. The moment is visceral, not dramatic—a shift from “where is he?” to “what do we do about this?”\n\n## Exit State\n\nXyrrath returns to the group, but his presence is frayed. The Whispers’ silence lingers like a bruise, a live thread that the party cannot ignore. The group moves forward, but with a new, uneasy awareness: the mysteries they pursue don’t just cost lives or resources—they erode the stability of the people chasing them. The Whispers’ withdrawal remains unexplained, their motives a question that haunts the edges of every conversation.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "bodyHtml": "<p>Xyrrath is missing after the south dock combat, and the party must decide how to find him.</p>"
+        }
+      ],
+      "notesMd": "Artifact: `proposals/xyrrath-took-himself-off-the-coast-after-the-combat-on-the-s`\nNPCs: `npcs/brynja-thorgrimsdotter`, `npcs/floki`\nPlaces: `places/torweg/south-dock-warehouse`, `places/torweg`\nItems: `items/the-bone-disc`, `items/caeli-vigil`, `items/ragnfrids-arm-ring`, `items/ravenwake`, `items/the-black-question`, `items/the-dark-vessel`, `items/the-scroll-case`, `items/mathr-token`\nFaction refs: `factions/cobalt-soul`, `factions/great-library`, `factions/shadow-walkers`, `factions/torweg-council`"
+    },
+    {
+      "id": "scene-1",
+      "label": "Departure from Torweg",
+      "kind": "opening",
+      "order": 20,
+      "meta": "opening",
+      "title": "Departure from Torweg",
+      "summary": "Establish the party's visible departure and Mathr's awareness of it. Set the emotional tone of being noticed. The party are on the road north, visibly moving. Mathr's network begins to assemble information about their pace, direction, and apparent resources.",
+      "artifactRef": "proposals/01-departure-from-trweg-the-party-leave-trweg-on-foot",
+      "completed": false,
+      "checkpoint": null,
+      "npcs": [
+        "npcs/erik-mathr",
+        "proposals/torin",
+        "npcs/hesla"
+      ],
+      "adversaries": [],
+      "places": [
+        "places/torweg",
+        "places/kroshonok"
+      ],
+      "items": [
+        "items/mathr-token",
+        "items/the-bone-disc",
+        "items/ravenwake",
+        "items/the-black-question",
+        "items/ragnfrids-arm-ring",
+        "items/caeli-vigil",
+        "items/the-dark-vessel",
+        "items/the-scroll-case"
+      ],
+      "clueRefs": [],
+      "handoutRefs": [
+        "proposals/a-map-of-loweg-gifted-by-brynja-copied-from-an-old-survey-b",
+        "proposals/handouts/waystones-and-shrines-of-the-north-road"
+      ],
+      "factionRefs": [
+        "factions/torweg-council"
+      ],
+      "subscenes": [
+        {
+          "id": "scene-1-subscene-1",
+          "label": "Dawn Departure",
+          "summary": "Establish the party’s visible departure and Mathr's awareness of it. Set the emotional tone of being noticed. The party are on the road north, visibly moving. Mathr’s network begins to assemble information about their pace and direction.",
+          "order": 10,
+          "purpose": "Establish the party’s visible departure and Mathr's awareness of it. Set the emotional tone of being noticed.",
+          "location": "Törweg's north gate and the road immediately beyond it.",
+          "pressure": "The town is quieter than normal, the air thick with unspoken observation. A man bearing Mathr's token stands at the gate, motionless. The party must navigate this carefully to avoid appearing overtly theatrical or revealing their hand.",
+          "choices": [
+            "Depart without acknowledgement; acknowledge the watcher directly; delay or double back; attempt to identify and follow the watcher."
+          ],
+          "clues": [
+            "Mathr’s token at the gate; the unusual quiet of Törweg; a fisherman's averted gaze; an empty north road."
+          ],
+          "failure": "Violence or excessive performance will reveal instability or connection to Brynja, alerting Mathr to their methods. A cautious departure may be interpreted as weakness.",
+          "exitState": "The party are on the road north, visibly moving. Mathr’s network begins to assemble information about their pace and direction.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-1-subscene-1-beat-1",
+            "scene-1-subscene-1-beat-2"
+          ],
+          "facts": [],
+          "handouts": [
+            "scene-1-subscene-1-handout-1"
+          ],
+          "completed": false
+        },
+        {
+          "id": "scene-1-subscene-2",
+          "label": "Whispers of the Road",
+          "summary": "Introduce subtle encounters that reinforce the feeling of being watched while providing opportunities for minor clues regarding Vishara's influence or the Pryzi key. The party have gained a sense of unease regarding the region, with hints of subtle manipulation at play.",
+          "order": 20,
+          "purpose": "Deliver the chapter's core emotional thesis directly: the wrongness in Törweg was real and the party's actions genuinely helped, but the Thinning was never only Törweg's problem, and this waystone is proof that damage persists elsewhere, unresolved, uncelebrated. This is deliberately the quietest, saddest beat in the chapter — no clue to chase, no NPC to press, nothing to solve. Do not confuse or connect this with the crow shrine's network reveal; keep the two tonally and functionally distinct.",
+          "location": "A weathered waystone at the edge of the north road, roughly midday on Day 2 — set back from the verge, half-swallowed by grass, easy to miss if not for the woman kneeling before it.",
+          "pressure": "There is no threat here and no urgency — the pressure is entirely emotional. The party has to decide whether to stop for something that offers no reward, no information, no forward momentum — only a quiet, unresolved sadness that says more about the state of the world than any fight could.",
+          "choices": [
+            "Stop and speak with Hesla; ask what the stone is for; ask Ragnfrid to try to place the mark or the old-tongue word; simply pass by without engaging."
+          ],
+          "clues": [
+            "Hesla leaves an offering out of pure inherited habit and genuinely cannot explain what the stone is for — not evasion, not a secret, a real and total loss of meaning passed down without its context. Ragnfrid, if he tries, cannot place the mark or the word either — this should read as a small, private discomfort for that player specifically, not a failed check."
+          ],
+          "failure": "This scene has no fail state in the mechanical sense — there's no check to succeed or lose, no threat to overcome. The only \"failure\" is a DM (or a future session) accidentally resolving what the waystone means, which would undercut the entire purpose of the beat. Treat this as intentionally closed rather than an open thread.",
+          "exitState": "The party leaves the waystone with nothing solved and nothing gained except a feeling — the Thinning's cost made small, personal, and real, without an answer attached. No hook is planted here; if a visual link to the network is wanted later, it can be added retroactively, but nothing in this beat should point toward it now.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-1-subscene-2-beat-1"
+          ],
+          "facts": [
+            "scene-1-subscene-2-fact-1"
+          ],
+          "handouts": [
+            "scene-1-subscene-2-handout-1"
+          ],
+          "completed": false
+        },
+        {
+          "id": "scene-1-subscene-3",
+          "label": "Rowan's Echo",
+          "summary": "Introduce Rowan and his connection to Karsac, hinting at a larger destiny and the Crow’s influence.",
+          "order": 30,
+          "purpose": "Deliver Rowan's Crow beat and the chapter's one deliberate, confirmed reveal in the same moment: the waystone network the party has been passing without comment is the same system as the Maw carving geometry from Törweg. Everything else on this road stays ambiguous by design — this is the exception, and it should land as unmistakably solved, not another maybe.",
+          "location": "A small, isolated shrine at the edge of the north road, roughly mid-morning on Day 2 — set back from the verge, carved with crows on its main face, easy to walk past without a second look if not for what draws the party to stop.",
+          "pressure": "Rowan is pulled toward the shrine without fully understanding why — the Crow has chosen this place, the way it always chooses without explaining. The party has to decide whether to indulge this or move on, and if they stop, whether anyone looks past the obvious crow carving to the smaller, secondary mark near the base that isn't drawing anyone's eye on purpose.",
+          "choices": [
+            "Dismiss Rowan's pull and keep moving (the reveal is missed for now, held for a later moment); investigate the shrine properly; specifically examine the carvings beyond the crow; ask Ragnfrid directly what he makes of it, if anyone thinks to."
+          ],
+          "clues": [
+            "The crow carving itself, prominent and clearly the shrine's main feature — a deliberate distraction from the smaller mark. A second, smaller mark cut near the base, geometric, angular, worn but more defined than the rest of the stone, easy to miss on a first pass. Ragnfrid's unprompted recognition that he's seen this exact mark before, though the memory doesn't surface complete right away."
+          ],
+          "failure": "There's no punishing fail state here — if the party doesn't investigate closely, or Ragnfrid's Tradition check fails, the reveal simply doesn't land yet. On a failed check, he knows he's seen it but can't place where; hold that thread and let it resolve later (Valweg archive is a clean spot). Don't force the connection through another NPC or a lucky Insight check — this is Ragnfrid's moment specifically, and it should surface through him or not at all this session.",
+          "exitState": "The party leaves the shrine either carrying a confirmed, startling fact (the waystone network and the Maw carving are the same system) or carrying an unresolved itch (Ragnfrid knows he's seen the mark, doesn't yet know where). Either way, Rowan's Crow has done its job — drawing him toward something that mattered — and the road continues north.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-1-subscene-3-beat-1"
+          ],
+          "facts": [
+            "scene-1-subscene-3-fact-1"
+          ],
+          "handouts": [],
+          "completed": false
+        }
+      ],
+      "encounters": [],
+      "facts": [
+        "scene-1-subscene-2-fact-1",
+        "scene-1-subscene-3-fact-1"
+      ],
+      "handouts": [
+        "scene-1-subscene-1-handout-1",
+        "scene-1-subscene-2-handout-1"
+      ],
+      "beats": [
+        "scene-1-subscene-1-beat-1",
+        "scene-1-subscene-1-beat-2",
+        "scene-1-subscene-2-beat-1",
+        "scene-1-subscene-3-beat-1"
+      ],
+      "bodyMd": "# Chapter Outline: The North Road Beckons\n\n## Chapter Purpose\n\nTo establish the party's visible departure from Törweg, highlighting Mathr’s awareness and control while introducing a subtle sense of being watched. This chapter serves as a transition to the wider region, setting the stage for encounters related to the Pryzi manifest and further investigation into Vishara's influence. (Note: the Pryzi key remains in Yantravaq possession and is not recoverable in this chapter.) It will also begin to weave in the threads of Ragnfridd's tradition responding to events and Rowan’s connection to Karsac.\n\n## Starting State\n\nThe party are preparing to leave Törweg, having been instructed by an unknown source (Erik) to make their departure visible. They possess the Pryzi manifest but cannot fully read it. Korvann is aware of a corrupted copy of the bone disc markings and may be seeking them out. The Smoothing in Törweg continues to subtly alter the behaviour of its inhabitants, exemplified by Brix's disorientation. Its connection to the Maw's geometry is established but its origin predates the Maw.\n\n## Player Knowledge\n\nAll previously established player knowledge remains valid (see CAMPAIGN STATE). They are aware they need to be visible but unsure why. They possess the Pryzi manifest and understand it is important. They have encountered signs of Vishara’s influence and recognize Brix as an example.\n\n## Core Pressure\n\nThe party must maintain a delicate balance: being visibly present without appearing overtly performative or drawing undue attention, especially from Mathr's network. The quietness of Törweg itself becomes a pressure – the absence of normal activity feels watchful. They are walking into a trap, but don’t know it yet.\n\n## Scene Spine\n\n### Scene 1 — Dawn Departure\n- Purpose: Establish the party’s visible departure and Mathr's awareness of it. Set the emotional tone of being noticed.\n- Location: Törweg's north gate and the road immediately beyond it.\n- Pressure: The town is quieter than normal, the air thick with unspoken observation. A man bearing Mathr's token stands at the gate, motionless.  The party must navigate this carefully to avoid appearing overtly theatrical or revealing their hand.\n- Choices: Depart without acknowledgement; acknowledge the watcher directly; delay or double back; attempt to identify and follow the watcher.\n- Clues: Mathr’s token at the gate; the unusual quiet of Törweg; a fisherman's averted gaze; an empty north road.\n- Failure: Violence or excessive performance will reveal instability or connection to Brynja, alerting Mathr to their methods. A cautious departure may be interpreted as weakness.\n- Exit State: The party are on the road north, visibly moving. Mathr’s network begins to assemble information about their pace and direction.\n\n### Scene 2 — Whispers of the Road\n- Purpose: Introduce subtle encounters that reinforce the feeling of being watched while providing opportunities for minor clues regarding Vishara's influence or the Pryzi key.\n- Location: The north road, approximately a day’s travel from Törweg. Sparse woodland and occasional farmsteads line the route.\n- Pressure: Encounters with travelers are infrequent and guarded. Any attempt to gather information is met with suspicion or evasiveness. A sense of pervasive unease permeates the area.\n- Choices: Engage in conversation with travelers; observe the environment for signs of unusual activity; press for information despite resistance; ignore the atmosphere and focus on travel speed.\n- Clues:  A farmer refuses to meet their gaze, muttering about “changes”; a child points silently at the party before being hushed by an adult; a discarded symbol resembling Vishara’s sigil (subtle).\n- Failure: Aggressive questioning will alienate potential informants and draw unwanted attention. Ignoring the atmosphere risks missing crucial clues.\n- Exit State: The party have gained a sense of unease regarding the region, with hints of subtle manipulation at play.\n\n### Scene 3 — Rowan's Echo\n- Purpose: Introduce Rowan and his connection to Karsac, hinting at a larger destiny and the Crow’s influence.\n- Location: A small, isolated shrine dedicated to an unknown deity on the edge of the north road.\n- Pressure: Rowan appears unexpectedly, seemingly drawn to the party. He speaks in cryptic phrases, referencing events and names they don't understand. The atmosphere around the shrine feels charged with unseen energy.\n- Choices: Engage with Rowan; dismiss him as a madman; investigate the shrine further; attempt to discern his motives.\n- Clues: Rowan’s fragmented pronouncements about “debt” and “Rowahn”; carvings on the shrine depicting a crow; a sense of familiarity in Rowan's presence (potentially triggering memories for one party member). The shrine emits a faint warmth, reminiscent of the scroll they found earlier.\n- Failure\n\n## Scene Purpose\n\nTo establish the party’s visible departure from Törweg as a calculated act of defiance and vulnerability, balancing the need to be seen by Mathr’s network without revealing their hand. The scene emphasizes the tension between natural movement and performative visibility, with the quiet town itself acting as an unseen observer. It sets the emotional tone of being watched without being threatened, framing the journey as both a test of subtlety and a trap with invisible stakes.\n\n## Opening Image\n\nAt dawn, the north gate of Törweg yawns open into a road choked with silence. The town’s usual hum of life is absent—no merchants calling out, no children’s laughter, not even the distant clang of blacksmiths. A lone figure stands at the gate, his hands clasped behind his back, eyes fixed on the party. His Mathr token glints faintly in the pale light. A fisherman on the dock, who should be mending nets, stares at the party for a heartbeat before looking away, his face a mask of unease. The road ahead stretches empty, its dust undisturbed by other travelers, as though the land itself holds its breath.\n\n## Dramatic Question\n\nCan the party leave Törweg without revealing their true intentions—or will their every choice tip the scales toward Mathr’s scrutiny, Vishara’s manipulation, or the buried echoes of Karsac’s past?\n\n## Escalation\n\nThe party’s departure is punctuated by moments of quiet pressure: the fisherman’s lingering gaze, the watcher’s unblinking stillness, the uncanny emptiness of the road. As they step beyond the gate, a sudden gust of wind scatters papers from a nearby cart, revealing a fragment of some different map [Not the one the party holds] marked with symbols resembling Vishara’s sigil. The party must decide whether to investigate, press onward, or confront the watcher—each choice tightening the net around them. The air grows heavier, as though the land itself is measuring their resolve.\n\n## Turn\n\nAs the party reaches the road’s edge, the watcher finally moves—a slow, deliberate step forward. His voice is a whisper carried by the wind: *“You are not the first. You will not be the last.”* Before they can react, a distant clatter echoes from the hills—a broken branch, or something more deliberate. The fisherman’s boat drifts unmoored into the water. The party must now choose: engage the watcher, chase the clue, or press forward while the tension between Mathr’s observation and Vishara’s influence begins to fray their composure.\n\n## Exit State\n\nThe party is on the road, their movements visible but their intentions obscured. Mathr’s network has already begun tracking their pace and direction, though the watcher’s cryptic warning lingers in the air. The fisherman’s boat remains adrift, and the fragment of the newly discovered map vanishes into the dust. The road ahead is still empty, but the weight of unseen eyes—and unseen choices—presses heavily on their shoulders.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "bodyHtml": "<p>Establish the party&#39;s visible departure and Mathr&#39;s awareness of it. Set the emotional tone of being noticed. The party are on the road north, visibly moving. Mathr&#39;s network begins to assemble information about their pace, direction, and apparent resources.</p>"
+        }
+      ],
+      "notesMd": "Artifact: `proposals/01-departure-from-trweg-the-party-leave-trweg-on-foot`\nNPCs: `npcs/erik-mathr`, `proposals/torin`, `npcs/hesla`\nPlaces: `places/torweg`, `places/kroshonok`\nItems: `items/mathr-token`, `items/the-bone-disc`, `items/ravenwake`, `items/the-black-question`, `items/ragnfrids-arm-ring`, `items/caeli-vigil`, `items/the-dark-vessel`, `items/the-scroll-case`\nHandout refs: `proposals/a-map-of-loweg-gifted-by-brynja-copied-from-an-old-survey-b`, `proposals/handouts/waystones-and-shrines-of-the-north-road`\nFaction refs: `factions/torweg-council`"
     },
     {
       "id": "scene-2",
-      "label": "2 · The Ferryman’s Tale",
-      "kind": "scene",
-      "order": 20,
-      "meta": "Chapter chapters/the-weight-of-witness · A river ferry crossing on the route to Valweg.",
-      "title": "The Ferryman’s Tale",
-      "summary": "Introduce a seemingly harmless encounter that reveals the subtle control exerted by Mathr’s influence. Continuing north, with a reinforced sense of the pervasive influence of Mathr.",
-      "facts": [],
-      "handouts": [],
-      "beats": [
-        "scene-2-beat"
+      "label": "The Road North",
+      "kind": "interlude",
+      "order": 30,
+      "meta": "interlude",
+      "title": "The Road North",
+      "summary": "Establish ambient texture. The party are strangers in a country that watches strangers. Begin the accumulation of being noticed. The party have travelled one day north. They are tired. They have been observed multiple times. No direct threat has manifested, but the sense of being watched is clear.",
+      "artifactRef": "proposals/02-the-road-north-day-one-two-overview-no-single-npc",
+      "completed": false,
+      "checkpoint": null,
+      "npcs": [
+        "npcs/steinar"
       ],
-      "blocks": [
+      "adversaries": [
+        "proposals/mathr-patrol-rider"
+      ],
+      "places": [
+        "places/losweg",
+        "places/torweg",
+        "places/the-road-north",
+        "places/fiska"
+      ],
+      "items": [
+        "items/the-bone-disc",
+        "items/mathr-token",
+        "items/ashvein"
+      ],
+      "clueRefs": [],
+      "handoutRefs": [],
+      "factionRefs": [
+        "factions/shadow-walkers",
+        "factions/losweg-council-inner",
+        "factions/house-mathr"
+      ],
+      "subscenes": [
         {
-          "type": "heading",
-          "text": "The Ferryman’s Tale"
+          "id": "scene-2-subscene-1",
+          "label": "D1: The Shepherd’s Glance",
+          "summary": "Establish the ambient texture and introduce the sense of being observed. The party continues north with heightened awareness, feeling subtly scrutinized.",
+          "order": 10,
+          "purpose": "Establish the ambient texture and introduce the sense of being observed.",
+          "location": "Open farmland, early morning.",
+          "pressure": "A shepherd watches the party pass with unsettling intensity, then quickly averts his gaze. He is deliberately avoiding eye contact.",
+          "choices": [
+            "Ignore him; acknowledge his presence; attempt to engage in conversation (risk hostility)."
+          ],
+          "clues": [
+            "The shepherd’s sheepdog seems unusually alert and fixated on the party. A small, carved wooden sigil hangs from the shepherd's belt."
+          ],
+          "failure": "If approached aggressively, the shepherd claims ignorance and feigns disinterest but sends an unspoken message to someone unseen.",
+          "exitState": "The party continues north with heightened awareness, feeling subtly scrutinized.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-2-subscene-1-beat-1"
+          ],
+          "facts": [
+            "fact-1"
+          ],
+          "handouts": [],
+          "completed": false
         },
         {
-          "type": "paragraph",
-          "bodyHtml": "<strong>Location:</strong> A river ferry crossing on the route to Valweg.<br><strong>Purpose:</strong> Introduce a seemingly harmless encounter that reveals the subtle control exerted by Mathr’s influence.<br><strong>Pressure:</strong> The ferryman’s evasive answers and veiled warnings about “trouble” and “respecting authority.”"
+          "id": "scene-2-subscene-2",
+          "label": "D2: The Roadside Shrine",
+          "summary": "Introduce a pocket of unaffected tradition and hint at Mathr’s limited reach. Provide Ragnfrid with a moment of recognition. The party gains a sense that not all of Lösweg is under Mathr's influence, but also understands that acknowledging this could be dangerous.",
+          "order": 20,
+          "purpose": "Introduce a pocket of unaffected tradition and hint at Mathr’s limited reach. Provide Ragnfrid with a moment of recognition.",
+          "location": "A small, overgrown shrine beside the road, dedicated to an unknown deity.",
+          "pressure": "The shrine is clearly old and maintained by someone who doesn't conform to current Lösweg customs. It feels… out of place.",
+          "choices": [
+            "Examine the shrine; offer a prayer; ignore it entirely; question nearby villagers (risk hostility)."
+          ],
+          "clues": [
+            "Ragnfrid recognizes the archaic tradition associated with the shrine, noting its pre-council origins. The offerings are fresh – someone is still tending to this forgotten place."
+          ],
+          "failure": "If questioned aggressively about the shrine, locals become evasive and dismissive, hinting at a subtle pressure to ignore it.",
+          "exitState": "The party gains a sense that not all of Lösweg is under Mathr's influence, but also understands that acknowledging this could be dangerous.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-2-subscene-2-beat-1"
+          ],
+          "facts": [
+            "scene-2-subscene-2-fact-1"
+          ],
+          "handouts": [],
+          "completed": false
         },
         {
-          "type": "list",
-          "heading": "Choices",
-          "style": "bullet",
-          "itemsHtml": [
-            "Press the ferryman for information, attempt to subtly probe his knowledge of Mathr, ignore his warnings and proceed."
-          ]
+          "id": "scene-2-subscene-4",
+          "label": "D2: Dusk in the Treeline",
+          "summary": "Introduce a subtle threat and reinforce the feeling of being tracked. The party must decide whether to risk camping openly or seeking a hidden campsite, knowing they are likely being tracked.",
+          "order": 30,
+          "purpose": "Introduce a subtle threat and reinforce the feeling of being tracked.",
+          "location": "Edge of a forest bordering the road, dusk.",
+          "pressure": "A fleeting movement is spotted in the treeline – something watching them from the shadows. When investigated, nothing is found.",
+          "choices": [
+            "Investigate thoroughly; ignore it and press on; set up watch for the night."
+          ],
+          "clues": [
+            "The tracks are indistinct but suggest a light, agile creature or person. A faint metallic smell hangs in the air — cold, mineral, distinct. Players who handled the Ashvein spike from the Halvash alley will recognise it."
+          ],
+          "failure": "If they choose to investigate aggressively, they find nothing and potentially alert whatever is watching them. A feeling of being manipulated intensifies.",
+          "exitState": "The party must decide whether to risk camping openly or seeking a hidden campsite, knowing they are likely being tracked.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-2-subscene-4-beat-1"
+          ],
+          "facts": [
+            "scene-2-subscene-4-fact-1"
+          ],
+          "handouts": [],
+          "completed": false
         },
         {
-          "type": "list",
-          "heading": "Clues",
-          "style": "bullet",
-          "itemsHtml": [
-            "The ferryman’s discomfort and carefully chosen words, hints of local fear and obedience."
-          ]
-        },
-        {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "Failure",
-          "bodyHtml": "Offending the ferryman, delaying their progress, attracting unwanted attention."
-        },
-        {
-          "type": "callout",
-          "variant": "conditional",
-          "label": "Exit State",
-          "bodyHtml": "Continuing north, with a reinforced sense of the pervasive influence of Mathr."
-        },
-        {
-          "type": "actions",
-          "label": "Track the beat",
-          "actions": [
-            {
-              "kind": "beat",
-              "id": "scene-2-beat",
-              "label": "The Ferryman’s Tale"
-            }
-          ]
+          "id": "scene-2-subscene-3",
+          "label": "D3: The Patrol’s Passage",
+          "summary": "Demonstrate the professionalism and discipline of Mathr’s forces while reinforcing the feeling of being watched. The party feels more acutely aware of their status as outsiders.",
+          "order": 40,
+          "purpose": "Demonstrate the professionalism and discipline of Mathr’s forces while reinforcing the feeling of being watched.",
+          "location": "A straight section of the road, mid-day.",
+          "pressure": "A patrol of Lösweg riders passes, observing the party with detached efficiency. They do not stop or engage.",
+          "choices": [
+            "Attempt to hail them; remain still and silent; try to discreetly observe their movements."
+          ],
+          "clues": [
+            "The riders' armor is meticulously maintained. Their leader's gaze lingers on the party — assessing, cataloguing, as though cross-referencing them against a description they have not seen. One rider subtly signals another with a nearly imperceptible nod."
+          ],
+          "failure": "If the party attempts to engage the patrol aggressively, they are dismissed curtly and warned to remain within the law.",
+          "exitState": "The party feels more acutely aware of their status as outsiders.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-2-subscene-3-beat-3",
+            "scene-2-subscene-3-beat-1",
+            "scene-2-subscene-3-beat-2"
+          ],
+          "facts": [
+            "scene-2-subscene-3-fact-1"
+          ],
+          "handouts": [],
+          "completed": false
         }
       ],
-      "notesMd": null
+      "encounters": [],
+      "facts": [
+        "fact-1",
+        "scene-2-subscene-2-fact-1",
+        "scene-2-subscene-4-fact-1",
+        "scene-2-subscene-3-fact-1"
+      ],
+      "handouts": [],
+      "beats": [
+        "scene-2-subscene-1-beat-1",
+        "scene-2-subscene-2-beat-1",
+        "scene-2-subscene-4-beat-1",
+        "scene-2-subscene-3-beat-3",
+        "scene-2-subscene-3-beat-1",
+        "scene-2-subscene-3-beat-2"
+      ],
+      "bodyMd": "# Chapter Outline: The Road North (Day One / Two)\n\n## Chapter Purpose\n\nTo establish the atmosphere of Lösweg under Mathr’s subtle influence, demonstrating how his control manifests differently in each community along the road north. To introduce the feeling of being watched and subtly manipulated while avoiding direct confrontation. To begin connecting the \"Smoothing\" to Mathr's reach.\n\n## Starting State\n\nThe party is on the road between Törweg and the first settlement (a day’s travel). They are physically tired from recent events, mentally wary, and acutely aware that the Pryzi manifest is no longer in their possession — lost to the Shadow-Walkers who escaped Halvash. They have left Törweg without resolving Duvash's situation or investigating Brynja’s records.\n\n## Player Knowledge\n\nAll player knowledge listed in CAMPAIGN STATE. Specifically:\n- edvar-trawler\n- west-closed\n- yngondi-named\n- floki-prophecy\n- maw-named\n- deepwhale\n- ashfen-questions\n- mathr-no-antecedent\n\n## Core Pressure\n\nThe party are strangers in a land that observes. The road itself is meticulously maintained, highlighting Mathr's control. Each community presents a subtly altered version of normalcy, hinting at the \"Smoothing\" effect. They must navigate this environment while avoiding drawing unwanted attention or triggering an immediate response from those who might be watching them.\n\n## Scene Spine\n\n### Scene 1 — The Shepherd’s Glance\n- Purpose: Establish the ambient texture and introduce the sense of being observed.\n- Location: Open farmland, early morning.\n- Pressure: A shepherd watches the party pass with unsettling intensity, then quickly averts his gaze. He is deliberately avoiding eye contact.\n- Choices: Ignore him; acknowledge his presence; attempt to engage in conversation (risk hostility).\n- Clues: The shepherd’s sheepdog seems unusually alert and fixated on the party. A small, carved wooden figure of a crow hangs from the shepherd's belt.\n- Failure: If approached aggressively, the shepherd claims ignorance and feigns disinterest but sends an unspoken message to someone unseen.\n- Exit State: The party continues north with heightened awareness, feeling subtly scrutinized.\n\n### Scene 2 — The Roadside Shrine\n- Purpose: Introduce a pocket of unaffected tradition and hint at Mathr’s limited reach. Provide Ragnfrid with a moment of recognition.\n- Location: A small, overgrown shrine beside the road, dedicated to an unknown deity.\n- Pressure: The shrine is clearly old and maintained by someone who doesn't conform to current Lösweg customs. It feels… out of place.\n- Choices: Examine the shrine; offer a prayer; ignore it entirely; question nearby villagers (risk hostility).\n- Clues: Ragnfrid recognizes the archaic tradition associated with the shrine, noting its pre-council origins. The offerings are fresh – someone is still tending to this forgotten place.\n- Failure: If questioned aggressively about the shrine, locals become evasive and dismissive, hinting at a subtle pressure to ignore it.\n- Exit State:  The party gains a sense that not all of Lösweg is under Mathr's influence, but also understands that acknowledging this could be dangerous.\n\n### Scene 3 — The Patrol’s Passage\n- Purpose: Demonstrate the professionalism and discipline of Mathr’s forces while reinforcing the feeling of being watched.\n- Location: A straight section of the road, mid-day.\n- Pressure: A patrol of Lösweg riders passes, observing the party with detached efficiency. They do not stop or engage.\n- Choices: Attempt to hail them; remain still and silent; try to discreetly observe their movements.\n- Clues: The riders' armor is meticulously maintained. Their leader's gaze lingers on the party — assessing, cataloguing, as though cross-referencing them against a description they have not seen. One rider subtly signals another with a nearly imperceptible nod.\n- Failure: If the party attempts to engage the patrol aggressively, they are dismissed curtly and warned to remain within the law.\n- Exit State: The party feels more acutely aware of their status as outsiders.\n\n### Scene 4 — Dusk in the Treeline\n- Purpose: Introduce a subtle threat and reinforce the feeling of being tracked.\n- Location: Edge of a forest bordering the road, dusk.\n- Pressure: A fleeting movement is spotted in the treeline – something watching them from the shadows. When investigated, nothing is found.\n- Choices: Investigate thoroughly; ignore it and press on; set up watch for the night.\n- Clues: The tracks are indistinct but suggest a light, agile creature or person. A faint metallic smell hangs in the air — cold, mineral, distinct. Players who handled the Ashvein spike from the Halvash alley will recognise it.\n- Failure: If they choose to investigate aggressively, they find nothing and potentially alert whatever is watching them. A feeling of being manipulated intensifies.\n- Exit State:  The party must decide whether to risk camping openly or seeking a hidden campsite, knowing they are likely being tracked.\n\n## End Conditions\n\nThe party has travelled one day north along the road. They are tired and wary, aware that they are being observed. The party are marked as persons of interest to Mathr's network — strangers who came out of the south, on foot, heading north, with no Lösweg business that anyone can account for.\n\n## Scene Purpose\n\nTo immerse the party in Lösweg’s pervasive, unspoken surveillance by weaving subtle cues into the environment—road maintenance, silent watchers, and the shrine’s defiance of Mathr’s influence. The scene accumulates tension through ambient details, forcing the party to confront the Smoothing’s psychological weight before direct conflict arises.\n\n## Opening Image\n\nThe road stretches under a pale, early-morning sky, its surface maintained with a precision that feels deliberate — no ruts, no frost-heave, the kind of road that requires regular human attention and the will to enforce it. A shepherd’s silhouette stands rigid at the edge of a field, his gaze fixed on the party as they pass. His sheepdog’s ears swivel like dish antennas, and a carved crow pendant glints on his belt. The air smells of damp earth and burning pine, and in the distance, the first settlement’s rooftops glint faintly, as though polished by invisible hands.\n\n## Dramatic Question\n\nHow will the party balance curiosity and caution when every choice—whether to speak to the shepherd, examine the shrine, or challenge the patrol—risks drawing Mathr’s attention while revealing fragments of the Smoothing’s reach?\n\n## Escalation\n\n- **Shepherd’s Glance**: The party’s reaction to the shepherd’s silent scrutiny (or lack thereof) sets the tone—will they feel hunted, intrigued, or dismissive?  \n- **Shrine’s Whisper**: Ragnfrid’s recognition of the pre-council shrine introduces a flicker of hope: not all of Lösweg is under Mathr’s control. But the fresh offerings hint at unseen caretakers who might have their own motives.  \n- **Patrol’s Calculus**: The riders’ meticulous observation and the leader's deliberate cataloguing of the party's faces and gear escalate the stakes—Mathr’s forces are not merely watching; they are evaluating.  \n- **Treeline’s Breath**: The shadowy movement at dusk introduces a tangible threat, forcing the party to confront whether they are being tracked or manipulated by something beyond Mathr’s reach.\n\n## Turn\n\nA pivotal choice emerges when the party encounters the shrine:  \n- **Investigate**: Ragnfrid’s knowledge of the shrine’s pre-council origins could unlock a hidden clue (e.g., a faded symbol the party does not yet have a name for — though it will resurface), but questioning locals risks drawing Mathr’s enforcers.  \n- **Ignore**: Choosing to press on leaves the party vulnerable to the patrol’s later scrutiny, with the Pryzi manifest acting as a beacon.  \n- **Camp**: Setting up camp openly or hidden forces a trade-off between exhaustion and safety, with the treeline’s shadowy presence looming as a consequence.\n\n## Exit State\n\nThe party reaches the first settlement, their bodies aching from the day’s march and their minds frayed by the weight of unseen eyes. The road feels like it is reading them — as though something in Mathr's network has already noted their names and their direction. They’ve avoided direct confrontation, but the Smoothing’s influence is no longer a theory—it’s a pressure in the air, a whisper in the wind, and a question mark in every shadow.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "bodyHtml": "<p>Establish ambient texture. The party are strangers in a country that watches strangers. Begin the accumulation of being noticed. The party have travelled one day north. They are tired. They have been observed multiple times. No direct threat has manifested, but the sense of being watched is clear.</p>"
+        }
+      ],
+      "notesMd": "Artifact: `proposals/02-the-road-north-day-one-two-overview-no-single-npc`\nNPCs: `npcs/steinar`\nPlaces: `places/losweg`, `places/torweg`, `places/the-road-north`, `places/fiska`\nAdversaries: `proposals/mathr-patrol-rider`\nItems: `items/the-bone-disc`, `items/mathr-token`, `items/ashvein`\nFaction refs: `factions/shadow-walkers`, `factions/losweg-council-inner`, `factions/house-mathr`"
     },
     {
       "id": "scene-3",
-      "label": "3 · The Roadside Inn",
-      "kind": "scene",
-      "order": 30,
-      "meta": "Chapter chapters/the-weight-of-witness · A small, isolated inn along the road to Valweg.",
-      "title": "The Roadside Inn",
-      "summary": "Provide a chance for rest and information gathering, but with the risk of being overheard or manipulated. Leaving the inn with a sense of being watched and a lingering suspicion about the innkeeper’s motives.",
-      "facts": [],
-      "handouts": [],
-      "beats": [
-        "scene-3-beat"
-      ],
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "The Roadside Inn"
-        },
-        {
-          "type": "paragraph",
-          "bodyHtml": "<strong>Location:</strong> A small, isolated inn along the road to Valweg.<br><strong>Purpose:</strong> Provide a chance for rest and information gathering, but with the risk of being overheard or manipulated.<br><strong>Pressure:</strong> The innkeeper’s overly friendly demeanor and probing questions about their purpose."
-        },
-        {
-          "type": "list",
-          "heading": "Choices",
-          "style": "bullet",
-          "itemsHtml": [
-            "Be forthcoming with information, be guarded and evasive, attempt to gather information from other patrons."
-          ]
-        },
-        {
-          "type": "list",
-          "heading": "Clues",
-          "style": "bullet",
-          "itemsHtml": [
-            "Overheard conversations hinting at Mathr’s power and influence, subtle signs of surveillance."
-          ]
-        },
-        {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "Failure",
-          "bodyHtml": "Being subtly manipulated into revealing information, attracting unwanted attention from local authorities."
-        },
-        {
-          "type": "callout",
-          "variant": "conditional",
-          "label": "Exit State",
-          "bodyHtml": "Leaving the inn with a sense of being watched and a lingering suspicion about the innkeeper’s motives."
-        },
-        {
-          "type": "actions",
-          "label": "Track the beat",
-          "actions": [
-            {
-              "kind": "beat",
-              "id": "scene-3-beat",
-              "label": "The Roadside Inn"
-            }
-          ]
-        }
-      ],
-      "notesMd": null
-    },
-    {
-      "id": "scene-4",
-      "label": "4 · The Market Inspection",
-      "kind": "scene",
+      "label": "The Wrong Inn",
+      "kind": "escalation",
       "order": 40,
-      "meta": "Chapter chapters/the-weight-of-witness · Akrafjall",
-      "title": "The Market Inspection",
-      "summary": "reinforce the growing sense of Vishara's influence, and subtly hint at Mathr’s longevity while creating a tense social encounter. This encounter forces the party to confront the consequences of their actions and highlights the increasing scrutiny they are under. The party is quickly cleared and gains access to Duvash, learning his message",
-      "facts": [],
-      "handouts": [],
+      "meta": "escalation",
+      "title": "The Wrong Inn",
+      "summary": "Social pressure and minor combat. A location where Mathr's agents attempt to gather intelligence or provoke the party into revealing themselves. The party leave the inn (either peacefully or after minor combat). They have learned that Mathr's agents are actively tracking them. They have not been detained or seriously harmed, but the threat is now explicit.",
+      "artifactRef": "proposals/03-the-wrong-inn-overview-an-inn-recommended-by-someone",
+      "completed": false,
+      "checkpoint": {
+        "label": "The Wrong Inn",
+        "pauseLabel": "End on a cliffhanger"
+      },
+      "npcs": [
+        "npcs/oddvar"
+      ],
+      "adversaries": [
+        "proposals/mathr-patrol-rider",
+        "proposals/hired-muscle-north-road-second-attempt"
+      ],
+      "places": [
+        "places/torweg",
+        "places/the-road-north"
+      ],
+      "items": [
+        "items/mathr-token",
+        "items/the-bone-disc",
+        "items/the-pryzi-key"
+      ],
+      "clueRefs": [
+        "proposals/scrap-of-cloth",
+        "clue/id-proposalstorn-tally-slip-proposaltype-clue-title"
+      ],
+      "handoutRefs": [
+        "handout/id-proposalstorn-tally-slip-proposaltype-handout-tit"
+      ],
+      "factionRefs": [
+        "factions/torweg-council",
+        "factions/house-mathr",
+        "factions/house-vane-mathr"
+      ],
+      "subscenes": [
+        {
+          "id": "scene-3-subscene-1",
+          "label": "Arrival & Observation",
+          "summary": "Establish the atmosphere of the inn and introduce the subtle surveillance. The party are aware they are being watched, but haven’t yet identified a specific threat beyond Mathr's presence.",
+          "order": 10,
+          "purpose": "Establish the atmosphere of the inn and introduce the subtle surveillance.",
+          "location": "A well-appointed, slightly tense inn on the north road.",
+          "pressure": "The innkeeper's polite but guarded demeanor; other patrons’ watchful eyes; Mathr’s warriors present and observing.",
+          "choices": [
+            "Engage with the innkeeper; attempt to socialize with other patrons; observe the warriors; seek a private space."
+          ],
+          "clues": [
+            "Warriors wear Jarl Mathr's token — a flat bronze disc, palm-sized, pierced once for a leather thong, worn at the collar; the innkeeper defers to the warriors; local people avoid speaking freely nearby."
+          ],
+          "failure": "Drawing unwanted attention through aggressive questioning or suspicious behavior leads to increased scrutiny and potential isolation.",
+          "exitState": "The party are aware they are being watched, but haven’t yet identified a specific threat beyond Mathr's presence.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-3-subscene-1-beat-1",
+            "scene-3-subscene-1-beat-2",
+            "scene-3-subscene-1-beat-3",
+            "scene-3-subscene-1-beat-4",
+            "scene-3-subscene-1-beat-5"
+          ],
+          "facts": [],
+          "handouts": [],
+          "completed": false
+        },
+        {
+          "id": "scene-3-subscene-2",
+          "label": "Questioned Intentions",
+          "summary": "Directly challenge the party’s story and probe their purpose. The party have either successfully deflected questioning or given away crucial information, deepening the sense of vulnerability.",
+          "order": 20,
+          "purpose": "Directly challenge the party’s story and probe their purpose.",
+          "location": "A table within the inn, under the watchful eyes of Mathr’s warriors.",
+          "pressure": "Direct questioning from the warriors; subtle intimidation tactics; limited opportunity for privacy.",
+          "choices": [
+            "Lie about their purpose; tell the truth (and risk exposure); attempt to deflect or change the subject; leave the inn entirely."
+          ],
+          "clues": [
+            "The warriors' questions are carefully calibrated, focusing on names, business, and destination. A brief conversation overheard between two locals hints at fear of Mathr’s influence."
+          ],
+          "failure": "Revealing too much information allows Mathr's agents to gain valuable intelligence about their investigation. An outright lie risks being caught and facing consequences within the inn.",
+          "exitState": "The party have either successfully deflected questioning or given away crucial information, deepening the sense of vulnerability.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-3-subscene-2-beat-1"
+          ],
+          "facts": [],
+          "handouts": [],
+          "completed": false
+        },
+        {
+          "id": "scene-3-subscene-3",
+          "label": "Dawn Departure & Loss",
+          "summary": "Demonstrate a targeted theft and escalate the threat to a physical confrontation. The party have lost an item, sustained injuries, and understand that their investigation has attracted serious attention.",
+          "order": 30,
+          "purpose": "Demonstrate a targeted theft and escalate the threat to a physical confrontation.",
+          "location": "The road north from the inn at dawn.",
+          "pressure": "Poor visibility; potential ambush by hired muscle.",
+          "choices": [
+            "Travel cautiously; attempt to identify their pursuers; prepare for combat."
+          ],
+          "clues": [
+            "Footprints leading away from the inn; a discarded item of clothing (scrap of cloth matching Mathr's colours) belonging to one of the attackers."
+          ],
+          "failure": "One or more party members are injured during the attack, and a pack containing a valuable artifact is stolen. The party realize someone knew exactly what they were looking for.",
+          "exitState": "The party have lost an item, sustained injuries, and understand that their investigation has attracted serious attention.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-3-subscene-3-beat-1",
+            "scene-3-subscene-3-beat-2",
+            "scene-3-subscene-3-beat-3"
+          ],
+          "facts": [],
+          "handouts": [],
+          "completed": false
+        },
+        {
+          "id": "scene-3-subscene-4",
+          "label": "The Dawn Pack Thieves",
+          "summary": "The encounter establishes that someone has detailed knowledge of the party's gear, movements, and schedule. It is not random banditry — it is targeted theft by hired hands operating on a Smoothing pattern (anonymous payment, no traceable payer contact). The party learns they are being watched. The pack itself becomes a question: what is in it that is worth hiring men to steal at dawn? This pressure threads directly into the extraction of Pell Duvash (he is receiving consignments of old objects) and the broader [Operation: Mathr] case (someone is moving artefacts and knows the party has something valuable).",
+          "order": 40,
+          "purpose": "Escalate the theft from Scene 3 into a genuine, targeted threat while revealing that the party's pursuers operate with real intelligence and real caution about the party's capability. The encounter should feel binary and earned — either the party's carelessness on the approach produces a brutal, unanswered round, or their caution means nothing happens at all. Either outcome should land as new information: someone specific is watching two named party members closely, and whoever they answer to has a reporting chain that runs toward Valweg.",
+          "location": "A mist-choked hollow of birch and dark pine well off the main road, roughly half a day past the inn — reached only if the party follows the footprint trail from Scene 3's theft.",
+          "pressure": "The trail leads deliberately into terrain built for concealment, not evasion — the thugs chose ground where surprise is possible right up until the moment it isn't. Whether the ambush triggers at all depends entirely on how the party approaches: alert and cautious, and there's no fight; careless and unguarded, and the entire engagement lands in one brutal, unanswered round with no second chance for either side.",
+          "choices": [
+            "* Post a watch or keep isolated party members escorted before entering the treeline — this denies the thugs surprise and the encounter resolves with no combat at all.",
+            "* Enter the treeline without caution — this grants the thugs their one shot: targeted attacks on two party members, followed immediately by a Snatch and Run attempt and a full retreat, win or lose.",
+            "* If the grab is attempted, act fast within that single round to intercept it (a readied action, decisive damage, blocking the escape route) — the only way to recover the scroll case if surprise was already lost.",
+            "* After the encounter (either outcome), decide whether to pursue the fleeing thugs into the mist — a genuine chase with no guaranteed catch, using terrain and Stealth-vs-Perception to determine whether contact is maintained"
+          ],
+          "clues": [
+            "The pursuers know exactly which two party members to target — they didn't attack indiscriminately. This confirms the theft wasn't opportunistic; someone specific briefed them on who was most likely carrying what's still wanted.,",
+            "A torn tally slip, dropped during the fight, bears a pressed wax stamp matching Valweg's council seal-mark — Ragnfrid recognises it instantly. Whoever these men report to, the chain runs toward Valweg specifically, not merely 'north.'"
+          ],
+          "failure": "The thugs achieve genuine surprise and commit everything to a single round: two targeted party members take a serious, unanswered hit (roughly a third to half their HP each), and a bonus-action Snatch and Run attempt tries to take the scroll case (or whatever else is being carried) before all three flee immediately, win or lose the grab. If the grab succeeds, the thugs escape clean with everything — the scroll case is lost, the trail goes cold, and this becomes a cold investigation thread rather than a pursuit. If the party stops the grab in time (a readied action, fast damage, blocking the retreat), the scroll case is recovered, but the encounter itself reveals that a second, more dangerous team was sent specifically to check two named party members — proof the operation against them is active and ongoing, not a single theft.",
+          "exitState": "Either the scroll case is recovered and the party carries forward a new, unsettling certainty that they are being watched closely and specifically — or the scroll case is gone for good (for now), the trail is cold, and the party's only lead is the torn tally slip pointing toward Valweg.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-3-subscene-4-beat-1",
+            "scene-3-subscene-4-beat-2",
+            "scene-3-subscene-4-beat-3"
+          ],
+          "facts": [
+            "scene-3-subscene-4-fact-1"
+          ],
+          "handouts": [
+            "scene-3-subscene-4-handout-1"
+          ],
+          "completed": false
+        }
+      ],
+      "encounters": [],
+      "facts": [
+        "scene-3-subscene-4-fact-1"
+      ],
+      "handouts": [
+        "scene-3-subscene-4-handout-1"
+      ],
       "beats": [
-        "scene-4-beat"
+        "scene-3-subscene-1-beat-1",
+        "scene-3-subscene-1-beat-2",
+        "scene-3-subscene-1-beat-3",
+        "scene-3-subscene-1-beat-4",
+        "scene-3-subscene-1-beat-5",
+        "scene-3-subscene-2-beat-1",
+        "scene-3-subscene-3-beat-1",
+        "scene-3-subscene-3-beat-2",
+        "scene-3-subscene-3-beat-3",
+        "scene-3-subscene-4-beat-1",
+        "scene-3-subscene-4-beat-2",
+        "scene-3-subscene-4-beat-3"
       ],
+      "bodyMd": "# Chapter Outline: The Wrong Inn\n\n## Chapter Purpose\n\nTo escalate the tension surrounding the party's investigation, demonstrating that they are being watched and their possessions are of interest to Jarl Mathr. To introduce a clear threat – someone is targeting their belongings and knows what to look for - while providing opportunities for social interaction and gathering local intelligence. This chapter serves as a bridge between the previous investigation in Torweg and the looming confrontation with Mathr’s influence.\n\n## Starting State\n\nThe party has recently left Törweg, following an unclear recommendation towards an inn on the north road. They are weary from travel and seeking respite. They carry the Pryzi manifest (partially readable), the bone disc, and other recovered artefacts. The immediate threat of Vishara’s influence in Tor Ashfen is understood but not fully grasped.\n\n## Player Knowledge\n\nAll player knowledge as listed in CAMPAIGN STATE. Specifically: \n- ashfen-questions\n- maw-tooling\n- vane-elevated\n- mathr-no-antecedent\n- duvash-attacked\n\n## Core Pressure\n\nThe party is under subtle surveillance by agents of Jarl Mathr, who seek to ascertain their purpose and the contents of their possessions. The inn itself creates a social pressure – they are being watched by other patrons and the innkeeper, limiting their freedom of action and encouraging caution. The threat isn't overt violence but the insidious knowledge that someone is cataloging what they carry.\n\n## Scene Spine\n\n### Scene 1 — Arrival & Observation\n- Purpose: Establish the atmosphere of the inn and introduce the subtle surveillance.\n- Location: A well-appointed, slightly tense inn on the north road.\n- Pressure: The innkeeper's polite but guarded demeanor; other patrons’ watchful eyes; Mathr’s warriors present and observing.\n- Choices: Engage with the innkeeper; attempt to socialize with other patrons; observe the warriors; seek a private space.\n- Clues: Warriors wear Jarl Mathr's token — a flat bronze disc, palm-sized, pierced once for a leather thong, worn at the collar; the innkeeper defers to the warriors; local people avoid speaking freely nearby.\n- Failure: Drawing unwanted attention through aggressive questioning or suspicious behavior leads to increased scrutiny and potential isolation.\n- Exit State: The party are aware they are being watched, but haven’t yet identified a specific threat beyond Mathr's presence.\n\n### Scene 2 — Questioned Intentions\n- Purpose: Directly challenge the party’s story and probe their purpose.\n- Location: A table within the inn, under the watchful eyes of Mathr’s warriors.\n- Pressure: Direct questioning from the warriors; subtle intimidation tactics; limited opportunity for privacy.\n- Choices: Lie about their purpose; tell the truth (and risk exposure); attempt to deflect or change the subject; leave the inn entirely.\n- Clues: The warriors' questions are carefully calibrated, focusing on names, business, and destination. A brief conversation overheard between two locals hints at fear of Mathr’s influence.\n- Failure: Revealing too much information allows Mathr's agents to gain valuable intelligence about their investigation. An outright lie risks being caught and facing consequences within the inn.\n- Exit State: The party have either successfully deflected questioning or given away crucial information, deepening the sense of vulnerability.\n\n### Scene 3 — Dawn Departure & Loss\n- Purpose: Demonstrate a targeted theft and escalate the threat to a physical confrontation.\n- Location: The road north from the inn at dawn.\n- Pressure: Poor visibility; potential ambush by hired muscle.\n- Choices: Travel cautiously; attempt to identify their pursuers; prepare for combat.\n- Clues: Footprints leading away from the inn; a discarded item of clothing (scrap of cloth matching Mathr's colours) belonging to one of the attackers.\n- Failure: One or more party members are injured during the attack, and a pack containing a valuable artifact is stolen. The party realize someone knew exactly what they were looking for.\n- Exit State: The party have lost an item, sustained injuries, and understand that their investigation has attracted serious attention.\n\n## End Conditions\n\nThe chapter concludes with the party realizing they are being actively targeted by Jarl Mathr's agents. They have lost a pack, demonstrating the vulnerability of their possessions and the sophistication of their adversaries. The Pryzi manifest remains unread.\n\n## Suggested State Updates After Play\n\n- add \"inn-surveillance\" to hot threads (minor)\n- add \"lost_pack\" to player knowledge (specific item missing)\n- update “Operation Mathr” thread: add a new brick – the party is being targeted for their possessions, demonstrating Mathr’s proactive interest.\n\n## Starting Emotional State\n\nWeary and seeking respite; cautiously optimistic about finding information on the road. A sense of unease begins to build as they observe the inn's atmosphere.\n\n<!-- Central Pressure consolidated into Core Pressure above -->\n\n## Repeated Motif\n\nHidden\n\n## Scene Purpose\n\nTo immerse the party in a tense atmosphere of unseen surveillance, forcing them to navigate social pressure and subtle threats while foreshadowing the theft of their belongings. The scene balances diplomacy and danger, with Mathr’s agents testing the party’s stories and probing for vulnerabilities. The theft in the morning serves as a visceral escalation, proving that their investigation has drawn direct, targeted attention.\n\n## Opening Image\n\nThe inn’s heavy wooden door creaks open, revealing a warm but unnervingly quiet interior. Lanterns flicker over polished tables, their glow catching the polished steel of two of Mathr's warriors seated near the hearth. The innkeeper, a wiry man with a nervous twitch, hovers near the bar, his eyes darting between patrons. The air smells of woodsmoke and simmering stew, but the warmth feels artificial—like the forced cheerfulness of a performance. A group of locals at a corner table exchange glances whenever the warriors shift in their seats.\n\n## Dramatic Question\n\n**Who is watching us, and what do they want?** The party’s every move is shadowed by the warriors’ quiet scrutiny, their questions laced with the weight of unspoken threats. Is the theft of their pack a warning, a test, or the beginning of something far worse?\n\n## Escalation\n\nThe tension builds in waves: first, the warriors’ polite but probing questions about the party’s business and destination; second, the innkeeper’s reluctance to offer information when pressed, deferring to the warriors; third, the discovery of a discarded scrap of cloth matching Mathr's colours near the inn’s back exit, hinting at unseen hands at work. If the party reveals too much, the warriors’ curiosity turns to cold calculation. If they flee, the dawn ambush becomes inevitable.\n\n## Turn\n\nThe moment of decision comes when the party confronts the warriors directly—or when they notice the back exit’s rusted lock, realizing the inn’s “hospitality” is a cage. Alternatively, the theft of their pack at dawn forces them to reckon with the reality that their belongings have been inventoried, and someone knew exactly what to look for. This turn shifts the scene from subtle pressure to explicit danger.\n\n## Exit State\n\nThe party leaves the inn with a hollow certainty: their possessions are no longer safe, and their movements are being tracked. The stolen pack—a tangible loss—serves as a grim reminder that Mathr’s agents are not just observers but active adversaries. The road ahead is no longer just a path to answers, but a gauntlet of unseen threats.",
       "blocks": [
         {
-          "type": "heading",
-          "text": "The Market Inspection"
-        },
-        {
           "type": "paragraph",
-          "bodyHtml": "<strong>Location:</strong> Akrafjall<br><strong>Purpose:</strong> reinforce the growing sense of Vishara&#39;s influence, and subtly hint at Mathr’s longevity while creating a tense social encounter. This encounter forces the party to confront the consequences of their actions and highlights the increasing scrutiny they are under.<br><strong>Pressure:</strong> Guard Captain Brynn wants to delay the party’s access to Duvash, subtly probe their cargo for anything unusual, and assess their overall demeanor. He&#39;s acting under pressure from an unknown source (Vane) to keep a close eye on activity in the market. He’s not looking for outright contraband, but for signs of disruption or illicit connections."
-        },
-        {
-          "type": "path-cards",
-          "heading": "Supporting Encounter",
-          "items": [
-            {
-              "label": "The Market Inspection",
-              "tone": "high",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>encounter</code><br>To introduce the Pryzi key’s eastern movement, reinforce the growing sense of Vishara&#39;s influence, and subtly hint at Mathr’s longevity while creating a tense social encounter. This encounter forces the party to confront the consequences of their actions and highlights the increasing scrutiny they are under. The party arrives at Pell Duvash’s stall in Torweg’s upper market, intending to find him and deliver Erik’s message. A stern-looking Guard Captain, Brynn, has erected a checkpoint, claiming a routine inspection of all incoming goods. The market buzzes with frustrated merchants and curious onlookers as the party is forced to wait in line."
-            }
-          ]
-        },
-        {
-          "type": "path-cards",
-          "heading": "Linked Entities",
-          "items": [
-            {
-              "label": "Brynja Thorgrimsdotter",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>npcs</code> <code>brynja-thorgrimsdotter</code>"
-            },
-            {
-              "label": "Pell Duvash",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>npcs</code> <code>pell-duvash</code>"
-            },
-            {
-              "label": "Aldric Vane",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>npcs</code> <code>aldric-vane</code>"
-            },
-            {
-              "label": "The Truthspeaker",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>npcs</code> <code>the-truthspeaker</code>"
-            },
-            {
-              "label": "Captain Brynn Stonehand",
-              "tone": "high",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>adversaries</code> <code>captain-brynn-stonehand</code>"
-            },
-            {
-              "label": "Elara Vyn",
-              "tone": "high",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>adversaries</code> <code>elara-vyn</code>"
-            },
-            {
-              "label": "The Ledger Keeper",
-              "tone": "high",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>adversaries</code> <code>the-ledger-keeper</code>"
-            },
-            {
-              "label": "Brynjas Ledger",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>items</code> <code>brynjas-ledger</code>"
-            },
-            {
-              "label": "Folded Name Mathr",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>items</code> <code>folded-name-mathr</code>"
-            },
-            {
-              "label": "Aldric Letter",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>items</code> <code>aldric-letter</code>"
-            },
-            {
-              "label": "Mathr Token",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>items</code> <code>mathr-token</code>"
-            },
-            {
-              "label": "Torweg",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>places</code> <code>torweg</code>"
-            },
-            {
-              "label": "Pell Duvashs Trading House",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>places</code> <code>torweg/pell-duvashs-trading-house</code>"
-            },
-            {
-              "label": "Saltbone Inn",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>places</code> <code>torweg/saltbone-inn</code>"
-            },
-            {
-              "label": "House Mathr",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>factions</code> <code>house-mathr</code>"
-            },
-            {
-              "label": "Torweg Council",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>factions</code> <code>torweg-council</code>"
-            },
-            {
-              "label": "Brynjas Briefing",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>events</code> <code>brynjas-briefing</code>"
-            },
-            {
-              "label": "Duvash Attack",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>events</code> <code>duvash-attack</code>"
-            },
-            {
-              "label": "Duvash Extract",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>threads</code> <code>duvash-extract</code>"
-            },
-            {
-              "label": "Brynja Record",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>threads</code> <code>brynja-record</code>"
-            },
-            {
-              "label": "Vane Token Mathr",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>threads</code> <code>vane-token-mathr</code>"
-            },
-            {
-              "label": "Operation Mathr",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>threads</code> <code>operation-mathr</code>"
-            }
-          ]
-        },
-        {
-          "type": "list",
-          "heading": "Choices",
-          "style": "bullet",
-          "itemsHtml": [
-            "Comply, Challenge, Bribe, Split Group, Distract, Follow"
-          ]
-        },
-        {
-          "type": "list",
-          "heading": "Clues",
-          "style": "bullet",
-          "itemsHtml": [
-            "The seal on the document is the Mathr sigil, The questions are too specific for a routine inspection, They are not interested in the ordinary cargo."
-          ]
-        },
-        {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "Failure",
-          "bodyHtml": "The party is detained, delaying their progress and potentially alerting Vane to their interest in Duvash."
-        },
-        {
-          "type": "callout",
-          "variant": "conditional",
-          "label": "Exit State",
-          "bodyHtml": "The party is quickly cleared and gains access to Duvash, learning his message"
-        },
-        {
-          "type": "actions",
-          "label": "Track the beat",
-          "actions": [
-            {
-              "kind": "beat",
-              "id": "scene-4-beat",
-              "label": "The Market Inspection"
-            }
-          ]
+          "bodyHtml": "<p>Social pressure and minor combat. A location where Mathr&#39;s agents attempt to gather intelligence or provoke the party into revealing themselves. The party leave the inn (either peacefully or after minor combat). They have learned that Mathr&#39;s agents are actively tracking them. They have not been detained or seriously harmed, but the threat is now explicit.</p>"
         }
       ],
-      "notesMd": null
-    },
-    {
-      "id": "scene-5",
-      "label": "5 · The Echo of Witness",
-      "kind": "scene",
-      "order": 50,
-      "meta": "Chapter chapters/the-weight-of-witness · A small village known for its traditional Skaldic practices.",
-      "title": "The Echo of Witness",
-      "summary": "Ragnfridd's Skaldic identity is tested, highlighting the corruption of truth traditions. Leaving the village with a deeper understanding of how truth can be manipulated and suppressed through tradition.",
-      "facts": [],
-      "handouts": [],
-      "beats": [
-        "scene-5-beat"
-      ],
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "The Echo of Witness"
-        },
-        {
-          "type": "paragraph",
-          "bodyHtml": "<strong>Location:</strong> A small village known for its traditional Skaldic practices.<br><strong>Purpose:</strong> Ragnfridd&#39;s Skaldic identity is tested, highlighting the corruption of truth traditions.<br><strong>Pressure:</strong> The village’s reverence for tradition clashes with the party&#39;s pursuit of truth, creating a sense of dissonance."
-        },
-        {
-          "type": "list",
-          "heading": "Choices",
-          "style": "bullet",
-          "itemsHtml": [
-            "Engage with the village Skalds, challenge their traditional narratives, seek guidance from the village elder."
-          ]
-        },
-        {
-          "type": "list",
-          "heading": "Clues",
-          "style": "bullet",
-          "itemsHtml": [
-            "Discrepancies between the official Skaldic accounts and the villagers&#39; whispered fears, a sense of suppressed dissent."
-          ]
-        },
-        {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "Failure",
-          "bodyHtml": "Offending the village Skalds, alienating the villagers, losing the opportunity to gain valuable insights."
-        },
-        {
-          "type": "callout",
-          "variant": "conditional",
-          "label": "Exit State",
-          "bodyHtml": "Leaving the village with a deeper understanding of how truth can be manipulated and suppressed through tradition."
-        },
-        {
-          "type": "actions",
-          "label": "Track the beat",
-          "actions": [
-            {
-              "kind": "beat",
-              "id": "scene-5-beat",
-              "label": "The Echo of Witness"
-            }
-          ]
-        }
-      ],
-      "notesMd": null
-    },
-    {
-      "id": "scene-6",
-      "label": "6 · Mountain Ambush",
-      "kind": "closing",
-      "order": 60,
-      "meta": "Chapter chapters/the-weight-of-witness · Just south of Valweg",
-      "title": "Mountain Ambush",
-      "summary": "To directly advance the \"Pryzi key — gone east\" hot thread by forcing a confrontation with Shadow-Walkers attempting to retrieve the Pryzi manifest and bone disc from the party. This encounter also introduces a tangible threat related to the Pryzi vault and hints at the wider scope of Vishara's influence. The party are reminded this is bigger than just Lösweg",
-      "facts": [],
-      "handouts": [],
-      "beats": [
-        "scene-6-beat"
-      ],
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Mountain Ambush"
-        },
-        {
-          "type": "paragraph",
-          "bodyHtml": "<strong>Location:</strong> Just south of Valweg<br><strong>Purpose:</strong> To directly advance the &quot;Pryzi key — gone east&quot; hot thread by forcing a confrontation with Shadow-Walkers attempting to retrieve the Pryzi manifest and bone disc from the party. This encounter also introduces a tangible threat related to the Pryzi vault and hints at the wider scope of Vishara&#39;s influence.<br><strong>Pressure:</strong> Threat and Combat."
-        },
-        {
-          "type": "path-cards",
-          "heading": "Supporting Encounter",
-          "items": [
-            {
-              "label": "Pryzi Mountain Ambush",
-              "tone": "high",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>encounter</code><br>To directly advance the &quot;Pryzi key — gone east&quot; hot thread by forcing a confrontation with Shadow-Walkers attempting to retrieve the Pryzi manifest and bone disc from the party. This encounter also introduces a tangible threat related to the Pryzi vault and hints at the wider scope of Vishara&#39;s influence. The party is traveling along a narrow, winding road north of Akrafjall, heading towards Valweg. The terrain is rocky and sparsely forested. As they round a bend, they are abruptly blocked by three figures clad in dark, practical clothing, clearly not local to the region. They stand in a defensive posture, blocking the road."
-            }
-          ]
-        },
-        {
-          "type": "path-cards",
-          "heading": "Linked Entities",
-          "items": [
-            {
-              "label": "Jarl Beorn",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>npcs</code> <code>jarl-beorn</code>"
-            },
-            {
-              "label": "Jarl Mathr",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>npcs</code> <code>jarl-mathr</code>"
-            },
-            {
-              "label": "Shadow Walkers",
-              "tone": "high",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>adversaries</code> <code>shadow-walkers</code>"
-            },
-            {
-              "label": "The Pryzi Key",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>items</code> <code>the-pryzi-key</code>"
-            },
-            {
-              "label": "The Bone Disc",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>items</code> <code>the-bone-disc</code>"
-            },
-            {
-              "label": "Valweg",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>places</code> <code>valweg</code>"
-            },
-            {
-              "label": "Shadow Walkers",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>factions</code> <code>shadow-walkers</code>"
-            },
-            {
-              "label": "South Dock Confrontation",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>events</code> <code>south-dock-confrontation</code>"
-            },
-            {
-              "label": "Pryzi Key Gone East",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>threads</code> <code>pryzi-key-gone-east</code>"
-            },
-            {
-              "label": "Maw Named",
-              "tone": "low",
-              "targetScene": "scene-reference",
-              "bodyHtml": "<code>threads</code> <code>maw-named</code>"
-            }
-          ]
-        },
-        {
-          "type": "list",
-          "heading": "Choices",
-          "style": "bullet",
-          "itemsHtml": [
-            "Fight or Run."
-          ]
-        },
-        {
-          "type": "list",
-          "heading": "Clues",
-          "style": "bullet",
-          "itemsHtml": [
-            "A coded message, another bone disc."
-          ]
-        },
-        {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "Failure",
-          "bodyHtml": "Loss of the manifest and bone disc, possible casualties"
-        },
-        {
-          "type": "callout",
-          "variant": "conditional",
-          "label": "Exit State",
-          "bodyHtml": "The party are reminded this is bigger than just Lösweg"
-        },
-        {
-          "type": "actions",
-          "label": "Track the beat",
-          "actions": [
-            {
-              "kind": "beat",
-              "id": "scene-6-beat",
-              "label": "Mountain Ambush"
-            }
-          ]
-        }
-      ],
-      "notesMd": null
-    },
-    {
-      "id": "scene-reference",
-      "label": "Reference",
-      "kind": "reference",
-      "order": 65,
-      "meta": "Chapter chapters/the-weight-of-witness · Reference",
-      "title": "Reference",
-      "summary": "Related proposals and entities that frame this chapter.",
-      "facts": [],
-      "handouts": [],
-      "beats": [],
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Reference"
-        },
-        {
-          "type": "paragraph",
-          "bodyHtml": "Use these links to keep the chapter outline aligned with supporting proposals and chapter-level dependencies."
-        },
-        {
-          "type": "path-cards",
-          "heading": "Chapter References",
-          "items": [
-            {
-              "label": "Full Cast",
-              "tone": "low",
-              "targetScene": "cast",
-              "bodyHtml": "<code>chapter</code> <code>cast</code>"
-            },
-            {
-              "label": "Stat Blocks",
-              "tone": "high",
-              "targetScene": "stats",
-              "bodyHtml": "<code>chapter</code> <code>stats</code>"
-            }
-          ]
-        },
-        {
-          "type": "path-cards",
-          "heading": "Related Entities",
-          "items": [
-            {
-              "label": "Brynja Thorgrimsdotter",
-              "tone": "low",
-              "bodyHtml": "<code>npc</code> <code>brynja-thorgrimsdotter</code>"
-            },
-            {
-              "label": "Aldric Vane",
-              "tone": "low",
-              "bodyHtml": "<code>npc</code> <code>aldric-vane</code>"
-            },
-            {
-              "label": "Jarl Beorn",
-              "tone": "low",
-              "bodyHtml": "<code>npc</code> <code>jarl-beorn</code>"
-            },
-            {
-              "label": "Jarl Mathr",
-              "tone": "low",
-              "bodyHtml": "<code>npc</code> <code>jarl-mathr</code>"
-            },
-            {
-              "label": "The Truthspeaker",
-              "tone": "low",
-              "bodyHtml": "<code>npc</code> <code>the-truthspeaker</code>"
-            },
-            {
-              "label": "Pell Duvash",
-              "tone": "low",
-              "bodyHtml": "<code>npc</code> <code>pell-duvash</code>"
-            },
-            {
-              "label": "Brix",
-              "tone": "low",
-              "bodyHtml": "<code>npc</code> <code>brix</code>"
-            },
-            {
-              "label": "Floki",
-              "tone": "low",
-              "bodyHtml": "<code>npc</code> <code>floki</code>"
-            },
-            {
-              "label": "Kohlmar",
-              "tone": "low",
-              "bodyHtml": "<code>npc</code> <code>kohlmar</code>"
-            },
-            {
-              "label": "Captain Brynn Stonehand",
-              "tone": "high",
-              "bodyHtml": "<code>adversary</code> <code>captain-brynn-stonehand</code>"
-            },
-            {
-              "label": "Elara Vyn",
-              "tone": "high",
-              "bodyHtml": "<code>adversary</code> <code>elara-vyn</code>"
-            },
-            {
-              "label": "The Ledger Keeper",
-              "tone": "high",
-              "bodyHtml": "<code>adversary</code> <code>the-ledger-keeper</code>"
-            },
-            {
-              "label": "Shadow Walkers",
-              "tone": "high",
-              "bodyHtml": "<code>adversary</code> <code>shadow-walkers</code>"
-            },
-            {
-              "label": "Brynjas Ledger",
-              "tone": "low",
-              "bodyHtml": "<code>item</code> <code>brynjas-ledger</code>"
-            },
-            {
-              "label": "Folded Name Mathr",
-              "tone": "low",
-              "bodyHtml": "<code>item</code> <code>folded-name-mathr</code>"
-            },
-            {
-              "label": "Mathr Token",
-              "tone": "low",
-              "bodyHtml": "<code>item</code> <code>mathr-token</code>"
-            },
-            {
-              "label": "Aldric Letter",
-              "tone": "low",
-              "bodyHtml": "<code>item</code> <code>aldric-letter</code>"
-            },
-            {
-              "label": "The Bone Disc",
-              "tone": "low",
-              "bodyHtml": "<code>item</code> <code>the-bone-disc</code>"
-            },
-            {
-              "label": "The Scroll Case",
-              "tone": "low",
-              "bodyHtml": "<code>item</code> <code>the-scroll-case</code>"
-            },
-            {
-              "label": "Torweg",
-              "tone": "low",
-              "bodyHtml": "<code>place</code> <code>torweg</code>"
-            },
-            {
-              "label": "Brynjas Hall",
-              "tone": "low",
-              "bodyHtml": "<code>place</code> <code>torweg/brynjas-hall</code>"
-            },
-            {
-              "label": "Saltbone Inn",
-              "tone": "low",
-              "bodyHtml": "<code>place</code> <code>torweg/saltbone-inn</code>"
-            },
-            {
-              "label": "South Dock",
-              "tone": "low",
-              "bodyHtml": "<code>place</code> <code>torweg/south-dock</code>"
-            },
-            {
-              "label": "Valweg",
-              "tone": "low",
-              "bodyHtml": "<code>place</code> <code>valweg</code>"
-            },
-            {
-              "label": "Losweg",
-              "tone": "low",
-              "bodyHtml": "<code>place</code> <code>losweg</code>"
-            },
-            {
-              "label": "Shadow Walkers",
-              "tone": "low",
-              "bodyHtml": "<code>faction</code> <code>shadow-walkers</code>"
-            },
-            {
-              "label": "House Mathr",
-              "tone": "low",
-              "bodyHtml": "<code>faction</code> <code>house-mathr</code>"
-            },
-            {
-              "label": "House Vane Mathr",
-              "tone": "low",
-              "bodyHtml": "<code>faction</code> <code>house-vane-mathr</code>"
-            },
-            {
-              "label": "Torweg Council",
-              "tone": "low",
-              "bodyHtml": "<code>faction</code> <code>torweg-council</code>"
-            },
-            {
-              "label": "Skalds",
-              "tone": "low",
-              "bodyHtml": "<code>faction</code> <code>skalds</code>"
-            },
-            {
-              "label": "Torweg Arrival",
-              "tone": "low",
-              "bodyHtml": "<code>event</code> <code>torweg-arrival</code>"
-            },
-            {
-              "label": "Brynjas Briefing",
-              "tone": "low",
-              "bodyHtml": "<code>event</code> <code>brynjas-briefing</code>"
-            },
-            {
-              "label": "South Dock Confrontation",
-              "tone": "low",
-              "bodyHtml": "<code>event</code> <code>south-dock-confrontation</code>"
-            },
-            {
-              "label": "Duvash Attack",
-              "tone": "low",
-              "bodyHtml": "<code>event</code> <code>duvash-attack</code>"
-            },
-            {
-              "label": "Brix Ashfen Influence",
-              "tone": "low",
-              "bodyHtml": "<code>thread</code> <code>brix-ashfen-influence</code>"
-            },
-            {
-              "label": "Aeorian Note Ashvein",
-              "tone": "low",
-              "bodyHtml": "<code>thread</code> <code>aeorian-note-ashvein</code>"
-            },
-            {
-              "label": "Duvash Extract",
-              "tone": "low",
-              "bodyHtml": "<code>thread</code> <code>duvash-extract</code>"
-            },
-            {
-              "label": "Brynja Record",
-              "tone": "low",
-              "bodyHtml": "<code>thread</code> <code>brynja-record</code>"
-            },
-            {
-              "label": "Vane Token Mathr",
-              "tone": "low",
-              "bodyHtml": "<code>thread</code> <code>vane-token-mathr</code>"
-            },
-            {
-              "label": "Operation Mathr",
-              "tone": "low",
-              "bodyHtml": "<code>thread</code> <code>operation-mathr</code>"
-            },
-            {
-              "label": "Pryzi Key Gone East",
-              "tone": "low",
-              "bodyHtml": "<code>thread</code> <code>pryzi-key-gone-east</code>"
-            }
-          ]
-        }
-      ],
-      "notesMd": "Auto-generated from chapter outline related metadata."
+      "notesMd": "Artifact: `proposals/03-the-wrong-inn-overview-an-inn-recommended-by-someone`\nNPCs: `npcs/oddvar`\nPlaces: `places/torweg`, `places/the-road-north`\nAdversaries: `proposals/mathr-patrol-rider`, `proposals/hired-muscle-north-road-second-attempt`\nItems: `items/mathr-token`, `items/the-bone-disc`, `items/the-pryzi-key`\nClue refs: `proposals/scrap-of-cloth`, `clue/id-proposalstorn-tally-slip-proposaltype-clue-title`\nHandout refs: `handout/id-proposalstorn-tally-slip-proposaltype-handout-tit`\nFaction refs: `factions/torweg-council`, `factions/house-mathr`, `factions/house-vane-mathr`"
     }
   ]
 }

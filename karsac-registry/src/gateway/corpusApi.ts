@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'http'
-import { existsSync, readFileSync } from 'fs'
+import { existsSync, readFileSync, writeFileSync } from 'fs'
 import { resolve } from 'path'
+import matter from 'gray-matter'
 import type { AliasMap, Entity, EntityMap } from '../types.js'
 import { INDEX_DIR, COLLECTIONS_ROOT, PLANNING_ROOT } from '../paths.js'
 import {
@@ -9,7 +10,8 @@ import {
   stripCorpusRuntimePrefix,
   type CorpusReadMode,
 } from '../corpusPaths.js'
-import { sendError, sendJson } from './httpUtils.js'
+import { readJsonBody, sendError, sendJson } from './httpUtils.js'
+import { reindexCorpus, runKarsacRequest } from './karsacRunner.js'
 
 type CorpusEntitySummary = {
   id: string
@@ -79,12 +81,87 @@ export async function handleCorpusApiRequest(
     : pathname
   if (!canonicalPath.startsWith('/v1/corpus/')) return false
 
+  if (req.method === 'POST' && canonicalPath === '/v1/corpus/prose') {
+    try {
+      const body = await readJsonBody(req) as { mode?: string; entity?: string; sceneContext?: string; chapterId?: string; prompt?: string }
+      const mode = body.mode === 'voice-lines' ? 'voice-lines' : 'prose'
+      const entity = body.entity?.trim() ?? ''
+      const sceneContext = body.sceneContext?.trim() ?? ''
+      const chapterId = body.chapterId?.trim() ?? ''
+      const userPrompt = body.prompt?.trim() ?? ''
+
+      const entityPart = entity ? ` for ${entity}` : ''
+      const scenePart = sceneContext ? ` in "${sceneContext}"` : ''
+      const chapterPart = chapterId ? ` (${chapterId})` : ''
+
+      let message: string
+      if (mode === 'voice-lines') {
+        message = `Generate voice lines and lines to inhabit${entityPart}${scenePart}${chapterPart}. Present them as a short list of distinct things the character might say or do, staying in their established voice and register. ${userPrompt}`
+      } else {
+        message = `Generate atmospheric prose${entityPart}${scenePart}${chapterPart}. Write in the Karsac campaign's terse, grounded, old-Norse-inflected register — short sentences, sensory detail, no purple prose. ${userPrompt}`
+      }
+
+      const result = await runKarsacRequest({ message, forceMode: 'ask' })
+      sendJson(res, 200, { text: result.text, mode })
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Prose generation failed.'
+      sendError(res, 500, message, 'server_error')
+    }
+    return true
+  }
+
+  if (req.method === 'POST' && canonicalPath === '/v1/corpus/reindex') {
+    try {
+      const result = await reindexCorpus()
+      sendJson(res, 200, { entities: result.entities, message: `Index rebuilt. ${result.entities} entities indexed.` })
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Reindex failed.'
+      sendError(res, 500, message, 'server_error')
+    }
+    return true
+  }
+
+  const readMode = parseReadMode(url.searchParams.get('mode'))
+
+  if (req.method === 'PATCH' && canonicalPath.startsWith('/v1/corpus/entities/')) {
+    const id = decodeURIComponent(canonicalPath.slice('/v1/corpus/entities/'.length))
+    try {
+      const entities = loadJSON<EntityMap>('entities.json')
+      const aliases = loadJSON<AliasMap>('aliases.json')
+      const corpus = filterEntityIndexByReadMode(entities, aliases, readMode)
+      const entity = findEntityById(id, corpus.entities)
+      if (!entity) {
+        sendError(res, 404, `Corpus entity not found: ${id}`, 'not_found_error')
+        return true
+      }
+      const sourceRoots = { collections: COLLECTIONS_ROOT, planning: PLANNING_ROOT } as const
+      const contentPath = resolveCorpusFilePath(entity.path, sourceRoots)
+      if (!existsSync(contentPath)) {
+        sendError(res, 404, `Corpus file not found on disk: ${entity.path}`, 'not_found_error')
+        return true
+      }
+      const body = await readJsonBody(req)
+      if (!body || typeof body.related !== 'object' || Array.isArray(body.related)) {
+        sendError(res, 400, 'Body must include a "related" object', 'invalid_request')
+        return true
+      }
+      const raw = readFileSync(contentPath, { encoding: 'utf-8' })
+      const parsed = matter(raw)
+      parsed.data.related = body.related
+      writeFileSync(contentPath, matter.stringify(parsed.content, parsed.data), { encoding: 'utf-8' })
+      await reindexCorpus()
+      sendJson(res, 200, { ok: true, id })
+    } catch (err) {
+      sendError(res, 500, String(err), 'server_error')
+    }
+    return true
+  }
+
   if (req.method !== 'GET') {
     sendError(res, 405, 'Method not allowed.', 'invalid_request_error')
     return true
   }
 
-  const readMode = parseReadMode(url.searchParams.get('mode'))
   const query = url.searchParams.get('query')?.trim() ?? ''
   const typeFilter = url.searchParams.get('type')?.trim().toLowerCase() ?? ''
   const limitRaw = url.searchParams.get('limit')

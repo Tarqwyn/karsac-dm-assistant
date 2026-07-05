@@ -3,12 +3,15 @@ import type {
   CheckpointMutationResult,
   ChapterBundle,
   ChapterPlanMaterializeResponse,
+  ChapterPlanMaterializeRequest,
   ChapterPlanResponse,
+  ChapterArtifactSuggestionsState,
   ChapterListResponse,
   ClockMutationResult,
   CorpusEntitiesResponse,
   CorpusEntityResponse,
   ProposalCreateRequest,
+  ProposalDeleteResponse,
   ProposalDetailResponse,
   ProposalGenerateRequest,
   ProposalGenerateResponse,
@@ -21,6 +24,7 @@ import type {
   SessionCloseResponse,
   SetChapterLockResult,
   SetCurrentChapterResult,
+  SetCurrentSessionResult,
   TrackerMutationResult,
   WorldThreadsState,
 } from '@karsac/shared'
@@ -74,8 +78,79 @@ export function fetchCorpusEntities(mode: ReadMode): Promise<CorpusEntitiesRespo
   return request(`/api/v1/corpus/entities?mode=${encodeURIComponent(mode)}`)
 }
 
+export function reindexCorpus(): Promise<{ entities: number; message: string }> {
+  return request('/api/v1/corpus/reindex', { method: 'POST' })
+}
+
+export function generateProse(payload: {
+  mode: 'prose' | 'voice-lines'
+  entity?: string
+  sceneContext?: string
+  chapterId?: string
+  prompt: string
+}): Promise<{ text: string; mode: string }> {
+  return request('/api/v1/corpus/prose', { method: 'POST', body: JSON.stringify(payload) })
+}
+
 export function fetchCorpusEntity(id: string, mode: ReadMode): Promise<CorpusEntityResponse> {
   return request(`/api/v1/corpus/entities/${encodeURIComponent(id)}?mode=${encodeURIComponent(mode)}`)
+}
+
+export function updateCorpusEntityRelated(id: string, related: Record<string, string[]>, mode: ReadMode): Promise<{ ok: boolean }> {
+  return request(`/api/v1/corpus/entities/${encodeURIComponent(id)}?mode=${encodeURIComponent(mode)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ related }),
+  })
+}
+
+export function generateBeatProse(
+  chapterId: string,
+  payload: {
+    scenes: Array<{
+      id: string
+      label: string
+      summary?: string
+      artifactRef?: string | null
+      npcs?: string[]
+      places?: string[]
+      adversaries?: string[]
+      items?: string[]
+      clueRefs?: string[]
+      handoutRefs?: string[]
+      factionRefs?: string[]
+      subscenes?: Array<{
+        id: string
+        label: string
+        summary?: string
+        order: number
+        beats: Array<{ id: string; label: string; desc?: string }>
+        facts: Array<{ id: string; label: string; desc?: string }>
+        handouts: Array<{ id: string; label: string; desc?: string; artifactRef?: string | null }>
+      }>
+      encounters?: Array<{
+        id: string
+        label: string
+        summary?: string
+        order: number
+        beats: Array<{ id: string; label: string; desc?: string }>
+        facts: Array<{ id: string; label: string; desc?: string }>
+        handouts: Array<{ id: string; label: string; desc?: string; artifactRef?: string | null }>
+      }>
+      facts?: Array<{ id: string; label: string; desc?: string }>
+      handouts?: Array<{ id: string; label: string; desc?: string }>
+      beats: Array<{ id: string; label: string; desc?: string }>
+    }>
+    sceneId: string
+    beatId: string
+    subsceneId?: string
+    encounterId?: string
+    prompt?: string
+  },
+): Promise<{ text: string }> {
+  return request(`/api/v1/chapters/${encodeURIComponent(chapterId)}/beat-prose`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
 }
 
 export function fetchCampaignState(mode: ReadMode): Promise<CampaignState> {
@@ -88,6 +163,36 @@ export function fetchChapterList(mode: ReadMode): Promise<ChapterListResponse> {
 
 export function fetchChapterState(chapterId: string, mode: ReadMode): Promise<ChapterBundle> {
   return request(`/api/v1/state/chapters/${encodeURIComponent(chapterId)}?mode=${encodeURIComponent(mode)}`)
+}
+
+export function fetchChapterArtifactSuggestions(chapterId: string, mode: ReadMode): Promise<ChapterArtifactSuggestionsState> {
+  return request(`/api/v1/state/chapters/${encodeURIComponent(chapterId)}/artifact-suggestions?mode=${encodeURIComponent(mode)}`)
+}
+
+export function generateChapterArtifactSuggestions(
+  chapterId: string,
+  mode: ReadMode,
+  sceneIds: string[] = [],
+): Promise<ChapterArtifactSuggestionsState> {
+  return request(`/api/v1/state/chapters/${encodeURIComponent(chapterId)}/artifact-suggestions/generate?mode=${encodeURIComponent(mode)}`, {
+    method: 'POST',
+    body: JSON.stringify({ chapterId, sceneIds }),
+  })
+}
+
+export function setSceneCompletion(
+  chapterId: string,
+  payload: {
+    sceneId: string
+    completed: boolean
+    subsceneId?: string
+    encounterId?: string
+  },
+): Promise<ChapterBundle> {
+  return request('/api/v1/state/scenes/set', {
+    method: 'POST',
+    body: JSON.stringify({ chapterId, ...payload }),
+  })
 }
 
 export function fetchChapterPlan(chapterId: string): Promise<ChapterPlanResponse> {
@@ -108,9 +213,13 @@ export function patchChapterPlan(chapterId: string, data: Record<string, unknown
   })
 }
 
-export function materializeChapterPlan(chapterId: string): Promise<ChapterPlanMaterializeResponse> {
+export function materializeChapterPlan(
+  chapterId: string,
+  payload: ChapterPlanMaterializeRequest = {},
+): Promise<ChapterPlanMaterializeResponse> {
   return request(`/api/v1/chapters/${encodeURIComponent(chapterId)}/materialise`, {
     method: 'POST',
+    body: JSON.stringify(payload),
   })
 }
 
@@ -134,6 +243,23 @@ export function reviewProposal(
   return request(`/api/v1/proposals/${encodeURIComponent(id)}/review?mode=${encodeURIComponent(mode)}`, {
     method: 'PATCH',
     body: JSON.stringify(payload),
+  })
+}
+
+export function aiReviewProposal(id: string, mode: ReadMode): Promise<ProposalDetailResponse> {
+  return request(`/api/v1/proposals/${encodeURIComponent(id)}/ai-review?mode=${encodeURIComponent(mode)}`, {
+    method: 'POST',
+  })
+}
+
+export function applyAiReviewRecommendation(
+  id: string,
+  mode: ReadMode,
+  recommendationIndex: number,
+): Promise<ProposalDetailResponse> {
+  return request(`/api/v1/proposals/${encodeURIComponent(id)}/ai-review-apply?mode=${encodeURIComponent(mode)}`, {
+    method: 'POST',
+    body: JSON.stringify({ recommendationIndex }),
   })
 }
 
@@ -170,6 +296,12 @@ export function updateProposal(id: string, data: ProposalUpdateRequest, mode: Re
   return request(`/api/v1/proposals/${encodeURIComponent(id)}?mode=${encodeURIComponent(mode)}`, {
     method: 'PUT',
     body: JSON.stringify(data),
+  })
+}
+
+export function deleteProposal(id: string, mode: ReadMode): Promise<ProposalDeleteResponse> {
+  return request(`/api/v1/proposals/${encodeURIComponent(id)}/delete?mode=${encodeURIComponent(mode)}`, {
+    method: 'POST',
   })
 }
 
@@ -240,6 +372,13 @@ export function setCurrentChapter(chapterId: string, lockCurrent: boolean, mode:
   return request(`/api/v1/state/campaign/chapter?mode=${encodeURIComponent(mode)}`, {
     method: 'POST',
     body: JSON.stringify({ chapterId, lockCurrent }),
+  })
+}
+
+export function setCurrentSession(sessionId: number | null, mode: ReadMode): Promise<SetCurrentSessionResult> {
+  return request(`/api/v1/state/campaign/session?mode=${encodeURIComponent(mode)}`, {
+    method: 'POST',
+    body: JSON.stringify({ sessionId }),
   })
 }
 

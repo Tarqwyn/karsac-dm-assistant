@@ -8,8 +8,8 @@ tags: [mathr, brynja, chapter-2, handout-h17, dm-layer, withheld]
 related:
   npcs: [brynja-thorgrimsdotter, jarl-mathr]
   events: [brynjas-briefing]
-summary: "A piece of paper on which Brynja writes a name; given to the company at session close with instruction not to open it until they are on the Greyback. Handout H17"
-last_updated: 2026-05-26
+summary: "A piece of paper on which Brynja writes a name; given to the company at session close with instruction not to open it until they are on the Greyback. Handout H17. Retired at Chapter 2 close — Mathr now named openly"
+last_updated: 2026-06-29
 ---
 
 # Folded Name — Mathr
@@ -18,6 +18,10 @@ last_updated: 2026-05-26
 **Retrieval Summary:** A piece of paper on which Brynja writes a name; given to the company at session close with instruction not to open it until they are on the Greyback. Handout H17.
 
 > Brynja writes a name; tells them not to open it until they are on the Greyback. Handout H17.
+
+## Status
+
+Retired. Mathr named openly by Brynja and the Truthspeaker at Chapter 2 close. This handout and its withheld-name reveal are no longer needed. Do not use in active play.
 
 ## Overview
 

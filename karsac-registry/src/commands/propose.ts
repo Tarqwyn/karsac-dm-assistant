@@ -1,5 +1,4 @@
 import { readFileSync, existsSync } from 'fs'
-import { execSync } from 'child_process'
 import { relative, resolve } from 'path'
 import {
   buildAdversaryDesignMessages,
@@ -22,6 +21,7 @@ import {
 } from '../paths.js'
 import { summariseProposal } from '../proposals/proposalSummary.js'
 import { writeProposal } from '../proposals/proposalWriter.js'
+import { enrichRelated } from '../proposals/enrichRelated.js'
 import {
   detectProposalExecutionPlan,
   profileForExplicitType,
@@ -39,25 +39,10 @@ import { detectCorpusAnchorForProposal } from '../proposals/proposalEntityRegist
 import { pruneProposalOutput } from '../proposals/proposalPruner.js'
 import { extractChapterOutlineStructure } from '../proposals/chapterOutlineStructure.js'
 import { validateDesignObject } from '../designSchemaValidator.js'
+import { callLlmModel, getEdgeModel, getLlmMode } from '../llmClient.js'
 
-const OLLAMA_HOST = process.env.OLLAMA_HOST ?? 'http://localhost:11434'
 const DEFAULT_MODEL = getDraftModel()
 const DRAFT_SETTINGS = getDraftGenerationSettings()
-
-// ── WSL fallback ──────────────────────────────────────────────────────────────
-
-function wslWindowsHost(): string | null {
-  try {
-    if (!existsSync('/proc/version')) return null
-    const ver = readFileSync('/proc/version', 'utf-8')
-    if (!ver.toLowerCase().includes('microsoft')) return null
-    const out = execSync('ip route show default 2>/dev/null', { encoding: 'utf-8' })
-    const m = out.match(/default via ([\d.]+)/)
-    return m ? m[1] : null
-  } catch {
-    return null
-  }
-}
 
 // ── Ollama call ───────────────────────────────────────────────────────────────
 
@@ -66,83 +51,15 @@ async function callOllama(
   opts: { silent?: boolean; model?: string; temperature?: number; topP?: number } = {},
 ): Promise<string> {
   const model = opts.model ?? DEFAULT_MODEL
-  const ollamaOptions = (opts.temperature !== undefined || opts.topP !== undefined)
-    ? { temperature: opts.temperature ?? 0.4, top_p: opts.topP ?? 0.85 }
-    : undefined
-
-  const primaryUrl = `${OLLAMA_HOST}/api/chat`
-  const body = JSON.stringify({
+  const output = await callLlmModel(messages, {
     model,
-    stream: true,
-    messages,
-    ...(ollamaOptions ? { options: ollamaOptions } : {}),
+    settings: { temperature: opts.temperature, topP: opts.topP },
   })
-  const reqInit: RequestInit = {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body,
+  if (!opts.silent) {
+    process.stdout.write(output)
+    process.stdout.write('\n')
   }
-
-  let response: Response | undefined
-  let activeUrl = primaryUrl
-
-  try {
-    response = await fetch(primaryUrl, reqInit)
-  } catch {
-    const winIp = wslWindowsHost()
-    if (winIp && OLLAMA_HOST.includes('localhost')) {
-      const fallbackUrl = primaryUrl.replace('localhost', winIp)
-      process.stderr.write(`  localhost unreachable — retrying via Windows host (${winIp})...\n`)
-      try {
-        response = await fetch(fallbackUrl, { ...reqInit })
-        activeUrl = fallbackUrl
-        process.stderr.write(`  Connected. Set OLLAMA_HOST=http://${winIp}:11434 to skip this retry.\n\n`)
-      } catch { /* fall through */ }
-    }
-  }
-
-  if (!response) {
-    const winIp = wslWindowsHost()
-    console.error(`\nCannot reach Ollama at ${OLLAMA_HOST}.`)
-    if (winIp) {
-      console.error(`Running in WSL — set OLLAMA_HOST=http://${winIp}:11434`)
-    }
-    process.exit(1)
-  }
-
-  if (!response.ok) {
-    const respBody = await response.text()
-    console.error(`\nOllama returned HTTP ${response.status}: ${respBody}`)
-    process.exit(1)
-  }
-
-  const reader = response.body!.getReader()
-  const decoder = new TextDecoder()
-  let chunk = ''
-  let fullText = ''
-
-  while (true) {
-    const { done, value } = await reader.read()
-    if (done) break
-
-    chunk += decoder.decode(value, { stream: true })
-    const lines = chunk.split('\n')
-    chunk = lines.pop() ?? ''
-
-    for (const line of lines) {
-      if (!line.trim()) continue
-      try {
-        const parsed = JSON.parse(line) as { message?: { content?: string }; done?: boolean }
-        if (parsed.message?.content) {
-          if (!opts.silent) process.stdout.write(parsed.message.content)
-          fullText += parsed.message.content
-        }
-      } catch { /* skip */ }
-    }
-  }
-
-  if (!opts.silent) process.stdout.write('\n')
-  return fullText
+  return output
 }
 
 // ── State context loader ──────────────────────────────────────────────────────
@@ -198,16 +115,18 @@ function parseArgs(): {
   proposalType: ProposalType | null
   titleOverride: string | null
   doctrineReview: boolean | null
+  llmMode: 'local' | 'edge' | null
 } {
   const args = process.argv.slice(2)
   const filtered: string[] = []
   let proposalType: ProposalType | null = null
   let titleOverride: string | null = null
   let doctrineReview: boolean | null = null
+  let llmMode: 'local' | 'edge' | null = null
 
   const validTypes: ProposalType[] = [
     'adversary', 'encounter', 'chapter-outline', 'session-outline',
-    'scene', 'npc', 'place', 'item', 'clue', 'handout', 'state-update',
+    'scene', 'npc', 'place', 'item', 'clue', 'handout', 'faction', 'concept', 'state-update',
   ]
 
   for (let i = 0; i < args.length; i++) {
@@ -224,6 +143,13 @@ function parseArgs(): {
       doctrineReview = true
     } else if (args[i] === '--no-doctrine-review') {
       doctrineReview = false
+    } else if (args[i] === '--llm' && i + 1 < args.length) {
+      const value = args[++i]
+      if (value !== 'local' && value !== 'edge') {
+        console.error(`Unknown LLM mode: "${value}". Valid: local, edge`)
+        process.exit(1)
+      }
+      llmMode = value
     } else if (args[i] === '--save' || args[i] === '--no-save') {
       // always save in propose mode — ignore
     } else {
@@ -231,7 +157,7 @@ function parseArgs(): {
     }
   }
 
-  return { prompt: filtered.join(' ').trim(), proposalType, titleOverride, doctrineReview }
+  return { prompt: filtered.join(' ').trim(), proposalType, titleOverride, doctrineReview, llmMode }
 }
 
 function isWarningIssue(issue: string): boolean {
@@ -362,10 +288,11 @@ function buildAdversaryCreativeContext(input: {
 // ── Main ──────────────────────────────────────────────────────────────────────
 
 async function main(): Promise<void> {
-  const { prompt, proposalType: explicitType, titleOverride, doctrineReview: doctrineReviewFlag } = parseArgs()
+  const { prompt, proposalType: explicitType, titleOverride, doctrineReview: doctrineReviewFlag, llmMode } = parseArgs()
+  if (llmMode) process.env.KARSAC_LLM_MODE = llmMode
 
   if (!prompt) {
-    console.error('Usage: npm run karsac:propose -- [--type <type>] [--title "<title>"] [--doctrine-review] "<prompt>"')
+    console.error('Usage: npm run karsac:propose -- [--type <type>] [--title "<title>"] [--doctrine-review] [--llm local|edge] "<prompt>"')
     process.exit(1)
   }
 
@@ -566,7 +493,11 @@ async function main(): Promise<void> {
     topP = DRAFT_SETTINGS.topP
   }
 
-  process.stderr.write(`Generating ${proposalType} proposal...\n`)
+  const activeLlmMode = getLlmMode()
+  if (activeLlmMode === 'edge') {
+    model = getEdgeModel(model)
+  }
+  process.stderr.write(`Generating ${proposalType} proposal with ${activeLlmMode} LLM (${model})...\n`)
   const output = await callOllama(messages, { silent: true, model, temperature, topP })
 
   // Validate output
@@ -688,13 +619,6 @@ async function main(): Promise<void> {
     proposalType === 'adversary' && treatmentLockedConstraints.lockedFaction
       ? [treatmentLockedConstraints.lockedFaction]
       : []
-  const relatedScenes =
-    proposalType === 'chapter-outline' && structuredOutline
-      ? Array.isArray(structuredOutline.sceneSpine)
-        ? structuredOutline.sceneSpine.map((_, index) => `scene-${index + 1}`)
-        : []
-      : []
-  const relatedChapters = proposalType === 'chapter-outline' ? [slug] : []
   const pruneResult = pruneProposalOutput(finalOutput, proposalType, corpusAnchor.policy)
   finalOutput = pruneResult.body
   const structuredOutlineIssues: string[] = []
@@ -713,6 +637,26 @@ async function main(): Promise<void> {
       process.stderr.write('Structured chapter outline extracted and validated.\n')
     }
   }
+  const relatedScenes =
+    proposalType === 'chapter-outline' && structuredOutline
+      ? Array.isArray(structuredOutline.sceneSpine)
+        ? structuredOutline.sceneSpine.map((_, index) => `scene-${index + 1}`)
+        : []
+      : []
+  const relatedChapters = proposalType === 'chapter-outline' ? [slug] : []
+  const baseRelated = {
+    chapters: relatedChapters,
+    sessions: [],
+    factions: relatedFactions,
+    places: [],
+    npcs: [],
+    items: [],
+    scenes: relatedScenes,
+    adversaries: [],
+    threads: [],
+    events: [],
+  }
+  const enrichedRelated = enrichRelated(finalOutput, baseRelated)
   const frontmatter: ProposalFrontmatter = {
     id: `proposals/${slug}`,
     proposal_type: proposalType,
@@ -731,18 +675,7 @@ async function main(): Promise<void> {
     route_profile: frontmatterRouteProfile,
     validation: { status: 'pass', issues: [] },
     repair_log: pruneResult.repairLog,
-    related: {
-      chapters: relatedChapters,
-      sessions: [],
-      factions: relatedFactions,
-      places: [],
-      npcs: [],
-      items: [],
-      scenes: relatedScenes,
-      adversaries: [],
-      threads: [],
-      events: [],
-    },
+    related: enrichedRelated,
     promote_target: promoteTarget ?? '',
     summary: title,
     ...(structuredOutline ? { structured_outline: structuredOutline } : {}),

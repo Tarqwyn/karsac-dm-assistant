@@ -3,74 +3,20 @@
   "type": "player-knowledge",
   "campaign": "karsac",
   "scope": "party",
-  "chapterBasis": "chapter-2",
-  "knownFacts": [
-    "edvar-trawler",
-    "west-closed",
-    "yngondi-named",
-    "floki-prophecy",
-    "six-artefacts",
-    "maw-named",
-    "scroll-warm",
-    "deepwhale",
-    "hag-cargo",
-    "thrall-cloth",
-    "flag-half",
-    "welcome-wrong",
-    "brynja-cadence",
-    "crow-archives",
-    "fisherman-stitch",
-    "black-pin",
-    "brynja-record",
-    "vane-orders",
-    "dugweb-visit",
-    "ashfen-questions",
-    "ashfen-arrest",
-    "maw-tooling",
-    "aeorian-note",
-    "duvash-three-letters",
-    "kohlmar",
-    "duvash-attacked",
-    "mathr-no-antecedent",
-    "vane-elevated",
-    "mathr-arithmetic"
-  ],
-  "postedHandouts": [
-    "H1",
-    "H2",
-    "H3",
-    "H4",
-    "H10",
-    "H11",
-    "H12",
-    "H13",
-    "H17"
-  ],
-  "knownBeats": [
-    "ambient-quieting",
-    "ambient-forgetting",
-    "ambient-smoothing",
-    "seed-mathr-brix",
-    "seed-mathr-brynja",
-    "ashvein-brynja-hypothesis",
-    "ashvein-serris-named",
-    "ashvein-xyrrath-connection",
-    "ashvein-pin-question",
-    "maw-network-revealed",
-    "maw-korvann-beat",
-    "maw-handout-ready",
-    "maw-handout-posted"
-  ],
+  "chapterBasis": "chapter-3",
+  "knownFacts": [],
+  "postedHandouts": [],
+  "knownBeats": [],
   "activeThreads": [
     {
       "id": "bone-disc",
       "name": "The bone disc — impossible",
-      "status": "hot"
+      "status": "simmering"
     },
     {
       "id": "pryzi-key-gone",
       "name": "The Pryzi key — gone east",
-      "status": "hot"
+      "status": "simmering"
     },
     {
       "id": "manifest-locked",
@@ -83,64 +29,39 @@
       "status": "simmering"
     },
     {
-      "id": "coded-message-incoming",
-      "name": "The coded message — Erwing coming",
-      "status": "simmering"
-    },
-    {
-      "id": "deepwhale-followed",
-      "name": "The Deepwhale — recognised something",
-      "status": "simmering"
-    },
-    {
       "id": "vishara-maw-torweg",
       "name": "The Maw — Vishara's tooth in Torweg",
-      "status": "hot"
-    },
-    {
-      "id": "brix-ashfen-influence",
-      "name": "Brix — first sign of Vishara's reach",
-      "status": "hot"
-    },
-    {
-      "id": "duvash-extract",
-      "name": "Pell Duvash — needs to be found and extracted",
-      "status": "hot"
+      "status": "simmering"
     },
     {
       "id": "mathr-arithmetic",
       "name": "Jarl Mathr — the ageing that doesn't add up",
-      "status": "hot"
-    },
-    {
-      "id": "vane-token-mathr",
-      "name": "The token — it belongs to Mathr, not Vane",
-      "status": "hot"
+      "status": "simmering"
     },
     {
       "id": "operation-mathr",
       "name": "Operation Mathr — building the case",
-      "status": "simmering"
+      "status": "hot"
     },
     {
       "id": "brynja-record",
       "name": "Brynja's record — the Mathr family origin",
-      "status": "hot"
+      "status": "simmering"
     },
     {
       "id": "aeorian-note-ashvein",
       "name": "The Aeorian note — Thread B (Xyrrath's thread)",
-      "status": "hot"
+      "status": "simmering"
     },
     {
       "id": "korvann-rune-disc",
       "name": "Korvann — the original is in his pocket",
-      "status": "hot"
+      "status": "simmering"
     },
     {
       "id": "ragnfridd-tradition-shadow",
       "name": "Ragnfridd — the tradition speaks back",
-      "status": "hot"
+      "status": "simmering"
     },
     {
       "id": "xyrrath-phial-ashvein",
@@ -150,7 +71,7 @@
     {
       "id": "rowan-crow-karsac",
       "name": "Rowan — the Crow brought him here for a reason",
-      "status": "hot"
+      "status": "simmering"
     }
   ],
   "unresolvedQuestions": [
@@ -196,26 +117,19 @@
     }
   ],
   "notYetRevealed": [
-    "carver-spiral",
-    "maw-smell",
-    "oath-ring-given",
-    "oath-ring-inscription",
-    "brynja-artefact",
-    "beorn-name",
-    "vane-token",
-    "third-letter",
-    "vane-realises",
-    "vane-retired",
-    "truthspeaker-arrived",
-    "ashvein-recognised",
-    "operation-mathr",
-    "brynja-handover",
-    "dugweb-7wk"
+    "scene-12-subscene-3-fact-1",
+    "scene-1-subscene-2-fact-1",
+    "scene-1-subscene-3-fact-1",
+    "fact-1",
+    "scene-2-subscene-2-fact-1",
+    "scene-2-subscene-4-fact-1",
+    "scene-2-subscene-3-fact-1",
+    "scene-3-subscene-4-fact-1"
   ],
   "source": [
-    "corpus/state/chapters/chapter-2/facts.json",
-    "corpus/state/chapters/chapter-2/handouts.json",
-    "corpus/state/chapters/chapter-2/beats.json",
+    "corpus/state/chapters/chapter-3/facts.json",
+    "corpus/state/chapters/chapter-3/handouts.json",
+    "corpus/state/chapters/chapter-3/beats.json",
     "corpus/state/world-threads.json",
     "corpus/state/party-state.json"
   ],
