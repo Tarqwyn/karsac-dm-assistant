@@ -250,6 +250,51 @@ relationship_predicates:
       (no prefix inference — full id expected, e.g. `npcs/steinar`).
 
 # ---------------------------------------------------------------------------
+# 4b. Predicate-typed edges (RFC-0007 Phase 3, additive alongside related.*)
+# ---------------------------------------------------------------------------
+# related.* above is bucketed by entity-type (npcs, places, ...); predicate
+# edges instead carry semantic relationship types. Written to a new
+# predicates.json artifact by build-index.ts (src/predicates.ts), NOT into
+# relationships.json — nothing in the codebase reads relationships.json as a
+# file today (only entity.related in-memory), so predicate edges get their
+# own artifact rather than risking readers that iterate relationships.json
+# expecting entity-file ids.
+#
+# Computed purely from existing chapter/party state — no new frontmatter
+# fields required for this first batch. `knows`, `belongs_to`, and
+# `current_location` are deferred until a frontmatter convention for them
+# is designed (see RFC-0007 Phase 3).
+
+predicate_edges:
+  - predicate: triggers
+    source: >-
+      chapters/<chapterId>#<triggerId> — a scene/subscene/beat composite id
+      from that chapter's triggers.json, not a corpus file.
+    target: threads/*
+    derived_from: corpus/state/chapters/<chapterId>/triggers.json (ChapterPlanTrigger[])
+
+  - predicate: surfaces
+    source: threads/*
+    target: >-
+      chapters/<chapterId>#<sceneId> — a scene id from that chapter's
+      plan.json, not a corpus file. Only chapters with a plan.json (currently
+      chapter-3) produce surfaces edges.
+    derived_from: corpus/state/chapters/<chapterId>/plan.json (ChapterPlanThread[].cueSceneIds)
+
+  - predicate: member_of
+    source: pcs/*
+    target: >-
+      party (synthetic node, not a declared entity — no corpus file backs it)
+    derived_from: >-
+      corpus/state/party-state.json (characters[].status === "present").
+      party-state ids don't all match their pcs/*.md entity id (e.g.
+      "ragnfridd"/"xyrrath" vs. file ids "ragnfrid"/"xyrrathh" — a genuine
+      spelling split across the campaign's state files, not a bug); resolved
+      via a small hardcoded map in src/predicates.ts rather than fuzzy
+      matching proper nouns. Ids with no mapping are skipped with a warning,
+      not invented.
+
+# ---------------------------------------------------------------------------
 # 5. Cross-collection roles (resolving "is this a duplicate?")
 # ---------------------------------------------------------------------------
 # Pass 1's cross-collection-duplication check flags any slug appearing under

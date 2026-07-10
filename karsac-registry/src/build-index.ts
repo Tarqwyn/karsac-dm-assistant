@@ -1,9 +1,10 @@
 import { resolve } from 'path';
-import { mkdirSync, writeFileSync } from 'fs';
+import { mkdirSync, renameSync, writeFileSync } from 'fs';
 import fg from 'fast-glob';
 import { parseFile, extractSections } from './parser.js';
 import type { EntityMap, AliasMap, RelationshipMap, SectionMap } from './types.js';
 import { COLLECTIONS_ROOT, INDEX_DIR, PLANNING_ROOT } from './paths.js';
+import { buildPredicates } from './predicates.js';
 import { stripCorpusRuntimePrefix, entityVisibleInReadMode } from './corpusPaths.js';
 
 type ScanRoot = {
@@ -95,7 +96,9 @@ export async function buildIndex(): Promise<void> {
 
   const write = (name: string, data: unknown) => {
     const outPath = resolve(INDEX_DIR, name);
-    writeFileSync(outPath, JSON.stringify(data, null, 2), { encoding: 'utf-8' });
+    const tmpPath = `${outPath}.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2)}.tmp`;
+    writeFileSync(tmpPath, JSON.stringify(data, null, 2), { encoding: 'utf-8' });
+    renameSync(tmpPath, outPath);
     console.log(`  wrote ${name} (${Object.keys(data as object).length} entries)`);
   };
 
@@ -103,6 +106,9 @@ export async function buildIndex(): Promise<void> {
   write('aliases.json', aliases);
   write('relationships.json', relationships);
   write('sections.json', sections);
+
+  const predicates = buildPredicates();
+  write('predicates.json', predicates);
 
   writeReport(entities, aliases, relationships, sections, parsed, skipped);
 
@@ -171,6 +177,7 @@ ${typeRows}
 | \`aliases.json\` | Lowercase alias → entity id[] lookup |
 | \`relationships.json\` | Entity id → related map |
 | \`sections.json\` | Entity id → section heading list |
+| \`predicates.json\` | Predicate-typed edges (triggers/surfaces/member_of) derived from chapter and party state |
 `;
 
   const outPath = resolve(INDEX_DIR, 'index-report.md');
