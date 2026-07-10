@@ -6,6 +6,7 @@ dist/
 tmp/
 .cache/
 .DS_Store
+.karsac-index/
 karsac-registry/.karsac-index/
 corpus/adversary-corpus/.karsac-index/
 corpus.zip
