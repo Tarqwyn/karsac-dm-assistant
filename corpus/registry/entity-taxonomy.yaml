@@ -1,0 +1,361 @@
+# Entity taxonomy: types, id-namespace rules, relationship predicates, tags.
+#
+# Background: the 2026-07-10 mechanical-integrity audit (Pass 1, see
+# state/reports/audit-mechanical-integrity.md) found that most of its
+# "findings" traced back to the same handful of undeclared rules rather than
+# one-off mistakes:
+#   - promoted files keeping their draft-stage `proposals/X` id instead of
+#     being reissued a canonical id (7 id collisions)
+#   - three different scene-numbering conventions coexisting with no rule
+#     saying which is current (a chunk of the 51 dangling references)
+#   - threads and factions referenced constantly via `related.threads` /
+#     `related.factions` but never required to have a declaring file
+#   - no declared vocabulary for what "role" a file plays when the same slug
+#     legitimately appears in multiple collections (card vs detail vs
+#     mechanic vs rules writeup) vs when that's an accidental fork
+#   - chapters treated as entities by naive tooling when they're actually a
+#     state-file grouping concept, not a markdown-declared entity
+#
+# This file is the fix: it doesn't change any content, it writes down the
+# rules that were previously implicit so future proposals, promotions, and
+# audit tooling can follow them instead of rediscovering them by inspection.
+# Nothing in the existing corpus is required to be retroactively rewritten
+# to match this file on the day it's added — see migration_note at the
+# bottom.
+
+# ---------------------------------------------------------------------------
+# 1. Entity types
+# ---------------------------------------------------------------------------
+# Every id in the corpus belongs to exactly one of these types. The prefix
+# (before the first "/") declares the type. This list is the authoritative
+# set — REF_PATTERN in scripts/audit_mechanical_integrity.py should be kept
+# in sync with it.
+
+entity_types:
+  - prefix: npcs
+    description: Non-player characters, major or minor.
+    requires_declaring_file: true
+
+  - prefix: pcs
+    description: Player characters.
+    requires_declaring_file: true
+
+  - prefix: places
+    description: Locations — settlements, buildings, regions, named geography.
+    requires_declaring_file: true
+
+  - prefix: items
+    description: Named items, artefacts, and objects with individual identity.
+    requires_declaring_file: true
+
+  - prefix: factions
+    description: Organisations, houses, networks with agendas or membership.
+    requires_declaring_file: true
+
+  - prefix: adversaries
+    description: >-
+      Combat-statted opposition. Canonical home is adversary-corpus/; draft
+      home is proposals/adversaries/. Note the alternate singular
+      `adversary/` prefix appears in a handful of older files (e.g.
+      hired-muscle-north-road-second-attempt) — treat as a synonym for
+      `adversaries/`, not a distinct type. New files should use `adversaries/`.
+    requires_declaring_file: true
+
+  - prefix: events
+    description: Named past occurrences referenced for continuity (not scenes).
+    requires_declaring_file: true
+
+  - prefix: concepts
+    description: >-
+      Abstract lore/mechanical concepts that aren't a place, person, or
+      object (e.g. the Waystone network, the Silence condition).
+    requires_declaring_file: true
+
+  - prefix: forces
+    description: Cosmological forces (Vishara, the Maw, Dhurvaq, etc).
+    requires_declaring_file: true
+
+  - prefix: mechanics
+    description: Rules writeups for house mechanics or item mechanics.
+    requires_declaring_file: true
+
+  - prefix: threads
+    description: >-
+      World threads / plot threads tracked in state/world-threads.json.
+      UNLIKE the types above, threads are NOT required to have a declaring
+      markdown file — they may legitimately exist only as entries in
+      world-threads.json plus `related.threads` references elsewhere. Before
+      treating a `threads/X` reference as a dangling-reference bug, check
+      world-threads.json first; only flag it if it's absent from BOTH the
+      corpus markdown AND world-threads.json.
+    requires_declaring_file: false
+    alternate_declaration: state/world-threads.json
+
+  - prefix: chapters
+    description: >-
+      NOT an entity type. Chapters are a state-file grouping concept
+      (state/chapters/chapter-N/) and a session-close key
+      (chapterId), not something any markdown file should declare an id
+      for. Audit tooling should exclude `chapters/*` references from
+      dangling-reference checks entirely rather than expecting a declaring
+      file.
+    requires_declaring_file: false
+    excluded_from_dangling_check: true
+
+  - prefix: scenes
+    description: >-
+      Scene references inside chapter plan/seed structures. See the
+      scene_numbering rule below — these are frequently referenced from
+      `related.scenes` but are not expected to have their own declaring
+      markdown file; they're addressed positions within a chapter's
+      plan.json/seed.json, not standalone entities.
+    requires_declaring_file: false
+    excluded_from_dangling_check: true
+
+  - prefix: proposals
+    description: >-
+      Namespace prefix for draft-stage content, not a type of its own — a
+      `proposals/X` id always pairs with a "real" type underneath
+      (proposals/adversaries/X, proposals/npcs/X, etc). See id_namespace_rules.
+    requires_declaring_file: true
+
+  - prefix: rules
+    description: >-
+      Rules-items and rules-house writeups (collections/karsac-rules-items,
+      collections/karsac-rules-karsac-house). Distinct from `mechanics/` —
+      see cross_collection_roles below for how the two relate to `items/`.
+    requires_declaring_file: true
+
+# ---------------------------------------------------------------------------
+# 2. ID namespace rules (promotion and status transitions)
+# ---------------------------------------------------------------------------
+# This directly addresses the 7 id collisions found in Pass 1. All 7 were
+# the same pattern: a file under proposals/ was copied into its promoted
+# home (adversary-corpus/ or planning/) without being reissued a new id, so
+# both the draft and the promoted copy now declare the same
+# `proposals/X` id.
+
+id_namespace_rules:
+  - rule: id_changes_on_promotion
+    description: >-
+      When a file moves from proposals/ to its promoted home
+      (adversary-corpus/, planning/), its `id:` field MUST be rewritten to
+      drop the `proposals/` prefix and take the id appropriate to its real
+      type (e.g. `proposals/captain-brynn-stonehand` ->
+      `adversaries/captain-brynn-stonehand`). The draft file, if kept
+      alongside rather than deleted, should either be marked
+      `status: superseded` with `superseded_by` pointing at the promoted
+      id, or deleted once the promoted copy is confirmed stable.
+    violates_if: >-
+      A file outside proposals/ (i.e. under adversary-corpus/ or planning/)
+      still declares an id with a literal `proposals/` prefix.
+    known_instances_at_time_of_writing:
+      - >-
+        npcs/svalfi-konalsson (planning/npcs vs proposals/npcs — note this
+        one is the OTHER direction, the planning/ copy dropped the prefix
+        correctly but proposals/ kept a plain id too; check both are
+        intentional before assuming this rule was violated)
+      - >-
+        proposals/captain-brynn-stonehand (adversary-corpus copy needs
+        reissued id — adversaries/captain-brynn-stonehand)
+      - >-
+        proposals/elara-vyn (adversary-corpus copy needs reissued id —
+        adversaries/elara-vyn)
+      - >-
+        proposals/mountain-ambush (planning/scenes copy needs reissued id —
+        encounters/mountain-ambush or scenes/mountain-ambush per
+        encounter_vs_scene convention below)
+      - >-
+        proposals/the-ledger-keeper (adversary-corpus copy needs reissued
+        id — adversaries/the-ledger-keeper)
+      - >-
+        proposals/the-market-inspection (planning/scenes copy needs
+        reissued id)
+      - >-
+        proposals/the-weight-of-witness (planning/chapters copy needs
+        reissued id — chapters/the-weight-of-witness, or retire in favour
+        of the chapter-3 identity it actually maps to)
+
+  - rule: entity_card_vs_detail_file_pairing
+    description: >-
+      An entity-card (collections/karsac-entity-cards/<type>/X.md, id
+      `entity-cards/<type>/X`) and its full-detail file (collections/karsac-
+      <type>/X.md, id `<type>/X`) are a DELIBERATE pairing, not a collision
+      or duplication. The entity-card carries an `entity_id:` pointer field
+      back to the detail file's id. This pairing is exempt from
+      cross-collection duplication flags.
+
+# ---------------------------------------------------------------------------
+# 3. Scene / sub-structure numbering
+# ---------------------------------------------------------------------------
+# Pass 1 found three coexisting scene-reference conventions with no rule
+# declaring which is current: `scenes/scene-1` (hyphenated), `scenes/scene1`
+# (no hyphen), and bare `scene-4` with no `scenes/` prefix at all. All three
+# appear in `related.scenes` fields across different files.
+
+scene_numbering:
+  canonical_convention: "scenes/scene-N (hyphenated, prefixed)"
+  non_canonical_but_present:
+    - "scenes/sceneN (no hyphen) — used throughout planning/chapters/the-weight-of-witness.md and its proposal counterpart"
+    - "scene-N (bare, no scenes/ prefix) — used in several adversary related.scenes fields"
+  guidance: >-
+    New content should use the hyphenated, prefixed form. Do not treat
+    scene-number dangling references as bugs requiring a declaring file —
+    per the `scenes` entity_type entry above, scenes are addressed
+    positions within a chapter's plan/seed structure, not standalone
+    entities, so they are expected to be reference-only. This entry exists
+    so future authors don't introduce a FOURTH convention; existing
+    instances are not required to be retroactively normalised.
+
+# ---------------------------------------------------------------------------
+# 4. Relationship predicates (related.* fields)
+# ---------------------------------------------------------------------------
+# The vocabulary of fields allowed inside a file's `related:` block, and
+# what type of id each one is expected to point at. Bare slugs (no prefix)
+# inside these fields are valid and should be resolved by inferring the
+# prefix from the field name itself (e.g. a bare slug under `related.npcs`
+# resolves to `npcs/<slug>`) — this is the FIELD_PREFIX behaviour already
+# implemented in scripts/audit_mechanical_integrity.py.
+
+relationship_predicates:
+  - field: npcs
+    points_to: npcs/*
+  - field: pcs
+    points_to: pcs/*
+  - field: places
+    points_to: places/*
+  - field: items
+    points_to: items/*
+  - field: factions
+    points_to: factions/*
+  - field: adversaries
+    points_to: adversaries/*
+  - field: threads
+    points_to: threads/* (see entity_types.threads — not required to have a declaring file)
+  - field: events
+    points_to: events/*
+  - field: scenes
+    points_to: scenes/* (see scene_numbering — reference-only, no declaring file expected)
+  - field: chapters
+    points_to: chapters/* (see entity_types.chapters — excluded from dangling-reference checks)
+  - field: sessions
+    points_to: >-
+      session-close ids in the form session-N-chapter-M. Not currently
+      exercised much in related: blocks but reserved for consistency.
+  - field: concepts
+    points_to: concepts/*
+  - field: primary_detail_file
+    points_to: >-
+      Used only in entity-cards, points at the paired detail file's own id
+      (no prefix inference — full id expected, e.g. `npcs/steinar`).
+
+# ---------------------------------------------------------------------------
+# 5. Cross-collection roles (resolving "is this a duplicate?")
+# ---------------------------------------------------------------------------
+# Pass 1's cross-collection-duplication check flags any slug appearing under
+# 3+ distinct top-level locations. Most flagged instances are legitimate —
+# this section names the roles so a human/AI reviewer doesn't have to
+# re-derive "is this intentional" from scratch each audit run.
+
+cross_collection_roles:
+  roles:
+    - role: entity_card
+      location_pattern: collections/karsac-entity-cards/<type>/X.md
+      purpose: Quick-reference summary for retrieval; points to a detail file via entity_id.
+
+    - role: full_detail
+      location_pattern: "collections/karsac-<type>/X.md (e.g. karsac-major-npcs, karsac-places)"
+      purpose: The authoritative long-form writeup.
+
+    - role: mechanic_writeup
+      location_pattern: collections/karsac-mechanics/X.md
+      purpose: How an item/ability functions mechanically at the table.
+
+    - role: rules_writeup
+      location_pattern: collections/karsac-rules-items/X.md or collections/karsac-rules-karsac-house/X.md
+      purpose: >-
+        Player-facing or DM-facing rules text for house rules or item rules.
+        Distinct from mechanic_writeup: rules_writeup is the ruling itself,
+        mechanic_writeup is design/DM notes on how it plays out. Both may
+        legitimately exist for the same item slug (see brynjas-hidden-artefact).
+
+    - role: adversary_stat_block
+      location_pattern: adversary-corpus/karsac-adversaries/X.md
+      purpose: Combat-ready stat block, promoted/canonical home.
+
+    - role: proposal_draft
+      location_pattern: proposals/<subtype>/X.proposed.md
+      purpose: Draft-stage content, pre-promotion. See id_namespace_rules.
+
+    - role: promoted_scene_or_content
+      location_pattern: planning/<subtype>/X.md
+      purpose: "Promoted (status: promoted) scene/encounter/chapter/handout/clue content."
+
+  known_legitimate_multi_role_slugs_at_time_of_writing:
+    - brynjas-hidden-artefact  # entity-card + mechanic entity-card + items + mechanics + rules
+    - growing-items            # entity-card + mechanics + rules-house
+    - shadow-walkers           # entity-card + factions + adversaries (a faction with a combat-statted arm)
+    - the-captains             # entity-card(x2, factions+forces) + factions + forces-cosmology
+    - >-
+      the-road-north (planning/places + proposals/chapters + proposals/places
+      — flagged as worth a second look: a place and a chapter sharing a slug
+      is plausible, chapter likely named after its central place, but should
+      be confirmed rather than assumed next time it's touched)
+
+# ---------------------------------------------------------------------------
+# 6. Status and visibility vocabularies
+# ---------------------------------------------------------------------------
+# These already exist in practice; recorded here so they're declared
+# somewhere rather than only inferable from grep.
+
+status_values:
+  # Vocabulary current as of ADR-0009 (2026-07-10). proposal_status is now
+  # lifecycle-only; mechanical validation outcome moved to validation_status
+  # (reuses the existing ValidationStatus type in packages/karsac-shared).
+  # Pre-ADR-0009 files may still carry the old folded values (warn, fail,
+  # resolved) or the old canonical spelling (canonical) — both remain
+  # readable; this is a vocabulary target for new writes, not a retroactive
+  # rewrite requirement.
+  proposal_status: [proposed, promoted, canon, superseded, rejected]
+  validation_status: [pass, warning, fail]
+  canonical_status: [provisional, canon]
+  note: >-
+    proposal_status, validation_status, and canonical_status are three
+    independent axes — see canonical-promotion-criteria.yaml for the full
+    gate-2 process. A file can be `status: promoted, validation_status:
+    warning, canonical: provisional` (played, has an open validation
+    concern, and not yet confirmed as accurate to canon) simultaneously.
+
+visibility_values: [player-facing, dm-only, mixed]
+
+# ---------------------------------------------------------------------------
+# 7. Tags
+# ---------------------------------------------------------------------------
+# Tags are currently freeform (any string, no controlled vocabulary), which
+# is fine for now — the corpus is small enough that freeform tags haven't
+# caused a collision or drift problem the way ids have. This is a
+# deliberate non-decision, not an oversight: introducing a controlled tag
+# vocabulary is lower priority than the id/reference rules above and should
+# wait until tag-based filtering/retrieval is actually built and needs one.
+
+tags_policy: freeform
+tags_policy_note: >-
+  Revisit if/when tag-based retrieval tooling is built. Until then, prefer
+  reusing an existing tag over inventing a near-synonym (e.g. use
+  `north-road`, not `north-rd` or `road-north`) but this is a style
+  preference, not an enforced rule.
+
+# ---------------------------------------------------------------------------
+# Migration note
+# ---------------------------------------------------------------------------
+migration_note: >-
+  This file documents rules going forward and explains the current state of
+  the corpus as of the 2026-07-10 audit. It does NOT require retroactively
+  rewriting every existing file to comply — in particular, the 7 id
+  collisions under id_namespace_rules and the non-canonical scene-numbering
+  instances are left as-is pending a deliberate cleanup pass, since fixing
+  ids used elsewhere (state/chapters/chapter-3/plan.json workingSet
+  references, etc) is exactly the kind of cross-file rename that caused
+  problems earlier in this corpus's history when done piecemeal. Treat this
+  file as the spec to check new content against, and as a checklist for a
+  future dedicated id-collision cleanup session.
