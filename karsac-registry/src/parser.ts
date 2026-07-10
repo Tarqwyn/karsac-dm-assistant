@@ -75,7 +75,7 @@ export function parseFile(absolutePath: string, collectionsRoot: string, plannin
 
   return {
     id: String(fm.id),
-    type: fm.type ? String(fm.type) : 'unknown',
+    type: fm.type ? String(fm.type) : fm.proposal_type ? String(fm.proposal_type) : 'unknown',
     source: source ?? undefined,
     ruleset: fm.ruleset ? String(fm.ruleset) : undefined,
     entityType: fm.entity_type ? String(fm.entity_type) : undefined,

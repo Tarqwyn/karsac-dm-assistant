@@ -58,6 +58,39 @@ last_updated: 2026-05-26
     expect(entity!.lastUpdated).toBe('2026-05-26');
   });
 
+  it('falls back to proposal_type when type is absent (planning/ convention)', () => {
+    const content = `---
+id: proposals/mountain-ambush
+proposal_type: encounter
+title: Pryzi Mountain Ambush
+status: promoted
+canonical: provisional
+---
+
+# Pryzi Mountain Ambush
+`;
+    const p = writeTmp('mountain-ambush.md', content);
+    const entity = parseFile(p, TMP);
+
+    expect(entity).not.toBeNull();
+    expect(entity!.type).toBe('encounter');
+    expect(entity!.canonical).toBe('provisional');
+  });
+
+  it('still resolves to unknown when neither type nor proposal_type is present', () => {
+    const content = `---
+id: places/mystery
+---
+
+# Mystery
+`;
+    const p = writeTmp('mystery.md', content);
+    const entity = parseFile(p, TMP);
+
+    expect(entity).not.toBeNull();
+    expect(entity!.type).toBe('unknown');
+  });
+
   it('preserves UTF-8 characters in titles and summaries', () => {
     const content = `---
 id: places/torweg
