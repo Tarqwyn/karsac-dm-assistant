@@ -1,6 +1,8 @@
 import { existsSync, readFileSync, readdirSync } from 'fs';
 import { resolve } from 'path';
 import { STATE_ROOT } from './paths.js';
+import { normalizeRelatedId } from './resolver.js';
+import type { RelationshipMap } from './types.js';
 
 export interface PredicateEdge {
   source: string;
@@ -12,6 +14,7 @@ export interface PredicateMap {
   triggers: PredicateEdge[];
   surfaces: PredicateEdge[];
   member_of: PredicateEdge[];
+  related_to: PredicateEdge[];
 }
 
 interface ChapterPlanTrigger {
@@ -119,10 +122,37 @@ export function buildMemberOfEdges(): PredicateEdge[] {
   return edges;
 }
 
-export function buildPredicates(): PredicateMap {
+/**
+ * Mechanical reshape of entity.related (as already collected into
+ * relationships.json) into predicate-edge form: one edge per
+ * (entity, bucket, target) triple, predicate name == the bucket's own field
+ * name (npcs, places, items, ...). This carries no new semantic meaning
+ * beyond what related.* already encodes — it's a lossless restatement, not a
+ * new relationship vocabulary — so that Phase 3.5's reader conversions have
+ * a behavior-preserving substrate to convert onto before any real semantic
+ * predicates (knows/belongs_to/current_location) are designed.
+ */
+export function buildRelatedToEdges(relationships: RelationshipMap): PredicateEdge[] {
+  const edges: PredicateEdge[] = [];
+  for (const [entityId, buckets] of Object.entries(relationships)) {
+    for (const [bucket, slugs] of Object.entries(buckets)) {
+      for (const slug of slugs) {
+        edges.push({
+          source: entityId,
+          predicate: bucket,
+          target: normalizeRelatedId(bucket, slug),
+        });
+      }
+    }
+  }
+  return edges;
+}
+
+export function buildPredicates(relationships: RelationshipMap): PredicateMap {
   return {
     triggers: buildTriggerEdges(),
     surfaces: buildSurfaceEdges(),
     member_of: buildMemberOfEdges(),
+    related_to: buildRelatedToEdges(relationships),
   };
 }

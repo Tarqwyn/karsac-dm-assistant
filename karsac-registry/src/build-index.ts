@@ -107,7 +107,7 @@ export async function buildIndex(): Promise<void> {
   write('relationships.json', relationships);
   write('sections.json', sections);
 
-  const predicates = buildPredicates();
+  const predicates = buildPredicates(relationships);
   write('predicates.json', predicates);
 
   writeReport(entities, aliases, relationships, sections, parsed, skipped);
@@ -177,7 +177,7 @@ ${typeRows}
 | \`aliases.json\` | Lowercase alias → entity id[] lookup |
 | \`relationships.json\` | Entity id → related map |
 | \`sections.json\` | Entity id → section heading list |
-| \`predicates.json\` | Predicate-typed edges (triggers/surfaces/member_of) derived from chapter and party state |
+| \`predicates.json\` | Predicate-typed edges (triggers/surfaces/member_of derived from chapter and party state; related_to is a mechanical reshape of relationships.json) |
 `;
 
   const outPath = resolve(INDEX_DIR, 'index-report.md');

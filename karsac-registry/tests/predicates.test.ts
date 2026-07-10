@@ -52,7 +52,7 @@ describe('predicate edge extraction', () => {
     vi.stubEnv('KARSAC_STATE_DIR', stateRoot)
 
     const { buildPredicates } = await import('../src/predicates.js')
-    const predicates = buildPredicates()
+    const predicates = buildPredicates({})
 
     expect(predicates.triggers).toEqual([
       { source: 'chapters/chapter-3#scene-1-subscene-2-beat-1', predicate: 'triggers', target: 'threads/the-thinning-gradient' },
@@ -69,6 +69,30 @@ describe('predicate edge extraction', () => {
     expect(predicates.member_of).toEqual([
       { source: 'pcs/korvann', predicate: 'member_of', target: 'party' },
       { source: 'pcs/ragnfrid', predicate: 'member_of', target: 'party' },
+    ])
+  })
+
+  it('derives related_to edges as a mechanical, lossless reshape of relationships.json', async () => {
+    const stateRoot = makeStateRoot()
+    vi.stubEnv('KARSAC_STATE_DIR', stateRoot)
+
+    const { buildPredicates } = await import('../src/predicates.js')
+    const relationships = {
+      'npcs/jarl-beorn': {
+        places: ['valweg'], // bare slug — needs bucket-prefix inference
+        factions: ['factions/red-hand'], // already prefixed — must not double-prefix
+      },
+      'places/valweg': {
+        places: ['valweg/council-archives'], // sub-location slug — has a slash but no known prefix
+      },
+    }
+
+    const predicates = buildPredicates(relationships)
+
+    expect(predicates.related_to).toEqual([
+      { source: 'npcs/jarl-beorn', predicate: 'places', target: 'places/valweg' },
+      { source: 'npcs/jarl-beorn', predicate: 'factions', target: 'factions/red-hand' },
+      { source: 'places/valweg', predicate: 'places', target: 'places/valweg/council-archives' },
     ])
   })
 })
