@@ -1,4 +1,5 @@
 import { resolve } from 'path';
+import { fileURLToPath } from 'url';
 import { getResponseContractHeadings } from './proposals/proposalContractsLoader.js';
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'fs';
 import { routeQuestion } from './router.js';
@@ -12,10 +13,11 @@ import {
   buildDeepLoreMessages, buildDeepLoreExtractionMessages, buildDeepLoreFromFactsMessages,
   buildExtractionMessages, buildComparisonFromFactsMessages,
   buildStateMessages, buildEncounterDesignMessages, buildAdversaryDesignMessages,
-  isComparisonQuestion, normalizeRelatedId,
+  isComparisonQuestion,
   type CanonFile, type FactPacket, type ScoredMatch, type StructuredEntry,
   type StateContextData, type EncounterDesignCtx,
 } from './resolver.js';
+import type { PredicateMap } from './predicates.js';
 import { filterEntityIndexByReadMode } from './corpusPaths.js';
 import {
   loadScoredAdversaries, loadScoredPatterns, getNpcBaseSummaries,
@@ -233,22 +235,34 @@ function filterPlayerContent(content: string): string {
 const DEEP_LORE_RELATED_PRIORITY = [
   'forces', 'concepts', 'factions', 'events', 'items', 'npcs', 'places',
 ] as const;
-type RelationKey = typeof DEEP_LORE_RELATED_PRIORITY[number];
+export type RelationKey = typeof DEEP_LORE_RELATED_PRIORITY[number];
 
 const DEEP_LORE_EXCLUDED_TYPES = new Set(['mechanics', 'pc', 'entity-card']);
 const DEEP_LORE_MAX_RELATED = 8;
 const DEEP_LORE_MAX_RELATED_MULTI = 12; // auto-raised when 3+ primary entities
 
-interface SkippedEntry { id: string; reason: string; }
+/** entity id → bucket (predicate name) → target entity id[], grouped from predicates.json's related_to edges. */
+export type RelatedIndex = Record<string, Record<string, string[]>>;
 
-interface DeepLoreContext {
+export function buildRelatedIndex(edges: PredicateMap['related_to']): RelatedIndex {
+  const index: RelatedIndex = {};
+  for (const edge of edges) {
+    const bySource = index[edge.source] ?? (index[edge.source] = {});
+    (bySource[edge.predicate] ?? (bySource[edge.predicate] = [])).push(edge.target);
+  }
+  return index;
+}
+
+export interface SkippedEntry { id: string; reason: string; }
+
+export interface DeepLoreContext {
   primaryCanons: CanonFile[];
   expandedCanons: CanonFile[];
   skipped: SkippedEntry[];
   debugLines: string[];
 }
 
-function canonicalEntityId(entity: { type: string; id: string; primaryDetailFile?: string }): string {
+export function canonicalEntityId(entity: { type: string; id: string; primaryDetailFile?: string }): string {
   return entity.type === 'entity-card' && entity.primaryDetailFile
     ? entity.primaryDetailFile
     : entity.id;
@@ -303,7 +317,7 @@ function getExpansionPriority(question: string, primaryMatches: ScoredMatch[]): 
   return [...DEEP_LORE_RELATED_PRIORITY];
 }
 
-function loadDeepLoreContext(
+export function loadDeepLoreContext(
   matches: ScoredMatch[],
   entities: EntityMap,
   aliases: AliasMap,
@@ -311,6 +325,7 @@ function loadDeepLoreContext(
   question: string,
   priority: RelationKey[],
   maxRelated: number,
+  relatedIndex: RelatedIndex,
   debug = false,
 ): DeepLoreContext {
   const primaryCanons = matches.map(m => loadCanonFile(m.entity, entities, collectionsRoot));
@@ -325,8 +340,7 @@ function loadDeepLoreContext(
 
     for (const match of matches) {
       const canonId = canonicalEntityId(match.entity);
-      const canonEntity = entities[canonId] ?? match.entity;
-      const related = canonEntity.related as Record<string, string[]>;
+      const related = relatedIndex[canonId] ?? {};
 
       debugLines.push(`\nDebug related expansion — [${canonId}]\n`);
       debugLines.push(`Raw related from entity:\n`);
@@ -341,9 +355,8 @@ function loadDeepLoreContext(
       debugLines.push(`\nNormalised related candidates:\n`);
       let anyDebug = false;
       for (const [rt, slugs] of Object.entries(related)) {
-        for (const slug of slugs as string[]) {
+        for (const fullId of slugs as string[]) {
           anyDebug = true;
-          const fullId = normalizeRelatedId(rt, slug);
           let statusStr: string;
           if (primaryIds.has(fullId)) {
             statusStr = 'already primary';
@@ -376,11 +389,9 @@ function loadDeepLoreContext(
   for (const relType of priority) {
     for (const match of matches) {
       const canonId = canonicalEntityId(match.entity);
-      const canonEntity = entities[canonId] ?? match.entity;
-      const slugs: string[] = (canonEntity.related as Record<string, string[]>)[relType] ?? [];
+      const fullIds: string[] = relatedIndex[canonId]?.[relType] ?? [];
 
-      for (const slug of slugs) {
-        const fullId = normalizeRelatedId(relType, slug);
+      for (const fullId of fullIds) {
         if (processedIds.has(fullId)) continue;
         processedIds.add(fullId);
 
@@ -780,10 +791,11 @@ Rules:
 
 const RULES_MAX_RELATED = 4;
 
-function loadRulesRelatedContext(
+export function loadRulesRelatedContext(
   matches: ScoredMatch[],
   entities: EntityMap,
   collectionsRoot: string,
+  relatedIndex: RelatedIndex,
   planningRoot?: string,
 ): CanonFile[] {
   const primaryIds = new Set(matches.map(m => m.entity.id));
@@ -791,7 +803,7 @@ function loadRulesRelatedContext(
   const related: CanonFile[] = [];
 
   for (const match of matches) {
-    const relatedRules: string[] = (match.entity.related as Record<string, string[]>)['rules'] ?? [];
+    const relatedRules: string[] = relatedIndex[match.entity.id]?.['rules'] ?? [];
     for (const id of relatedRules) {
       if (seen.has(id)) continue;
       seen.add(id);
@@ -1534,6 +1546,8 @@ async function main(): Promise<void> {
 
   const aliases = loadJSON<AliasMap>('aliases.json');
   const entities = loadJSON<EntityMap>('entities.json');
+  const predicates = loadJSON<PredicateMap>('predicates.json');
+  const relatedIndex = buildRelatedIndex(predicates.related_to);
   const corpusView = filterEntityIndexByReadMode(entities, aliases, readMode);
   const visibleAliases = corpusView.aliases;
   const visibleEntities = corpusView.entities;
@@ -1836,7 +1850,7 @@ async function main(): Promise<void> {
   // ── rules: rules-exact-plus-related ─────────────────────────────────────────
   if (profile.name === 'rules') {
     const primaryCanons = matches.map(m => loadCanonFile(m.entity, entities, COLLECTIONS_ROOT, PLANNING_ROOT));
-    const relatedCanons = loadRulesRelatedContext(matches, entities, COLLECTIONS_ROOT, PLANNING_ROOT);
+    const relatedCanons = loadRulesRelatedContext(matches, entities, COLLECTIONS_ROOT, relatedIndex, PLANNING_ROOT);
     const allCanons = [...primaryCanons, ...relatedCanons];
 
     // Structured data: conditions, abilities, etc.
@@ -1895,7 +1909,7 @@ async function main(): Promise<void> {
     const priority = getExpansionPriority(question, matches);
 
     const ctx = loadDeepLoreContext(
-      matches, visibleEntities, visibleAliases, COLLECTIONS_ROOT, question, priority, effectiveMaxRelated, debugRelated,
+      matches, visibleEntities, visibleAliases, COLLECTIONS_ROOT, question, priority, effectiveMaxRelated, relatedIndex, debugRelated,
     );
     const allCanons = [...ctx.primaryCanons, ...ctx.expandedCanons];
 
@@ -1997,7 +2011,11 @@ async function main(): Promise<void> {
   }
 }
 
-main().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+// Only auto-run when invoked directly (`tsx src/ask.ts ...`), not when
+// imported by tests for its exported helpers (buildRelatedIndex, etc.).
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  main().catch(err => {
+    console.error(err);
+    process.exit(1);
+  });
+}
