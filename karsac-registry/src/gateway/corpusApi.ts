@@ -4,6 +4,7 @@ import { resolve } from 'path'
 import matter from 'gray-matter'
 import type { AliasMap, Entity, EntityMap } from '../types.js'
 import { INDEX_DIR, COLLECTIONS_ROOT, PLANNING_ROOT } from '../paths.js'
+import { buildRelatedIndex, type PredicateMap, type RelatedIndex } from '../predicates.js'
 import {
   filterEntityIndexByReadMode,
   resolveCorpusFilePath,
@@ -45,7 +46,7 @@ function corpusSourceForEntity(entity: Pick<Entity, 'path' | 'source'>): 'collec
   return source ?? 'external'
 }
 
-function summarizeEntity(entity: Entity): CorpusEntitySummary {
+function summarizeEntity(entity: Entity, relatedIndex: RelatedIndex): CorpusEntitySummary {
   return {
     id: entity.id,
     title: entity.title,
@@ -57,7 +58,7 @@ function summarizeEntity(entity: Entity): CorpusEntitySummary {
     visibility: entity.visibility,
     summary: entity.summary,
     aliases: entity.aliases,
-    related: entity.related,
+    related: relatedIndex[entity.id] ?? {},
   }
 }
 
@@ -66,6 +67,13 @@ function findEntityById(id: string, entities: EntityMap): Entity | null {
   if (exact) return exact
   const lower = id.toLowerCase()
   return Object.values(entities).find((entity) => entity.id.toLowerCase() === lower) ?? null
+}
+
+function loadEntityForMode(id: string, readMode: CorpusReadMode): Entity | null {
+  const entities = loadJSON<EntityMap>('entities.json')
+  const aliases = loadJSON<AliasMap>('aliases.json')
+  const corpus = filterEntityIndexByReadMode(entities, aliases, readMode)
+  return findEntityById(id, corpus.entities)
 }
 
 export async function handleCorpusApiRequest(
@@ -110,6 +118,51 @@ export async function handleCorpusApiRequest(
     return true
   }
 
+  const readMode = parseReadMode(url.searchParams.get('mode'))
+
+  if (req.method === 'POST' && canonicalPath === '/v1/corpus/ask') {
+    try {
+      const body = await readJsonBody(req) as { entityId?: string; question?: string }
+      const entityId = body.entityId?.trim() ?? ''
+      const question = body.question?.trim() ?? ''
+      if (!question) {
+        sendError(res, 400, 'Body must include a non-empty "question".', 'invalid_request_error')
+        return true
+      }
+
+      const entity = entityId ? loadEntityForMode(entityId, readMode) : null
+      if (entityId && !entity) {
+        sendError(res, 404, `Corpus entity not found: ${entityId}`, 'not_found_error')
+        return true
+      }
+
+      const message = [
+        question,
+        '',
+        'Read-only UI context: answer using the existing corpus/retrieval path. Do not create proposals, do not promote anything, and do not write files.',
+        entity ? 'Use the focus entity as an anchor, but include relevant connected corpus context.' : 'Search across the whole indexed corpus, including rules, mechanics, planning, and campaign files where relevant.',
+        `Corpus read mode requested by UI: ${readMode}.`,
+        entity ? `Focus entity: ${entity.title} (${entity.id}).` : '',
+        entity ? `Entity type: ${entity.type}.` : '',
+        entity ? `Entity source/path: ${entity.source ?? corpusSourceForEntity(entity)} / ${entity.path}.` : '',
+        entity?.summary ? `Entity summary: ${entity.summary}` : '',
+      ].filter(Boolean).join('\n')
+
+      const result = await runKarsacRequest({ message, forceMode: 'ask' })
+      sendJson(res, 200, {
+        text: result.text,
+        mode: readMode,
+        profile: result.routeProfile,
+        entityId: entity?.id ?? null,
+        provider: 'local',
+      })
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Corpus ask failed.'
+      sendError(res, 500, message, 'server_error')
+    }
+    return true
+  }
+
   if (req.method === 'POST' && canonicalPath === '/v1/corpus/reindex') {
     try {
       const result = await reindexCorpus()
@@ -120,8 +173,6 @@ export async function handleCorpusApiRequest(
     }
     return true
   }
-
-  const readMode = parseReadMode(url.searchParams.get('mode'))
 
   if (req.method === 'PATCH' && canonicalPath.startsWith('/v1/corpus/entities/')) {
     const id = decodeURIComponent(canonicalPath.slice('/v1/corpus/entities/'.length))
@@ -171,6 +222,8 @@ export async function handleCorpusApiRequest(
     const entities = loadJSON<EntityMap>('entities.json')
     const aliases = loadJSON<AliasMap>('aliases.json')
     const corpus = filterEntityIndexByReadMode(entities, aliases, readMode)
+    const predicates = loadJSON<PredicateMap>('predicates.json')
+    const relatedIndex = buildRelatedIndex(predicates.related_to)
 
     if (canonicalPath.startsWith('/v1/corpus/entities/')) {
       const id = decodeURIComponent(canonicalPath.slice('/v1/corpus/entities/'.length))
@@ -193,7 +246,7 @@ export async function handleCorpusApiRequest(
       sendJson(res, 200, {
         mode: readMode,
         entity: {
-          ...summarizeEntity(entity),
+          ...summarizeEntity(entity, relatedIndex),
           visibleInMode: true,
           contentPath,
           content: readFileSync(contentPath, { encoding: 'utf-8' }),
@@ -220,7 +273,7 @@ export async function handleCorpusApiRequest(
       .sort((a, b) => a.title.localeCompare(b.title))
       .slice(0, limit)
       .map((entity) => ({
-        ...summarizeEntity(entity),
+        ...summarizeEntity(entity, relatedIndex),
         visibleInMode: true,
       }))
 

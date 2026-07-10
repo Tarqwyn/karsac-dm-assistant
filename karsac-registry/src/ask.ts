@@ -17,7 +17,7 @@ import {
   type CanonFile, type FactPacket, type ScoredMatch, type StructuredEntry,
   type StateContextData, type EncounterDesignCtx,
 } from './resolver.js';
-import type { PredicateMap } from './predicates.js';
+import { buildRelatedIndex, type PredicateMap, type RelatedIndex } from './predicates.js';
 import { filterEntityIndexByReadMode } from './corpusPaths.js';
 import {
   loadScoredAdversaries, loadScoredPatterns, getNpcBaseSummaries,
@@ -240,18 +240,6 @@ export type RelationKey = typeof DEEP_LORE_RELATED_PRIORITY[number];
 const DEEP_LORE_EXCLUDED_TYPES = new Set(['mechanics', 'pc', 'entity-card']);
 const DEEP_LORE_MAX_RELATED = 8;
 const DEEP_LORE_MAX_RELATED_MULTI = 12; // auto-raised when 3+ primary entities
-
-/** entity id → bucket (predicate name) → target entity id[], grouped from predicates.json's related_to edges. */
-export type RelatedIndex = Record<string, Record<string, string[]>>;
-
-export function buildRelatedIndex(edges: PredicateMap['related_to']): RelatedIndex {
-  const index: RelatedIndex = {};
-  for (const edge of edges) {
-    const bySource = index[edge.source] ?? (index[edge.source] = {});
-    (bySource[edge.predicate] ?? (bySource[edge.predicate] = [])).push(edge.target);
-  }
-  return index;
-}
 
 export interface SkippedEntry { id: string; reason: string; }
 

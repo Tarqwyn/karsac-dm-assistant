@@ -148,6 +148,18 @@ export function buildRelatedToEdges(relationships: RelationshipMap): PredicateEd
   return edges;
 }
 
+/** entity id → bucket (predicate name) → target entity id[], grouped from related_to edges. */
+export type RelatedIndex = Record<string, Record<string, string[]>>;
+
+export function buildRelatedIndex(edges: PredicateEdge[]): RelatedIndex {
+  const index: RelatedIndex = {};
+  for (const edge of edges) {
+    const bySource = index[edge.source] ?? (index[edge.source] = {});
+    (bySource[edge.predicate] ?? (bySource[edge.predicate] = [])).push(edge.target);
+  }
+  return index;
+}
+
 export function buildPredicates(relationships: RelationshipMap): PredicateMap {
   return {
     triggers: buildTriggerEdges(),

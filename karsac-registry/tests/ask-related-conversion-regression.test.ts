@@ -142,7 +142,8 @@ describe('ask.ts related_to conversion (Phase 3.5 regression guard)', () => {
     const aliases = JSON.parse(readFileSync(resolve(fixture.indexDir, 'aliases.json'), 'utf8'))
     const predicates = JSON.parse(readFileSync(resolve(fixture.indexDir, 'predicates.json'), 'utf8'))
 
-    const { buildRelatedIndex, loadDeepLoreContext } = await import('../src/ask.js')
+    const { buildRelatedIndex } = await import('../src/predicates.js')
+    const { loadDeepLoreContext } = await import('../src/ask.js')
     const relatedIndex = buildRelatedIndex(predicates.related_to)
 
     const jarlEntity = entities['npcs/jarl-beorn']
@@ -191,7 +192,8 @@ describe('ask.ts related_to conversion (Phase 3.5 regression guard)', () => {
     const entities = JSON.parse(readFileSync(resolve(fixture.indexDir, 'entities.json'), 'utf8'))
     const predicates = JSON.parse(readFileSync(resolve(fixture.indexDir, 'predicates.json'), 'utf8'))
 
-    const { buildRelatedIndex, loadRulesRelatedContext } = await import('../src/ask.js')
+    const { buildRelatedIndex } = await import('../src/predicates.js')
+    const { loadRulesRelatedContext } = await import('../src/ask.js')
     const relatedIndex = buildRelatedIndex(predicates.related_to)
 
     const grapplingEntity = entities['rules/core/grappling']
