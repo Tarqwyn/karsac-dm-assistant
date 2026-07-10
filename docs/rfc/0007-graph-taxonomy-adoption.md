@@ -190,7 +190,7 @@ Before Phase 2's vocabulary changes or Phase 3's edge-shape changes land, do two
 
 **Mitigations:**
 1. Ship this phase as its own PR, isolated from any Phase 2/3 data change, so a regression can be `git revert`-ed cleanly without unwinding a data-model change at the same time.
-2. Manually exercise reject, promote, and force-promote through the actual `karsac-ui` UI before merging — not just a typecheck pass, since the risk is JSX conditional logic where a wrong literal still typechecks as a valid string.
+2. Manually exercise promote, force-promote, and the related-entity editor through the actual `karsac-ui` UI before merging — not just a typecheck pass, since the risk is JSX conditional logic where a wrong literal still typechecks as a valid string. (Reject could not be included in this pass: manual testing on 2026-07-10 found there is no reject action anywhere in the system — no UI button, no gateway route — `rejected` exists only as a type-level status value. This is a pre-existing product gap, not a Phase 2.5 regression; tracked separately in the UX review backlog.)
 
 ### Phase 3 — Add predicate-typed edges, on a path toward replacing `related.*`
 

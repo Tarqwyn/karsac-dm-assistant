@@ -2,6 +2,30 @@ export type ReadMode = 'live' | 'planning'
 export type CorpusSource = 'collections' | 'planning' | 'external'
 export type ReviewStatus = 'approved' | 'pending' | 'changes_requested'
 export type ValidationStatus = 'pass' | 'warning' | 'fail'
+export const VALIDATION_STATUS_VALUES: ValidationStatus[] = ['pass', 'warning', 'fail']
+
+/**
+ * Lifecycle-only proposal_status vocabulary, per ADR-0009. Validation
+ * outcome (pass/warning/fail) is tracked separately via ValidationStatus,
+ * not folded into this field. Pre-ADR-0009 corpus files may still carry the
+ * old folded values (warn, fail, resolved) — this is the target vocabulary
+ * for new writes and for UI comparisons, not a strict runtime enum.
+ */
+export const ProposalStatus = {
+  PROPOSED: 'proposed',
+  PROMOTED: 'promoted',
+  CANON: 'canon',
+  SUPERSEDED: 'superseded',
+  REJECTED: 'rejected',
+} as const
+export type ProposalLifecycleStatus = typeof ProposalStatus[keyof typeof ProposalStatus]
+export const PROPOSAL_STATUS_VALUES: ProposalLifecycleStatus[] = [
+  ProposalStatus.PROPOSED,
+  ProposalStatus.PROMOTED,
+  ProposalStatus.CANON,
+  ProposalStatus.SUPERSEDED,
+  ProposalStatus.REJECTED,
+]
 
 export interface CorpusEntitySummary {
   id: string
@@ -268,6 +292,9 @@ export interface ChapterScene {
   summary?: string
   bodyMd?: string | null
   completed?: boolean
+  played?: boolean
+  playedAt?: string | null
+  materializationLocked?: boolean
   artifactRef?: string | null
   checkpoint?: {
     label?: string
@@ -303,6 +330,9 @@ export interface ChapterScene {
     facts: string[]
     handouts: string[]
     completed?: boolean
+    played?: boolean
+    playedAt?: string | null
+    materializationLocked?: boolean
   }>
   encounters?: Array<{
     id: string
@@ -324,6 +354,9 @@ export interface ChapterScene {
     facts: string[]
     handouts: string[]
     completed?: boolean
+    played?: boolean
+    playedAt?: string | null
+    materializationLocked?: boolean
   }>
   [key: string]: unknown
 }
@@ -627,6 +660,14 @@ export interface SessionCloseSummary {
     name: string
     status: string
   }>
+  review?: {
+    title?: string
+    tableSummary?: string
+    stateChanges?: string
+    dmNotes?: string
+    nextSession?: string
+  }
+  published?: boolean
   exportPaths: string[]
 }
 

@@ -4,6 +4,7 @@ import { PROPOSAL_TYPES } from '@karsac/shared'
 import type { CorpusEntitySummary, LlmMode, ProposalDetail, ProposalType, ReadMode } from '@karsac/shared'
 import { fetchCorpusEntities } from './api'
 import { RelatedEntityPicker } from './RelatedEntityPicker'
+import { toBucketedRelated, fromBucketedRelated } from './relatedAdapter'
 
 export interface ProposalCreateShellProps {
   mode: 'create'
@@ -34,7 +35,7 @@ export interface ProposalEditShellProps {
 export type ProposalFormShellProps = ProposalCreateShellProps | ProposalEditShellProps
 
 function initialRelated(proposal: ProposalDetail): Record<string, string[]> {
-  return (proposal.frontmatter.related as Record<string, string[]>) ?? {}
+  return toBucketedRelated(proposal.frontmatter.related as Record<string, string[]> | undefined)
 }
 
 export function ProposalFormShell(props: ProposalFormShellProps) {
@@ -271,7 +272,7 @@ export function ProposalFormShell(props: ProposalFormShellProps) {
     e.preventDefault()
     if (isEdit) {
       const ep = props as ProposalEditShellProps
-      ep.onSave(title, summary, body, related)
+      ep.onSave(title, summary, body, fromBucketedRelated(related))
     } else {
       const cp = props as ProposalCreateShellProps
       if (authMethod === 'ai') {

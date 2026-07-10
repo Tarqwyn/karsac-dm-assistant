@@ -1,6 +1,6 @@
 import { createElement, useEffect, useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { CHAPTER_SCENE_RELATIONSHIPS, PROPOSAL_TYPES } from '@karsac/shared'
+import { CHAPTER_SCENE_RELATIONSHIPS, PROPOSAL_TYPES, ProposalStatus, PROPOSAL_STATUS_VALUES, VALIDATION_STATUS_VALUES } from '@karsac/shared'
 import type {
   ChapterBeat,
   ChapterBundle,
@@ -44,7 +44,9 @@ import {
   reviewProposal,
   aiReviewProposal,
   applyAiReviewRecommendation,
+  askCorpus,
   saveChapterPlan,
+  sealCompletedScenes,
   setChapterLock,
   setCheckpoint,
   setClock,
@@ -59,13 +61,14 @@ import {
 import { ChapterCompositionWorkspace } from './ChapterCompositionWorkspace'
 import { ProposalFormPage } from './ProposalFormPage'
 import { RelatedEntityPicker } from './RelatedEntityPicker'
+import { toBucketedRelated, fromBucketedRelated } from './relatedAdapter'
 
 const sections = [
   { id: 'corpus', label: 'Corpus', path: '/corpus' },
   { id: 'proposals', label: 'Proposals', path: '/proposals' },
   { id: 'chapters', label: 'Chapters', path: '/chapters' },
   { id: 'tracker', label: 'Tracker', path: '/tracker' },
-  { id: 'session', label: 'Session', path: '/session' },
+  { id: 'session', label: 'State', path: '/state' },
 ] as const
 
 const DEFAULT_SECTION_PATH = '/corpus'
@@ -96,6 +99,7 @@ type ProposalCreateSeed = {
 }
 
 function sectionFromPath(pathname: string): SectionId {
+  if (pathname === '/session' || pathname.startsWith('/session/')) return 'session'
   const section = sections.find((entry) => pathname === entry.path || pathname.startsWith(`${entry.path}/`))
   return section?.id ?? 'corpus'
 }
@@ -152,8 +156,8 @@ function typeCardClassName(baseClassName: string, type: string | undefined): str
 }
 
 function proposalLifecycle(proposal: ProposalSummary): 'promoted' | 'reviewed' | 'proposed' | 'rejected' {
-  if (proposal.status === 'promoted') return 'promoted'
-  if (proposal.status === 'rejected') return 'rejected'
+  if (proposal.status === ProposalStatus.PROMOTED) return 'promoted'
+  if (proposal.status === ProposalStatus.REJECTED) return 'rejected'
   if (proposal.review?.reviewed || proposal.review?.review_status === 'approved') return 'reviewed'
   return 'proposed'
 }
@@ -520,6 +524,7 @@ export default function App(): JSX.Element {
   const [proposalQuery, setProposalQuery] = useState('')
   const [selectedCorpusId, setSelectedCorpusId] = useState('')
   const [corpusEditRelated, setCorpusEditRelated] = useState<Record<string, string[]> | null>(null)
+  const [corpusAskQuestion, setCorpusAskQuestion] = useState('')
   const [selectedProposalId, setSelectedProposalId] = useState('')
   const [selectedChapterId, setSelectedChapterId] = useState('')
   const [selectedChapterView, setSelectedChapterView] = useState<'overview' | 'facts' | 'handouts' | 'beats' | 'scenes'>('overview')
@@ -542,6 +547,13 @@ export default function App(): JSX.Element {
   const [sessionActionError, setSessionActionError] = useState('')
   const [sessionActionNotice, setSessionActionNotice] = useState('')
   const [sessionCloseConfirming, setSessionCloseConfirming] = useState(false)
+  const [stateReviewDraft, setStateReviewDraft] = useState({
+    title: '',
+    tableSummary: '',
+    stateChanges: '',
+    dmNotes: '',
+    nextSession: '',
+  })
   const [chapterPlanNotice, setChapterPlanNotice] = useState('')
   const [chapterPlanActionError, setChapterPlanActionError] = useState('')
   const [chapterDraftView, setChapterDraftView] = useState<'overview' | 'facts' | 'handouts' | 'beats' | 'scenes'>('overview')
@@ -662,8 +674,8 @@ export default function App(): JSX.Element {
   })
 
   const sessionClosePreviewQuery = useQuery({
-    queryKey: ['session-close-preview', trackerMode],
-    queryFn: () => previewSessionClose(trackerMode),
+    queryKey: ['session-close-preview', trackerMode, selectedChapterId],
+    queryFn: () => previewSessionClose(trackerMode, selectedChapterId),
     enabled: activeSection === 'session',
   })
 
@@ -700,7 +712,7 @@ export default function App(): JSX.Element {
     }
     return map
   }, [proposals])
-  const proposalQueue = useMemo(() => proposals.filter((proposal) => proposalStatusFilter === 'promoted' ? proposal.status === 'promoted' : proposal.status !== 'promoted'), [proposals, proposalStatusFilter])
+  const proposalQueue = useMemo(() => proposals.filter((proposal) => proposalStatusFilter === ProposalStatus.PROMOTED ? proposal.status === ProposalStatus.PROMOTED : proposal.status !== ProposalStatus.PROMOTED), [proposals, proposalStatusFilter])
   const chapters = chapterListQuery.data?.chapters || []
 
   useEffect(() => {
@@ -731,7 +743,7 @@ export default function App(): JSX.Element {
   }, [selectedProposalId])
 
   useEffect(() => {
-    if (activeSection !== 'chapters' && activeSection !== 'tracker') return
+    if (activeSection !== 'chapters' && activeSection !== 'tracker' && activeSection !== 'session') return
     const chapterParam = searchParams.get('chapter')
     const currentChapter = chapters.find((chapter) => chapter.current)?.id
     const fallback = currentChapter || chapters[0]?.id || ''
@@ -775,9 +787,9 @@ export default function App(): JSX.Element {
   })
 
   const chapterDetailQuery = useQuery({
-    queryKey: ['chapter-detail', activeSection === 'tracker' ? trackerMode : readMode, selectedChapterId],
-    queryFn: () => fetchChapterState(selectedChapterId, activeSection === 'tracker' ? trackerMode : readMode),
-    enabled: (activeSection === 'chapters' || activeSection === 'tracker') && Boolean(selectedChapterId),
+    queryKey: ['chapter-detail', activeSection === 'tracker' || activeSection === 'session' ? trackerMode : readMode, selectedChapterId],
+    queryFn: () => fetchChapterState(selectedChapterId, activeSection === 'tracker' || activeSection === 'session' ? trackerMode : readMode),
+    enabled: (activeSection === 'chapters' || activeSection === 'tracker' || activeSection === 'session') && Boolean(selectedChapterId),
   })
 
   const chapterPlanQuery = useQuery({
@@ -940,22 +952,6 @@ export default function App(): JSX.Element {
     },
   })
 
-  function startCorpusProposal(type: ProposalType): void {
-    if (!corpusDetail) return
-    const relatedKey = type === 'npc' ? 'npcs' : 'adversaries'
-    setProposalCreateSeed({
-      initialType: type,
-      initialTitle: corpusDetail.title,
-      initialSummary: corpusDetail.summary || `Based on ${corpusDetail.title}.`,
-      contextBanner: `Creating a ${type} proposal from ${corpusDetail.title} as the base.`,
-      related: { [relatedKey]: [corpusDetail.id] },
-      corpusAnchorEntity: corpusDetail.id,
-    })
-    setProposalFormError('')
-    setProposalFormMode('create')
-    void navigate('/proposals')
-  }
-
   const deleteMutation = useMutation({
     mutationFn: (id: string) => deleteProposal(id, readMode),
     onSuccess: async (data) => {
@@ -1017,6 +1013,11 @@ export default function App(): JSX.Element {
     },
   })
 
+  const corpusAskMutation = useMutation({
+    mutationFn: ({ entityId, question }: { entityId?: string; question: string }) =>
+      askCorpus({ entityId, question, mode: readMode }),
+  })
+
   const visibleEntities = mainEntities.filter((entity) => {
     const q = query.trim().toLowerCase()
     const matchesQuery = !q
@@ -1056,10 +1057,10 @@ export default function App(): JSX.Element {
   const corpusDetail = corpusDetailQuery.data?.entity || null
   const proposalDetail = proposalDetailQuery.data?.proposal || null
   const proposalDetailLifecycle = proposalDetail ? proposalLifecycle(proposalDetail) : 'proposed'
-  const proposalCanReview = Boolean(proposalDetail && proposalDetail.status !== 'promoted' && proposalDetail.status !== 'rejected' && proposalDetailLifecycle !== 'reviewed')
-  const proposalCanPromote = Boolean(proposalDetail && proposalDetail.status !== 'promoted' && proposalDetailLifecycle === 'reviewed' && proposalDetail.validation.status === 'pass')
-  const proposalCanForcePromote = Boolean(proposalDetail && proposalDetail.status !== 'promoted' && proposalDetailLifecycle === 'reviewed' && proposalDetail.validation.status !== 'pass')
-  const proposalCanEdit = Boolean(proposalDetail && proposalDetail.status !== 'promoted')
+  const proposalCanReview = Boolean(proposalDetail && proposalDetail.status !== ProposalStatus.PROMOTED && proposalDetail.status !== ProposalStatus.REJECTED && proposalDetailLifecycle !== 'reviewed')
+  const proposalCanPromote = Boolean(proposalDetail && proposalDetail.status !== ProposalStatus.PROMOTED && proposalDetailLifecycle === 'reviewed' && proposalDetail.validation.status === 'pass')
+  const proposalCanForcePromote = Boolean(proposalDetail && proposalDetail.status !== ProposalStatus.PROMOTED && proposalDetailLifecycle === 'reviewed' && proposalDetail.validation.status !== 'pass')
+  const proposalCanEdit = Boolean(proposalDetail && proposalDetail.status !== ProposalStatus.PROMOTED)
   const chapterDetail = chapterDetailQuery.data || null
   const selectedChapterSummary = chapters.find((chapter) => chapter.id === selectedChapterId)
     || chapters.find((chapter) => chapter.current)
@@ -1078,6 +1079,16 @@ export default function App(): JSX.Element {
   const chapterHandouts = chapterDetail?.handouts?.handouts || []
   const chapterBeats = chapterDetail?.beats?.beats || []
   const chapterScenes = chapterDetail?.scenes?.scenes || []
+  const sceneIsComplete = (scene: ChapterScene & Record<string, any>) =>
+    scene.completed === true || scene.played === true || scene.materializationLocked === true
+  const sceneIsSealed = (scene: ChapterScene & Record<string, any>) =>
+    scene.played === true || scene.materializationLocked === true
+  const chapterPlayedScenes = (chapterScenes as Array<ChapterScene & Record<string, any>>).filter(sceneIsComplete).length
+  const chapterSealedScenes = (chapterScenes as Array<ChapterScene & Record<string, any>>).filter(sceneIsSealed).length
+  const chapterPlayedLabel = `${chapterPlayedScenes}/${chapterScenes.length}`
+  const chapterScenesComplete = chapterScenes.length > 0 && chapterPlayedScenes === chapterScenes.length
+  const chapterScenesSealed = chapterScenes.length > 0 && chapterSealedScenes === chapterScenes.length
+  const sessionReadyForCorpus = chapterScenesComplete && Boolean(selectedChapterSummary?.locked)
   const chapterArtifactSuggestions = chapterDetail?.artifactSuggestions || null
   const chapterCheckpoint = chapterDetail?.progress?.currentCheckpoint || null
   const trackerCoveragePercent = Number(chapterDetail?.progress?.coverage?.percent || 0)
@@ -1087,7 +1098,8 @@ export default function App(): JSX.Element {
     ? Math.max(0, Math.min(trackerSceneIndex, trackerSceneCount - 1))
     : 0
   const currentTrackerScene = trackerScenes[trackerSceneIndexBounded] || null
-  const currentTrackerSceneCompleted = Boolean(currentTrackerScene?.artifactRef && currentTrackerScene.completed)
+  const currentTrackerSceneCompleted = currentTrackerScene ? sceneIsComplete(currentTrackerScene) : false
+  const currentTrackerSceneSealed = currentTrackerScene ? sceneIsSealed(currentTrackerScene) : false
   const currentTrackerSubscenes = Array.isArray(currentTrackerScene?.subscenes) ? currentTrackerScene.subscenes : []
   const currentTrackerEncounters = Array.isArray(currentTrackerScene?.encounters) ? currentTrackerScene.encounters : []
   const currentTrackerSceneBody = String((currentTrackerScene as { bodyMd?: string | null; notesMd?: string } | null)?.bodyMd || (currentTrackerScene as { bodyMd?: string | null; notesMd?: string } | null)?.notesMd || '')
@@ -1136,7 +1148,7 @@ export default function App(): JSX.Element {
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: ['campaign-state'] }),
       queryClient.invalidateQueries({ queryKey: ['chapters'] }),
-      queryClient.invalidateQueries({ queryKey: ['chapter-detail', trackerMode, chapterId] }),
+      queryClient.invalidateQueries({ queryKey: ['chapter-detail'] }),
       queryClient.invalidateQueries({ queryKey: ['world-threads', trackerMode] }),
       queryClient.invalidateQueries({ queryKey: ['session-close-preview', trackerMode] }),
     ])
@@ -1183,6 +1195,16 @@ export default function App(): JSX.Element {
       generateChapterArtifactSuggestions(activeTrackerChapterId, trackerMode, trackerScenes.map((scene) => scene.id)))
   }
 
+  function sealTrackerScenes(): void {
+    if (!activeTrackerChapterId || !chapterScenesComplete || chapterScenesSealed) return
+    void runTrackerAction(`seal-scenes-${activeTrackerChapterId}`, () => sealCompletedScenes(activeTrackerChapterId))
+  }
+
+  function openStateReview(): void {
+    if (!chapterScenesSealed) return
+    navigate('/state')
+  }
+
   function exportTrackerState(): void {
     if (!chapterDetail) return
     exportJsonFile(
@@ -1222,14 +1244,38 @@ export default function App(): JSX.Element {
     setSessionActionError('')
     setSessionActionNotice('')
     try {
-      const result = await closeSession(trackerMode)
-      setSessionActionNotice(`Exported: ${result.pathsWritten.join(', ')}`)
+      const result = await closeSession(trackerMode, selectedChapterId, stateReviewDraft)
+      setSessionActionNotice(`Published: ${result.pathsWritten.join(', ')}`)
       setSessionCloseConfirming(false)
       await invalidateStateQueries()
     } catch (error) {
       setSessionActionError(errorMessage(error, 'Session close failed.'))
     }
   }
+
+  useEffect(() => {
+    if (activeSection !== 'session' || !sessionClosePreviewQuery.data) return
+    const summary = sessionClosePreviewQuery.data.summary
+    setStateReviewDraft((current) => {
+      if (current.title || current.tableSummary || current.stateChanges || current.dmNotes || current.nextSession) return current
+      return {
+        title: `Session ${summary.sessionId ?? 'unknown'} State Review - ${summary.chapterId}`,
+        tableSummary: [
+          `Chapter ${summary.chapterId} session ${summary.sessionId ?? 'unknown'} completed.`,
+          `Clock ended at ${summary.clock.value}/${summary.clock.max}.`,
+        ].join('\n'),
+        stateChanges: [
+          `Facts revealed: ${summary.coverage.facts.completed}/${summary.coverage.facts.total}`,
+          `Handouts posted: ${summary.coverage.handouts.completed}/${summary.coverage.handouts.total}`,
+          `Beats played: ${summary.coverage.beats.completed}/${summary.coverage.beats.total}`,
+        ].join('\n'),
+        dmNotes: summary.openThreads.length
+          ? summary.openThreads.map((thread) => `${thread.name} (${thread.status})`).join('\n')
+          : 'No open threads recorded.',
+        nextSession: '',
+      }
+    })
+  }, [activeSection, sessionClosePreviewQuery.data])
 
   function loadChapterDraftFromBundle(bundle: ChapterBundle | null, sourceChapterId = ''): void {
     setChapterDraftState(chapterBundleToDraft(bundle, sourceChapterId))
@@ -1379,7 +1425,7 @@ export default function App(): JSX.Element {
                   ? 'Chapter state is loaded from the live service'
                   : activeSection === 'tracker'
                     ? 'Tracker is operating on live state only'
-                    : 'Session close exports a live-state summary'}
+                    : 'State review publishes sealed live state back to corpus'}
           </div>
           <div className="mode-switch">
             <span className="mode-label">Read mode</span>
@@ -1454,6 +1500,39 @@ export default function App(): JSX.Element {
                   {reindexMutation.isPending ? 'Indexing…' : reindexMutation.isSuccess ? `✓ ${reindexMutation.data?.entities} entities` : 'Re-index'}
                 </button>
               </div>
+              <div className="corpus-ask-panel">
+                <div className="corpus-ask-head">
+                  <div>
+                    <h4>Ask Corpus</h4>
+                    <span>Read-only assistant search across the corpus.</span>
+                  </div>
+                  <div className="chip chip-source-planning">Local LLM</div>
+                </div>
+                <div className="corpus-ask-controls">
+                  <textarea
+                    value={corpusAskQuestion}
+                    onChange={(event) => setCorpusAskQuestion(event.target.value)}
+                    placeholder="Ask across the corpus."
+                    rows={3}
+                  />
+                  <button
+                    type="button"
+                    className="action-btn"
+                    disabled={corpusAskMutation.isPending || !corpusAskQuestion.trim()}
+                    onClick={() => corpusAskMutation.mutate({ question: corpusAskQuestion.trim() })}
+                  >
+                    {corpusAskMutation.isPending ? 'Asking…' : 'Ask'}
+                  </button>
+                </div>
+                {corpusAskMutation.error && (
+                  <div className="error-card">{errorMessage(corpusAskMutation.error, 'Corpus ask failed.')}</div>
+                )}
+                {corpusAskMutation.data?.text && (
+                  <div className="corpus-ask-answer">
+                    {renderMarkdown(corpusAskMutation.data.text)}
+                  </div>
+                )}
+              </div>
               <div className="corpus-grid">
                 <div className="entity-list corpus-entity-list">
                   <div className="corpus-list-head">
@@ -1516,14 +1595,6 @@ export default function App(): JSX.Element {
                             <div className="chip chip-subtle">{corpusDetail.canonical || 'unknown'}</div>
                             <div className={sourceChipClassName(corpusDetail.source)}>{corpusDetail.source}</div>
                           </div>
-                          <div className="corpus-proposal-actions">
-                            <button type="button" className="action-btn" onClick={() => startCorpusProposal('npc')}>
-                              Create NPC
-                            </button>
-                            <button type="button" className="action-btn" onClick={() => startCorpusProposal('adversary')}>
-                              Create adversary
-                            </button>
-                          </div>
                         </div>
                       </div>
                       <div className="corpus-detail-meta">
@@ -1537,7 +1608,7 @@ export default function App(): JSX.Element {
                               type="button"
                               className="card-hint-link"
                               style={{ marginLeft: 8 }}
-                              onClick={() => setCorpusEditRelated(corpusDetail.related ?? {})}
+                              onClick={() => setCorpusEditRelated(toBucketedRelated(corpusDetail.related))}
                             >Edit →</button>
                           )}
                         </span>
@@ -1554,7 +1625,7 @@ export default function App(): JSX.Element {
                               type="button"
                               className="action-btn"
                               disabled={corpusRelatedMutation.isPending}
-                              onClick={() => corpusRelatedMutation.mutate(corpusEditRelated)}
+                              onClick={() => corpusRelatedMutation.mutate(fromBucketedRelated(corpusEditRelated))}
                             >{corpusRelatedMutation.isPending ? 'Saving…' : 'Save'}</button>
                             <button
                               type="button"
@@ -1606,7 +1677,7 @@ export default function App(): JSX.Element {
             <div className="panel">
               <p className="lede">{subtitle}</p>
               <div className="meta-row">
-                <span className="meta-pill">{proposalListQuery.isLoading ? 'Loading proposals' : `${visibleProposals.length} ${proposalStatusFilter === 'promoted' ? 'promoted' : 'active'} proposals`}</span>
+                <span className="meta-pill">{proposalListQuery.isLoading ? 'Loading proposals' : `${visibleProposals.length} ${proposalStatusFilter === ProposalStatus.PROMOTED ? 'promoted' : 'active'} proposals`}</span>
                 <span className="meta-pill">{proposalDetail?.review?.review_status || 'pending review'}</span>
               </div>
               {(proposalListQuery.error || proposalDetailQuery.error || proposalActionError) && (
@@ -1638,15 +1709,15 @@ export default function App(): JSX.Element {
                 />
                 <select className="select" value={proposalStatusFilter} onChange={(e) => setProposalStatusFilter(e.target.value)}>
                   <option value="all">All statuses</option>
-                  <option value="proposed">proposed</option>
-                  <option value="rejected">rejected</option>
-                  <option value="promoted">promoted</option>
+                  {PROPOSAL_STATUS_VALUES.map((status: string) => (
+                    <option key={status} value={status}>{status}</option>
+                  ))}
                 </select>
                 <select className="select" value={proposalValidationFilter} onChange={(e) => setProposalValidationFilter(e.target.value)}>
                   <option value="all">All validation</option>
-                  <option value="pass">pass</option>
-                  <option value="warning">warning</option>
-                  <option value="fail">fail</option>
+                  {VALIDATION_STATUS_VALUES.map((status: string) => (
+                    <option key={status} value={status}>{status}</option>
+                  ))}
                 </select>
                 <button
                   className="action-btn"
@@ -1725,7 +1796,7 @@ export default function App(): JSX.Element {
                             <div className={validationClassName(proposalDetail.validation.status)}>{proposalDetail.validation.status}</div>
                           </div>
                           <div className="proposal-actions proposal-header-actions">
-                            {proposalDetail.status !== 'promoted' && (
+                            {proposalDetail.status !== ProposalStatus.PROMOTED && (
                               <button
                                 className="action-btn ai-review-btn"
                                 onClick={() => aiReviewMutation.mutate()}
@@ -2227,6 +2298,26 @@ export default function App(): JSX.Element {
                     <div><span>Clock</span><strong>{campaignQuery.data?.clock ? `${campaignQuery.data.clock.value}/${campaignQuery.data.clock.max ?? 16}` : 'n/a'}</strong></div>
                     <div><span>Open threads</span><strong>{trackerOpenThreads.length}</strong></div>
                     <div><span>Coverage</span><strong>{percentLabel(trackerCoveragePercent)}</strong></div>
+                    <div className="tracker-session-seal-cell">
+                      <span>Scenes complete</span>
+                      <strong>{chapterPlayedLabel}</strong>
+                      <div className="tracker-session-seal-actions">
+                        <button
+                          className="chapter-mini-btn"
+                          disabled={trackerBusyKey !== '' || !chapterScenesComplete || chapterScenesSealed}
+                          onClick={sealTrackerScenes}
+                        >
+                          {chapterScenesSealed ? 'Sealed' : 'Seal'}
+                        </button>
+                        <button
+                          className="chapter-mini-btn"
+                          disabled={!chapterScenesSealed}
+                          onClick={openStateReview}
+                        >
+                          State
+                        </button>
+                      </div>
+                    </div>
                   </div>
                   {chapterDetail?.progress?.currentCheckpoint?.recap?.length ? (
                     <div className="tracker-recap">
@@ -2254,7 +2345,13 @@ export default function App(): JSX.Element {
                       {selectedChapterSummary?.current ? 'Current chapter' : 'Not current'}
                     </span>
                     <span className={selectedChapterSummary?.locked ? 'status-chip subtle' : 'status-chip'}>
-                      {selectedChapterSummary?.locked ? 'Locked' : 'Unlocked'}
+                      {selectedChapterSummary?.locked ? 'Session locked' : 'Session unlocked'}
+                    </span>
+                    <span className={chapterScenesComplete ? 'status-chip' : 'status-chip subtle'}>
+                      Complete {chapterPlayedLabel}
+                    </span>
+                    <span className={sessionReadyForCorpus ? 'status-chip' : 'status-chip subtle'}>
+                      {sessionReadyForCorpus ? 'Ready for corpus' : 'Not ready for corpus'}
                     </span>
                   </div>
                   <div className="chapter-action-row">
@@ -2304,6 +2401,7 @@ export default function App(): JSX.Element {
                                 <input
                                   type="checkbox"
                                   checked={currentTrackerSceneCompleted}
+                                  disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
                                   onChange={(event) => toggleTrackerViewCompletion(event.target.checked)}
                                 />
                                 <span>{currentTrackerSceneCompleted ? 'Completed' : 'Mark complete'}</span>
@@ -2315,6 +2413,9 @@ export default function App(): JSX.Element {
                                 <h3>{currentTrackerScene.label || currentTrackerScene.title || currentTrackerScene.id}</h3>
                                 <div className={typeClassName('scene')}>scene</div>
                                 <div className="tracker-chip-row">
+                                  {currentTrackerScene.materializationLocked ? (
+                                    <span className="status-chip">Played lock</span>
+                                  ) : null}
                                   {currentTrackerScene.checkpoint ? (
                                     <span className="status-chip">Checkpoint</span>
                                   ) : (
@@ -2434,7 +2535,7 @@ export default function App(): JSX.Element {
                                   <input
                                     type="checkbox"
                                     checked={!!fact.revealed}
-                                    disabled={trackerBusyKey !== ''}
+                                    disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
                                     onChange={(event) => void runTrackerAction(`fact-${fact.id}`, () => (event.target.checked ? revealFact(activeTrackerChapterId, fact.id, trackerMode) : hideFact(activeTrackerChapterId, fact.id, trackerMode)))}
                                   />
                                   <span>{(fact as { label?: string; desc?: string }).label || (fact as { label?: string; desc?: string }).desc || fact.id}</span>
@@ -2459,7 +2560,7 @@ export default function App(): JSX.Element {
                                   <input
                                     type="checkbox"
                                     checked={!!handout.posted}
-                                    disabled={trackerBusyKey !== ''}
+                                    disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
                                     onChange={(event) => void runTrackerAction(`handout-${handout.id}`, () => (event.target.checked ? postHandout(activeTrackerChapterId, handout.id, trackerMode) : unpostHandout(activeTrackerChapterId, handout.id, trackerMode)))}
                                   />
                                   <span>{handout.label || handout.id}</span>
@@ -2489,7 +2590,7 @@ export default function App(): JSX.Element {
                                   <input
                                     type="checkbox"
                                     checked={!!beat.completed}
-                                    disabled={trackerBusyKey !== ''}
+                                    disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
                                     onChange={(event) => void runTrackerAction(`beat-${beat.id}`, () => (event.target.checked ? markBeat(activeTrackerChapterId, beat.id, trackerMode) : unmarkBeat(activeTrackerChapterId, beat.id, trackerMode)))}
                                   />
                                   <span>{beat.label || beat.id}</span>
@@ -2602,7 +2703,7 @@ export default function App(): JSX.Element {
                                 <input
                                   type="checkbox"
                                   checked={!!subscene.completed}
-                                  disabled={trackerBusyKey !== ''}
+                                  disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
                                   onChange={(event) => toggleTrackerViewCompletion(event.target.checked, { subsceneId: subscene.id })}
                                 />
                                 <span>{subscene.label}</span>
@@ -2617,7 +2718,7 @@ export default function App(): JSX.Element {
                                 <input
                                   type="checkbox"
                                   checked={!!encounter.completed}
-                                  disabled={trackerBusyKey !== ''}
+                                  disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
                                   onChange={(event) => toggleTrackerViewCompletion(event.target.checked, { encounterId: encounter.id })}
                                 />
                                 <span>{encounter.label}</span>
@@ -2727,12 +2828,13 @@ export default function App(): JSX.Element {
             <div className="panel">
               <p className="lede">{subtitle}</p>
               {readMode === 'planning' && (
-                <div className="placeholder-card">Session close always exports the live state summary, regardless of the global read mode toggle.</div>
+                <div className="placeholder-card">State publish always exports the live state summary, regardless of the global read mode toggle.</div>
               )}
               <div className="meta-row">
                 <span className="meta-pill">{sessionClosePreviewQuery.isLoading ? 'Preparing summary' : `Chapter ${sessionClosePreviewQuery.data?.summary.chapterId || 'n/a'}`}</span>
                 <span className="meta-pill">{sessionClosePreviewQuery.data?.summary.sessionId != null ? `Session ${sessionClosePreviewQuery.data.summary.sessionId}` : 'Session unknown'}</span>
                 <span className="meta-pill">{sessionClosePreviewQuery.data ? `${sessionClosePreviewQuery.data.summary.coverage.percent}% coverage` : 'No coverage yet'}</span>
+                <span className={chapterScenesSealed ? 'meta-pill' : 'meta-pill muted'}>{chapterScenesSealed ? 'Sealed' : 'Seal tracker first'}</span>
               </div>
               {(sessionClosePreviewQuery.error || sessionActionError) && (
                 <div className="error-card">
@@ -2750,35 +2852,45 @@ export default function App(): JSX.Element {
                     <div><span>Clock</span><strong>{sessionClosePreviewQuery.data.summary.clock.value}/{sessionClosePreviewQuery.data.summary.clock.max}</strong></div>
                     <div><span>Open threads</span><strong>{sessionClosePreviewQuery.data.summary.openThreads.length}</strong></div>
                   </div>
-                  <div className="tracker-section markdown-block">
-                    <h4>Export Preview</h4>
-                    <ul>
-                      <li>Facts: {sessionClosePreviewQuery.data.summary.coverage.facts.completed}/{sessionClosePreviewQuery.data.summary.coverage.facts.total}</li>
-                      <li>Handouts: {sessionClosePreviewQuery.data.summary.coverage.handouts.completed}/{sessionClosePreviewQuery.data.summary.coverage.handouts.total}</li>
-                      <li>Beats: {sessionClosePreviewQuery.data.summary.coverage.beats.completed}/{sessionClosePreviewQuery.data.summary.coverage.beats.total}</li>
-                    </ul>
-                    <h4>Paths</h4>
-                    <ul>
-                      {sessionClosePreviewQuery.data.summary.exportPaths.map((path) => (
-                        <li key={path}>{path}</li>
-                      ))}
-                    </ul>
-                    <h4>Open Threads</h4>
-                    <ul>
-                      {sessionClosePreviewQuery.data.summary.openThreads.map((thread) => (
-                        <li key={thread.id}>{thread.name} ({thread.status})</li>
-                      ))}
-                    </ul>
+                  <div className="state-review-form">
+                    <label className="chapter-draft-field chapter-draft-field-wide">
+                      <span>Title</span>
+                      <input value={stateReviewDraft.title} onChange={(event) => setStateReviewDraft((draft) => ({ ...draft, title: event.target.value }))} />
+                    </label>
+                    <label className="chapter-draft-field chapter-draft-field-wide">
+                      <span>Table summary</span>
+                      <textarea rows={5} value={stateReviewDraft.tableSummary} onChange={(event) => setStateReviewDraft((draft) => ({ ...draft, tableSummary: event.target.value }))} />
+                    </label>
+                    <label className="chapter-draft-field chapter-draft-field-wide">
+                      <span>State changes</span>
+                      <textarea rows={5} value={stateReviewDraft.stateChanges} onChange={(event) => setStateReviewDraft((draft) => ({ ...draft, stateChanges: event.target.value }))} />
+                    </label>
+                    <label className="chapter-draft-field chapter-draft-field-wide">
+                      <span>DM notes</span>
+                      <textarea rows={5} value={stateReviewDraft.dmNotes} onChange={(event) => setStateReviewDraft((draft) => ({ ...draft, dmNotes: event.target.value }))} />
+                    </label>
+                    <label className="chapter-draft-field chapter-draft-field-wide">
+                      <span>Next session</span>
+                      <textarea rows={4} value={stateReviewDraft.nextSession} onChange={(event) => setStateReviewDraft((draft) => ({ ...draft, nextSession: event.target.value }))} />
+                    </label>
+                    <div className="tracker-section markdown-block">
+                      <h4>Publish targets</h4>
+                      <ul>
+                        {sessionClosePreviewQuery.data.summary.exportPaths.map((path) => (
+                          <li key={path}>{path}</li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                   <div className="proposal-actions">
                     {!sessionCloseConfirming ? (
-                      <button className="action-btn" disabled={trackerBusyKey !== ''} onClick={() => setSessionCloseConfirming(true)}>
-                        Start Session Close
+                      <button className="action-btn" disabled={trackerBusyKey !== '' || !chapterScenesSealed} onClick={() => setSessionCloseConfirming(true)}>
+                        {sessionClosePreviewQuery.data.summary.published ? 'Republish' : 'Publish'}
                       </button>
                     ) : (
                       <>
-                        <button className="action-btn active" disabled={trackerBusyKey !== ''} onClick={() => void handleSessionClose()}>
-                          Confirm Session Close Export
+                        <button className="action-btn active" disabled={trackerBusyKey !== '' || !chapterScenesSealed} onClick={() => void handleSessionClose()}>
+                          {sessionClosePreviewQuery.data.summary.published ? 'Confirm Republish' : 'Confirm Publish'}
                         </button>
                         <button className="action-btn" disabled={trackerBusyKey !== ''} onClick={() => setSessionCloseConfirming(false)}>
                           Cancel
