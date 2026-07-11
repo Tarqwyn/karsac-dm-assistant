@@ -25,4 +25,6 @@ The players reach the south dock. Vane is supervising final loading. The confron
 
 The Truthspeaker arrives shortly after the encounter resolves. Walking, not running. With council authority. To remove the consequences cleanly and reframe the session.
 
+## DM-Only
+
 **The mic-drop:** not the confrontation itself. The token at the housecarls' collars — Mathr's sigil, not Vane's house mark. The operation belongs to Mathr. The trail goes north to Valweg. This is what they leave the south dock knowing.
