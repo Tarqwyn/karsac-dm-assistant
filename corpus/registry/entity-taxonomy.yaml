@@ -294,6 +294,24 @@ predicate_edges:
       matching proper nouns. Ids with no mapping are skipped with a warning,
       not invented.
 
+  - predicate: related_to
+    source: any entity with a related.* frontmatter bucket
+    target: >-
+      the entity id named by each related.* bucket entry (bucket name doubles
+      as the predicate label, e.g. npcs/*, places/*, factions/*)
+    derived_from: >-
+      relationships.json, itself collected from entity.related frontmatter
+      at build time. This is a mechanical reshape, not a new relationship
+      vocabulary: one edge per (entity, bucket, target) triple, with bucket
+      slugs resolved to full ids the same way related.* consumers always
+      did (see src/predicates.ts buildRelatedToEdges). related.* frontmatter
+      remains the authored source of truth; related_to is a derived,
+      read-only restatement of it (RFC-0007 Phase 3.5). All four readers
+      that used to read entity.related directly (ask.ts, corpusApi.ts,
+      RelatedEntityPicker.tsx — transitively, via corpusApi.ts — and
+      proposalGovernance.ts) now read related_to instead; related.*
+      frontmatter emission stays live alongside it.
+
 # ---------------------------------------------------------------------------
 # 5. Cross-collection roles (resolving "is this a duplicate?")
 # ---------------------------------------------------------------------------
