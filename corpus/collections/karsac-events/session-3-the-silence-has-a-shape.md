@@ -1,7 +1,7 @@
 ---
 id: events/session-3-the-silence-has-a-shape
 type: event
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [session-3, torweg, smoothing, maw, duvash, ubas, fisherman, ashvein, chapter-2]
 related:

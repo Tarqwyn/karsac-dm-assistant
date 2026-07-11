@@ -1,7 +1,7 @@
 ---
 id: events/genealogical-reveal
 type: event
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [genealogy, mathr, vane, archives, chapter-2, thread-d]
 related:

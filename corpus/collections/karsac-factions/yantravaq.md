@@ -2,7 +2,7 @@
 id: factions/yantravaq
 type: faction
 subtype: redirect
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [yantravaq, instruments, maharuq, redirect]
 related:

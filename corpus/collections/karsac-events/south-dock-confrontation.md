@@ -15,9 +15,9 @@ last_updated: 2026-05-26
 # The South Dock Confrontation
 
 **Canon File ID:** `events/south-dock-confrontation`
-**Retrieval Summary:** Scene 5; the confrontation with Aldric Vane at the south dock; the Truthspeaker's arrival; the mic-drop: the token is Mathr's, not Vane's.
+**Retrieval Summary:** Scene 5; the confrontation with Aldric Vane at the south dock; the Truthspeaker arrives shortly after to remove the consequences and reframe the session.
 
-> Scene 5; the confrontation with Vane; the Truthspeaker removes the consequences; the mic-drop.
+> Scene 5; the confrontation with Vane; the Truthspeaker removes the consequences.
 
 ## Overview
 

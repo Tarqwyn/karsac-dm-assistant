@@ -1,7 +1,7 @@
 ---
 id: npcs/halvor-vane
 type: npc
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [house-vane-mathr, genealogy, council-archive, minor-npc, vane-lineage]
 related:

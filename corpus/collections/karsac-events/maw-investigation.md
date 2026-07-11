@@ -25,4 +25,6 @@ Thread B in Scene 4. Two hours on the foothill path, east of Törweg. The birds 
 
 Three discoveries: the iron sconce left by Vane's people (they were here); the Aeorian note missed by Vane's housecarls (same hand as the scroll case margin — Serris goes quiet); the Threshold-Bound Echo in the lower shaft.
 
+## DM-Only
+
 The encounter with the Echo is the Thread B combat. Tester, not finisher. Three rounds, then it withdraws — unless the players fight badly.

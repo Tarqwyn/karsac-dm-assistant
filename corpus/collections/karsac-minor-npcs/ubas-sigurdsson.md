@@ -1,7 +1,7 @@
 ---
 id: npcs/ubas-sigurdsson
 type: npc
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, hired-muscle, smoothing-victim, session-3, chapter-2]
 related:

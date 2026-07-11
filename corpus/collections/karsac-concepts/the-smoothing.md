@@ -1,7 +1,7 @@
 ---
 id: concepts/the-smoothing
 type: concept
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [the-smoothing, smoothing, torweg, losweg, vishara, pre-arcane, session-3, chapter-2]
 related:

@@ -1,7 +1,7 @@
 ---
 id: npcs/archivist-h-d
 type: npc
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, council-archive, minor-npc, genealogy]
 related:
