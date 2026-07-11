@@ -188,13 +188,25 @@ function parseArgs(): {
 
 // ── DM section filtering ──────────────────────────────────────────────────────
 
-function isDmSectionTitle(title: string): boolean {
-  return /^(DM[\s-]?Only|Secrets|Future|Spoilers)$/i.test(title.trim());
+export function isDmSectionTitle(title: string): boolean {
+  return /^(DM[\s_-]?Only|Secrets|Future|Spoilers)$/i.test(title.trim());
+}
+
+/**
+ * Strip a leading YAML frontmatter block (--- ... ---). Frontmatter fields
+ * like `summary` routinely state DM-only reveals outright and sit before any
+ * `##` heading, so the heading-based filter below never sees them — this
+ * removes them from the player-mode prompt entirely rather than risk leaking
+ * them. Title/id are already supplied to the model separately by the caller.
+ */
+function stripFrontmatter(content: string): string {
+  const match = content.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
+  return match ? content.slice(match[0].length) : content;
 }
 
 /** Remove DM-only sections from Markdown for player-mode context. */
-function filterPlayerContent(content: string): string {
-  const lines = content.split('\n');
+export function filterPlayerContent(content: string): string {
+  const lines = stripFrontmatter(content).split('\n');
   const out: string[] = [];
   let dmLevel = 0; // 0 = not in a DM section; >0 = the ## level of the active DM section
 
