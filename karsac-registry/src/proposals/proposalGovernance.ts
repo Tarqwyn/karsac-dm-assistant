@@ -4,6 +4,7 @@ import { INDEX_DIR } from '../paths.js'
 import { getCanonicalLanguages, getFactionProfile, getAllFactionProfiles } from '../faction-profiles.js'
 import type { AliasMap, EntityMap, Entity } from '../types.js'
 import type { ProposalType } from './proposalTypes.js'
+import { buildRelatedIndex, type PredicateMap, type RelatedIndex } from '../predicates.js'
 import {
   clearProposalEntityRegistryCachesForTests,
   detectCorpusAnchorForProposal,
@@ -33,6 +34,7 @@ interface GovernanceValidationResult {
 interface RegistryIndex {
   aliases: AliasMap
   entities: EntityMap
+  relatedIndex: RelatedIndex
 }
 
 let cachedIndex: RegistryIndex | null = null
@@ -47,8 +49,9 @@ function loadRegistryIndex(): RegistryIndex | null {
   if (cachedIndex) return cachedIndex
   const aliases = loadJson<AliasMap>('aliases.json')
   const entities = loadJson<EntityMap>('entities.json')
-  if (!aliases || !entities) return null
-  cachedIndex = { aliases, entities }
+  const predicates = loadJson<PredicateMap>('predicates.json')
+  if (!aliases || !entities || !predicates) return null
+  cachedIndex = { aliases, entities, relatedIndex: buildRelatedIndex(predicates.related_to) }
   return cachedIndex
 }
 
@@ -243,14 +246,11 @@ function validateNamedNpcBoundary(
   const normalizedProposalTitle = proposalTitle ? normalizeEntityName(proposalTitle) : null
   const anchorEntityId = String(frontmatter.corpus_anchor_entity ?? '').trim()
   const anchorEntity = anchorEntityId ? index.entities[anchorEntityId] : null
-  // Build allowlist from all related entity IDs in the canonical file.
-  // related values are bare slugs (e.g. "jarl-mathr"), but entity IDs are prefixed ("npcs/jarl-mathr").
-  // Prefix each slug with its related-block key to match the entity ID format.
+  // Build allowlist from all related entity IDs in the canonical file, sourced from
+  // the related_to predicate edges (already fully-qualified entity ids).
   const allowedCanonicalReferences = new Set<string>([
     ...(anchorEntity ? [anchorEntity.id] : []),
-    ...Object.entries(anchorEntity?.related ?? {}).flatMap(([type, slugs]) =>
-      (slugs as string[]).map((slug) => `${type}/${slug}`)
-    ),
+    ...Object.values(anchorEntity ? index.relatedIndex[anchorEntity.id] ?? {} : {}).flat(),
   ])
   const proposalTitleLastToken =
     proposalTitle && /\b(?:King|Jarl|Lord|Lady|Captain|Archivist|Elder|Housecarl|Skald|Truthspeaker)\b/i.test(proposalTitle)
