@@ -530,7 +530,7 @@ A precision operative from the eastern Yngondi territories. This is a **combat-l
 
 ---
 
-## DM-Only Notes
+## DM-Only
 
 **Faction identity and allegiance:**
 This adversary is a Shadow-Walker operative, an Yngondi field agent operating under Mathr's operational authority. The Shadow-Walkers ultimately answer to Vishara's network, though this operative does not know Vishara's true nature or purpose. The operative knows only that Mathr gives orders and expects results.

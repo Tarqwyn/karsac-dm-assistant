@@ -146,7 +146,7 @@ Brynn uses a pattern of polite inquiry and subtle redirection. She asks seemingl
 
 Captain Brynn Stonehand is a stern but professional guard captain, known for her meticulous attention to detail and unwavering adherence to protocol. She carries herself with an air of quiet authority, her grey eyes constantly scanning her surroundings. There's a subtle tension in her posture, as if she’s holding back something.
 
-## DM-Only Notes
+## DM-Only
 
 Brynn’s connection to the Maw manifests as **subtle memory gaps** and **prioritization shifts**—she may suddenly forget details about her patrol routes or act on impulses that contradict her usual demeanor. She is unaware of her own manipulation but feels a persistent sense of unease about her role in Torweg. She knows Pell Duvash is a person of interest but believes his connection to Vane is unrelated to the Maw. Her **Subtle Inquiry** ability can be used to hint at the Maw’s influence (e.g., “There are… *things* in Torweg that should not be disturbed”) without explicitly naming it.
 

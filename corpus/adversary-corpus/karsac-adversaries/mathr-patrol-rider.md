@@ -157,7 +157,7 @@ A **deterrence encounter, not a combat encounter.** This adversary exists so tha
 
 **Reporting behaviour:** Whether the party fights, evades, or passes cleanly, this patrol reports contact with strangers moving north to the nearest Mathr holding within the day. This is consistent with the "persons of interest" End Condition already established for this scene block — the party should assume, after this encounter, that their description is now circulating ahead of them.
 
-## DM-Only Notes
+## DM-Only
 
 - This adversary card exists as a safety net, not a plan. If your table handles Scene 3 as written — wary, cautious, or minimally engaged — this stat block should never see use.
 - If you want the *threat* of the patrol to register without any dice at all, the "Unblinking Assessment" trait and the Leader's dialogue lines already carry that weight. Reach for the stat block only if a player forces the issue.

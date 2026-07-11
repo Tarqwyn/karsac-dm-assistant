@@ -189,7 +189,7 @@ function parseArgs(): {
 // ── DM section filtering ──────────────────────────────────────────────────────
 
 export function isDmSectionTitle(title: string): boolean {
-  return /^(DM[\s_-]?Only|Secrets|Future|Spoilers)$/i.test(title.trim());
+  return /^(DM[\s_-]?Only|Secrets|Future|Spoilers)\b/i.test(title.trim());
 }
 
 /**

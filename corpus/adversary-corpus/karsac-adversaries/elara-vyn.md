@@ -134,7 +134,7 @@ Elara will ask seemingly innocuous questions about the party’s business and in
 
 Elara is a young woman with quick eyes and a pleasant smile, always busy sorting through invoices and assisting customers in Duvash’s bustling shop. She seems eager to help, but her answers are often vague and her attention easily diverted. She appears to be a loyal and hardworking assistant, completely dedicated to her employer. Her movements are smooth and deliberate, as if she’s always calculating her next step.
 
-## DM-Only Notes
+## DM-Only
 
 Elara is a conduit for Vishara’s influence in Torweg, subtly reorienting the market’s perception of Pell Duvash and diverting attention from his activities. She is unaware of the full extent of Vishara’s plan but is deeply committed to her role. She keeps a coded ledger detailing shipments and contacts, hidden within a hollowed-out invoice book. She is under the direct observation of a Maw agent, who monitors her progress through a discreet earpiece. If the party discovers her ledger, it reveals coded references to “Project Reorientation” and “Phase 2: Market Control.”
 

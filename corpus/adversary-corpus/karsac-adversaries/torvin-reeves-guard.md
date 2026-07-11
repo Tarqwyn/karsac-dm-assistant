@@ -535,7 +535,7 @@ A professional local guard serving under the Reeve in a Valweg-jurisdiction sett
 
 ---
 
-## DM-Only Notes
+## DM-Only
 
 **Guards's True Role:** believes he is a loyal settlement guard performing routine checkpoint duty. In fact, he is a tool of Mathr's network—though he does not know it. The sealed letter he carries, which contains an accurate physical description of the party, was directed through Mathr's channels to the Reeve (or to a Mathr-aligned council functionary in Valweg who instructs the Reeve). There job is to delay the party, gather intelligence on their appearance and destination, and report back. The Reeve will then pass this information up the chain, where it reaches Mathr's operatives in Valweg.
 

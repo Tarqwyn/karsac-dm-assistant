@@ -141,7 +141,7 @@ The Ledger-Keeper asks pointed questions about the party's business and origins.
 
 A stern-looking man in well-maintained scale mail stands before you, meticulously examining cargo manifests with a practiced eye. His ledger is filled with neat, precise script, and his longsword hangs at his side as if ready for a fight—but his posture suggests he’d rather avoid one. His voice is calm but firm as he demands to see your permits, his gaze lingering on your belongings with the sharpness of someone who has seen too many smugglers try to pass through Torweg’s gates.
 
-## DM-Only Notes
+## DM-Only
 
 The Ledger-Keeper’s subtle influence by Vishara manifests in small, almost imperceptible ways: a flicker of hesitation when mentioning Mathr’s age, a slight stiffness in their posture that suggests they are not entirely in control of their own actions. They are loyal to Mathr but believe his longevity is due to “discipline and good genes,” unaware of Vishara’s role. They must never mention Vishara’s name, the Pryzi Mountain vault, or the true nature of Mathr’s immortality. If a player presses too hard, the Ledger-Keeper may stumble slightly over their words or glance toward the shadows as if expecting someone—or something—to appear.
 

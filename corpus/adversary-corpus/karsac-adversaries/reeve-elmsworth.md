@@ -351,7 +351,7 @@ Reeve Elmsworth is a social-led detention officer operating under false authorit
 
 *The locals behind him remain still, watching. The settlement visible in the distance has stopped what it was doing; several people are now looking in your direction.*
 
-## DM-Only Notes
+## DM-Only
 
 **Hidden agenda:** Elmsworth is an unwitting instrument of Mathr's network — a legitimate local official who has been handed a task through channels he has no reason to question. The sealed letter and his authority come from Mathr's network. He believes he is acting as a legitimate road officer—and by the standards of his settlement, he *is* a legitimate road officer. But his positioning on this road at this moment, with this letter, is no accident. Someone within Mathr's network arranged for this letter to reach Elmsworth — through channels he trusts (perhaps a settlement council member, or someone presenting themselves as a royal courier). The effect is that he has been positioned here to delay the party and extract information, though neither he nor the DM need to identify a specific Mathr commander behind the action. The letter is the instrument; the network is the mechanism; the originating will is Vishara's, operating through Mathr's structure.
 
