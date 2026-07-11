@@ -409,6 +409,50 @@ export interface ChapterPlanEncounter extends ChapterPlanSubscene {}
 export type ChapterPlanTriggerEvent = 'fact' | 'beat' | 'handout'
 export type ThreadStatus = 'hot' | 'simmering' | 'dormant' | 'closed' | 'abandoned'
 
+/**
+ * RFC-0007 Phase 4 — read-time derived view over ChapterScene.played/playedAt
+ * and ChapterBeat.completed (Contradiction #1). Not a stored field: alias
+ * the taxonomy's binary Execution state onto the richer fields that already
+ * exist, rather than introducing a second source of truth.
+ */
+export type ExecutionState = 'not_played' | 'played'
+
+export function deriveExecutionState(entry: { played?: boolean }): ExecutionState {
+  return entry.played ? 'played' : 'not_played'
+}
+
+export function deriveBeatExecutionState(beat: { completed?: boolean }): ExecutionState {
+  return beat.completed ? 'played' : 'not_played'
+}
+
+/**
+ * RFC-0007 Phase 4 — read-time derived view over WorldThread.currentStatus
+ * (Contradiction #2). The real vocabulary already matches the taxonomy's
+ * proposed Priority states, so this is an alias, not a value migration;
+ * unrecognized strings fall back to 'dormant' rather than throwing, since
+ * currentStatus is only loosely typed as `string` on WorldThread today.
+ */
+export type Priority = ThreadStatus
+
+const THREAD_STATUSES: readonly ThreadStatus[] = ['hot', 'simmering', 'dormant', 'closed', 'abandoned']
+
+export function deriveThreadPriority(currentStatus: string): Priority {
+  return (THREAD_STATUSES as readonly string[]).includes(currentStatus) ? (currentStatus as Priority) : 'dormant'
+}
+
+/**
+ * RFC-0007 Phase 4 / Contradiction #2 — the one real modeling gap: PC-owned
+ * personal threads (party-state.json's characters[].threads) are free-text
+ * objects today, not addressable Thread nodes. `id` is optional so existing
+ * threads without one remain valid; only threads that opt in can be
+ * referenced as graph nodes.
+ */
+export interface PartyCharacterThread {
+  id?: string
+  hot: boolean
+  text: string
+}
+
 export interface ChapterPlanTrigger {
   on: ChapterPlanTriggerEvent
   id: string

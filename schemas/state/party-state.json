@@ -82,6 +82,9 @@
                     "text"
                   ],
                   "properties": {
+                    "id": {
+                      "$ref": "https://karsac.local/schemas/state/_shared.json#/$defs/nonEmptyString"
+                    },
                     "hot": {
                       "type": "boolean"
                     },
