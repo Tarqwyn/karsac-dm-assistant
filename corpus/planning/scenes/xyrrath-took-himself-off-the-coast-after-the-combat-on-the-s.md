@@ -141,26 +141,28 @@ promoted_at: '2026-07-03T20:12:11.853Z'
 ---
 # Chapter Outline: The Cliff's Vigil
 
-## Chapter Purpose
+## DM-Only
+
+### Chapter Purpose
 
 This is a prelude scene that resets Xyrrath's position in the party and establishes the Whispers' withdrawal as a live threat, not a resolved one. It introduces the cost of the south dock combat and plants the question: what do the Whispers want, and are they punishing him or simply absent? The scene should feel small, uncomfortable, and grounded—a moment of genuine disconnection before the party moves forward into the larger mysteries of Chapter 3.
 
-## Starting State
+### Starting State
 
 Xyrrath has not returned to the Saltborn inn after the south dock combat. The party rested overnight believing he would rejoin them. Morning has come. The Whispers withdrew during the combat in a moment of pain and chaos—not a calculated punishment, but a chaotic severance. Xyrrath interprets this as deliberate. He is sitting on rocks at the cliff edge, not meditating but simply present, unmoving, for hours. He has not eaten, drunk, or slept. Time has become unreliable to him. The -2 Silence penalty is active from the start of the scene.
 
-## Player Knowledge
+### Player Knowledge
 
 - Xyrrath is missing from the inn when the party wakes.
 - No one knows where he went after the dock combat.
 - The party will need to search or ask around to find him.
 - When they locate him, he will be distant, withdrawn, and difficult to reach—not hostile, but absent in a way that feels new.
 
-## Core Pressure
+### Core Pressure
 
 **The Whispers are gone.** Not dead, not permanently severed, but absent in a way Xyrrath has never experienced. He cannot hear them, cannot feel their presence, cannot access the clarity they provide. What he feels instead is the weight of his own mind, unfiltered and loud. The silence is punishment—or so he believes. The party sees a character who has been the most invested in solving the mystery now unable to function at his baseline. This creates immediate friction: the person who should be driving forward is stalled.
 
-## Scene Spine
+### Scene Spine
 
 ### Scene 1 — The Search
 - **Purpose:** The party discovers Xyrrath is missing and must decide how to find him.
@@ -189,69 +191,69 @@ Xyrrath has not returned to the Saltborn inn after the south dock combat. The pa
 - **Failure:** The party moves forward without resolving the tension. Xyrrath feels abandoned or blamed. The Whispers' absence becomes a wedge between him and the group.
 - **Exit State:** The party is ready to move into Chapter 3 proper, but with a new vulnerability. Xyrrath is with them, but the question of the Whispers' return is a live thread. The party knows now that the Whispers are not invulnerable, and that Xyrrath's connection to them is not guaranteed.
 
-## End Conditions
+### End Conditions
 
 - Xyrrath is located and returns to the party (or the party accepts his absence and moves forward without him).
 - The party understands that the Whispers have withdrawn and that Xyrrath is operating at a reduced capacity.
 - The party is ready to move into the larger Chapter 3 action: 
 - The question of the Whispers' motivation is planted: punishment or chaos? Deliberate or accidental? This remains unresolved.
 
-## Suggested State Updates After Play
+### Suggested State Updates After Play
 
 - **Xyrrath's Silence:** The -2 penalty should remain active until the Whispers return or until Xyrrath finds another way to stabilize. This is not a mechanical penalty that resolves quickly—it is a live cost.
 - **Party Knowledge:** The party now knows the Whispers can withdraw. They are not a guaranteed resource. This changes how they plan and what they assume about Xyrrath's availability.
 - **Xyrrath's Wrongness:** The party may sense that Xyrrath is interpreting the Whispers' withdrawal as deliberate punishment. This is worth exploring in later scenes—the wrongness of his assumption, the actual chaos of their departure, the gap between what he believes and what happened.
 - **Time Pressure:** If this scene takes significant time, the Shadow-Walkers with the Pryzi key move further east. The clock ticks.
 
-## Starting Emotional State
+### Starting Emotional State
 
 **Xyrrath:** Withdrawn, numb, angry in a way he doesn't fully understand. The Whispers' absence is a void he has never experienced. He is not meditating—he is simply present, unmoving, because moving requires a kind of functioning he cannot access right now. The -2 Silence penalty is active from the moment the scene begins. He is aware that something is wrong with him, and he is interpreting it as punishment.
 
 **The Party:** Concerned, frustrated, uncertain. They have momentum and Xyrrath's absence breaks it. They may feel abandoned or unsupported. They do not yet understand the depth of his disconnection.
 
-## Central Pressure
+### Central Pressure
 
 The Whispers are gone. Not dead, not permanently severed, but absent in a way that forces Xyrrath to confront his own mind without their mediation. The party must decide whether to wait for him, pull him back, or move forward without him. This is a moment of genuine vulnerability—not a combat encounter or a puzzle, but a human cost of the mysteries they are pursuing.
 
-## Repeated Motif
+### Repeated Motif
 
 **Silence as a weapon.** The Whispers' withdrawal is experienced as silence—a void where there was always noise. This silence is not peaceful; it is punishing. It is also a space where Xyrrath must confront what is his and what is theirs. This motif will recur as the party investigates the Whispers' nature and as Xyrrath learns to function without them.
 
-## Midpoint Turn
+### Midpoint Turn
 
 The moment when the party finds Xyrrath and realizes he is not coming back to the inn on his own. This is the turn from "where is he?" to "what do we do about this?" It is the moment when the party must actively choose to engage with his withdrawal rather than simply waiting for him to return.
 
-## End State
+### End State
 
 Xyrrath is with the party, but diminished. The Whispers' absence is a live thread. The party understands that the mysteries they are pursuing have costs—not just external costs (danger, time, resources) but internal costs (trust, reliability, the stability of their own group). They are ready to move into Chapter 3 proper, but with a new awareness of vulnerability.
 
-## What This Chapter Changes
+### What This Chapter Changes
 
 - **Xyrrath's Role:** He is no longer a guaranteed source of clarity or insight. His connection to the Whispers is revealed as contingent and fragile.
 - **Party Dynamics:** The group must now account for Xyrrath's reduced capacity. This creates new pressures and new dependencies.
 - **The Whispers' Nature:** They are revealed as something other than a stable presence. They can withdraw. They can be chaotic. They are not fully under Xyrrath's control.
 - **The Cost of the Mystery:** The party learns that pursuing these threads has costs beyond the obvious ones. It costs them internally, in the stability of their own group.
 
-## Scene Purpose
+### Scene Purpose
 
 This scene resets Xyrrath’s role in the party, emphasizing the visceral cost of the south dock combat and the Whispers’ withdrawal as an unresolved, haunting absence. It forces the group to confront the internal fracture caused by Xyrrath’s isolation, framing the Whispers’ silence not as a tool of clarity but as a void that fractures his agency. The scene’s core tension lies in the party’s choice: to wait for Xyrrath to rejoin them on his terms or to pull him back into the group’s rhythm, even as his mind remains unmoored by the Whispers’ chaotic abandonment.
 
-## Opening Image
+### Opening Image
 
 The morning sun glints off the sea, but the waves’ roar is the only sound—no Whispers, no guidance. Xyrrath sits motionless on a weathered rock at the cliff’s edge, his legs splayed awkwardly, hands clenched into his lap. His clothes are damp, though the tide is far; he hasn’t moved since the night before. The salt air stings his unshaven jaw, but he doesn’t flinch. His eyes are fixed on the horizon, but his mind is elsewhere: a void where the Whispers once hummed.
 
-## Dramatic Question
+### Dramatic Question
 
 Are the Whispers punishing Xyrrath for something he doesn’t understand—or did their withdrawal happen in a moment of chaos, leaving him stranded in a silence that is not his own?
 
-## Escalation
+### Escalation
 
 The party’s frustration grows as hours pass without Xyrrath’s return. The Whispers’ absence feels like a wound, not a tool. Xyrrath’s physical state deteriorates—his thirst gnawing at him, his hunger sharpening into a gnawing ache—but he remains unmoving, as if the cliff’s edge is the only place where he can exist without the Whispers’ noise. Meanwhile, the Shadow-Walkers’ movements grow bolder, and the party’s momentum stalls. Xyrrath’s silence becomes a metronome: *tick* (another hour lost), *tick* (another decision delayed).
 
-## Turn
+### Turn
 
 When the party finds Xyrrath, they realize he won’t return to the inn on his own. His mind is a storm of “what if?” and “why?”—questions the Whispers never answered. The party must choose: to leave him in his self-imposed exile or to force him back into the group’s orbit, even as his thoughts spiral. The moment is visceral, not dramatic—a shift from “where is he?” to “what do we do about this?”
 
-## Exit State
+### Exit State
 
 Xyrrath returns to the group, but his presence is frayed. The Whispers’ silence lingers like a bruise, a live thread that the party cannot ignore. The group moves forward, but with a new, uneasy awareness: the mysteries they pursue don’t just cost lives or resources—they erode the stability of the people chasing them. The Whispers’ withdrawal remains unexplained, their motives a question that haunts the edges of every conversation.

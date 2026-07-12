@@ -308,27 +308,33 @@ promoted_at: '2026-07-04T11:58:57.891Z'
 
 A low-ranking retainer in the service of Jarl Mathr, functioning as a messenger, errand runner, and general observer. He's not a guard in the traditional sense; his role involves moving between locations and people within Lösweg, reporting back to Mathr's inner circle. He will attempt to follow the companions primarily by blending in with other guards or townsfolk. He is not a spy. 
 
-DM only - He is not particularly important his main narrative purpose is to give the companions a sense that they are being watched but also that assuming that Jarl Mathr's men are evil, or know the Jarl's plans is flawed.. an interaction should reveal the very basic motivators he operates under - The companions will not be able to "catch" him to interact until the observe him at least 3 times in different places
+## DM-Only
+
+### Role Notes
+
+He is not particularly important; his main narrative purpose is to give the companions a sense that they are being watched, but also that assuming Jarl Mathr's men are evil, or know the Jarl's plans, is flawed. An interaction should reveal the very basic motivators he operates under. The companions will not be able to "catch" him to interact until they observe him at least 3 times in different places.
 
 ## Physical Bearing
 
 Torin is unremarkable, dressed in practical woolens of muted browns and greys – easily blending into crowds. His movements are quick and efficient, always scanning the surroundings. He has a nervous habit of adjusting his belt or tugging at his collar.  He carries a small satchel slung across his shoulder.
 
-## What They Want
+## DM-Only
+
+### What They Want
 
 Right now: To complete his current task without drawing attention to himself and earning Mathr’s approval. If the situation escalates: To survive, by being agreeable and useful. Trying to protect: His position within Mathr's household; he has little to lose and everything to gain from remaining in good standing.
 
-## What They Hide
+### What They Hide
 
 Torin fears that his usefulness is waning as Mathr's operations become more complex. He desperately wants to be seen as reliable, but worries he’s becoming a liability. He carries a small debt owed to a local moneylender which Mathr is unaware of.
 
-## can_know
+### can_know
 
 - Torin knows the general routines and schedules of key figures within Lösweg, gleaned from his errands.
 - Torin is aware that Vane has been in Jarl Mathr's service for many years.
 - Torin knows only that Vane has recently disappeared from his usual duties; he has no knowledge of the circumstances.
 
-## must_not_know
+### must_not_know
 
 - Torin does not know about Mathr's unnatural longevity or any of the Shadow-Walker arrangements.
 - He doesn't realise that his seemingly insignificant observations are being used to build a case against Mathr.
@@ -340,7 +346,9 @@ Torin fears that his usefulness is waning as Mathr's operations become more comp
 - “Everything seems…as it should be, sir.”
 - "A chill wind carries strange whispers these days..." (Said when prompted about unusual occurrences)
 
-## Dramatic Utility
+## DM-Only
+
+### Dramatic Utility
 
 Mathr's Man serves as a source of low-level information and potential complication. He can overhear conversations the players aren't meant to hear and relay them back to Mathr.  He’s vulnerable to manipulation – offering an opportunity for players to gain insight or influence events by exploiting his fear of failure and desire for approval. His debt provides a potential point of leverage.
 
@@ -352,26 +360,26 @@ Torin appears to be a nervous, unassuming man who performs routine tasks for Jar
 
 Torin's debt is to a minor figure in the Vushîr trade network, subtly linked to Vane’s operations. Under pressure, Torin will prioritize self-preservation above all else, even betraying information or actions that could harm others. He believes Jarl Mathr sees him as dispensable and therefore has little loyalty beyond his immediate survival. His observations are colored by his own anxieties and desire for approval; he is not a reliable source of unbiased truth.
 
-## Public Face
+### Public Face
 
 Mathr's Man projects an air of quiet deference, his posture perpetually slightly hunched as if anticipating a reprimand. He speaks in clipped, utilitarian phrases, avoiding elaboration unless pressed. His eyes dart frequently, not from fear but from habit—scanning for threats, opportunities, or signs that he might have missed something important. He carries himself with the careful efficiency of someone who knows his role is precarious, and his only defense is to appear indispensable through punctuality and obedience.
 
-## Private Want
+### Private Want
 
 Mathr's Man aches to be noticed—not as a servant, but as a man of value. He harbors a secret ambition to rise above his station, to be the one who delivers the decisive message or uncovers a critical detail that elevates him in Mathr’s eyes. He believes that if he can prove his worth by uncovering a hidden truth about Lösweg’s affairs, Mathr will see him as more than a disposable errand boy. This desire fuels his obsessive note-taking and his habit of memorizing trivial details, hoping one day they might matter.
 
-## Fear
+### Fear
 
 Mathr's Man fears obsolescence more than death. He is haunted by the possibility that Mathr’s inner circle sees him as a relic, a man whose usefulness expires the moment he stumbles or hesitates. This fear is compounded by the knowledge that his debt to the Vushîri moneylender could be leveraged against him if Mathr ever suspected his financial plight. He dreads the moment he might be forced to choose between silence and survival, knowing his loyalty is conditional on his own survival.
 
-## Contradiction
+### Contradiction
 
 Mathr's Man is both hyper-observant and willfully blind. He notices every detail of Lösweg’s rhythms, yet deliberately ignores the moral implications of Mathr’s schemes. He claims to serve the Jarl out of loyalty, yet his actions suggest a deeper hunger for self-preservation that could override any allegiance. This duality makes him a flawed witness, his reports to Jarl Mathr are meticulously accurate, but his interpretations are skewed by his need to appear indispensable.
 
-## Pressure Point
+### Pressure Point
 
 Mathr's Man debt to the Vushîr moneylender is a ticking clock. The interest compounds monthly, and the moneylender has begun sending subtle reminders—scratched symbols on his satchel, a missing coin from his belt, a whisper in the market square. If the debt goes unpaid, the moneylender has threatened to expose Torin's role in Jarl Mathr's operations, which could ruin him. This pressure makes him susceptible to offers of protection or bribes, even if they involve betraying Mathr’s interests.
 
-## What They Reveal Under Stress
+### What They Reveal Under Stress
 
 When cornered, Torin’s careful composure cracks. He becomes voluble, spilling fragmented observations about Lösweg’s secrets in a desperate bid to prove his value. Under intense pressure, he might confess to his debt or even hint at Jarl Mathr's hidden dealings, believing that revealing "useful" information will save him. His stress responses include stammering, repetitive gestures (like tugging at his collar), and a tendency to echo phrases he's heard Jarl Mathr say, as if trying to align himself with the Jarl’s authority.

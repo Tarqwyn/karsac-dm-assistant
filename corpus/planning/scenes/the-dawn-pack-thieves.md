@@ -265,15 +265,17 @@ promoted_at: '2026-06-30T15:19:38.629Z'
 
 # Encounter: The Dawn Pack Thieves
 
-## Encounter Type
+## DM-Only
+
+### Encounter Type
 
 Ambush combat with morale-break disengagement. Low-threat skirmish teaching the party they are being actively hunted with advance intelligence.
 
-## Campaign Purpose
+### Campaign Purpose
 
 The encounter establishes that someone has detailed knowledge of the party's gear, movements, and schedule. It is not random banditry — it is targeted theft by hired hands operating on a Smoothing pattern (anonymous payment, no traceable payer contact). The party learns they are being watched. The pack itself becomes a question: what is in it that is worth hiring men to steal at dawn? This pressure threads directly into the extraction of Pell Duvash (he is receiving consignments of old objects) and the broader [Operation: Mathr] case (someone is moving artefacts and knows the party has something valuable).
 
-## Cast
+### Cast
 
 **Lead Thug (the nervous one)** — Role: Melee-focused ambusher. Adversary source: `adversary/hired-muscle-torweg-dockside-thugs`. Mechanical base: `monsters/srd-2014/thug` (CR 1/2, 100 XP). What he wants: to grab the pack and run before the party can mount a real defense. What he knows: a description of the pack, that the party is on this road at dawn, that he will be paid 5 gp upfront and 10 gp on success. What he must not know: who hired him (genuinely does not — the intermediary was anonymous), why the pack matters, what faction is behind this, any connection to Mathr or Vishara.
 
@@ -281,13 +283,13 @@ The encounter establishes that someone has detailed knowledge of the party's gea
 
 ---
 
-## Opening Beat
+### Opening Beat
 
 The pre-dawn gloom breaks as the party moves down the road away from the settlement. Visibility is poor — perhaps 30 feet in the grey light. Two figures emerge from the roadside ahead, perhaps 40 feet away. The one on the left is visibly tense, hands trembling as he grips a heavy mace. The one on the right is calmer, steadier, raising a loaded crossbow with practiced ease. "Pack," the steady one says flatly. "Give it, walk away. Nobody dies." His tone suggests he means it — not as a threat, but as a statement of fact. The nervous one is already moving toward the party, his jaw clenched, his breathing quick and shallow. There is a moment of stillness — the road, the poor light, the weight of the pack, the distance closing.
 
 ---
 
-## What the Opposition Wants
+### What the Opposition Wants
 
 **Primary objective:** Steal one specific pack from the party and flee with it to a dead-drop location (a barn, a bridge, a marked stone — the exact location is known to both thugs but they will not reveal it unless tortured or magically compelled).
 
@@ -299,7 +301,7 @@ The pre-dawn gloom breaks as the party moves down the road away from the settlem
 
 ---
 
-## What the Players Can Notice
+### What the Players Can Notice
 
 **DC 10 (Obvious):**
 - Two men emerging from the roadside at dawn. One is visibly nervous (trembling hands, quick breathing). One is calm and professional.
@@ -328,7 +330,7 @@ The pre-dawn gloom breaks as the party moves down the road away from the settlem
 
 ---
 
-## Pressure Ladder
+### Pressure Ladder
 
 **Low:** Two figures on the road at dawn. Ambush positioning. The party has a moment to react before contact.
 
@@ -338,7 +340,7 @@ The pre-dawn gloom breaks as the party moves down the road away from the settlem
 
 ---
 
-## Checks and Mechanics
+### Checks and Mechanics
 
 **Initiative (Surprise):**
 - The party may or may not be surprised depending on how alert they are. A Perception check (DC 13) made during the approach to the road allows the party to notice movement in the poor light and avoid surprise. If the party is not actively watching the road, they are surprised.
@@ -378,7 +380,7 @@ The pre-dawn gloom breaks as the party moves down the road away from the settlem
 
 ---
 
-## Player Choices
+### Player Choices
 
 **Choice 1: Fight**
 The party engages the thugs in combat. This is the default path if the party is confident in their martial abilities. Combat uses the stat blocks provided (two Thugs, CR 1/2 each). The encounter is designed to be low-threat — two CR 1/2 creatures against a party of 4–5 is a skirmish, not a deadly encounter. However, surprise and poor light give the thugs an opening advantage. If the party wins the fight, they can interrogate the thugs and learn about the Smoothing pattern, the dead-drop location, and the waxed tally mark.
@@ -400,7 +402,7 @@ The party can use spellcasting, class abilities, or magic items to control the e
 
 ---
 
-## Outcomes
+### Outcomes
 
 **Clear Success (Party Wins Combat and Interrogates):**
 Both thugs are captured or killed. The party interrogates the surviving thug (or searches the bodies). They learn:
@@ -438,7 +440,7 @@ This encounter is designed to move the story forward even if the party fails to 
 
 ---
 
-## Combat Fallback
+### Combat Fallback
 
 **Hired Muscle Stat Block (Thug, CR 1/2, 100 XP)**
 
@@ -496,7 +498,7 @@ This encounter is designed to move the story forward even if the party fails to 
 
 ---
 
-## State Updates
+### State Updates
 
 **Campaign Clock:** No change. The encounter happens at dawn on the road, outside the session's main location.
 
@@ -518,7 +520,7 @@ This encounter is designed to move the story forward even if the party fails to 
 
 ---
 
-## Follow-up Hooks
+### Follow-up Hooks
 
 **Hook 1: The Dead-Drop Location**
 If the party captures the thugs, they learn the dead-drop location. The party can stake out this location and observe who collects the pack. This person may be the intermediary, a faction agent, or the actual payer. Following this thread leads to the intermediary and potentially to the payer's identity. This is a direct path to discovering who is hunting them.
@@ -532,7 +534,7 @@ The pack the thugs are trying to steal may be connected to Duvash's consignments
 **Hook 4: The Intermediary**
 The intermediary who hired the thugs is a thread the party can follow. If the party identifies the intermediary (through the waxed tally mark, by asking around the settlement, or by staking out the dead-drop location), they can track this person to a payment source. The intermediary may be a merchant, a tavern keeper, a dockside runner, or a faction agent. Following this thread leads to the payer and potentially to the broader Operation Mathr.
 
-## Story Beat
+### Story Beat
 
 The party breaks camp at dawn and moves onto the road heading out of the settlement. The light is poor—grey and murky, visibility limited to perhaps thirty feet. The road is quiet. Too quiet.
 
@@ -542,7 +544,7 @@ Two figures emerge from the roadside ahead, perhaps forty feet distant. Both are
 
 The nervous one is already moving toward the party, closing the distance. There is a moment of stillness—the road, the poor light, the weight of the pack, the distance closing—and then the choice is no longer theoretical — it is happening now.
 
-## Pressure
+### Pressure
 
 **What Creates It:**
 
@@ -559,7 +561,7 @@ The deepest pressure is psychological: *Someone knows who we are. Someone knows 
 - The poor light and early hour create a fog of war. The party cannot immediately assess the full situation. They must act on incomplete information.
 - Time pressure: the thugs are moving now. The moment is collapsing. The party must choose—comply, fight, flee, negotiate—within the next few seconds, or the choice is made for them.
 
-## Player Choice
+### Player Choice
 
 The party has six viable paths through this moment. Each leads somewhere different.
 
@@ -577,7 +579,7 @@ The party has six viable paths through this moment. Each leads somewhere differe
 
 All six paths are valid. The encounter is designed to reward clever thinking and creative problem-solving. The thugs are not complex; they are hired hands doing a job. The party's approach shapes what happens next.
 
-## Complication
+### Complication
 
 **If the party fights:** One thug is faster than expected. The nervous thug's trembling hands are a bluff—or a genuine tell. He attacks with wild commitment, and his first Mace swing catches someone off-guard. The steady thug's positioning is better than it appeared; he has half cover and can suppress at range. If the party is not careful, they take more damage than expected, and spellcasters burn resources faster than planned.
 
@@ -593,7 +595,7 @@ All six paths are valid. The encounter is designed to reward clever thinking and
 
 The core complication: **The thugs are not sophisticated. They are not prepared for anything beyond the plan. Any deviation from the expected ambush creates uncertainty, and uncertain hired hands break morale.**
 
-## Consequence
+### Consequence
 
 **If the party wins the fight and captures the thugs:** They interrogate them. Both thugs have the same story: they were hired by an intermediary they never met (the contact was anonymous, the payment was through a proxy, the instructions were written or verbal but never traceable). They know the dead-drop location. They know the pack was specifically targeted. They know they were paid 5 gp upfront and 10 gp on success. They do not know who actually hired them, what the pack contains, or why it matters. The waxed tally mark on each thug's wrist is the only physical link to the payer—a notch or symbol, not a name or faction sigil. This is the Smoothing pattern: anonymous, untraceable, professional. The party now knows they are being actively hunted by someone with money, patience, and operational discipline.
 
@@ -610,7 +612,7 @@ This consequence threads directly into:
 - **Operation Mathr:** The Smoothing pattern is consistent with careful, hidden, patient operational doctrine. The party may begin to suspect that Mathr or the Maw is behind this.
 - **The broader case:** The party has found evidence of a coordinated operation. This is a brick in the wall of understanding what is happening in Torweg and why.
 
-## Fail-Forward Path
+### Fail-Forward Path
 
 **If the party does not capture the thugs:** They still have paths forward.
 

@@ -234,26 +234,28 @@ promoted_at: '2026-06-29T21:29:49.720Z'
 
 # Chapter Outline: The Stillness of Oakhaven
 
-## Chapter Purpose
+## DM-Only
+
+### Chapter Purpose
 
 To introduce the party to a community profoundly affected by Jarl Mathr's Smoothing, demonstrating its effects on individuals and society. To provide concrete evidence regarding Mathr’s practices (his sleeplessness, his isolation) that can be used against him later. To reinforce the unsettling nature of Vishara’s influence through subtle distortions in reality.
 
-## Starting State
+### Starting State
 
 The party is travelling north along the main road from Torweg toward Yngondi. They have recently passed through a relatively unremarkable stretch of wilderness and are approaching a settlement marked on their maps as Oakhaven. The manifest remains with them, which they are attempting to decipher. The Pryzi key is not in their possession. Korvann may be experiencing growing unease regarding the bone disc markings.
 
-## Player Knowledge
+### Player Knowledge
 
 All existing player knowledge from campaign state applies. Specifically:
 - Jarl Mathr is a figure of interest due to his unnatural longevity and potential involvement in unsettling events.
 - The party has encountered signs of an unknown coordinating force behind events in Lösweg, though its nature and scope remain unclear.
 - They are seeking information related to Pell Duvash’s movements.
 
-## Core Pressure
+### Core Pressure
 
 The pervasive sense of unnatural calm and agreement within Oakhaven. Attempts to elicit specific details or challenge the established narrative will be met with evasiveness masked as politeness. The unsettling realization that something is fundamentally wrong, despite outward appearances.
 
-## Scene Spine
+### Scene Spine
 
 ### Scene 1 — Arrival in Oakhaven
 - Purpose: Establish the setting and introduce the core pressure of unnerving pleasantness.
@@ -282,41 +284,41 @@ The pervasive sense of unnatural calm and agreement within Oakhaven. Attempts to
 - Failure: The unsmoothed individual panics and flees, or alerts the authorities.
 - Exit State: The party has confirmed Mathr's unusual habits, leaving Oakhaven with a piece of crucial information but also raising further questions about his nature and purpose.
 
-## End Conditions
+### End Conditions
 
 The party leaves Oakhaven, carrying the knowledge that Jarl Mathr does not sleep or eat with others, and that he hasn’t been seen in his hall for three weeks. They understand more clearly what council-scale Smoothing looks like. The unsmoothed local remains behind, unable to travel north due to an unspecified fear.
 
-## Suggested State Updates After Play
+### Suggested State Updates After Play
 
 - Add "Oakhaven - unnerving settlement" to player knowledge.
 - Update Mathr’s NPC profile with “does not sleep” and “isolated.”
 - Note the child/elderly woman as a potential recurring contact.
 - Potentially add a new, minor thread related to the unsmoothed local's fear of travelling north.
 
-## Starting Emotional State
+### Starting Emotional State
 
 Cautious optimism; a sense of purpose driven by the leads gathered in Törweg and the growing urgency of reaching Yngondi before Mathr's position is consolidated further.
 
-## Scene Purpose
+### Scene Purpose
 
 To immerse the party in a microcosm of Jarl Mathr’s Smoothing, where the settlement’s collective harmony masks a chilling erosion of individuality and truth. The scene pressures players to navigate a social environment where dissent is impossible, curiosity is met with rehearsed platitudes, and the only path to truth lies in identifying—and risking trust with—the one resident who resists the Smoothing’s influence. This encounter leaves the party with a tangible clue about Mathr’s unnerving habits while deepening their understanding of Vishara’s insidious reach.
 
-## Opening Image
+### Opening Image
 
 The party approaches Oakhaven from the south, its clustered cottages and winding streets bathed in the golden hour’s light. The settlement appears idyllic: gardens are unnaturally perfect, children’s laughter echoes without variation, and every villager’s smile is identical in warmth. A child stares at a party member from across the road, then turns away as if compelled. An elderly woman pauses mid-weep while tending flowers, her face frozen in a mask of serene confusion. The air hums with a faint, discordant tone—like a song just out of reach.
 
-## Dramatic Question
+### Dramatic Question
 
 Can the party uncover the truth about Jarl Mathr’s Smoothing without succumbing to the suffocating pressure of Oakhaven’s manufactured unity? Will they risk alienating the only local who might hold answers—or be crushed by the weight of a society that cannot tolerate questions?
 
-## Escalation
+### Escalation
 
 As the party engages with villagers, conversations grow increasingly surreal. A baker insists the town’s bread is “the best in the realm” despite the party’s inquiries about recent events. A merchant claims to have "no memory of how things were before" when asked about Oakhaven's history, as though the past simply does not exist for him. The child from the road reappears, now watching the party with wide, unblinking eyes. The elderly woman’s garden becomes a focal point: her plants wilt when approached, and her attempts to speak are met with sudden silence. The pressure mounts as the party realizes that even their own voices begin to sound rehearsed.
 
-## Turn
+### Turn
 
 The party confronts the unsmoothed local—either the child, the elderly woman, or another outlier—in a secluded spot. The encounter is tense: the local’s speech is halting, their fear palpable. They reveal fragments of truth (“The Jarl doesn’t sleep… he doesn’t eat with us anymore…”) but flee or fall silent when pressed. The party must decide whether to pursue this thread (risking alerting authorities) or retreat, carrying only the chilling certainty that Mathr’s Smoothing has erased the very concept of dissent.
 
-## Exit State
+### Exit State
 
 The party leaves Oakhaven with a single, haunting truth: Jarl Mathr does not sleep, does not eat with others, and has not been seen in his hall for three weeks. The unsmoothed local remains behind, their fear of traveling north unspoken but absolute. The settlement’s façade of harmony lingers in the party’s minds, a reminder of what lies beneath Mathr’s influence. The road north feels heavier now, as if the Smoothing’s reach extends even beyond Oakhaven’s borders.

@@ -204,15 +204,17 @@ promoted_at: '2026-06-29T20:08:17.614Z'
 ---
 # Chapter Outline: The Wrong Inn
 
-## Chapter Purpose
+## DM-Only
+
+### Chapter Purpose
 
 To escalate the tension surrounding the party's investigation, demonstrating that they are being watched and their possessions are of interest to Jarl Mathr. To introduce a clear threat – someone is targeting their belongings and knows what to look for - while providing opportunities for social interaction and gathering local intelligence. This chapter serves as a bridge between the previous investigation in Torweg and the looming confrontation with Mathr’s influence.
 
-## Starting State
+### Starting State
 
 The party has recently left Törweg, following an unclear recommendation towards an inn on the north road. They are weary from travel and seeking respite. They carry the Pryzi manifest (partially readable), the bone disc, and other recovered artefacts. The immediate threat of Vishara’s influence in Tor Ashfen is understood but not fully grasped.
 
-## Player Knowledge
+### Player Knowledge
 
 All player knowledge as listed in CAMPAIGN STATE. Specifically: 
 - ashfen-questions
@@ -221,11 +223,11 @@ All player knowledge as listed in CAMPAIGN STATE. Specifically:
 - mathr-no-antecedent
 - duvash-attacked
 
-## Core Pressure
+### Core Pressure
 
 The party is under subtle surveillance by agents of Jarl Mathr, who seek to ascertain their purpose and the contents of their possessions. The inn itself creates a social pressure – they are being watched by other patrons and the innkeeper, limiting their freedom of action and encouraging caution. The threat isn't overt violence but the insidious knowledge that someone is cataloging what they carry.
 
-## Scene Spine
+### Scene Spine
 
 ### Scene 1 — Arrival & Observation
 - Purpose: Establish the atmosphere of the inn and introduce the subtle surveillance.
@@ -254,46 +256,46 @@ The party is under subtle surveillance by agents of Jarl Mathr, who seek to asce
 - Failure: One or more party members are injured during the attack, and a pack containing a valuable artifact is stolen. The party realize someone knew exactly what they were looking for.
 - Exit State: The party have lost an item, sustained injuries, and understand that their investigation has attracted serious attention.
 
-## End Conditions
+### End Conditions
 
 The chapter concludes with the party realizing they are being actively targeted by Jarl Mathr's agents. They have lost a pack, demonstrating the vulnerability of their possessions and the sophistication of their adversaries. The Pryzi manifest remains unread.
 
-## Suggested State Updates After Play
+### Suggested State Updates After Play
 
 - add "inn-surveillance" to hot threads (minor)
 - add "lost_pack" to player knowledge (specific item missing)
 - update “Operation Mathr” thread: add a new brick – the party is being targeted for their possessions, demonstrating Mathr’s proactive interest.
 
-## Starting Emotional State
+### Starting Emotional State
 
 Weary and seeking respite; cautiously optimistic about finding information on the road. A sense of unease begins to build as they observe the inn's atmosphere.
 
 <!-- Central Pressure consolidated into Core Pressure above -->
 
-## Repeated Motif
+### Repeated Motif
 
 Hidden
 
-## Scene Purpose
+### Scene Purpose
 
 To immerse the party in a tense atmosphere of unseen surveillance, forcing them to navigate social pressure and subtle threats while foreshadowing the theft of their belongings. The scene balances diplomacy and danger, with Mathr’s agents testing the party’s stories and probing for vulnerabilities. The theft in the morning serves as a visceral escalation, proving that their investigation has drawn direct, targeted attention.
 
-## Opening Image
+### Opening Image
 
 The inn’s heavy wooden door creaks open, revealing a warm but unnervingly quiet interior. Lanterns flicker over polished tables, their glow catching the polished steel of two of Mathr's warriors seated near the hearth. The innkeeper, a wiry man with a nervous twitch, hovers near the bar, his eyes darting between patrons. The air smells of woodsmoke and simmering stew, but the warmth feels artificial—like the forced cheerfulness of a performance. A group of locals at a corner table exchange glances whenever the warriors shift in their seats.
 
-## Dramatic Question
+### Dramatic Question
 
 **Who is watching us, and what do they want?** The party’s every move is shadowed by the warriors’ quiet scrutiny, their questions laced with the weight of unspoken threats. Is the theft of their pack a warning, a test, or the beginning of something far worse?
 
-## Escalation
+### Escalation
 
 The tension builds in waves: first, the warriors’ polite but probing questions about the party’s business and destination; second, the innkeeper’s reluctance to offer information when pressed, deferring to the warriors; third, the discovery of a discarded scrap of cloth matching Mathr's colours near the inn’s back exit, hinting at unseen hands at work. If the party reveals too much, the warriors’ curiosity turns to cold calculation. If they flee, the dawn ambush becomes inevitable.
 
-## Turn
+### Turn
 
 The moment of decision comes when the party confronts the warriors directly—or when they notice the back exit’s rusted lock, realizing the inn’s “hospitality” is a cage. Alternatively, the theft of their pack at dawn forces them to reckon with the reality that their belongings have been inventoried, and someone knew exactly what to look for. This turn shifts the scene from subtle pressure to explicit danger.
 
-## Exit State
+### Exit State
 
 The party leaves the inn with a hollow certainty: their possessions are no longer safe, and their movements are being tracked. The stolen pack—a tangible loss—serves as a grim reminder that Mathr’s agents are not just observers but active adversaries. The road ahead is no longer just a path to answers, but a gauntlet of unseen threats.

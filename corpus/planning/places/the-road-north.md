@@ -196,17 +196,19 @@ name: The Road North
 ---
 # Place: The Road North
 
-## Overview
+## DM-Only
+
+### Overview
 
 The Road North is a maintained trade route running northeast from Törweg through the coastal uplands toward Kroshonok, passing through or near Fiska Akrafjall, Valveg, and Hafnaross. The route hugs the Stormwatch Mountains' shadow, never more than 2 leagues from the coast, cutting through rugged, weather-shaped terrain. It is the primary artery for goods moving between the southern markets and the northern settlements, and the landscape is unforgiving: wind-scoured, cold, and prone to sudden weather shifts.
 
-## Geography and Layout
+### Geography and Layout
 
 The Road North is not a single place but a *corridor*—a 40+ league passage through broken country. The terrain rises and falls in sharp folds; the coast is visible as a grey-green line to the west, often obscured by mist or salt-spray. The mountains loom to the east, their peaks snow-capped even in summer. The road itself is well-maintained: flagstone and packed gravel, with drainage ditches and occasional stone cairns marking the way. But the surrounding landscape is hostile—exposed moorland, wind-twisted scrub, sudden ravines, and scattered stands of stunted pine. Arrival by road is slow and exposed; there is nowhere to hide, and the wind carries voices far. Weather changes rapidly; a clear morning can become a whiteout by noon.
 
 The road is travelled by merchants, drovers, and couriers. Caravans move in groups. Solo travellers are rare and noted.
 
-## Key Districts
+### Key Districts
 
 **Fiska Akrafjall (southern approach)**
 A small waystation and market village where the road swings northeast. Stone-built, weathered grey. The settlement clusters around a sheltered inlet; fishing boats and merchant vessels anchor in the lee — the last major resupply before the road turns inland. Merchants, fishers, and road-wardens mix here. The atmosphere is practical and wary—people know the road ahead is exposed.
@@ -220,7 +222,7 @@ Provisional: A fishing settlement and road-end, where the coastal route meets th
 **The Exposed Moorland (between settlements)**
 Not a district but a character—the long stretches of open ground between waypoints. No shelter, no cover. Travellers here are visible for leagues. The moorland is where accidents happen, where ambush is possible, and where the weather has dominion.
 
-## Notable Landmarks
+### Notable Landmarks
 
 **The Stormwatch Cairn (mid-road, east side)**
 Provisional: A tall stone marker, possibly ancient, standing alone on a ridge. Locals say it marks a boundary—between what is safe and what is not. Whether the boundary is literal or metaphorical is unclear. Caravans often pause here to regroup.
@@ -240,7 +242,7 @@ Provisional: Somewhere along the road, a bridge has partially collapsed or is in
 **The Glasswake Crossing (western approach)**
 The point where the Road North approaches or diverges from the coastal route. If the party has travelled by sea, this is where land and water routes meet. Provisional: A small dock or landing point, possibly with a toll-keeper or warden.
 
-## Factions and Power Structures
+### Factions and Power Structures
 
 **The Road Wardens (provisional)**
 A loose order of travellers, merchants, and local militia who maintain the road and provide escort services. They are not a formal guild but a practical arrangement. They want safe passage and reliable income. They will ignore bandits if the pay is good; they will report to Törweg authorities if the threat is large. Provisional link: May have connections to Törweg's merchant families or to Lösweg's council.
@@ -254,7 +256,7 @@ Established: The road is travelled by independent merchants, trading companies, 
 **Provisional: The Ashfen Network**
 Provisional: If Vishara's influence is spreading north (as suggested by the Maw in Törweg and Brix's reorientation), traders moving north may be unwitting carriers of Vishara-aligned goods or messages. The Road North is a conduit. Merchants may be subtly reoriented—asking different questions, remembering things differently—without knowing why.
 
-## Key NPCs
+### Key NPCs
 
 **Harbormaster of Fiska Akrafjall (provisional name: Kael)**
 *Role:* Administrator, merchant liaison, information broker.
@@ -292,7 +294,7 @@ Provisional: If Vishara's influence is spreading north (as suggested by the Maw 
 *What they know:* Every caravan that passes, what they carry (ostensibly), where they are going, who is paying.
 *What they hide:* Whether records have been altered or falsified; whether they have been bribed to ignore certain caravans or cargo; whether they have been asked to watch for specific people or goods.
 
-## Rumours
+### Rumours
 
 **[TRUE]** The Road North is well-maintained and regularly travelled. Caravans move in groups for safety.
 
@@ -314,7 +316,7 @@ Provisional: If Vishara's influence is spreading north (as suggested by the Maw 
 
 **[PARTIAL]** "Travellers who have been on the road for weeks sometimes forget why they came. They arrive at their destination and can't remember their orders." (Provisional: A rumour that may reflect Vishara's subtle reorientation of people, or may be gossip about road-weariness and confusion. Unconfirmed.)
 
-## Atmosphere and Tone
+### Atmosphere and Tone
 
 The Road North feels *exposed and relentless*. The wind is constant—salt-laden from the coast, cold from the mountains. The landscape offers no shelter and no mercy. Travellers are visible for leagues; there is nowhere to hide and nowhere to rest unseen. The road itself is a relief—solid, maintained, a human assertion against the wild—but stepping off it is stepping into danger.
 
@@ -324,7 +326,7 @@ The mood is *liminal*—a place between places, where people pass through but do
 
 There is an undercurrent of *unease*—not supernatural, but practical. Merchants speak of unusual cargo. Road Wardens mention travellers who ask strange questions. Locals notice changes in familiar faces. Something is moving along the Road North, and not everyone is comfortable with it.
 
-## Chapter 3 Uses
+### Chapter 3 Uses
 
 **Investigation Hook: Pell Duvash's Supply Line**
 Established: Pell Duvash in Törweg has been receiving consignments of old objects moving north toward Yngondi. The Road North is the primary route for goods moving north from Törweg. If the party is tracking Duvash's supply chain or trying to intercept goods before they reach Yngondi, the Road North is where they will find evidence of movement. Merchants, caravans, and toll-keepers can provide information about what has passed through, when, and in whose company.
@@ -347,7 +349,7 @@ Established: Erwing Smallfoot is en route carrying a coded message from the dyin
 **Caravan Infiltration**
 The party may join a caravan as guards, merchants, or travellers to move north unnoticed, to observe other caravans, or to reach a specific destination. This allows for slow investigation, conversation with merchants, and observation of unusual activity.
 
-## DM Notes
+### DM Notes
 
 **Vishara's Reach Along the Road**
 Provisional: The Road North is a conduit for Vishara-aligned activity. Merchants may be subtly reoriented without knowing it. Goods may be moving north that are not what they appear to be. The Maw in Törweg may have agents or influence along the road. Travellers who have been reoriented (like Brix) may be passing through, asking different questions, remembering things differently. The activity is not obvious—it appears as ordinary merchant activity and normal travel—but it is coordinated.
@@ -370,7 +372,7 @@ Provisional: One or more merchants or caravans on the Road North may be subtly r
 **The Exposed Moorland**
 The long stretches of open ground between waypoints are dangerous. There is nowhere to hide, nowhere to rest unseen, and nowhere to call for help. If the party is being pursued or if they are pursuing someone, the moorland is where the chase becomes critical. Weather can change rapidly, making travel difficult or impossible. Accidents are a constant risk, and ambush cannot be ruled out.
 
-## Established Proposal Facts
+### Established Proposal Facts
 
 - The Road North runs northeast from Törweg to Kroshonok.
 - It passes close to or through Fiska Akrafjall, Valveg, and Hafnaross.
@@ -381,7 +383,7 @@ The long stretches of open ground between waypoints are dangerous. There is nowh
 - It is a primary trade route for goods moving between southern and northern settlements.
 - Caravans travel regularly; solo travellers are rare.
 
-## Provisional Additions
+### Provisional Additions
 
 - **Provisional: Fiska Akrafjall Waystation** — A small market village at the southern approach, with a natural harbour, fishing boats, and merchant vessels. Harbormaster (Kael) maintains records.
 - **Provisional: Valveg Waystation** — A smaller halt with an inn, stables, and possibly a shrine or marker stone. Primarily a rest and resupply point.
@@ -395,7 +397,7 @@ The long stretches of open ground between waypoints are dangerous. There is nowh
 - **Provisional: Toll-Keeper / Road-Master NPCs** — Administrative figures who maintain records and collect tolls.
 - **Provisional: Hidden Settlement Rumour** — A rumour of a hidden settlement in the mountains trading in old objects.
 
-## Optional Chapter Hooks
+### Optional Chapter Hooks
 
 **Optional hook (corpus-supported):** The Road North is a conduit for goods moving north toward Yngondi. The Pryzi key and manifest are heading north; Pell Duvash's supply line is heading north; Shadow-Walkers have departed Halvash heading east or north. The party may use the road to intercept, observe, or follow these movements. Merchants and Road Wardens can provide intelligence.
 
@@ -407,7 +409,7 @@ The long stretches of open ground between waypoints are dangerous. There is nowh
 
 **Optional hook (unconfirmed):** The beacon or lighthouse at Hafnaross may be used for signalling—to ships, to agents, or to coordinated movements. If the party is investigating coordinated activity, the beacon may be a point of observation or interference.
 
-## Cultural Identity
+### Cultural Identity
 
 The Road North is not a settlement but a *shared identity forged by exposure and transit*. The people who define this corridor—merchants, Road Wardens, fishers, toll-keepers, lighthouse-keepers—are bound not by bloodline or loyalty to a lord, but by a practical understanding: *this road is the lifeline of the north, and it survives only if everyone who uses it respects its demands*.
 
@@ -419,7 +421,7 @@ The cultural identity is also one of **professional distance**. Because the road
 
 There is an undercurrent of **stoicism and dark humour**. The road is dangerous, the weather is relentless, and accidents happen. People cope by treating hardship as routine, by laughing at near-disasters, and by accepting loss without sentiment. A caravan that does not arrive is regrettable but not surprising. A traveller who vanishes in the mist is mourned briefly and then forgotten. This is not callousness—it is survival.
 
-## Daily Life
+### Daily Life
 
 Life on and around the Road North is **rhythmic, task-driven, and always aware of the weather**.
 
@@ -431,7 +433,7 @@ Life on and around the Road North is **rhythmic, task-driven, and always aware o
 
 **For isolated travellers (couriers, scouts, messengers):** Daily life is survival. A courier moving alone is exposed; there is nowhere to hide and nowhere to rest unseen. They must move fast, trust no one completely, and watch constantly for bandits or pursuit. They know the locations of safe shelters (a hidden ravine, a shepherd's hut, a sympathetic innkeeper). They ride at night if necessary. They carry weapons and coin to bribe their way past trouble. They are remembered by every merchant and Warden they pass—a solo traveller is unusual and noted.
 
-## Power Structures
+### Power Structures
 
 Power on the Road North is **distributed, informal, and rooted in practical competence rather than formal authority**.
 
@@ -445,7 +447,7 @@ Power on the Road North is **distributed, informal, and rooted in practical comp
 
 **Provisional: Vishara-aligned influence:** If Vishara's reach extends to the Road North, power is exercised subtly through reoriented merchants and travellers. An agent may not have formal authority but may influence decisions through persuasion, through control of cargo, or through manipulation of information. A reoriented merchant may ask questions or make requests that seem innocent but are actually coordinated. A Warden may be paid to watch for specific people or cargo without knowing why. Power in this case is invisible and deniable—it works through ordinary relationships and ordinary transactions.
 
-## Local Contradiction
+### Local Contradiction
 
 The Road North is defined by a fundamental tension: **it is simultaneously the safest and most dangerous route in the region**.
 
@@ -459,7 +461,7 @@ The contradiction extends to social relationships: **the road demands cooperatio
 
 The contradiction is also about **control and surrender**. The road is maintained, organized, and human. But the landscape is wild, unpredictable, and indifferent. Merchants and Wardens assert control through preparation, knowledge, and collective action. But ultimately, they are subject to the weather, the terrain, and the randomness of accident and misfortune. There is a fine line between confidence and hubris, between preparation and false security.
 
-## What Outsiders Misunderstand
+### What Outsiders Misunderstand
 
 **Outsiders think the Road North is primarily a merchant route. It is also a proving ground and a community.**
 
@@ -485,7 +487,7 @@ A merchant will help a stranger in genuine danger, but they will not ask persona
 
 Merchants ask different questions. Caravans move unusual cargo. Travellers arrive with unfamiliar accents or bearing. Patterns of traffic shift. The beacon at Hafnaross signals at odd times. A familiar merchant returns changed—asking different questions, remembering things differently, interested in things that should not matter. The road is a living system, and it is responding to forces that outsiders may not perceive. An outsider who spends time on the road and watches carefully may notice that something is shifting, but they will not understand what or why.
 
-## What This Place Hides
+### What This Place Hides
 
 **The road hides what is being carried.**
 

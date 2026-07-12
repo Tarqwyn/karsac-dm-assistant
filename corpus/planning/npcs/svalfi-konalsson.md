@@ -211,15 +211,17 @@ Gate functionary and lodging administrator for Valweg's inner council. Svalfi pr
 
 A man in his fifties with the careful posture of someone who has spent decades managing other people's comfort. Grey-threaded beard kept trimmed. He wears the grey-and-blue tabard of council service with visible wear at the shoulders—a man who stands all day. His hands move with practiced precision when writing names, directing servants, or gesturing toward the lodging quarter. He does not hurry. His eyes track without seeming to look.
 
-## What They Want
+## DM-Only
+
+### What They Want
 
 Right now: to process the party's arrival smoothly, gather three pieces of intelligence (origin, travel duration, petition intent), and assign them to watched lodging without resistance. If the situation escalates: to maintain the appearance of welcome while ensuring the party remains contained and visible. To protect: the council's reputation for order, Mathr's operational security, and his own position as someone who asks no difficult questions.
 
-## What They Hide
+### What They Hide
 
 Svalfi knows the party's size before they announce it—he was given a description. He knows Mathr arranged this welcome. He does not know why the party matters or what they carry. He suspects they are being watched for reasons above his station and has learned not to ask. He is competent enough to notice inconsistencies (the scroll case, Rowan's careful bearing) but disciplined enough to file them away without comment. He fears being caught between conflicting orders from above.
 
-## can_know
+### can_know
 
 - The party arrived from the west with business touching Lösweg heritage
 - Their party size (he was told it before they arrived)
@@ -230,7 +232,7 @@ Svalfi knows the party's size before they announce it—he was given a descripti
 - That the Truthspeaker is a figure of some importance (but not where to find them)
 - The names and faces of other recent arrivals in the city
 
-## must_not_know
+### must_not_know
 
 - That Mathr has served sixty years without aging
 - The existence or nature of the bone disc, Pryzi key, or manifest
@@ -249,7 +251,9 @@ Svalfi knows the party's size before they announce it—he was given a descripti
 - "Will you be petitioning the council formally, or is this a matter of... inquiry?"
 - "Jarl Beorn is occupied with council business, but I can arrange a message. These things take their proper time."
 
-## Dramatic Utility
+## DM-Only
+
+### Dramatic Utility
 
 Svalfi is the mechanism by which Mathr contains the party without appearing hostile. He gathers intelligence through three seemingly innocent questions. He offers comfort that comes with surveillance. He is the first test of whether the party will accept the cage or resist it. If they choose council lodging, they are watched and comfortable. If they refuse, they signal awareness and resistance—which escalates the pressure. He also controls access to Beorn, forcing the party to work through official channels or find another way. His courtesy is genuine but his loyalty is not to them.
 
@@ -261,26 +265,26 @@ Svalfi is a professional administrator who knows his job well. He is polite, wel
 
 Svalfi was briefed by someone in Mathr's circle. He was given the party's description and size. He does not know the full context but understands he is to ensure they are lodged where they can be observed. He will report their answers to his three questions up the chain. He is not a spy by nature—he is a functionary following instructions. If pressed or threatened, he will defer to authority above him and become evasive. He has no loyalty to the party and no reason to help them circumvent the system. If the party chooses independent lodging, he will note it as unusual and report it. He is not corrupt, but he is complicit in Mathr's containment strategy simply by doing his job well.
 
-## Public Face
+### Public Face
 
 Svalfi presents as the perfect functionary: attentive without being intrusive, knowledgeable without being presumptuous. His grey tabard is worn from standing, but the man inside it is immaculate—every gesture measured, every word chosen to put arrivals at ease. He greets the party with genuine warmth that costs him nothing, the kind of courtesy that comes from decades of managing expectations. His smile reaches his eyes because he has learned that people trust what they can see. He remembers names instantly, directs servants with quiet authority, and makes the lodging district sound like a privilege rather than an assignment. To the party, he is the first evidence that Valweg is orderly, welcoming, and run by people who care about doing things properly. He offers them comfort wrapped in hospitality, and the wrapping is so well-tied they may not notice the box beneath.
 
-## Private Want
+### Private Want
 
 Svalfi wants to remain invisible to the machinery above him—to process this arrival, answer the three questions he has been tasked to ask, and file his report without drawing scrutiny or contradiction. He wants the party to accept the lodging without argument, because resistance creates complications and complications create attention. He wants to be the kind of functionary who is useful enough to keep and invisible enough to be safe. Underneath that: he wants to believe he is simply doing his job well, not that he is part of something he does not fully understand. He wants the party to be unremarkable, because remarkable arrivals sometimes disappear from the city and he has learned not to ask why.
 
-## Fear
+### Fear
 
 Svalfi fears the moment when his instructions contradict each other—when someone above him demands something that conflicts with something else someone above him demanded. He has seen functionaries caught between orders before. He fears being noticed by the people who give orders, because notice is how you become expendable. He fears the party is significant in ways he has not been told, and that his competence at his job might make him complicit in something he would not choose to know about. Most of all, he fears the day someone asks him directly what he reported about them, and he has to choose between honesty and survival.
 
-## Contradiction
+### Contradiction
 
 Svalfi is genuinely helpful and genuinely complicit at the same time. He believes he is doing good work—making arrivals comfortable, running the lodging district fairly, treating all guests with the same professional courtesy. And he is also, without fully admitting it to himself, containing them. He knows more about the party than he should, and he does not know why he knows it. He asks three questions that feel like natural conversation, and they are also intelligence gathering. He offers them a comfortable cage and means it. He would help any guest find the Truthspeaker or reach Beorn—if those guests were not the ones he has been given descriptions of. His courtesy is not false, but it is not free.
 
-## Pressure Point
+### Pressure Point
 
 Svalfi breaks if you ask him directly about his briefing or his orders—not in an obvious way, but in the careful evasions of a man suddenly aware that he has been caught doing something he did not admit to himself he was doing. He defers immediately to authority above him and becomes useless. He can be appealed to as someone doing a difficult job (he will sympathize), but not convinced to act against his instructions (he will not). His pressure point is the gap between his self-image as a helpful professional and the reality that he is part of a containment operation. Exploit it and he becomes defensive. Push it and he reports the pressure to his superiors, which escalates. The party's best use of Svalfi is to extract what information he can give without resistance—geography, procedures, names—and accept that he will not help them circumvent the system he maintains.
 
-## What They Reveal Under Stress
+### What They Reveal Under Stress
 
 Under pressure, Svalfi's courtesy becomes more formal, his movements more precise. He stops ad-libbing and speaks only what he has been cleared to say. If directly accused of running an intelligence operation, he will neither confirm nor deny—he will simply say that he is following procedure and that all arrivals are treated with the same care. If threatened or pushed, he will call for guards without hesitation; his loyalty to the system is automatic and unconditional. If the party chooses independent lodging or refuses to answer his three questions, a flicker of genuine concern crosses his face—not for them, but for the complication they have created. He will report their resistance with the same professional tone he uses for everything else, but his report will flag them as unpredictable. Under extreme stress, he might admit (almost accidentally) that he was told to expect them, which reveals that their arrival was orchestrated—but even that admission will be phrased as routine procedure, not conspiracy. What he will never reveal, even under duress, is the names or identities of the people who briefed him, or the full scope of what he was instructed to accomplish.

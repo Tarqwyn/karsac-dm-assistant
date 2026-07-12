@@ -324,15 +324,17 @@ promoted_at: '2026-06-29T21:35:19.999Z'
 
 # Chapter Outline: The Shadow-Walker Contact
 
-## Chapter Purpose
+## DM-Only
+
+### Chapter Purpose
 
 This chapter introduces direct contact with the Shadow-Walkers, revealing they are not acting on Jarl Mathr's orders and hinting at a deeper, older power. It establishes a new cosmological thread connected to the Maw and Yngondi’s ancient history while reinforcing the party’s sense of being hunted. The chapter culminates in an encounter that tests their combat prowess and forces them to confront the implications of this revelation.
 
-## Starting State
+### Starting State
 
 The party is travelling on the road between Karsac and Yngondi, having left Karsac several days prior (Session 2). They are aware of the Pryzi key being taken east by Shadow-Walkers, and possess the manifest detailing some of its contents. The implications of Brix’s reorientation are beginning to sink in.
 
-## Player Knowledge
+### Player Knowledge
 
 All previously established player knowledge remains valid. Specifically:
 * edvar-trawler
@@ -341,11 +343,11 @@ All previously established player knowledge remains valid. Specifically:
 * floki-prophecy
 * six-artefacts
 
-## Core Pressure
+### Core Pressure
 
 The party is being subtly tracked, and their movements are observed by unseen eyes. The discovery of the Yngondi report will confirm this tracking, raising questions about who is observing them and why. This pressure builds towards a combat encounter with the Shadow-Walkers.
 
-## Scene Spine
+### Scene Spine
 
 ### Scene 1 — Subtle Signs
 - Purpose: Establish the feeling of being watched and build tension.
@@ -374,36 +376,36 @@ The party is being subtly tracked, and their movements are observed by unseen ey
 - Failure: Significant injuries or loss of equipment. The party realizes they are outmatched and must retreat, further complicating their journey.
 - Exit State: The party has survived an ambush but are shaken by the Shadow-Walkers' skill and the implications of the report. They have confirmed they are being hunted by forces beyond Mathr’s control.
 
-## End Conditions
+### End Conditions
 
 The chapter ends with the party having successfully (or narrowly) escaped the ambush, possessing the Yngondi report, and understanding that their pursuers serve a power older than Jarl Mathr's influence. The name on the report remains a mystery — the DM should not improvise a name at the table; this is a Campaign 2 seed to be established in the storyarch before play.
 
-## Suggested State Updates After Play
+### Suggested State Updates After Play
 
 * **[NEW] Shadow-Walker Contact Established:** A new thread is added documenting the party’s direct contact with
 
-## Scene Purpose
+### Scene Purpose
 
 This scene escalates the party’s sense of being hunted while introducing a pivotal intelligence beat: the discovery of the Yngondi report. It establishes the Shadow-Walkers as agents of a power older than Jarl Mathr, ties the Maw’s cosmological mystery to the artefact network, and sets the ambush in motion. The tension between subtle surveillance and the sudden, deliberate placement of the report forces the party to confront the reality that their pursuers are not merely mercenaries but something far more inscrutable.
 
-## Opening Image
+### Opening Image
 
 The campfire flickers under a sky heavy with stars, its embers smoldering despite the party’s extinguishing efforts hours prior. The air is thick with the scent of pine resin, but beneath it lingers something metallic—like blood on stone. In the treeline, shadows shift without wind. A boot print, half-buried in the dirt, points toward the road they traveled hours ago. When Ragnfrid stirs between sleep and waking, her eyes catch — or believe they catch — the faint outline of a figure crouched at the edge of the firelight, gone before she can be certain she was ever awake.
 
-## Dramatic Question
+### Dramatic Question
 
 Who is the Shadow-Walkers’ true master, and what does the Yngondi report’s cryptic address—*not to a location, but to a name*—mean for the party’s survival?
 
-## Escalation
+### Escalation
 
 - **First Act:** The party notices discrepancies in their camp—tracks that curve away from their path, a fire circle too precise to be accidental. A failed Perception check reveals only the flicker of movement in the treeline.  
 - **Second Act:** A scout finds the Yngondi report buried under a rock, its wax seal cracked but intact. Xyrrathh’s phial glows faintly when touched, offering partial translation. The document’s mention of *“the gap in the Maw”* and its origin in *Halvash* (a city the party knows — but whose archive holds things older than anyone there admits) sends a chill through the group.  
 - **Third Act:** Ragnfrid’s attempt to read the script aloud causes Xyrrathh’s staff to vibrate once—sharp, deliberate. The party realizes the report is a *message*, not a record, and its silence (the document’s journey “going nowhere”) has triggered the Shadow-Walkers’ interest.
 
-## Turn
+### Turn
 
 The report’s discovery is no accident. Its placement—*where only the party would find it*—implies the Shadow-Walkers are testing them, or warning them. The document's mention of *"the bound thing"* — and the bone disc grows warm in whoever carries it — and the Maw's gap suggest the artefacts are not just relics but pieces of a larger, dormant mechanism. When Ragnfrid deciphers the report’s cadence as “older than Yngondi,” the party realizes the Shadow-Walkers’ mission is tied to a force predating even the First War.
 
-## Exit State
+### Exit State
 
 The party holds the Yngondi report, its implications burning in their minds. They know the Shadow-Walkers are not Mathr’s agents but something else—something that *wants the report’s silence maintained*. The ambush is imminent, and the name addressed in the document (still unknown) looms as a threat. The Maw’s gap is no longer an abstract mystery; it is a wound in the world, and the Shadow-Walkers are its keepers.

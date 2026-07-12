@@ -273,15 +273,17 @@ promoted_at: '2026-06-29T23:07:26.926Z'
 ---
 # Encounter: The Shadow-Walker Combat
 
-## Encounter Type
+## DM-Only
+
+### Encounter Type
 
 Lethal combat, pursuit, objective-driven assault
 
-## Campaign Purpose
+### Campaign Purpose
 
 This encounter forces the party to defend a cosmological artefact under lethal pressure. The Shadow-Walkers' assault proves that Mathr's network has tracked the party across Halvash and into the open road — they are not safe in transit. The second wax tablet (Yngondi script, Maw seal) creates a direct link between the Shadow-Walkers' operational structure and the artefact network at source. Korvann's perception of the seal becomes a permanent thread: *someone is coordinating this at a level above Mathr*. The Ashvein throwing stars bypass the party's existing protections, revealing that the items they carry have been shielding them from something — and that the Shadow-Walkers' weapons are made of the same material. Survival here costs resources, hit points, or trust. Failure costs the campaign's central artefact and forces a significant narrative shift.
 
-## Cast
+### Cast
 
 **Three Yngondi Shadow-Walkers** — Mathr's field operatives, far-east professionals.
 
@@ -292,11 +294,11 @@ This encounter forces the party to defend a cosmological artefact under lethal p
   - *What They Know:* Immediate orders (retrieve the artefacts from the party). Target identity (Korvann). Current location (road camp, night). That the bone disc is significant to their tradition. That they operate as a coordinated unit under a single operational directive.
   - *What They Must Not Know:* What the bone disc symbol means at its cosmological root. That Vishara touched the proto-Yngondi cultures. Vishara's identity, purpose, or relationship to Maharuq. The full campaign cosmology. That their Ashvein weapons are the same material as the Truthspeaker's pin. Who ultimately directs their operations beyond their immediate chain of command (they answer to a position, not a person).
 
-## Opening Beat
+### Opening Beat
 
 The party's night camp is quiet. Watch rotation is underway — or the party is sleeping without watch, depending on their choices. The fire has burned low. Then: no sound. No warning. Three figures move from the darkness at the edge of the firelight with absolute economy of motion. They do not announce themselves. They do not wait. They move to their positions as if the camp's layout was already known to them. This is the opening round of combat. If the party took a watch, they have one round of warning before the Shadow-Walkers close. If they did not, combat begins with the Shadow-Walkers already in position.
 
-## What the Opposition Wants
+### What the Opposition Wants
 
 **Primary Objective:** Retrieve the bone disc and the Pryzi manifest from Korvann's possession.
 
@@ -304,7 +306,7 @@ The party's night camp is quiet. Watch rotation is underway — or the party is 
 
 **Disengagement Logic:** None. The Shadow-Walkers do not break off for a downed ally. They do not negotiate. They do not speak. They complete the objective or die in the attempt. If Korvann is killed, they take the artefacts from his body. If Korvann escapes, they pursue until the objective is secured or both Shadow-Walkers are incapacitated.
 
-## What the Players Can Notice
+### What the Players Can Notice
 
 **DC 10 (Obvious):**
 - **"They move with absolute economy. Nothing wasted, nothing performed."** Three figures closing on the camp with no wasted motion. No dramatic approach. No sound. Every step is positioned to achieve a specific tactical goal.
@@ -322,7 +324,7 @@ The party's night camp is quiet. Watch rotation is underway — or the party is 
 - **"One carries a bone disc with a symbol nobody on Halvash has seen before."** One Shadow-Walker carries the disc recovered from the Halvash alley. A player who examines a downed Shadow-Walker closely will find it in their possession.
 - **"They are connected to a larger operation. They did not come alone."** The second wax tablet (Yngondi script, Maw seal) is on one of the Shadow-Walkers. The seal matches the gap in the Maw's known operations. Korvann, on a successful Investigation DC 15 after the encounter, recognises the seal as the same administrative mark that appeared in the Pryzi manifest's margin notes. The implication: whoever coordinates the Shadow-Walkers also coordinates the artefact network at source.
 
-## Pressure Ladder
+### Pressure Ladder
 
 **Low:** The party spots movement at the edge of the firelight. Silhouettes. No clear intent yet. One round to react before contact.
 
@@ -330,7 +332,7 @@ The party's night camp is quiet. Watch rotation is underway — or the party is 
 
 **High:** Combat is joined. The Shadow-Walkers are pressing the attack with lethal intent. A party member is down or bloodied. The bone disc or manifest is at risk of being taken. The party must choose between defending Korvann, engaging the Shadow-Walkers, or attempting to escape with the artefacts.
 
-## Checks and Mechanics
+### Checks and Mechanics
 
 **Perception DC 12 (Spot the Approach):**
 - **Success:** The party notices movement at the edge of the firelight before the Shadow-Walkers close. One round of warning. The party can take actions before combat begins (ready weapons, move Korvann, prepare spells).
@@ -360,7 +362,7 @@ is moving toward the caster. The party understands the Shadow-Walkers' objective
 **Deception DC 16 (Bluff the Shadow-Walkers):**
 - **Not Possible.** The Shadow-Walkers do not speak and do not respond to social pressure. They will not negotiate, surrender, or be distracted by deception. They are here to complete their objective or die.
 
-## Player Choices
+### Player Choices
 
 **Choice 1: Defend Korvann Directly**
 The party forms a defensive perimeter around Korvann and fights the Shadow-Walkers in melee. This is the most straightforward approach. The party has superior numbers but the Shadow-Walkers are trained professionals. Success requires coordinated action and resource management. Failure means Korvann is isolated and the artefacts are taken.
@@ -380,7 +382,7 @@ The party abandons the camp and attempts to escape on foot or horseback, carryin
 **Choice 6: Surrender the Artefacts**
 The party offers to surrender the bone disc and manifest in exchange for safe passage. The Shadow-Walkers will take the artefacts and leave without further engagement. This saves the party's lives but costs the campaign its central artefact and forces a significant narrative shift. The party will need to pursue the Shadow-Walkers or find another way to recover the artefacts.
 
-## Outcomes
+### Outcomes
 
 **Clear Success:**
 The party defeats or incapacitates all three Shadow-Walkers. The bone disc and manifest remain in the party's possession. The second wax tablet is recovered. The party suffers casualties or significant resource expenditure (spells, hit points, equipment). The cosmological thread is undeniable: the Shadow-Walkers answer to a position, not a person, connected to the artefact network at source.
@@ -403,7 +405,7 @@ The party surrenders the artefacts to save their lives. The Shadow-Walkers take 
 **Fail-Forward Consequence (Partial Escape):**
 The party escapes the camp with the artefacts but leaves behind other supplies, documents, or equipment. The Shadow-Walkers recover these items and report them to their handlers. The party's route, destination, and capabilities are now known to Mathr's network. The pursuit intensifies.
 
-## Combat Fallback
+### Combat Fallback
 
 **Three Yngondi Shadow-Walkers — CR 3 each (700 XP each)**
 
@@ -430,7 +432,7 @@ If a Shadow-Walker is captured and both allies are down, it will attempt to kill
 **Ashvein Weapon Interaction:**
 If a party member has resistance to piercing damage (from a spell, ability, or item), the Ashvein throwing stars ignore that resistance. This is both a mechanical sting and a cosmological tell: the items the party carries have been protecting them from the Smoothing, but they do not protect against a weapon made of the same material. A character with the Ashvein phial (Xyrrath) will recognise the material immediately on a DC 12 Arcana check.
 
-## State Updates
+### State Updates
 
 **After the Encounter:**
 
@@ -448,7 +450,7 @@ If a party member has resistance to piercing damage (from a spell, ability, or i
 
 - **If the party surrenders or loses the artefacts,** the campaign shifts significantly. The party must pursue the Shadow-Walkers to Torweg or beyond. The urgency escalates. Mathr's network now has the bone disc and manifest, and the party must find another way to build the case against Mathr.
 
-## Follow-up Hooks
+### Follow-up Hooks
 
 **Hook 1: The Second Wax Tablet**
 The party recovers the second wax tablet from a downed Shadow-Walker. It is written in Yngondi script and sealed with the Maw administrative mark. A fluent Yngondi reader (not yet available to the party) can translate it. The seal matches the margin notes in the Pryzi manifest. The implication: someone is coordinating the Shadow-Walkers and the artefact network at source. This thread leads to Torweg and the Maw.
@@ -462,7 +464,7 @@ The party understands that Mathr's network has tracked them across Halvash and i
 **Hook 4: The Impossible Symbol**
 The bone disc remains with the party (if they win). It is now confirmed as a target of Mathr's network. Floki's "impossible" assessment is reinforced: this symbol should not exist, and yet it does. The party must investigate what the symbol means and why Mathr's network wants it. This leads to deeper investigation of the cosmological threads and the artefact network.
 
-## Story Beat
+### Story Beat
 
 The party's night camp dissolves into silent violence. There is no warning shout, no battle cry—only the sudden absence of sound itself, as if the darkness has swallowed the ordinary noise of the road. Three figures emerge from the perimeter with absolute economy of motion, their forms resolving from shadow into purpose. They do not introduce themselves. They do not announce their intent. They move as if the camp's layout—the position of the fire, the sleeping rolls, Korvann's location—was already known to them before they arrived.
 
@@ -472,7 +474,7 @@ The first Shadow-Walker moves directly toward Korvann with the precision of some
 
 If the party took a watch, they have one round to react before contact. If they did not, the Shadow-Walkers are already in position when the party wakes.
 
-## Pressure
+### Pressure
 
 The pressure in this encounter is not the weight of numbers—it is the weight of *specificity*. The Shadow-Walkers do not attack the party. They execute a surgical objective while neutralising anything that stands in their path.
 
@@ -488,7 +490,7 @@ If the combat extends past the first few rounds, the party's resources—spells,
 **The Silent Pressure:**
 Underneath all of this is the pressure of silence. The Shadow-Walkers do not speak. They do not shout warnings or coordinate aloud. They move as if they share a single mind. This silence is unnerving—it removes the party's ability to read intent through dialogue, to negotiate through social pressure, or to intimidate through words. The party must rely entirely on action.
 
-## Player Choice
+### Player Choice
 
 The encounter presents six distinct choices, each with different mechanical and narrative consequences:
 
@@ -510,7 +512,7 @@ The party abandons the camp and attempts to escape on foot or horseback, carryin
 **Choice 6: Surrender the Artefacts**
 The party offers to surrender the bone disc and manifest in exchange for safe passage. The Shadow-Walkers will take the artefacts and leave without further engagement. No violence beyond what has already occurred. This saves the party's lives but costs the campaign its central artefact and forces a significant narrative shift. The party will need to pursue the Shadow-Walkers to Torweg or find another way to build the case against Mathr. This choice is mechanically safe but narratively catastrophic.
 
-## Complication
+### Complication
 
 **The Ashvein Sting:**
 As the Shadow-Walkers close, their throwing stars will begin to connect with party members who have resistance to piercing damage. The resistance fails. The party will realise that the items they carry—Xyrrath's phial, any protective enchantments—have been shielding them from something, but they do not shield against a weapon made of the same material. This is both a mechanical threat and a cosmological alarm bell. A character with knowledge of Ashvein or who has examined Xyrrath's phial closely will make the connection immediately: the Shadow-Walkers are armed with the same substance that has been protecting the party from the Smoothing.
@@ -530,7 +532,7 @@ Unit Two does not engage in direct combat unless forced. Instead, it holds the p
 **Silence as a Weapon:**
 The Shadow-Walkers do not speak, do not respond to threats, do not negotiate. A party member attempting to intimidate, deceive, or persuade a Shadow-Walker will find that the Shadow-Walker ignores them entirely. This silence is psychologically disorienting—it removes the party's ability to read the enemy's intent or to appeal to mercy. The party cannot negotiate their way out of this encounter. They can only fight or flee.
 
-## Consequence
+### Consequence
 
 **If the Party Wins (Clear Victory):**
 The party defeats all three Shadow-Walkers. The bone disc and manifest remain in their possession. A thorough search of the downed Shadow-Walkers yields the second wax tablet—Yngondi script, sealed with the Maw administrative mark. Korvann, examining the seal, recognises it as matching the margin notes in the Pryzi manifest. This is the moment when Korvann's suspicion becomes certainty: someone is coordinating the Shadow-Walkers and the artefact network at source. The seal is not Mathr's sigil. It is something else—something older, something higher in the chain of command.
@@ -549,7 +551,7 @@ The party surrenders the artefacts to save their lives. The Shadow-Walkers take 
 **If the Party Flees:**
 The party abandons the camp and escapes with the artefacts but leaves behind other supplies, documents, or equipment. The Shadow-Walkers recover these items and report them to their handlers. The party's route, destination, and capabilities are now known to Mathr's network. The pursuit intensifies. The party reaches Torweg ahead of the Shadow-Walkers but only barely, and they will be exhausted when they arrive.
 
-## Fail-Forward Path
+### Fail-Forward Path
 
 This encounter is designed to cost something even in victory. There is no "walking away unscathed" outcome. The fail-forward path ensures that the party's choices matter and that the encounter's consequences drive the campaign forward.
 

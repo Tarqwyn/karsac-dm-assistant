@@ -291,41 +291,43 @@ promoted_at: '2026-06-29T21:27:27.458Z'
 
 # Blocked Passage
 
-## Encounter Type
+## DM-Only
+
+### Encounter Type
 
 Procedural Delay / Information Extraction
 
-## Campaign Purpose
+### Campaign Purpose
 
 This encounter reinforces that someone in the town of Valweg is tracking the party, hinting at Vishara's reach. It provides a tangible clue (the instruction) while creating immediate tension and forcing choices about trust and safety. The delay also subtly pushes them closer to Pell Duvash's location, as it consumes time they could be using to find him.
 
-## Cast
+### Cast
 
 * **Checkpoint Captain (provisional):** Road Level Bandit Leader - No Karsac source. (Provisional NPC — not Kohlmar; rename before canon promotion.) Guard – CR 1/8, AC 16 (chain shirt + shield), HP 11. Spear +3. Wants: To detain the party and deliver them according to instructions. Knows: Basic description of the party (hair color, general build). Must Not Know: The Pryzi key or manifest are in their possession; anything about Floki's prophecy.
 * **Scout 1 (generic/provisional):** Treeline Scout — generic stat-block instance, not a named canon NPC. No Karsac source. Scout – CR 1/2, AC 13, HP 16. Multiattack, Longbow +5. Keen Sight/Hearing. Wants: To follow orders and harass the party from a distance. Knows: The Captain’s orders to fire on approach. Must Not Know: Anything beyond their immediate task; the contents of the instruction.
 * **Scout 2 (generic/provisional):** Treeline Scout — generic stat-block instance, not a named canon NPC. No Karsac source. Scout – CR 1/2, AC 13, HP 16. Multiattack, Longbow +5. Keen Sight/Hearing. Wants: To follow orders and harass the party from a distance. Knows: The Captain’s orders to fire on approach. Must Not Know: Anything beyond their immediate task; the contents of the instruction.
 * **Scout 3 (generic/provisional):** Treeline Scout — generic stat-block instance, not a named canon NPC. No Karsac source. Scout – CR 1/2, AC 13, HP 16. Multiattack, Longbow +5. Keen Sight/Hearing. Wants: To follow orders and harass the party from a distance. Knows: The Captain’s orders to fire on approach. Must Not Know: Anything beyond their immediate task; the contents of the instruction.
 
-## Opening Beat
+### Opening Beat
 
 The road narrows as it winds through dense forest, the trees pressing close on either side. A felled tree blocks the path ahead, and three figures emerge from the treeline – a bandit captain and three scouts armed with longbows. The captain gestures for the party to halt, displaying what appears to be legitimate authority documents.
 
-## What the Opposition Wants
+### What the Opposition Wants
 
 To detain the party and deliver them to an unknown contact in Valweg, following written instructions. They are not explicitly instructed to kill, but will if resistance is significant.
 
-## What the Players Can Notice
+### What the Players Can Notice
 
 * **"Their authority is correct in form. Something is slightly wrong with it."** (DC 15 deep suspicion - The paper quality is unusually fine for a road checkpoint; the seal seems almost *too* perfect).
 * The seal on the document is the Mathr sigil — you have seen it before. (DC 18+ operational detail – requires familiarity with Valweg nobility)
 
-## Pressure Ladder
+### Pressure Ladder
 
 Low: Routine questioning and inspection of belongings.
 Medium: Demanding specific items or information, escalating tone.
 High: Attempted arrest and physical restraint; crossbow volley if the party resists.
 
-## Checks and Mechanics
+### Checks and Mechanics
 
 * **Persuasion (DC 12):** Success – Captain agrees to let them pass with a warning. Partial Success - Reduces tension but doesn't guarantee passage. Failure – Captain becomes more suspicious and demands further inspection.
 * **Deception (DC 15):** Success – Convince the captain they are someone else or that their cargo is innocuous. Partial Success – Briefly distracts the Captain, creating an opportunity for another action. Failure - The Captain sees through the deception and increases suspicion.
@@ -333,7 +335,7 @@ High: Attempted arrest and physical restraint; crossbow volley if the party resi
 * **Investigation (DC 10):** Success – Discover the fine paper quality or slight imperfection in the seal. Partial Success – Notice something is unusual but can't pinpoint what. Failure – Nothing of note is discovered.
 * **Stealth (DC 13):** Success - Party avoids detection and bypasses the checkpoint entirely. Partial success - A single party member slips past unseen, creating a distraction. Failure - The attempt fails, alerting the Captain to their intentions.
 
-## Player Choices
+### Player Choices
 
 * **Comply:** Submit to inspection and answer questions.
 * **Challenge:** Argue against the authority or legality of the checkpoint.
@@ -342,7 +344,7 @@ High: Attempted arrest and physical restraint; crossbow volley if the party resi
 * **Distraction:** Create a diversion away from the road (e.g., setting off an animal).
 * **Follow:** After being released, discreetly track the bandits to determine who they report to.
 
-## Outcomes
+### Outcomes
 
 * **Clear Success:** The party is allowed to pass without incident.
 * **Partial Success:** They are delayed but eventually allowed to pass, perhaps with a warning or loss of some minor goods.
@@ -350,31 +352,31 @@ High: Attempted arrest and physical restraint; crossbow volley if the party resi
 * **Failure:** The party is detained and their progress significantly hampered; they may be questioned further in Valweg.
 * **Fail-Forward:** While detained, one of them overhears a snippet of conversation revealing something about Vane's operations or the Maw’s influence (DM's discretion – related to simmering threads — frame as rumour, not confirmed Maw activity).
 
-## Combat Fallback
+### Combat Fallback
 
 If combat breaks out, the Scouts will attempt ranged attacks from the treeline while the Captain engages in melee. The Captain prioritizes detaining party members over eliminating them. If two scouts drop, the remainder scatter. The leader surrenders or flees if alone.
 
-## State Updates
+### State Updates
 
 * **Party Location:** Delayed on the coast road to Valweg (town).
 * **Knowledge Update:** Someone in Valweg knows their route and has prepared for their arrival.
 * **Relationship Update:** Negative relationship with these bandits (if combat occurred).
 
-## Follow-up Hooks
+### Follow-up Hooks
 
 1. The recovered instruction leads to a contact in Valweg who is reluctant to reveal information but offers cryptic clues about "the watcher."
 2. Vane’s people begin subtly questioning the party's movements, hinting at an ongoing investigation.
 3. A rumor surfaces in Tor Ashfen that a group of travelers matching their description were seen being questioned by local guards - tying back to Brix's observations.
 
-## Story Beat
+### Story Beat
 
 The forest seems unnaturally still, as if holding its breath. The felled tree lies askew, its trunk splintered with fresh axe marks, though no debris litters the ground—suggesting it was moved recently. The bandit captain’s “authority” is displayed with stiff, rehearsed precision, yet his hands tremble slightly as he unfolds the document. The paper is unnervingly smooth, its edges too clean, and the Mathr sigil glints with a metallic sheen that catches the light oddly. One of the scouts shifts uneasily, glancing toward the treeline as if expecting reinforcements. The air smells of pine resin and something sharper—burned hair, perhaps.
 
-## Pressure
+### Pressure
 
 The captain’s demands grow more insistent with each passing minute. If the party delays, the scouts grow bolder, loosing warning arrows into the underbrush. The forest itself seems to press in, the trees leaning closer as if conspiring. If the party attempts to bypass the checkpoint, the scouts’ crossbows track them with unsettling accuracy. Should the captain’s suspicion reach a peak, he’ll call for backup—though no sounds of approaching reinforcements reach the party, adding to the unease.
 
-## Player Choice
+### Player Choice
 
 * **Demand Transparency:** Insist on seeing the instruction the captain carries, leveraging a skill check (Persuasion or Insight) to probe his authority.  
 * **Sabotage the Scene:** Use Stealth or Investigation to search the forest for signs of the tree’s movement or hidden traps.  
@@ -382,14 +384,14 @@ The captain’s demands grow more insistent with each passing minute. If the par
 * **Leverage the Environment:** Use the dense forest to their advantage, such as luring scouts into ambushes or using terrain to hinder ranged attacks.  
 * **Expose the Fake Documents:** Use a skill check (Deception or Investigation) to reveal the documents’ flaws, forcing the captain into a defensive stance.
 
-## Complication
+### Complication
 
 The captain’s instruction is not the only secret here. If the party searches him, they find a second, folded note tucked into his belt—a crude sketch of the party’s party member (or a symbol tied to Floki’s prophecy). The scouts are aware of this and grow visibly uneasy if the party discovers it. Additionally, the DM may optionally play the forest as unsettled — animals gone quiet, shadows at odd angles — as atmosphere. Do not frame as confirmed Maw activity; keep causal origin ambiguous.
 
-## Consequence
+### Consequence
 
 If the party escapes unimpeded, the road ahead *feels* wrong to one or more PCs — trees seem to lean inward, the air seems to hum faintly. (Atmosphere only — do not confirm as Maw activity; present as subjective unease, not narrator fact.) If they fight, the captain’s surrender is perfunctory, and he vanishes into the woods moments after yielding, leaving the instruction behind. If they fail, they’re detained in a small clearing where the bandits have prepared a crude cell. Here, the captain reveals a fragment of a conversation he overheard: "*They say the Maw's eyes are everywhere… even in Valweg.*" (Hearsay only — do not confirm as causal canon without DM approval.)
 
-## Fail-Forward Path
+### Fail-Forward Path
 
 If detained, the party overhears the captain whispering to himself, repeating a phrase: "*The key is not in the hands of the bearer… it is in the blood.*" (DM note: present this as garbled hearsay the captain half-remembers — do not confirm as a canon mechanic for the Pryzi key; its access method is Campaign 2 scope and not established in current corpus.) Additionally, the instruction the captain carries is not a single document but a set of pages—some missing. If the party recovers the full set later, they’ll find references to “the watcher” and a location marked only as “*Where the river forgets its name.*”

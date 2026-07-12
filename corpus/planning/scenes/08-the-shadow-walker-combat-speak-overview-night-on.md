@@ -295,26 +295,28 @@ promoted_at: '2026-06-29T21:37:36.913Z'
 
 # Chapter Outline: The Silent Approach
 
-## Chapter Purpose
+## DM-Only
+
+### Chapter Purpose
 
 This chapter serves as a brutal escalation, demonstrating the reach and power of forces aligned against the party. It introduces the Shadow-Walkers as a direct threat, targeting Xyrrathh specifically and revealing their connection to the Maw and Yantravaq influence within Lösweg. The encounter is designed to be lethal and impactful, forcing difficult choices and highlighting the fragility of the party’s position.
 
-## Starting State
+### Starting State
 
 The party are travelling on the road between Karsac and Torweg, one or two nights after Session 2's conclusion. They have Xyrrathh with them, carrying his phial. Korvann is present as an uneasy ally. The Pryzi key archival manifest (a document referencing the key, not the key itself) remains unread. Tensions regarding Mathr’s longevity linger.
 
-## Player Knowledge
+### Player Knowledge
 
 The party possess all previously established player knowledge (see CAMPAIGN STATE). Specifically:
 - They know of the Maw's presence in Torweg.
 - They are aware that someone is after Xyrrathh, and likely his phial.
 - They have a vague understanding of the threat posed by Shadow-Walkers.
 
-## Core Pressure
+### Core Pressure
 
 Survival. The party must overcome an immediate, overwhelming lethal threat with little to no warning. The encounter demands resource expenditure and tactical decision-making under duress.
 
-## Scene Spine
+### Scene Spine
 
 ### Scene 1 — Ambush on the Road
 - Purpose: Introduce the Shadow-Walker ambush and initiate combat.
@@ -343,40 +345,40 @@ Survival. The party must overcome an immediate, overwhelming lethal threat with 
 - Failure: Attract unwanted attention; become targets for further manipulation or attack.
 - Exit State: The party have a clearer understanding of the Shadow-Walkers' connection to the Maw and its influence in Torweg.
 
-## End Conditions
+### End Conditions
 
 The chapter concludes when the immediate threat is resolved (either through victory, capture, or escape) and the party possess the wax tablet with the Yngondi script and seal.
 
-## Suggested State Updates After Play
+### Suggested State Updates After Play
 
 - **[HOT] The Shadow-Walkers — connected to the Maw:** Add a new hot thread explicitly linking the Shadow-Walkers to the Maw organization.
 - **[NEW] Wax Tablet – Yngondi Report:** Create an item record for the wax tablet, detailing its contents and significance.
 - **Korvann’s Vigil – Marked by the Seal:** Note that Korvann is now visibly disturbed by the sight of the Maw seal.
 
-## Starting Emotional State
+### Starting Emotional State
 
 Cautious optimism mixed with underlying anxiety about Xyrrathh's safety and the unknown forces pursuing them
 
-## Scene Purpose
+### Scene Purpose
 
 This scene is a high-stakes, lethal combat encounter designed to underscore the immediacy of the Shadow-Walkers’ threat. It forces the party to confront a coordinated, silent assault with no room for negotiation—only survival. The fight is not just about combat mechanics but about testing the party’s resolve, resourcefulness, and willingness to make morally fraught choices (e.g., sacrificing the phial, relying on allies like Korvann). The outcome directly impacts the campaign’s trajectory, cementing the Shadow-Walkers’ connection to the Maw and raising the stakes of the phial’s significance.
 
-## Opening Image
+### Opening Image
 
 The road is a black ribbon under a moonless sky, broken only by the faint glow of Xyrrathh’s phial in his satchel. The party moves in tense silence, Korvann’s blade unsheathed but motionless at his side. A sudden rustle—too quiet to be wind. Then, a blade flashes at Xyrrathh’s throat. The Shadow-Walkers strike without warning, their movements liquid and silent. One closes on Xyrrathh instantly, another blocks retreat, and a third watches the party’s spellcasters with cold, calculating stillness. No words. No demands. Just the glint of Ashvein-edged weapons and the sickening *thud* of a blow that ignores resistance to piercing damage.
 
-## Dramatic Question
+### Dramatic Question
 
 **Can the party survive the Shadow-Walkers’ ambush without losing the phial, sacrificing an ally, or revealing the extent of their vulnerability to forces tied to the Maw?**
 
-## Escalation
+### Escalation
 
 The combat escalates through relentless pressure: the perimeter Shadow-Walker denies escape, the third hunter zeroes in on spellcasters, and Xyrrathh’s staff erupts with unstable energy when threatened. The Shadow-Walkers’ weapons ignore resistance to piercing damage, forcing the party to expend rare resources (e.g., *Absorb Elements*, *Protection from Energy*) or risk being overwhelmed. If the fight drags on, the third Shadow-Walker retrieves a wax tablet—its Yngondi script and Maw seal triggering Korvann’s visceral reaction. The party must choose: fight to the death, surrender the phial, or call on allies (Korvann’s Vigil or Ragnfrid’s Ring), each choice carrying dire consequences.
 
-## Turn
+### Turn
 
 The turning point occurs when Xyrrathh's staff reacts violently to the Shadow-Walkers' presence, hinting at a possible connection to the phial — the nature of which remains unconfirmed. If the party survives, they recover the wax tablet, its contents hinting at the Pryzi key’s purpose. If they fail, the phial is taken, and the Shadow-Walkers vanish with a whisper of Ashvein smoke—leaving the party to grapple with the implications of their loss. Either way, the Maw’s influence is no longer a distant threat but a tangible, immediate danger.
 
-## Exit State
+### Exit State
 
 If the party survives, they retain the phial and the wax tablet, but Korvann is forever marked by the Maw seal’s image, his demeanor haunted. The Shadow-Walkers’ connection to the Maw is now undeniable, and the wax tablet’s Yngondi script becomes a critical clue. If the party is defeated, the phial is lost, shifting the campaign’s focus to recovering it or dealing with the consequences of its absence. Either outcome leaves the party with no illusions about the Shadow-Walkers’ role in the larger conspiracy.

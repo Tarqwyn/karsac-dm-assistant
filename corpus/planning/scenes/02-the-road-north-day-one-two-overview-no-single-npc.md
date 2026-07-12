@@ -260,15 +260,17 @@ promoted_at: '2026-06-29T19:59:24.098Z'
 ---
 # Chapter Outline: The Road North (Day One / Two)
 
-## Chapter Purpose
+## DM-Only
+
+### Chapter Purpose
 
 To establish the atmosphere of Lösweg under Mathr’s subtle influence, demonstrating how his control manifests differently in each community along the road north. To introduce the feeling of being watched and subtly manipulated while avoiding direct confrontation. To begin connecting the "Smoothing" to Mathr's reach.
 
-## Starting State
+### Starting State
 
 The party is on the road between Törweg and the first settlement (a day’s travel). They are physically tired from recent events, mentally wary, and acutely aware that the Pryzi manifest is no longer in their possession — lost to the Shadow-Walkers who escaped Halvash. They have left Törweg without resolving Duvash's situation or investigating Brynja’s records.
 
-## Player Knowledge
+### Player Knowledge
 
 All player knowledge listed in CAMPAIGN STATE. Specifically:
 - edvar-trawler
@@ -280,11 +282,11 @@ All player knowledge listed in CAMPAIGN STATE. Specifically:
 - ashfen-questions
 - mathr-no-antecedent
 
-## Core Pressure
+### Core Pressure
 
 The party are strangers in a land that observes. The road itself is meticulously maintained, highlighting Mathr's control. Each community presents a subtly altered version of normalcy, hinting at the "Smoothing" effect. They must navigate this environment while avoiding drawing unwanted attention or triggering an immediate response from those who might be watching them.
 
-## Scene Spine
+### Scene Spine
 
 ### Scene 1 — The Shepherd’s Glance
 - Purpose: Establish the ambient texture and introduce the sense of being observed.
@@ -322,36 +324,36 @@ The party are strangers in a land that observes. The road itself is meticulously
 - Failure: If they choose to investigate aggressively, they find nothing and potentially alert whatever is watching them. A feeling of being manipulated intensifies.
 - Exit State:  The party must decide whether to risk camping openly or seeking a hidden campsite, knowing they are likely being tracked.
 
-## End Conditions
+### End Conditions
 
 The party has travelled one day north along the road. They are tired and wary, aware that they are being observed. The party are marked as persons of interest to Mathr's network — strangers who came out of the south, on foot, heading north, with no Lösweg business that anyone can account for.
 
-## Scene Purpose
+### Scene Purpose
 
 To immerse the party in Lösweg’s pervasive, unspoken surveillance by weaving subtle cues into the environment—road maintenance, silent watchers, and the shrine’s defiance of Mathr’s influence. The scene accumulates tension through ambient details, forcing the party to confront the Smoothing’s psychological weight before direct conflict arises.
 
-## Opening Image
+### Opening Image
 
 The road stretches under a pale, early-morning sky, its surface maintained with a precision that feels deliberate — no ruts, no frost-heave, the kind of road that requires regular human attention and the will to enforce it. A shepherd’s silhouette stands rigid at the edge of a field, his gaze fixed on the party as they pass. His sheepdog’s ears swivel like dish antennas, and a carved crow pendant glints on his belt. The air smells of damp earth and burning pine, and in the distance, the first settlement’s rooftops glint faintly, as though polished by invisible hands.
 
-## Dramatic Question
+### Dramatic Question
 
 How will the party balance curiosity and caution when every choice—whether to speak to the shepherd, examine the shrine, or challenge the patrol—risks drawing Mathr’s attention while revealing fragments of the Smoothing’s reach?
 
-## Escalation
+### Escalation
 
 - **Shepherd’s Glance**: The party’s reaction to the shepherd’s silent scrutiny (or lack thereof) sets the tone—will they feel hunted, intrigued, or dismissive?  
 - **Shrine’s Whisper**: Ragnfrid’s recognition of the pre-council shrine introduces a flicker of hope: not all of Lösweg is under Mathr’s control. But the fresh offerings hint at unseen caretakers who might have their own motives.  
 - **Patrol’s Calculus**: The riders’ meticulous observation and the leader's deliberate cataloguing of the party's faces and gear escalate the stakes—Mathr’s forces are not merely watching; they are evaluating.  
 - **Treeline’s Breath**: The shadowy movement at dusk introduces a tangible threat, forcing the party to confront whether they are being tracked or manipulated by something beyond Mathr’s reach.
 
-## Turn
+### Turn
 
 A pivotal choice emerges when the party encounters the shrine:  
 - **Investigate**: Ragnfrid’s knowledge of the shrine’s pre-council origins could unlock a hidden clue (e.g., a faded symbol the party does not yet have a name for — though it will resurface), but questioning locals risks drawing Mathr’s enforcers.  
 - **Ignore**: Choosing to press on leaves the party vulnerable to the patrol’s later scrutiny, with the Pryzi manifest acting as a beacon.  
 - **Camp**: Setting up camp openly or hidden forces a trade-off between exhaustion and safety, with the treeline’s shadowy presence looming as a consequence.
 
-## Exit State
+### Exit State
 
 The party reaches the first settlement, their bodies aching from the day’s march and their minds frayed by the weight of unseen eyes. The road feels like it is reading them — as though something in Mathr's network has already noted their names and their direction. They’ve avoided direct confrontation, but the Smoothing’s influence is no longer a theory—it’s a pressure in the air, a whisper in the wind, and a question mark in every shadow.

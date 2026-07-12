@@ -208,15 +208,17 @@ promoted_at: '2026-06-30T09:32:43.132Z'
 ---
 # Chapter Outline: The Reeve's Toll
 
-## Chapter Purpose
+## DM-Only
+
+### Chapter Purpose
 
 The party encounters a roadblock enforced by the Reeve of the next settlement, orchestrated by Mathr’s network. This encounter serves as a minor combat beat with significant political consequences, introducing immediate complications in Valweg and furthering the sense of escalating pressure as Vishara’s influence spreads. The chapter reinforces that seemingly minor actions have far-reaching repercussions within Lösweg's power structure.
 
-## Starting State
+### Starting State
 
 The party is travelling on the road towards Valweg, following the route indicated by Captain Cumbria. They are aware of the Pryzi key being in enemy hands and the ongoing investigation into Jarl Mathr’s unusual longevity. They have not yet encountered Pell Duvash or Brynja. The bone disc remains unexamined.
 
-## Player Knowledge
+### Player Knowledge
 
 All player knowledge from the campaign state is active, including:
 - edvar-trawler
@@ -249,11 +251,11 @@ All player knowledge from the campaign state is active, including:
 - vane-elevated
 - mathr-arithmetic
 
-## Core Pressure
+### Core Pressure
 
 The Reeve's authority, however spurious, creates an immediate obstacle. The party must navigate this encounter without escalating the situation unnecessarily, as any violence will have repercussions within Valweg’s political landscape and potentially draw unwanted attention from Mathr’s network. Time is also a factor – waiting for the Valweg contact risks further complications.
 
-## Scene Spine
+### Scene Spine
 
 ### Scene 1 — Roadblock
 - Purpose: Introduce the Reeve and establish the initial conflict.
@@ -282,35 +284,35 @@ The Reeve's authority, however spurious, creates an immediate obstacle. The part
 - Failure: Being immediately apprehended by Valweg authorities due to the prior altercation.
 - Exit State: The party enters Valweg with a political complication already in play, or are imprisoned within the settlement.
 
-## End Conditions
+### End Conditions
 
 The chapter concludes when the party either successfully bypasses the Reeve and reaches Valweg (with or without complications) or is detained within the settlement. The key outcome is establishing a negative mark against them with Valweg authorities and hinting at Mathr’s involvement in their troubles.
 
-## Suggested State Updates After Play
+### Suggested State Updates After Play
 
 - **[NEW] REEVE_INCIDENT:** A new hot thread documenting the encounter with the Reeve, including details of any violence or political repercussions.
 - **MATHR_NETWORK_REACH:** Update existing "Operation Mathr" simmering thread to reflect increased evidence of his network's reach and operational security patterns.
 
-## Scene Purpose
+### Scene Purpose
 
 This scene introduces the Reeve as a pivotal antagonist who embodies the growing reach of Mathr’s network. His roadblock is not merely an obstacle but a calculated test of the party’s ability to navigate political intrigue without escalating violence. The sealed letter he carries—accurately describing the party—serves as a subtle clue to Mathr’s operational security patterns, while his overconfidence masks the fragility of his authority. The encounter forces the party to weigh immediate conflict against long-term consequences, setting the stage for Valweg’s political landscape to become a character in its own right.
 
-## Opening Image
+### Opening Image
 
 The road to Valweg is choked with the Reeve’s makeshift barricade: a rusted cart, a couple of crude stakes, and the glint of crossbows from the shadows. The Reeve stands at the center, his posture stiff with faux authority, a sealed letter clutched in his gloved hand. His two guards—gritty locals with wary eyes—flank him, hands resting on their weapons. The air hums with the tension of unspoken threats, and the letter’s wax seal bears an unfamiliar crest, its surface bearing a faint angular mark — familiar to those who have seen the bone disc.
 
-## Dramatic Question
+### Dramatic Question
 
 Can the party outmaneuver the Reeve’s fragile authority without drawing the attention of Valweg’s power brokers—or will their choices here bind them to a web of political consequences that could ensnare them long after the roadblock is cleared?
 
-## Escalation
+### Escalation
 
 The Reeve’s demands grow sharper with each passing moment. He insists on inspecting the party’s belongings, citing the letter’s cryptic instructions. His guards grow restless, their fingers twitching toward their weapons. If the party resists, the Reeve’s tone shifts from officious to menacing, his confidence cracking as he mutters about “orders” he cannot fully comprehend. The sealed letter’s presence becomes a ticking clock: its sender’s identity is obscured by the same operational security pattern that plagued Törweg, hinting at a deeper conspiracy.
 
-## Turn
+### Turn
 
 The Reeve’s moment of vulnerability arrives when he hesitates, staring at the letter as if it might burn him. A choice presents itself: a skilled party member could subtly examine the letter’s wax seal, revealing faint traces of the same angular mark as the bronze token worn at the housecarls' collars on the south dock — Mathr's operational sigil. Alternatively, a show of force might compel the Reeve to retreat—but at the cost of a permanent stain on the party’s reputation in Valweg. The guards’ loyalty wavers, their eyes flicking toward the road as if expecting reinforcements.
 
-## Exit State
+### Exit State
 
 The party either slips past the Reeve with a lingering sense of unease, the letter’s mystery unresolved, or arrives in Valweg with a political mark burned into their record. If violence was involved, Valweg’s officials already know of the incident, their expressions tight with silent judgment. The Reeve’s roadblock is cleared, but the weight of Mathr’s shadow has only grown heavier.

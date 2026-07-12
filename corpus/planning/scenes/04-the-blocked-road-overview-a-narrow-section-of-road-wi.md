@@ -238,15 +238,17 @@ promoted_at: '2026-06-29T21:18:17.913Z'
 
 # Chapter Outline: The Blocked Road
 
-## Chapter Purpose
+## DM-Only
+
+### Chapter Purpose
 
 To escalate the conflict between the party and Jarl Mathr, demonstrating his direct intervention and forcing a confrontation. This reveals that Mathr is not simply an anomaly but actively working against the party’s goals. It also provides opportunities to gather clues about his motives and methods.
 
-## Starting State
+### Starting State
 
 The party is traveling along a road approximately two days' travel from Törweg, pursuing leads related to the Shadow-Walker trail and/or the bone disc (player choice). They are unaware that their movements are being tracked by Mathr’s agents. The manifest remains unreadable. Korvann is still carrying corrupted copies of the bone disc markings.
 
-## Player Knowledge
+### Player Knowledge
 
 Current player knowledge as detailed in CAMPAIGN STATE. Specifically, they know:
 - Vane serves Mathr.
@@ -254,11 +256,11 @@ Current player knowledge as detailed in CAMPAIGN STATE. Specifically, they know:
 - Brix has noticed changes in Tor Ashfen.
 - They are being watched (implied).
 
-## Core Pressure
+### Core Pressure
 
 Mathr’s forces have actively blocked the road ahead of the party, demonstrating a significant escalation in his opposition to their actions. The pressure isn’t just about overcoming this obstacle but understanding *why* they're being targeted and who is orchestrating it.
 
-## Scene Spine
+### Scene Spine
 
 ### Scene 1 — Roadblock
 - Purpose: Introduce the roadblock and establish the immediate threat.
@@ -287,52 +289,52 @@ Mathr’s forces have actively blocked the road ahead of the party, demonstratin
 - Failure: The messenger refuses to cooperate or actively hinders the party’s progress.
 - Exit State: The party has gained some insight into Mathr’s network and a potential new contact, but at a cost (information, resources, reputation).
 
-## End Conditions
+### End Conditions
 
 The party either successfully bypasses the roadblock (with knowledge of Mathr's direct involvement), escapes capture, or is taken prisoner. Regardless, they are now aware that Mathr is actively opposing them and understand this isn’t simply a matter of local bandits. The Shadow-Walker trail remains the party's primary unresolved thread.
 
-## Suggested State Updates After Play
+### Suggested State Updates After Play
 
 - Add "roadblock_encountered" to player knowledge.
 - Update NPC: “The Hand” - establish as an alias for Mathr's direct agent in Lösweg.
 - Introduce new NPC: Messenger (name TBD) – wary contact with information about Mathr’s network.
 
-## Starting Emotional State
+### Starting Emotional State
 
 Cautious, perhaps a little overconfident after recent successes. A growing sense of unease and the feeling that they are being watched.
 
-## Central Pressure
+### Central Pressure
 
 The immediate obstacle of the blocked road is secondary to the realization that Jarl Mathr is actively targeting them. The party must now grapple with why he’s doing this and what his ultimate goal is.
 
-## Repeated Motif
+### Repeated Motif
 
 The operational security pattern (no names, no seals) continues to appear, reinforcing the idea of a larger conspiracy at play.
 
-## Midpoint Turn
+### Midpoint Turn
 
 The discovery that "The Hand" is not a person but a title — a designation for Mathr's unseen enforcer within Lösweg — shifts the party's understanding of the threat from a single antagonist to a network operating beneath him.
 
-## Scene Purpose
+### Scene Purpose
 
 To force the party into a direct confrontation with Mathr’s forces, revealing his active role in obstructing their progress and deepening the mystery of his motives. This scene escalates the conflict from passive observation to overt hostility, cementing Mathr as a deliberate antagonist with resources and intent. It also provides a tactical test of the party’s abilities while planting clues about the larger conspiracy tied to the artefact chain and the bone disc markings.
 
-## Opening Image
+### Opening Image
 
 A narrow road is choked by the gnarled trunk of a freshly felled oak, its splintered remains stretching across the path like a wound. On the far side, a half-dozen warriors in mismatched armor stand rigidly, their crossbows slung over shoulders and hands gripping rusted pikes. The air is thick with the scent of pine and damp earth, but beneath it lingers the acrid tang of burning resin—evidence of recent campfires. One warrior clutches a brittle parchment sealed with a smudge of ink, its edges frayed and its contents obscured by a lack of signature or crest. The sun hangs low, casting long shadows that seem to stretch toward the trees, where unseen eyes might be watching.
 
-## Dramatic Question
+### Dramatic Question
 
 Why is Jarl Mathr so determined to stop the party, and what does he hope to gain by obstructing their path?
 
-## Escalation
+### Escalation
 
 The warriors’ initial demand—“Halt in the name of Lösweg's peace!”—carries the hollow ring of a script rehearsed for an audience. When the party refuses, the bandit captain steps forward, his voice a growl as he reveals the instruction: a crude sketch of the party’s armor, weapons, and a crude symbol that matches the corrupted bone disc markings Korvann carries. The crossbowmen take aim, their bolts glinting in the fading light. If the party fights, the treeline erupts with ambushers; if they flee, the forest closes in, its shadows thick with the promise of pursuit. Every choice fractures the illusion that this is merely a local conflict—this is Mathr’s hand, and he is playing a long game.
 
-## Turn
+### Turn
 
 The discovery that “The Hand” is not a person but a title—a designation for Mathr’s unseen enforcer within Lösweg—shifts the party’s understanding of the threat. The messenger’s cryptic warning (“He who wears the Hand’s mark does not act alone”) hints at a deeper network, one that may extend beyond Mathr’s reach. This revelation forces the party to question whether their true enemy is the Jarl himself or a shadowy figure operating in his name, with motives that could either aid or doom their quest.
 
-## Exit State
+### Exit State
 
 The road is clear, but the cost is steep. If the party fought through, they are bloodied, their supplies plundered, and their path littered with the broken remains of the checkpoint. If they negotiated, they left with uneasy truces and unanswered questions about the warriors’ true allegiance. If captured, they are now prisoners in a damp cell, their interrogators whispering of “the Hand’s will” as they press for secrets. In all cases, the party now knows Mathr is not merely an obstacle—he is a player in a game whose rules they do not yet understand. The road ahead is no longer just blocked; it is watched, and the watchers are waiting.

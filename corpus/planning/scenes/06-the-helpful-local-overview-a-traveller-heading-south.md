@@ -263,26 +263,28 @@ promoted_at: '2026-06-29T21:31:51.743Z'
 
 # Chapter Outline: The Unseen Listener
 
-## Chapter Purpose
+## DM-Only
+
+### Chapter Purpose
 
 To illustrate the pervasive nature of Mathr’s influence through a seemingly innocuous encounter, revealing that his network extends beyond obvious agents and into the everyday populace. This establishes a baseline understanding of how information flows within Lösweg, setting the stage for future investigations and highlighting the difficulty in isolating Mathr's direct involvement. The chapter serves as an intelligence trap, demonstrating that even casual conversation can be leveraged against the party.
 
-## Starting State
+### Starting State
 
 The party is travelling south towards Yngondi (player knowledge: yngondi-named). They have been on the road for several days (player knowledge: travel duration) and are currently stopping at a roadside camp or a small inn along the route, somewhere between Torweg and Yngondi. They possess the Pryzi key manifest (player knowledge: pryzi-manifest) and the bone disc (player knowledge: bone-disc).
 
-## Player Knowledge
+### Player Knowledge
 
 Existing player knowledge is as detailed in the CAMPAIGN STATE document. Specifically, they are aware of:
 * Their general destination (Yngondi)
 * The fact that they've been travelling for a period of time
 * That they possess documents relating to Pryzi Mountain and Shadow-Walkers.
 
-## Core Pressure
+### Core Pressure
 
 The party must navigate an interaction with a seemingly friendly traveller without revealing more information than necessary, while also discerning the true nature of his interest. They are under pressure to maintain their operational security against a subtle form of intelligence gathering.
 
-## Scene Spine
+### Scene Spine
 
 ### Scene 1 — The Shared Fire
 - Purpose: Establish the encounter and initial social dynamic. Introduce the traveller and his friendly demeanor.
@@ -311,44 +313,44 @@ The party must navigate an interaction with a seemingly friendly traveller witho
 - Failure: The party dismisses the footprints as insignificant, missing a key piece of evidence.
 - Exit State: The party understands they have been manipulated and that their information will be relayed to someone in Valweg.
 
-## End Conditions
+### End Conditions
 
 The chapter concludes when the party fully understand that they were being observed and their information is likely reaching a contact within Valweg's reeve system. They are left with the unsettling realization that seemingly innocuous interactions can have significant consequences.
 
-## Suggested State Updates After Play
+### Suggested State Updates After Play
 
 * **New NPC:** The Traveller (name to be determined). Add him to the campaign state as a minor NPC with a connection to Mathr’s network.
 * **Thread Update:** [HOT] Operation Mathr – add a note indicating that the party's information has been passed on via the roadside traveller encounter (this chapter); the intelligence is likely routed north toward Valweg through Mathr's network.
 * **Player Knowledge:** Add "The Helpful Local - Intelligence Trap" to player knowledge, highlighting their experience with subtle manipulation.
 
-## Starting Emotional State
+### Starting Emotional State
 
 Cautious optimism – the party is making progress towards Yngondi and are feeling relatively safe on their journey. This will be challenged by the unsettling nature of the encounter.
 
-## Central Pressure
+### Central Pressure
 
 Maintaining operational security while interacting with a seemingly friendly local who is subtly probing for information.
 
-## ## Scene Purpose
+### Scene Purpose
 
 To create a tense, socially charged encounter that masks an intelligence operation. The scene forces players to navigate a seemingly benign interaction that subtly probes their secrets, revealing how Mathr’s influence operates through ordinary people rather than overt agents. It challenges the party to balance trust, caution, and the risk of exposure in a moment that feels personal and intimate rather than confrontational.
 
-## Opening Image
+### Opening Image
 
 A weary but genial traveler, his cloak patched and his boots muddy from the road, approaches the party’s fire. His smile is warm, his voice carries the rough edge of someone who’s spent years trading stories in taverns. He offers a flask of amber liquor and settles cross-legged on the ground, his eyes lingering too long on the bundle of documents half-visible at the top of the party's pack. The air is thick with the scent of woodsmoke and the faint metallic tang of distant rain.
 
-## Dramatic Question
+### Dramatic Question
 
 Can the party trust this traveler’s friendliness without betraying their mission—or will their attempts to mask their true purpose only deepen the trap Mathr has set for them?
 
-## Escalation
+### Escalation
 
 The traveler’s questions grow more precise: “How long have you been traveling?” “What’s in that bundle you carry?” “You’re heading to Yngondi, aren’t you?” His curiosity is disarming, but his knowledge of Valweg’s politics is unnervingly specific—mentions of a recent tax dispute in Törweg, whispers of a reeve’s corruption that the party hasn’t overheard. He leans in too close when discussing their reasons for traveling, his gaze settling on the outline of the bone disc through the cloth of the nearest pack, just a moment too long.
 
-## Turn
+### Turn
 
 At dawn, the party notices the traveler’s footprints—deep, deliberate, and heading north, away from Yngondi. A single boot lies abandoned near the fire, its leather worn in a way that suggests it’s not the traveler’s usual footwear. He is gone. No farewell, no sound of departure. Only the prints heading north and the abandoned boot by the fire — its leather worn in a way that suggests it is not his usual footwear, or was never his at all.
 
-## Exit State
+### Exit State
 
 The party realizes they’ve been manipulated by a man who believed he was acting on someone else’s behalf—perhaps even paid to gather information. The traveler’s footprints and his awkward confession confirm that their conversation was not incidental. Though he doesn’t know Mathr’s name, his actions have ensured their movements are now reported to Valweg’s reeve system. The party leaves the camp with a lingering unease: the road ahead feels less like a path to Yngondi and more like a corridor of unseen watchers.
