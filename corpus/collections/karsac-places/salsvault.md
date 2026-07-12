@@ -2,7 +2,7 @@
 id: places/salsvault
 type: place
 subtype: vault
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [salsvault, aeorian, pre-calamity, eiselcross, scroll-case, chapter-1]
 related:

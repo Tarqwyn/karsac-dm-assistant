@@ -2,7 +2,7 @@
 id: forces/the-hiding
 type: force
 subtype: structural-condition
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [cosmology, dhurvaq, the-hiding, karsac, exandria, divine-gate, part-iv]
 related:

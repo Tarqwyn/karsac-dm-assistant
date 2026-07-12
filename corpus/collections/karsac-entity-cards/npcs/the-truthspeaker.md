@@ -3,7 +3,7 @@ id: entity-cards/npcs/the-truthspeaker
 type: entity-card
 entity_type: npc
 entity_id: npcs/the-truthspeaker
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [the-truthspeaker, mathr, ashvein, skald, chapter-2, major-npc, vishara-instrument]
 related:

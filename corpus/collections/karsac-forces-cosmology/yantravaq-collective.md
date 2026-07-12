@@ -2,7 +2,7 @@
 id: forces/yantravaq-collective
 type: force
 subtype: collective
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [cosmology, yantravaq, instruments, maharuq, dm-layer, appendix-c]
 related:

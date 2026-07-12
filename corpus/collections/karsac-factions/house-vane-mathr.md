@@ -2,7 +2,7 @@
 id: factions/house-vane-mathr
 type: faction
 subtype: noble-house
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [house-vane-mathr, vane, losweg, housecarl, genealogy, chapter-2]
 related:

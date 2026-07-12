@@ -2,7 +2,7 @@
 id: items/aldric-letter
 type: item
 subtype: document
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [aldric-vane, mathr, letter, chapter-2, south-dock, handout-h16]
 related:

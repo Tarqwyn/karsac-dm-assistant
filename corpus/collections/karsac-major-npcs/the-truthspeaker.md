@@ -1,7 +1,7 @@
 ---
 id: npcs/the-truthspeaker
 type: npc
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, mathr, ashvein, ashvein-shielded, skald, chapter-2, chapter-3, major-npc, council-loyalist]
 related:

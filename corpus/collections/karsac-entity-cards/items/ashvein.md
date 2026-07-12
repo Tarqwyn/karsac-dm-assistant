@@ -3,7 +3,7 @@ id: entity-cards/items/ashvein
 type: entity-card
 entity_type: item
 entity_id: items/ashvein
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [ashvein, material, halvash, shadow-walkers, truthspeaker, chapter-2]
 related:

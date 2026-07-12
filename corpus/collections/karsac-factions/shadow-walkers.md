@@ -2,7 +2,7 @@
 id: factions/shadow-walkers
 type: faction
 subtype: operative-network
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [shadow-walkers, vishara, ashvein, rune, chapter-1, yngondi]
 related:

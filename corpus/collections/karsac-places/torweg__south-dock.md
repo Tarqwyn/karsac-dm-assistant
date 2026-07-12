@@ -2,7 +2,7 @@
 id: places/torweg/south-dock
 type: place
 subtype: sub-location
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, chapter-2, south-dock, vane, truthspeaker, confrontation]
 related:

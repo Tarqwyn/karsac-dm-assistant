@@ -2,7 +2,7 @@
 id: items/the-spiral-carvers-whittlings
 type: item
 subtype: found-object
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [carver, spiral, chapter-2, bone-disc, thread-b, vishara-symptom]
 related:

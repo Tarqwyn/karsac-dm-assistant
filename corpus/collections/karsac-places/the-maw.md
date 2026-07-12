@@ -2,7 +2,7 @@
 id: places/the-maw
 type: place
 subtype: natural-feature
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [the-maw, torweg, stormwatch, sukaveth, aeorian, chapter-2, thread-b]
 related:

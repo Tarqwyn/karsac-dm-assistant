@@ -1,7 +1,7 @@
 ---
 id: npcs/erwing
 type: npc
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [cobalt-soul, halvash, halfling, monk, chapter-2, optional-arrival]
 related:

@@ -3,7 +3,7 @@ id: entity-cards/items/the-scroll-case
 type: entity-card
 entity_type: item
 entity_id: items/the-scroll-case
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [scroll-case, binding, vishara, salsvault, chapter-1, chapter-2]
 related:

@@ -389,7 +389,7 @@ status_values:
     warning, canonical: provisional` (played, has an open validation
     concern, and not yet confirmed as accurate to canon) simultaneously.
 
-visibility_values: [player-facing, dm-only, mixed]
+visibility_values: [player-facing, dm-only]
 
 # ---------------------------------------------------------------------------
 # 7. Tags

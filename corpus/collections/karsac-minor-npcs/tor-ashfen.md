@@ -1,7 +1,7 @@
 ---
 id: npcs/tor-ashfen
 type: npc
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, sailor, chapter-2, minor-npc, vishara-symptom]
 related:

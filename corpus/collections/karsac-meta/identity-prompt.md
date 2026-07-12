@@ -1,7 +1,7 @@
 ---
 id: meta/identity-prompt
 type: meta
-visibility: mixed
+visibility: player-facing
 canonical: reference
 tags: [meta, system-prompt, rag-config]
 related:

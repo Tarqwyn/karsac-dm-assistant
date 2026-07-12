@@ -3,7 +3,7 @@ id: entity-cards/factions/house-vane-mathr
 type: entity-card
 entity_type: faction
 entity_id: factions/house-vane-mathr
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [house-vane-mathr, vane, losweg, housecarl, genealogy, chapter-2]
 related:

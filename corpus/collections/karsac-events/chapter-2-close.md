@@ -1,7 +1,7 @@
 ---
 id: events/chapter-2-close
 type: event
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [chapter-2, chapter-2-close, dock, maw, truthspeaker, vane, brynja, artefacts]
 related:

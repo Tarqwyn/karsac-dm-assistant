@@ -3,7 +3,7 @@ id: entity-cards/forces/vishara
 type: entity-card
 entity_type: force
 entity_id: forces/vishara
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [vishara, yantravaq, dissipation, campaign-1, chapter-2, instruments]
 related:

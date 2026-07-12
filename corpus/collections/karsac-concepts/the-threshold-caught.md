@@ -1,7 +1,7 @@
 ---
 id: concepts/the-threshold-caught
 type: concept
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [vishara, threshold, dead, rune, chapter-2, sea-hag, truthspeaker]
 related:

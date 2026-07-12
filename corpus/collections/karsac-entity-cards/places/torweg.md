@@ -3,7 +3,7 @@ id: entity-cards/places/torweg
 type: entity-card
 entity_type: place
 entity_id: places/torweg
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, törweg, losweg, harbour, fjord, chapter-2, council-seat]
 related:

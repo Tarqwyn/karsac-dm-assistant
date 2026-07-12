@@ -3,7 +3,7 @@ id: entity-cards/pcs/rowan
 type: entity-card
 entity_type: pc
 entity_id: pcs/rowan
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [rowan, thornevale, fighter, sorcerer, human, the-crow, exile]
 related:

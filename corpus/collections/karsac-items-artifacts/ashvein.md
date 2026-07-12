@@ -2,7 +2,7 @@
 id: items/ashvein
 type: item
 subtype: material
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [ashvein, material, halvash, shadow-walkers, truthspeaker, xyrrathh, chapter-2, pre-arcane, boundary]
 related:

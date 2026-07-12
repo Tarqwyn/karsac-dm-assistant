@@ -2,7 +2,7 @@
 id: forces/vishara
 type: force
 subtype: instrument
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [cosmology, yantravaq, vishara, dissipation, campaign-1, appendix-c, chapter-2]
 related:

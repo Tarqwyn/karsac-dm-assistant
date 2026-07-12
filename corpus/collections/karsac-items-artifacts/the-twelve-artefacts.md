@@ -2,7 +2,7 @@
 id: items/the-twelve-artefacts
 type: item
 subtype: artefact-set
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [twelve-artefacts, binding, vishara, stormwatch, chapter-2, chapter-1]
 related:

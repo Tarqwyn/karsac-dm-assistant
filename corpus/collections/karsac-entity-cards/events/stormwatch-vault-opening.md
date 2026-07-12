@@ -3,7 +3,7 @@ id: entity-cards/events/stormwatch-vault-opening
 type: entity-card
 entity_type: event
 entity_id: events/stormwatch-vault-opening
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [stormwatch, vault, twelve-artefacts, chapter-2, three-months-ago, waking]
 related:

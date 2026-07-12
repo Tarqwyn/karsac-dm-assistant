@@ -1,7 +1,7 @@
 ---
 id: concepts/the-crow
 type: concept
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [rowan, crow, thornevale, chapter-1, chapter-2, threshold]
 related:

@@ -3,7 +3,7 @@ id: entity-cards/events/genealogical-reveal
 type: entity-card
 entity_type: event
 entity_id: events/genealogical-reveal
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [genealogy, mathr, vane, archives, chapter-2, thread-d]
 related:

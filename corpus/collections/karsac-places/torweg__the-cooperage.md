@@ -2,7 +2,7 @@
 id: places/torweg/the-cooperage
 type: place
 subtype: sub-location
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, chapter-2, carver, spiral, maw, vishara]
 related:

@@ -3,7 +3,7 @@ id: entity-cards/npcs/pell-duvash
 type: entity-card
 entity_type: npc
 entity_id: npcs/pell-duvash
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [pell-duvash, torweg, merchant, chapter-2, thread-c, major-npc]
 related:

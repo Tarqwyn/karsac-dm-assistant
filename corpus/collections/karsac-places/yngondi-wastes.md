@@ -2,7 +2,7 @@
 id: places/yngondi-wastes
 type: place
 subtype: region
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [yngondi-wastes, eastern-reaches, sealed-files, vishara, korvann]
 related:

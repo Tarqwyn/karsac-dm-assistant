@@ -2,7 +2,7 @@
 id: factions/torweg-council
 type: faction
 subtype: governing-body
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, council, losweg, brynja, chapter-2]
 related:

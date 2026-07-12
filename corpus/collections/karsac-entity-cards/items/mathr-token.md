@@ -3,7 +3,7 @@ id: entity-cards/items/mathr-token
 type: entity-card
 entity_type: item
 entity_id: items/mathr-token
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [mathr-token, south-dock, housecarl, chapter-2, mic-drop, handout]
 related:

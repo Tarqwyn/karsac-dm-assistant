@@ -2,7 +2,7 @@
 id: places/isle-of-mist
 type: place
 subtype: island
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [isle-of-mist, losweg, old-people, mist, mystery, chapter-3-onwards]
 related:

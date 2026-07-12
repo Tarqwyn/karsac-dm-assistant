@@ -2,7 +2,7 @@
 id: forces/the-holding
 type: force
 subtype: active-condition
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [cosmology, dhurvaq, the-holding, brynja, protection, storyarch]
 related:

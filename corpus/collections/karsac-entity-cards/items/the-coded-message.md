@@ -3,7 +3,7 @@ id: entity-cards/items/the-coded-message
 type: entity-card
 entity_type: item
 entity_id: items/the-coded-message
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [coded-message, erwing, serris, erik, chapter-2, cobalt-soul]
 related:

@@ -3,7 +3,7 @@ id: entity-cards/npcs/floki
 type: entity-card
 entity_type: npc
 entity_id: npcs/floki
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [floki, greyback, losweg, chapter-1, chapter-2, prophecy, major-npc]
 related:

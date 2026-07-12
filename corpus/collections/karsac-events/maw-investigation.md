@@ -1,7 +1,7 @@
 ---
 id: events/maw-investigation
 type: event
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [maw, aeorian, echo, chapter-2, thread-b, geometry]
 related:

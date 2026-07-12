@@ -2,7 +2,7 @@
 id: forces/dhurvaq
 type: force
 subtype: primordial
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [cosmology, primordial, boundary, persistence, dhurvaq, dm-layer, part-iv]
 related:

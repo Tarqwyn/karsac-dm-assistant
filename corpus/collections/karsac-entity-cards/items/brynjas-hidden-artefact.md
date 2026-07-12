@@ -3,7 +3,7 @@ id: entity-cards/items/brynjas-hidden-artefact
 type: entity-card
 entity_type: item
 entity_id: items/brynjas-hidden-artefact
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [artefact, brynja, hearthstone, chapter-2, binding, twelve-artefacts]
 related:

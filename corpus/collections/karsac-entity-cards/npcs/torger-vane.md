@@ -3,7 +3,7 @@ id: entity-cards/npcs/torger-vane
 type: entity-card
 entity_type: npc
 entity_id: npcs/torger-vane
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torger-vane, genealogy, council-archive, house-vane-mathr]
 related:

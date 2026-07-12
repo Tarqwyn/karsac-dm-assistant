@@ -3,7 +3,7 @@ id: entity-cards/concepts/the-crow
 type: entity-card
 entity_type: concept
 entity_id: concepts/the-crow
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [the-crow, rowan, thornevale, chapter-2, threshold]
 related:

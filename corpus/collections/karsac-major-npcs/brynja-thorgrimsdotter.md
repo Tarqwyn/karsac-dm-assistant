@@ -1,7 +1,7 @@
 ---
 id: npcs/brynja-thorgrimsdotter
 type: npc
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [brynja, brynja-thorgrimsdotter, torweg, losweg, chapter-2, major-npc, council-head, artefact-keeper, dhurvaq-resistance]
 related:

@@ -3,7 +3,7 @@ id: entity-cards/npcs/tor-ashfen
 type: entity-card
 entity_type: npc
 entity_id: npcs/tor-ashfen
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [tor-ashfen, torweg, coldfront, chapter-2, missing, minor-npc]
 related:

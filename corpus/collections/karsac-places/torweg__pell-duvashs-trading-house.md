@@ -2,7 +2,7 @@
 id: places/torweg/pell-duvashs-trading-house
 type: place
 subtype: sub-location
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, chapter-2, duvash, trade, assassins]
 related:

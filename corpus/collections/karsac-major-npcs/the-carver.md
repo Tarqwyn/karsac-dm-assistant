@@ -1,7 +1,7 @@
 ---
 id: npcs/the-carver
 type: npc
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, carver, spiral, chapter-2, major-npc, thread-b, vishara-symptom]
 related:

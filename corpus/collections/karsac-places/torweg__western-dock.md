@@ -2,7 +2,7 @@
 id: places/torweg/western-dock
 type: place
 subtype: sub-location
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, dock, chapter-2, arrival, greyback]
 related:

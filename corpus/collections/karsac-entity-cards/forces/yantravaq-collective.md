@@ -3,7 +3,7 @@ id: entity-cards/forces/yantravaq-collective
 type: entity-card
 entity_type: force
 entity_id: forces/yantravaq-collective
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [yantravaq-collective, instruments, maharuq, vishara, qathar, sukaveth, dm-layer]
 related:

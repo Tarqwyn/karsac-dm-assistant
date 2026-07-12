@@ -3,7 +3,7 @@ id: entity-cards/items/mathr-family-archive-page
 type: entity-card
 entity_type: item
 entity_id: items/mathr-family-archive-page
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [mathr, vane, genealogy, archives, chapter-2, thread-d, handout-h-rec]
 related:

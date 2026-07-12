@@ -1,7 +1,7 @@
 ---
 id: npcs/floki
 type: npc
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [greyback, losweg, chapter-1, chapter-2, major-npc, prophecy]
 related:

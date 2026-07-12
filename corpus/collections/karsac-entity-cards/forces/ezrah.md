@@ -3,7 +3,7 @@ id: entity-cards/forces/ezrah
 type: entity-card
 entity_type: force
 entity_id: forces/ezrah
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [ezrah, divine, liberation, terror, dhurvaq-echo]
 related:

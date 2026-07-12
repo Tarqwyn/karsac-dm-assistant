@@ -3,7 +3,7 @@ id: entity-cards/places/isle-of-mist
 type: entity-card
 entity_type: place
 entity_id: places/isle-of-mist
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [isle-of-mist, losweg, old-people, mystery, chapter-3-onwards]
 related:

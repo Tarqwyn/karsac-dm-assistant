@@ -2,7 +2,7 @@
 id: places/fiska
 type: place
 subtype: town
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [fiska, losweg, inner-fjord, fishing, market-town, chapter-3-onwards]
 related:

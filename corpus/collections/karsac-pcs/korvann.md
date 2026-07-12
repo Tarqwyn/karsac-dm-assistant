@@ -1,7 +1,7 @@
 ---
 id: pcs/korvann
 type: pc
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [korvann, air-ashari, ranger, elf, zephrah, the-rune, chapter-2]
 related:

@@ -3,7 +3,7 @@ id: entity-cards/forces/the-hiding
 type: entity-card
 entity_type: force
 entity_id: forces/the-hiding
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [the-hiding, dhurvaq, karsac, exandria, structural-condition]
 related:

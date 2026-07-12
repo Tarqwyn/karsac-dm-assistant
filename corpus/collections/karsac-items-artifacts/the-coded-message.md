@@ -2,7 +2,7 @@
 id: items/the-coded-message
 type: item
 subtype: document
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [coded-message, erwing, serris, erik, chapter-2, cobalt-soul]
 related:

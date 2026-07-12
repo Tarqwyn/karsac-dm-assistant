@@ -2,7 +2,7 @@
 id: places/torweg
 type: place
 subtype: city
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, losweg, coastal, harbour, fjord, council-seat, chapter-2]
 related:

@@ -3,7 +3,7 @@ id: entity-cards/items/ragnfrids-arm-ring
 type: entity-card
 entity_type: item
 entity_id: items/ragnfrids-arm-ring
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [ragnfrid, arm-ring, oath-ring-of-veyr, skald, chapter-2, growing-item]
 related:

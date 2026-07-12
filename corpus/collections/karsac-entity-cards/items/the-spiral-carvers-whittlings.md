@@ -3,7 +3,7 @@ id: entity-cards/items/the-spiral-carvers-whittlings
 type: entity-card
 entity_type: item
 entity_id: items/the-spiral-carvers-whittlings
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [spiral-carvers-whittlings, carver, bone-disc, chapter-2, thread-b, vishara-symptom]
 related:

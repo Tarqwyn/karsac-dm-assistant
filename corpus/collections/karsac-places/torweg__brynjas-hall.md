@@ -2,7 +2,7 @@
 id: places/torweg/brynjas-hall
 type: place
 subtype: sub-location
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, chapter-2, brynja, hall, briefing]
 related:

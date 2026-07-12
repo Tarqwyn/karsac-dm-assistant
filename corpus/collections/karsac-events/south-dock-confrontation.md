@@ -1,7 +1,7 @@
 ---
 id: events/south-dock-confrontation
 type: event
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, south-dock, vane, truthspeaker, confrontation, chapter-2, mic-drop]
 related:

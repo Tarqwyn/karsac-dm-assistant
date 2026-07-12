@@ -3,7 +3,7 @@ id: entity-cards/items/aldric-letter
 type: entity-card
 entity_type: item
 entity_id: items/aldric-letter
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [aldric-vane, mathr, letter, chapter-2, south-dock, handout-h16]
 related:

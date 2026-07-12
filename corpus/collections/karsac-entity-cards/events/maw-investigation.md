@@ -3,7 +3,7 @@ id: entity-cards/events/maw-investigation
 type: entity-card
 entity_type: event
 entity_id: events/maw-investigation
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [maw, aeorian, echo, chapter-2, thread-b, geometry]
 related:

@@ -2,7 +2,7 @@
 id: items/brynjas-hidden-artefact
 type: item
 subtype: artefact
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [artefact, brynja, hearthstone, chapter-2, binding, twelve-artefacts]
 related:

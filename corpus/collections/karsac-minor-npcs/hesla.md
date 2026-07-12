@@ -2,7 +2,7 @@
 id: npcs/hesla
 type: npc
 subtype: null
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [ambient, the-thinning, waystone, north-road, chapter-3-onwards]
 related:

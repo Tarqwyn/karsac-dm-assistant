@@ -3,7 +3,7 @@ id: entity-cards/npcs/halvor-vane
 type: entity-card
 entity_type: npc
 entity_id: npcs/halvor-vane
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [halvor-vane, genealogy, council-archive, house-vane-mathr]
 related:

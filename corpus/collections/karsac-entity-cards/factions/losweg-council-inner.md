@@ -3,7 +3,7 @@ id: entity-cards/factions/losweg-council-inner
 type: entity-card
 entity_type: faction
 entity_id: factions/losweg-council-inner
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [losweg-council-inner, valweg, losweg, mathr, chapter-3-onwards]
 related:

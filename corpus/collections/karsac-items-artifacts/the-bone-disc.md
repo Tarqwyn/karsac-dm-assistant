@@ -2,7 +2,7 @@
 id: items/the-bone-disc
 type: item
 subtype: relic
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [bone-disc, vishara, rune, chapter-1, chapter-2, yngondi, shadow-walkers]
 related:

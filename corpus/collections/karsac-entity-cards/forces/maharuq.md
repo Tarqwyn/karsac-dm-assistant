@@ -3,7 +3,7 @@ id: entity-cards/forces/maharuq
 type: entity-card
 entity_type: force
 entity_id: forces/maharuq
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [maharuq, primordial, dissolution, dm-layer]
 related:

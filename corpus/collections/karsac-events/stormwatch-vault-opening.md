@@ -1,7 +1,7 @@
 ---
 id: events/stormwatch-vault-opening
 type: event
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [stormwatch, vault, twelve-artefacts, chapter-2, three-months-ago, waking]
 related:

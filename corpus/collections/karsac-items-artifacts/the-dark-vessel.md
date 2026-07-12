@@ -2,7 +2,7 @@
 id: items/the-dark-vessel
 type: item
 subtype: vessel
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [xyrrathh, dark-vessel, ashvein, maharuq, chapter-1, chapter-2, lore-artefact, living-weapon]
 related:

@@ -3,7 +3,7 @@ id: entity-cards/items/the-bone-disc
 type: entity-card
 entity_type: item
 entity_id: items/the-bone-disc
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [bone-disc, vishara, rune, chapter-1, chapter-2, yngondi, shadow-walkers]
 related:

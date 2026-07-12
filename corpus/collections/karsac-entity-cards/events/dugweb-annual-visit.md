@@ -3,7 +3,7 @@ id: entity-cards/events/dugweb-annual-visit
 type: entity-card
 entity_type: event
 entity_id: events/dugweb-annual-visit
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [dugweb, valweg, qathar, chapter-3-onwards, political-deadline]
 related:

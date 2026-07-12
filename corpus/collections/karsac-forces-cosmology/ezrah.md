@@ -2,7 +2,7 @@
 id: forces/ezrah
 type: force
 subtype: god
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [cosmology, divine, ezrah, liberation, terror, dhurvaq-echo, appendix-b]
 related:

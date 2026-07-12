@@ -2,7 +2,7 @@
 id: places/exandria-boundary
 type: place
 subtype: metaphysical-boundary
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [karsac, exandria, the-hiding, dhurvaq, divine-gate, foundational]
 related:

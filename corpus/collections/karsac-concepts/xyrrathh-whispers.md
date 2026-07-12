@@ -2,7 +2,7 @@
 id: concepts/xyrrathh-whispers
 type: concept
 subtype: null
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [xyrrathh, whispers, ashvein, the-silence, the-balance, chapter-2-onwards]
 related:

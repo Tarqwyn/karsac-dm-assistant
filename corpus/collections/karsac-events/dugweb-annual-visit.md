@@ -1,7 +1,7 @@
 ---
 id: events/dugweb-annual-visit
 type: event
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [dugweb, valweg, qathar, chapter-3-onwards, threshold]
 related:

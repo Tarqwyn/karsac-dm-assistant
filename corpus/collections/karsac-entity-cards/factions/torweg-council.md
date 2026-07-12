@@ -3,7 +3,7 @@ id: entity-cards/factions/torweg-council
 type: entity-card
 entity_type: faction
 entity_id: factions/torweg-council
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg-council, torweg, brynja, chapter-2]
 related:

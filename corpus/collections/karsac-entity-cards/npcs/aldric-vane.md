@@ -3,7 +3,7 @@ id: entity-cards/npcs/aldric-vane
 type: entity-card
 entity_type: npc
 entity_id: npcs/aldric-vane
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [aldric-vane, torweg, housecarl, chapter-2, vishara-instrument, south-dock]
 related:

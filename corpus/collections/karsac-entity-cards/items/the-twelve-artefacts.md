@@ -3,7 +3,7 @@ id: entity-cards/items/the-twelve-artefacts
 type: entity-card
 entity_type: item
 entity_id: items/the-twelve-artefacts
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [twelve-artefacts, binding, vishara, stormwatch, chapter-2, chapter-1]
 related:

@@ -2,7 +2,7 @@
 id: items/mathr-family-archive-page
 type: item
 subtype: handout
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [mathr, vane, genealogy, archives, chapter-2, thread-d, handout-h-rec]
 related:

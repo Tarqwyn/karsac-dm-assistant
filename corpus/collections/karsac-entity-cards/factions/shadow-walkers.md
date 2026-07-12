@@ -3,7 +3,7 @@ id: entity-cards/factions/shadow-walkers
 type: entity-card
 entity_type: faction
 entity_id: factions/shadow-walkers
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [shadow-walkers, vishara, ashvein, rune, chapter-1, yngondi]
 related:

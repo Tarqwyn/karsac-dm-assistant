@@ -3,7 +3,7 @@ id: entity-cards/pcs/ragnfrid
 type: entity-card
 entity_type: pc
 entity_id: pcs/ragnfrid
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [ragnfrid, skald, losweg, oral-tradition, chapter-2]
 related:

@@ -2,7 +2,7 @@
 id: forces/maharuq
 type: force
 subtype: primordial
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [cosmology, primordial, dissolution, maharuq, dm-layer, part-iv]
 related:

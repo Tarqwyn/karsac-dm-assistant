@@ -1,7 +1,7 @@
 ---
 id: npcs/pell-duvash
 type: npc
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, merchant, chapter-2, major-npc, thread-c]
 related:

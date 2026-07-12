@@ -2,7 +2,7 @@
 id: forces/the-waking
 type: force
 subtype: active-condition
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [cosmology, maharuq, the-waking, stormwatch, chapter-2, part-iv]
 related:

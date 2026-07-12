@@ -2,7 +2,7 @@
 id: factions/losweg-council-inner
 type: faction
 subtype: governing-body
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [valweg, losweg, council, mathr, chapter-3-onwards]
 related:

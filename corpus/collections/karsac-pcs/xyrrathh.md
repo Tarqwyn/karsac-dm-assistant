@@ -1,7 +1,7 @@
 ---
 id: pcs/xyrrathh
 type: pc
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [xyrrathh, dragonborn, sorcerer, acid, dark-vessel, ruin-seeker, obsidian-coast]
 related:

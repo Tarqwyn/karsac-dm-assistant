@@ -3,7 +3,7 @@ id: entity-cards/events/south-dock-confrontation
 type: entity-card
 entity_type: event
 entity_id: events/south-dock-confrontation
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, south-dock, vane, truthspeaker, confrontation, chapter-2, mic-drop]
 related:

@@ -2,7 +2,7 @@
 id: places/torweg/council-archives
 type: place
 subtype: sub-location
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, chapter-2, archives, mathr, genealogy, records]
 related:

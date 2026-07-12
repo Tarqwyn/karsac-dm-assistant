@@ -3,7 +3,7 @@ id: entity-cards/npcs/brynjar-vane
 type: entity-card
 entity_type: npc
 entity_id: npcs/brynjar-vane
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [brynjar-vane, genealogy, council-archive, house-vane-mathr]
 related:

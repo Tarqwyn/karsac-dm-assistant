@@ -3,7 +3,7 @@ id: entity-cards/places/the-maw
 type: entity-card
 entity_type: place
 entity_id: places/the-maw
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [the-maw, torweg, stormwatch, sukaveth, aeorian, chapter-2, thread-b]
 related:

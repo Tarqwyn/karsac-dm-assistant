@@ -3,7 +3,7 @@ id: entity-cards/places/yngondi-wastes
 type: entity-card
 entity_type: place
 entity_id: places/yngondi-wastes
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [yngondi-wastes, eastern-reaches, vishara, korvann, sealed-files]
 related:

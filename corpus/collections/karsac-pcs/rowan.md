@@ -1,7 +1,7 @@
 ---
 id: pcs/rowan
 type: pc
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [rowan, thornevale, fighter, sorcerer, human, tal-dorei, the-crow, exile]
 related:

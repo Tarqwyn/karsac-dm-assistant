@@ -2,7 +2,7 @@
 id: items/the-scroll-case
 type: item
 subtype: artefact
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [scroll-case, binding, vishara, salsvault, chapter-1, chapter-2, artefact]
 related:

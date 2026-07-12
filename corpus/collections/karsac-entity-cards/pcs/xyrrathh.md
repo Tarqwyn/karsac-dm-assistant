@@ -3,7 +3,7 @@ id: entity-cards/pcs/xyrrathh
 type: entity-card
 entity_type: pc
 entity_id: pcs/xyrrathh
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [xyrrathh, dragonborn, sorcerer, acid, dark-vessel, ruin-seeker]
 related:

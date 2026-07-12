@@ -3,7 +3,7 @@ id: entity-cards/places/salsvault
 type: entity-card
 entity_type: place
 entity_id: places/salsvault
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [salsvault, aeorian, pre-calamity, eiselcross, scroll-case, chapter-1]
 related:

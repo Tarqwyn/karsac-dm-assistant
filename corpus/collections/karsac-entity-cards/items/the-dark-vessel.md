@@ -3,7 +3,7 @@ id: entity-cards/items/the-dark-vessel
 type: entity-card
 entity_type: item
 entity_id: items/the-dark-vessel
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [the-dark-vessel, xyrrathh, ashvein, maharuq, chapter-1, chapter-2]
 related:

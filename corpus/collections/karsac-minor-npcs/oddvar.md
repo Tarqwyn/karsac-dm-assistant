@@ -2,7 +2,7 @@
 id: npcs/oddvar
 type: npc
 subtype: null
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [ambient, north-road, chapter-3-onwards, mathr-network, inn]
 related:

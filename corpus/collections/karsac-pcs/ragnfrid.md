@@ -1,7 +1,7 @@
 ---
 id: pcs/ragnfrid
 type: pc
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [ragnfrid, skald, losweg, oral-tradition, chapter-2]
 related:

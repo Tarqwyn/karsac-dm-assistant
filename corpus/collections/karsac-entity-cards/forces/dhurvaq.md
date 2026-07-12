@@ -3,7 +3,7 @@ id: entity-cards/forces/dhurvaq
 type: entity-card
 entity_type: force
 entity_id: forces/dhurvaq
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [dhurvaq, primordial, boundary, persistence, dm-layer]
 related:

@@ -3,7 +3,7 @@ id: entity-cards/factions/yantravaq
 type: entity-card
 entity_type: faction
 entity_id: factions/yantravaq
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [yantravaq, instruments, maharuq, redirect]
 related:

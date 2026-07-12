@@ -2,7 +2,7 @@
 id: items/mathr-token
 type: item
 subtype: token
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [mathr-token, chapter-2, south-dock, housecarl, mic-drop, handout]
 related:

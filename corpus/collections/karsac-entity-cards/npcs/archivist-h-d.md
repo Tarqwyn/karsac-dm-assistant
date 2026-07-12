@@ -3,7 +3,7 @@ id: entity-cards/npcs/archivist-h-d
 type: entity-card
 entity_type: npc
 entity_id: npcs/archivist-h-d
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [archivist-h-d, council-archives, torweg, genealogy, minor-npc]
 related:

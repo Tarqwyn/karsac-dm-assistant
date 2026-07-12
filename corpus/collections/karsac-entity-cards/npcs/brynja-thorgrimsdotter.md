@@ -3,7 +3,7 @@ id: entity-cards/npcs/brynja-thorgrimsdotter
 type: entity-card
 entity_type: npc
 entity_id: npcs/brynja-thorgrimsdotter
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [brynja, brynja-thorgrimsdotter, torweg, council, major-npc, the-holding]
 related:

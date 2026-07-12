@@ -3,7 +3,7 @@ id: entity-cards/npcs/erwing
 type: entity-card
 entity_type: npc
 entity_id: npcs/erwing
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [erwing, cobalt-soul, halvash, halfling, monk, chapter-2, coded-message]
 related:

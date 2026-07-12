@@ -3,7 +3,7 @@ id: entity-cards/npcs/the-carver
 type: entity-card
 entity_type: npc
 entity_id: npcs/the-carver
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [the-carver, cooperage, spiral, chapter-2, thread-b, major-npc, vishara-symptom]
 related:

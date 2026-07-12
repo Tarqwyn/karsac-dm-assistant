@@ -3,7 +3,7 @@ id: entity-cards/pcs/korvann
 type: entity-card
 entity_type: pc
 entity_id: pcs/korvann
-visibility: mixed
+visibility: player-facing
 canonical: canon
 tags: [korvann, air-ashari, ranger, elf, the-rune, chapter-2]
 related:

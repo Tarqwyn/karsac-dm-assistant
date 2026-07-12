@@ -3,7 +3,7 @@ id: entity-cards/npcs/ragnar-vane
 type: entity-card
 entity_type: npc
 entity_id: npcs/ragnar-vane
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [ragnar-vane, genealogy, council-archive, house-vane-mathr]
 related:

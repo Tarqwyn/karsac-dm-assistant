@@ -1,7 +1,7 @@
 ---
 id: npcs/aldric-vane
 type: npc
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [torweg, housecarl, losweg, chapter-2, major-npc, vishara-instrument]
 related:
