@@ -1,5 +1,5 @@
 ---
-id: adversary/torvin-reeves-guard
+id: adversaries/torvin-reeves-guard
 proposal_type: adversary
 title: Reeve's Guard
 status: promoted

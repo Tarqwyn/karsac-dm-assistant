@@ -1,7 +1,7 @@
 ---
 id: meta/style-guide
 type: meta
-visibility: player-safe
+visibility: dm-only
 canonical: reference
 tags: [meta, voice, prose-style, formatting]
 related:

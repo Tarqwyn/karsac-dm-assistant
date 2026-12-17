@@ -45,7 +45,7 @@ Players may know: the Isle of Mist exists, is visible from the northern headland
 
 The Isle's connection to the wider cosmological situation is not specified in available sources. The fogs that defy charting are consistent with Dhurvaq's conditioning effect in areas of sustained old-world presence — but this is a suggestive reading, not confirmed by sources. Flagged for expansion when Chapter 2 §II material is developed further.
 
-## Ambiguities
+### Ambiguities
 
 - Whether the Old People are mythic, extinct, or genuinely present on the Isle is explicitly left undetermined in the Sourcebook. The canon preserves this indeterminacy.
 - The fogs' nature — natural, cosmological, or maintained by the Old People themselves — is not specified.

@@ -9,20 +9,20 @@ related:
   forces: [the-hiding, maharuq, dhurvaq, the-waking]
   places: [losweg, vushhir, zorsdkog, prizober, halvash, yngondi-wastes, exandria-boundary]
   factions: [great-library]
-summary: "The old continent in the northwest of Exandria, sealed from wider Exandrian awareness by the Hiding; the campaign setting"
+summary: "The old continent in the northwest of Exandria, absent from every Exandrian map; the campaign setting"
 last_updated: 2026-05-26
 ---
 
 # Karsac
 
 **Canon File ID:** `places/karsac`
-**Retrieval Summary:** The old continent in the northwest of Exandria, sealed from wider Exandrian awareness by the Hiding; the campaign setting.
+**Retrieval Summary:** The old continent in the northwest of Exandria, absent from every Exandrian map; the campaign setting.
 
-> The old continent in the northwest of Exandria, sealed from wider Exandrian awareness by the Hiding; the canvas on which the campaign sits.
+> The old continent in the northwest of Exandria, absent from every Exandrian map; the canvas on which the campaign sits.
 
 ## Overview
 
-Karsac is the continent occupying the extreme northwest of the Exandrian world. It is old beyond the comfort of tidy chronology. Its peoples have not preserved themselves for the convenience of later scholars — some keep records in stone, some in song, some in bloodline, some in oath, some in silences so deliberate that the silence itself must be treated as evidence. It is also, by virtue of the Hiding, essentially unknown to the wider Exandrian world. The blank spaces on Exandrian maps are not ignorance. They are the residue of the gods' encounter with what lies beneath Karsac, and their withdrawal.
+Karsac is the continent occupying the extreme northwest of the Exandrian world. It is old beyond the comfort of tidy chronology. Its peoples have not preserved themselves for the convenience of later scholars — some keep records in stone, some in song, some in bloodline, some in oath, some in silences so deliberate that the silence itself must be treated as evidence. It is also essentially unknown to the wider Exandrian world. The blank spaces on Exandrian maps are not ignorance. They are the residue of the gods' encounter with what lies beneath Karsac, and their withdrawal.
 
 ## Description
 
@@ -34,9 +34,9 @@ Beyond these are the Eastern Reaches — Barbytura, the long roads, and the Yngo
 
 ### Why It Matters
 
-Karsac is not the centre of the Exandrian world as Exandrians understand it. It is the place the gods looked at and turned away from — the place where Maharuq's pressure is most concentrated, where the Hiding has sealed the continent from Exandrian awareness for centuries, and where the Waking is now advancing. See `forces/maharuq`, `forces/the-hiding`, `forces/the-waking`.
+Karsac is not the centre of the Exandrian world as Exandrians understand it. It is the place the gods looked at and turned away from — the place where Maharuq's pressure is most concentrated, which Exandrian maps leave blank, and where the pressure is now rising. See `forces/maharuq`.
 
-The campaign unfolds in Karsac because the scroll case was found here, because the sealed location in the Stormwatch Mountains opened here, and because Vishara has been working here — in Lösweg specifically — for sixty years. Karsac is not a backdrop. It is the reason.
+The campaign unfolds in Karsac because the company was drawn here, because the sealed location in the Stormwatch Mountains opened here, and because Vishara has been working here — in Lösweg specifically — for sixty years. Karsac is not a backdrop. It is the reason.
 
 ### The Name
 
@@ -44,7 +44,7 @@ The name Karsac resists easy scholarly treatment. The Sourcebook makes no attemp
 
 ## Connections
 
-- The Hiding seals Karsac from Exandrian awareness. See `forces/the-hiding` and `places/exandria-boundary`.
+- Karsac is absent from Exandrian maps. See `places/exandria-boundary`.
 - Maharuq's concentrated presence is the cosmological reason Karsac exists as a distinct place. See `forces/maharuq`.
 - The Stormwatch Mountains form the southern wall of Lösweg, marking the boundary between the accessible and the sealed. See `places/stormwatch-mountains`.
 
@@ -52,7 +52,7 @@ The name Karsac resists easy scholarly treatment. The Sourcebook makes no attemp
 
 Karsac is the world meaning something. It is a continent of specificity — cultures that preserve the particular against the pressure of dissolution, peoples who keep memory in forms that resist the easy recording that would make it general. Lösweg is the most concentrated expression of this, which is why Vishara began there. But the principle is continental: Karsac is what the specific looks like when it has been left largely alone to become itself.
 
-The Waking is the threat to all of that at once.
+The rising pressure is the threat to all of that at once.
 
 ## Player Knowledge
 

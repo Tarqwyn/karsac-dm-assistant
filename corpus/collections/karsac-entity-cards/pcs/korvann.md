@@ -13,7 +13,7 @@ related:
   items: [the-bone-disc]
   places: [yngondi-wastes]
 summary: "Korvann is an Air Ashari Ranger who has been following Vishara's operational signature for ten years without knowing what it was; the bone disc is the original of what he has been chasing."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # Korvann
@@ -37,3 +37,5 @@ last_updated: 2026-05-27
 - Vishara — the force whose signature he has been tracking.
 
 **Visibility Note:** Mixed.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

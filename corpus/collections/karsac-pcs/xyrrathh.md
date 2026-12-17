@@ -1,16 +1,17 @@
 ---
 id: pcs/xyrrathh
 type: pc
+aliases: [Xyrrath]
 visibility: player-facing
 canonical: canon
-tags: [xyrrathh, dragonborn, sorcerer, acid, dark-vessel, ruin-seeker, obsidian-coast]
+tags: [xyrrathh, dragonborn, sorcerer, acid, dark-vessel, ruin-seeker, obsidian-coast, as-played, volume-1]
 related:
   items: [the-dark-vessel, ashvein]
   forces: [maharuq]
   npcs: [threshold-bound-echo]
   pcs: []
 summary: "Dragonborn Sorcerer; Exile / Ruin-Seeker; carries the dark vessel; his blood is not purely draconic; the whispers keep promising answers; the Threshold-Bound Echo treated him differently"
-last_updated: 2026-05-26
+last_updated: 2026-12-16
 ---
 
 # Xyrrathh
@@ -49,9 +50,13 @@ The Threshold-Bound Echo in the Maw treated him differently than the other PCs �
 
 ## Player Knowledge
 
-Xyrrathh knows: his blood is not purely draconic; the dark vessel and its contents; the whispers; the Salsvault experience. He does not know: the vessel is Ashvein (and what that implies about its origin), or the nature of the black substance.
+Xyrrathh knows: his blood is not purely draconic; the dark vessel and its contents; the whispers; the Salsvault experience.
 
 ## DM-Only
+
+### Not Yet Known To The Player (moved from public text 2026-12-17)
+
+Xyrrathh does not know: the vessel is Ashvein (and what that implies about its origin), or the nature of the black substance.
 
 ### The Dark Vessel — Ashvein
 
@@ -75,7 +80,15 @@ His blood is not purely draconic. Something alien entered the line — a parasit
 
 The Threshold-Bound Echo treated Xyrrathh differently at the Maw. The performance doc specifies: it tests him more, withdraws less. Whatever he carries was recognised by something that guards the oldest geometry in the Stormwatch foothills. This is not explained in Session 2. It is a plant.
 
-## Ambiguities
+### Ambiguities
 
 - The alien element in Xyrrathh's blood is not specified — the background describes it as a "parasitic essence" in the elders' framing, which may be accurate or may be the elders' fear rather than fact.
 - The substance's exact nature (Remnant / Entity / both) is deliberately left open.
+
+## Volume One — As Played
+
+> Backfilled 2026-12-16 from session write-ups 08–15. Where this section conflicts with the planning/DM-layer text above, this section records what happened at the table.
+
+- Office: **Remembrance**. Whispers silent after Erik's letter; now casts by asking (sorcerer reading); first Fireball; reaches other minds deliberately (Sendings to the Truthspeaker, Dugweb, Vane; telepathic commands).
+- One whisper returned: "Not his. Taken." In the Custodian's chamber his whispers drove Vishara out ("He is ours. Be gone. We know you."); dragged into his own void he "felt at home"; a bigger voice told him to journey home; he erupted in tendrils. Visions: lighthouse, figure, darkness.
+- His phial reveals tethers; he has had it as long as he remembers; may have "two mothers". Drew his cube for Maret. Map-shop daydream.

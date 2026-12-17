@@ -4,7 +4,7 @@ type: force
 subtype: instrument
 visibility: player-facing
 canonical: canon
-tags: [cosmology, yantravaq, vishara, dissipation, campaign-1, appendix-c, chapter-2]
+tags: [cosmology, yantravaq, vishara, dissipation, campaign-1, appendix-c, chapter-2, as-played, volume-1]
 related:
   forces: [maharuq, yantravaq-collective, qathar, sukaveth, the-waking, the-holding]
   npcs: [jarl-mathr, the-truthspeaker, the-carver, threshold-bound-echo]
@@ -13,14 +13,14 @@ related:
   concepts: [the-thinning-of-the-particular, the-threshold-caught]
   places: [torweg, losweg, the-maw, yngondi-wastes]
   events: [halvash-alley-fight, torweg-arrival]
-summary: "First Instrument of the Yantravaq; Principle of Dissipation; works through culture and attention; the active threat in Campaign 1; its fingerprints are in the contraction of Törweg"
-last_updated: 2026-05-26
+summary: "The Instrument of dissipation; manifested in Valweg for sixty years as 'the Custodian', bound to a black monolith beneath the Old Speaking House; admitted ordering the attack on Korvann's people; its tether was severed by Ragnfrid with Dugweb's sword at the end of Volume One — fate unknown"
+last_updated: 2026-12-16
 ---
 
 # Vishara
 
 **Canon File ID:** `forces/vishara`
-**Retrieval Summary:** First Instrument of the Yantravaq; Principle of Dissipation; works through culture and attention; the active threat in Campaign 1; its fingerprints are in the contraction of Törweg.
+**Retrieval Summary:** The Instrument of dissipation; manifested in Valweg for sixty years as 'the Custodian', bound to a black monolith beneath the Old Speaking House; admitted ordering the attack on Korvann's people; its tether was severed by Ragnfrid with Dugweb's sword at the end of Volume One — fate unknown
 
 > First Instrument of the Yantravaq; Principle of Dissipation; works through culture and attention; the active threat in Campaign 1.
 
@@ -36,7 +36,7 @@ Lösweg is first because Lösweg is the culture that most completely embodies wh
 
 Vishara does not need to be present in a place to work there. It needs only to have touched the right people, in the right sequence, to set a process of diffusion in motion that continues without further intervention. Its method is cultural, attentional, and slow.
 
-Vishara also works at the boundary between life and death — which is, in the end, a boundary like any other. Those who serve Vishara willingly in life find that the thing which would cross that boundary — the specific, particular self — has already been partially dissolved. There is not enough of them left to make the passage. They remain caught at the threshold, bearing the rune. See `concepts/the-threshold-caught`.
+Vishara also works at the boundary between life and death — which is, in the end, a boundary like any other. Those who serve Vishara willingly in life find that the thing which would cross that boundary — the specific, particular self — has already been partially dissolved. There is not enough of them left to make the passage. They remain caught at the threshold, bearing the rune.
 
 ### Appearance
 
@@ -44,7 +44,7 @@ Vishara is the most mobile of the three. It appears as something slightly diffic
 
 ### The Rune — Vishara's Oldest Symbol
 
-In the oldest age of Karsac, Vishara moved among the proto-Yngondi cultures. From that encounter, a symbol emerged. Vishara took the symbol as its own. The bone disc recovered from the Shadow-Walker at the Halvash archive carries this symbol. The Shadow-Walkers carry it because their tradition carries it — they do not know what it is at its deepest root.
+The bone disc recovered from the Shadow-Walker at the Halvash archive carries this symbol.
 
 The symbol will appear again: in the Maw above Törweg, in the Yngondi Wastes, wherever Vishara has been. The players have been carrying Vishara's oldest mark since the end of Session 1. See `items/the-bone-disc`.
 
@@ -57,7 +57,6 @@ Vishara's method in Lösweg operates through Jarl Mathr — shaped over sixty ye
 - Operates through `npcs/jarl-mathr` → `factions/house-mathr` → `npcs/aldric-vane` → `factions/house-vane-mathr`.
 - The Shadow-Walkers are Vishara's operational asset class in the field. See `factions/shadow-walkers`.
 - The Thinning of the Particular — the Quieting, the Forgetting, the Smoothing — is Vishara's signature at community scale. See `concepts/the-thinning-of-the-particular`.
-- The Threshold-Caught are the dead side of Vishara's operation. See `concepts/the-threshold-caught`.
 - The Arm Ring of Ragnfrid's family resonates wrongly with the Truthspeaker's tradition — this is a Ragnfrid-specific tell for Vishara's presence. See `items/ragnfrids-arm-ring`.
 
 ## Atmosphere & Themes
@@ -82,11 +81,9 @@ Players do not yet have the word *Vishara* in Chapter 2. The storyarch delivers 
 
 ### How Vishara Is Defeated
 
-The binding artefact anchors Vishara to material existence on this plane. It was moved from Karsac centuries ago so quietly that no one noticed — not the Yantravaq, not Vishara itself. The scroll case contains the map that leads back to the binding's location. Scroll case and binding are two halves of the same object, separated and hidden.
+The binding artefact anchors Vishara to material existence on this plane. It was moved from Karsac centuries ago so quietly that no one noticed — not the Yantravaq, not Vishara itself. The scroll case is not the key or map to the binding (DM decision 2026-12-17): it is an enchanted object of limited power that encourages its holder to find Karsac. As played, Vishara's bound manifestation was severed beneath Valweg; see `events/vishara-tether-severed`.
 
-Scroll case found: Session 1. Binding seen: Session 5. Connection made: Session 6.
-
-When the scroll case is used to open the binding, Vishara is banished — not killed. The Principle of Dissipation remains as entropy remains. But it is no longer here. The crowded quality of the air releases. The dead cross. The world reasserts its particularity.
+Original plan, superseded: the scroll case opens the binding and Vishara is banished — not killed. The Principle of Dissipation remains as entropy remains. But it is no longer here. The crowded quality of the air releases. The dead cross. The world reasserts its particularity.
 
 ### The Rune in Exandria
 
@@ -98,7 +95,17 @@ When Vishara is banished in Session 6, the picture assembles for Korvann. He und
 
 Vishara spreads things thin in service of a nature that wants all boundaries dissolved. But a world where everything has been evenly spread is a world where Vishara has no concentrated thing left to dilute. It is working toward its own redundancy. The Sourcebook author notes that Vishara may simply not think at this scale — it moves as water moves, and water does not think about where it will end up.
 
-## Ambiguities
+### Ambiguities
 
 - The Sourcebook describes Vishara's involvement with the Jarl-Captain link (Vane) as a technique that "has Vishara's methodology in it" — clarifying that Vane learned from the Instrument but Vishara does not think of this as teaching. The precise mechanism of that learning is not specified.
 - The Sourcebook's Appendix C is explicit that Vishara's connection to the Maw is via the bone disc symbol — the geometry matches Vishara's oldest mark. Whether Vishara has a more direct relationship to the Maw is unclear from sources; `the-maw` file flags this.
+
+## Volume One — As Played
+
+> Backfilled 2026-12-16 from session write-ups 08–15. Where this section conflicts with the planning/DM-layer text above, this section records what happened at the table.
+
+- Halvash disc and Mathr's door-token bear its mark (Skuli identified it). Write-ups also spell it "Vashari".
+- Manifestation: see `npcs/the-custodian`. Bound to the black monolith; healed by pulses from the stone; tether visible only through Xyrrath's phial; severed with Dugweb's sword (`events/vishara-tether-severed`).
+- Skuli: under Vishara, distinctions thin — knowledge to folklore to superstition to silence; institutions keep their forms and forget why. Maret attributes the Törweg losses, vanishing records and damage to the Tradition to it.
+- Admitted ordering the attack on Korvann's home near Zephrah (Tal'Dorei) during a search for "something older" of Maharuq.
+- After severing: Maret calls the binding "dismembered"; not quickly restored; whether the Instrument itself persists is unknown.

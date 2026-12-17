@@ -1,5 +1,5 @@
 ---
-id: proposals/captain-brynn-stonehand
+id: adversaries/captain-brynn-stonehand
 proposal_type: adversary
 title: Captain Brynn “Stonehand”
 status: promoted

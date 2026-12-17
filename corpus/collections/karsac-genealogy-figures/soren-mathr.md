@@ -14,6 +14,8 @@ last_updated: 2026-05-26
 
 # Soren Mathr
 
+## DM-Only
+
 **Canon File ID:** `npcs/soren-mathr`
 **Retrieval Summary:** Mathr genealogical figure from the Council Archive page; recorded one winter ago.
 

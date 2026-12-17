@@ -13,8 +13,8 @@ related:
   factions: [losweg-council-inner, house-mathr]
   forces: [vishara]
   items: [folded-name-mathr]
-summary: "Jarl Mathr is a Lösweg inner council member and Vishara's primary political instrument; shaped over sixty years, not possessed; his family appeared fully formed in 1263 with no antecedent."
-last_updated: 2026-05-27
+summary: "Mathr wanted an independent Lösweg and was bound for sixty years by an oath sworn at the Custodian's black stone; he ordered the Maw removals and the Truthspeaker's abduction but not Vane's death or Dugweb's assassination; confessed, renounced the oath, aged, and was arrested for treason and insurrection"
+last_updated: 2026-12-16
 ---
 
 # Jarl Mathr
@@ -25,7 +25,7 @@ last_updated: 2026-05-27
 
 **Entity Type:** NPC — major
 
-**Retrieval Summary:** Jarl Mathr sits on the Lösweg inner council at Valweg. His family appeared in 1263 with no antecedent in any Lösweg oral history. He does not appear to have aged in the forty-five years of combined Vane service. He is Vishara's primary political instrument — shaped over sixty years, not possessed; he still believes he acts from conviction. He knows where the binding is. Not yet confronted by the players; known only as the name on the token.
+**Retrieval Summary:** Mathr wanted an independent Lösweg and was bound for sixty years by an oath sworn at the Custodian's black stone; he ordered the Maw removals and the Truthspeaker's abduction but not Vane's death or Dugweb's assassination; confessed, renounced the oath, aged, and was arrested for treason and insurrection
 
 **Use For:** Identifying Jarl Mathr as the primary antagonist figure and Vishara's political instrument, distinguishing him from Jarl Beorn, House Mathr, and genealogy figures.
 
@@ -40,3 +40,5 @@ last_updated: 2026-05-27
 - The Truthspeaker — Mathr's formal voice in the field.
 
 **Visibility Note:** DM-only. Players know only the name on the token; the full character file is DM-layer.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

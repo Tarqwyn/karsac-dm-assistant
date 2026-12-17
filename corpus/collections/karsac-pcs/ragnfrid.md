@@ -3,14 +3,14 @@ id: pcs/ragnfrid
 type: pc
 visibility: player-facing
 canonical: canon
-tags: [ragnfrid, skald, losweg, oral-tradition, chapter-2]
+tags: [ragnfrid, skald, losweg, oral-tradition, chapter-2, as-played, volume-1]
 related:
   npcs: [floki, the-truthspeaker]
   factions: [skalds]
   forces: [vishara, veldrasil, ragnarholm]
   pcs: []
 summary: "Skald; Floki's nephew; Lösweg-born; keeper of names; at the edge of a tradition responding to things it has never encountered; his Verse of the Sea was answered"
-last_updated: 2026-05-26
+last_updated: 2026-12-16
 ---
 
 # Ragnfrid
@@ -58,8 +58,16 @@ The storyarch describes Ragnfrid as *"at the edge of a tradition responding to t
 
 The campaign's Session 6 victory is stated in his terms: he speaks with the dead and they answer clearly for the first time in the campaign. The tradition functions as it should. The specific dead who waits is still themselves when called. That is what they were defending.
 
-The Truthspeaker's wrong weight — which Ragnfrid heard and could not name — is Vishara's work. When Vishara is banished, whatever the Truthspeaker was before his twenty years of service to Mathr may, or may not, be recoverable. That is DM discretion.
+The Truthspeaker is not thinned: his Ashvein pin of office has kept his tradition intact, and as played he becomes the company's ally (see `npcs/the-truthspeaker`).
 
-## Ambiguities
+### Ambiguities
 
 - The background document consistently spells the name *Ragnfridd* (double d). Normalised to **Ragnfrid** (single d) per canonical conventions and user decision.
+
+## Volume One — As Played
+
+> Backfilled 2026-12-16 from session write-ups 08–15. Where this section conflicts with the planning/DM-layer text above, this section records what happened at the table.
+
+- Office: **Witness**. Verse of Truth, Sea, Storm, Iron, Fallen; summoned a spectral Löswegi elder whose touch stopped the stone's healing. Holds Skuli's Vigil token.
+- Voted to kill the roadblock prisoners; confessed it at the witness post under the company name "the Asylum".
+- Gave narrow, precise witness strategy; refused to help excuse Mathr; witnessed his arrest. Severed Vishara's tether with Dugweb's sword.

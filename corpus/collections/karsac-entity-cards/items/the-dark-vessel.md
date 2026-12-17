@@ -12,7 +12,7 @@ related:
   items: [ashvein]
   forces: [maharuq]
 summary: "The Dark Vessel is Xyrrathh's Ashvein container; holds acid suspending a black shifting substance linked to Maharuq; two interpretations, both open."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # The Dark Vessel
@@ -37,3 +37,5 @@ last_updated: 2026-05-27
 - Maharuq — the force it is linked to.
 
 **Visibility Note:** Mixed. Full cosmological framing is DM-layer.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

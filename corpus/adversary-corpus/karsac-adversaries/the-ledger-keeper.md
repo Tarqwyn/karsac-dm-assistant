@@ -1,5 +1,5 @@
 ---
-id: proposals/the-ledger-keeper
+id: adversaries/the-ledger-keeper
 proposal_type: adversary
 title: The Ledger-Keeper
 status: promoted

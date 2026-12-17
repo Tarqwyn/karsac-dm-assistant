@@ -80,7 +80,7 @@ Erik is a former companion of the traveller referenced in the Sourcebook's perso
 
 Appendix A (entity block, player-safe level): available in Valweg. Appendix B (speculative reading + personal correspondence): only when the players have met or significantly encountered Erik's network. Should feel like a revelation. The personal correspondence fragment is the final read — delivers the full Dhurvaq-echo reading in the voice of someone who worked it out alone.
 
-## Ambiguities
+### Ambiguities
 
 - The Dhurvaq-echo reading is explicitly marked speculative in the Sourcebook. The author believes it is true or close enough to true that the distinction may not matter. The canon preserves this framing — it is a strong reading, not a confirmed fact.
 - Ezrah's place in the divine catalogue is genuinely open. "Outside the canonical Exandrian pantheon" is not the same as "unreal" — the Sourcebook is clear he is real and active.

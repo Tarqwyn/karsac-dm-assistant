@@ -44,7 +44,7 @@ Serris, reading it, goes very quiet.
 
 ### The Geometry
 
-The spiral pattern on the Maw's walls is structurally identical to the bone disc pattern — and continues past the point where the disc's carving ends. The pattern is the binding. The disc is one face. The bone disc is another. The scroll case is a third. There are more.
+The spiral pattern on the Maw's walls is structurally identical to the bone disc pattern — and continues past the point where the disc's carving ends. The pattern is the binding. The disc is one face. The bone disc is another. There are more.
 
 The Carver's whittlings, produced every afternoon at the Cooperage without his understanding why, replicate a fragment of this same geometry. See `items/the-spiral-carvers-whittlings` and `npcs/the-carver`.
 
@@ -71,7 +71,7 @@ At the back of the chamber, something large and dark — not the absence of ligh
 - `forces/sukaveth` — the Maw is possibly Sukaveth-adjacent, per the Sourcebook's Appendix C. The stillness at its centre is consistent with Sukaveth's gravitational presence. **This link is explicitly marked suggestive only in the Sourcebook.**
 - `items/the-bone-disc` — the geometry continues the bone disc and resolves the disc's incomplete pattern.
 - `npcs/threshold-bound-echo` — guards the interior fracture; tester not finisher; does not pursue beyond the Maw.
-- `events/stormwatch-vault-opening` — the event that opened the Maw; began the Waking's current phase.
+- `events/stormwatch-vault-opening` — the event that opened the Maw; began the present phase of rising pressure.
 
 ## Atmosphere & Themes
 
@@ -95,7 +95,7 @@ The Waking's Part IV §VII fragment is suggested for discovery here — players 
 
 Hjalmar — the Carver's brother — went into the Maw and came out wrong. The current state of Hjalmar's relationship to the Threshold-Bound Echo is not fully specified in sources. The Echo tests, does not finish, and does not pursue. Hjalmar became something adjacent to the Echo's function — or became the Echo. The exact mechanism is not canon-confirmed. See `npcs/threshold-bound-echo` and flagged ambiguity in `places/torweg/the-cooperage`.
 
-## Ambiguities
+### Ambiguities
 
 - The Sukaveth / Maw connection is explicitly marked as suggestive only in the Sourcebook's Appendix C.
 - What specifically was taken from the Maw (beyond "one of the twelve objects") and who took it before Vane's people arrived is not specified.

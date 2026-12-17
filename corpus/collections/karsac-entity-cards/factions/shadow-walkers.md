@@ -13,7 +13,7 @@ related:
   events: [halvash-alley-fight]
   pcs: [korvann]
 summary: "The Shadow-Walkers are Vishara's operational asset class; carry Ashvein equipment; killed the boy in the Halvash alley; tied to the rune Korvann has followed for ten years."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # The Shadow-Walkers
@@ -39,3 +39,5 @@ last_updated: 2026-05-27
 - Korvann — the rune they carry connects to the rune Korvann has followed.
 
 **Visibility Note:** Mixed. Full operative structure and Yngondi roots are in the full canon file.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

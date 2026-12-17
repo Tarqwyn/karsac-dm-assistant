@@ -13,8 +13,8 @@ related:
   items: [ashvein, mathr-token]
   pcs: [ragnfrid]
   events: [south-dock-confrontation]
-summary: "The Truthspeaker is Mathr's formal council voice; carries the black Ashvein pin; a real Skald whose tradition has been thinned by twenty years of proximity to Mathr."
-last_updated: 2026-05-27
+summary: "Senior Skald with oath-weight testimony; left Ragnfrid a held letter naming Mathr behind Vane; drugged and abducted before testifying, rescued, then guided the company through the annex papers, Vane's rescue and Mathr's arrest; now a firm ally"
+last_updated: 2026-12-16
 ---
 
 # The Truthspeaker
@@ -25,18 +25,20 @@ last_updated: 2026-05-27
 
 **Entity Type:** NPC — major
 
-**Retrieval Summary:** The Truthspeaker is Mathr's formal council voice — a real Lösweg role, a Skald speaking with their Jarl's verbal authority. This one has held it for twenty years and arrived in Törweg the day before the company. He wears a small black Ashvein pin — the same rare metal as the Shadow-Walkers' throwing spikes and Xyrrathh's phial. He arrives at the south dock to escort Aldric Vane away before Vane finishes asking questions. Ragnfrid perceives that his tradition's form is intact but its weight is gone.
+**Retrieval Summary:** Senior Skald with oath-weight testimony; left Ragnfrid a held letter naming Mathr behind Vane; drugged and abducted before testifying, rescued, then guided the company through the annex papers, Vane's rescue and Mathr's arrest; now a firm ally
 
-**Use For:** Identifying the Truthspeaker as Mathr's council voice and the south-dock arrival NPC, routing to the Ashvein connection and the thinned-Skald detail.
+**Use For:** Identifying the Truthspeaker as Mathr's council voice and the south-dock arrival NPC, routing to the Ashvein connection and his intact (Ashvein-shielded) tradition.
 
 **Primary Detail File:** `npcs/the-truthspeaker`
 
-**Do Not Confuse With:** Aldric Vane (whom the Truthspeaker removes; a distinct NPC), Brynja Thorgrimsdotter (whom the Truthspeaker acknowledges but does not touch; distinct), Ragnfrid (the PC who perceives the thinning; not the Truthspeaker), any Mathr/Vane genealogy figure.
+**Do Not Confuse With:** Aldric Vane (whom the Truthspeaker removes; a distinct NPC), Brynja Thorgrimsdotter (whom the Truthspeaker acknowledges but does not touch; distinct), Ragnfrid (the PC who reads his tradition; not the Truthspeaker), any Mathr/Vane genealogy figure.
 
 **Key Relationships:**
 - Aldric Vane — escorted away with council authority before he finishes asking questions.
 - Ashvein pin — connects him to the Shadow-Walker network.
-- Ragnfrid — the PC who perceives his thinned tradition from outside.
+- Ragnfrid — the PC who reads his intact tradition from outside.
 - Brynja — recognises what the polite escort of Vane means; does not say so aloud.
 
-**Visibility Note:** Mixed. The mechanism of the Truthspeaker's thinning is DM-only.
+**Visibility Note:** Mixed. The Ashvein-pin shielding behind his intact tradition is DM-only.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

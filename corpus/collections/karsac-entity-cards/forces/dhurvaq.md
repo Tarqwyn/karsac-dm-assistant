@@ -12,7 +12,7 @@ related:
   places: [karsac, exandria-boundary]
   npcs: [brynja-thorgrimsdotter]
 summary: "Dhurvaq is the primordial principle of boundary and persistence; the fixed star; holds the condition that one thing is not another — not by will, but by nature."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # Dhurvaq
@@ -37,3 +37,5 @@ last_updated: 2026-05-27
 - The Holding — another of Dhurvaq's instruments; responsible for Brynja's resistance.
 
 **Visibility Note:** Mixed. Full primordial cosmology is DM-layer.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

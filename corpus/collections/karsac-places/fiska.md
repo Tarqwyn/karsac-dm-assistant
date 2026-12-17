@@ -76,10 +76,10 @@ Players currently know only what's visible from the main road: a signpost markin
 
 Fiska is intentionally under-built. It exists as a genuine open-world option — if the party detours here, treat it as a chance to build fresh content reflecting current campaign needs, rather than following a pre-scripted encounter. Decide at that time whether Mathr's reach extends this far inland, whether the Thinning has touched it at all, and whether the waystone network (see `concepts/the-waystone-network` if built) has a node here — none of that is currently decided, and none of it needs to be until the party actually goes looking.
 
-## Recent Events
+### Recent Events
 
 None recorded. No session content has been generated for Fiska as of this entry.
 
-## Ambiguities
+### Ambiguities
 
 - Fiska's relationship to Törweg's formal authority (whether it owes any allegiance to the Housecarl-Captain, or is independent enough not to) is undecided. Flag for DM decision if the party's visit makes it relevant.

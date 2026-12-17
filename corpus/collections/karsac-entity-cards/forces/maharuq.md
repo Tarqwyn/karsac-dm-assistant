@@ -12,7 +12,7 @@ related:
   places: [karsac, the-maw, yngondi-wastes]
   concepts: [the-thinning-of-the-particular, the-paradox-of-instruments]
 summary: "Maharuq is the primordial principle of dissolution; the direction toward undifferentiation; not evil, not hungry — moves as entropy moves."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # Maharuq
@@ -37,3 +37,5 @@ last_updated: 2026-05-27
 - Yngondi Wastes — a location of highest historical Maharuq proximity.
 
 **Visibility Note:** Mixed. Full primordial cosmology is DM-layer.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

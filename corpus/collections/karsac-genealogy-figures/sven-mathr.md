@@ -14,6 +14,8 @@ last_updated: 2026-05-26
 
 # Sven Mathr
 
+## DM-Only
+
 **Canon File ID:** `npcs/sven-mathr`
 **Retrieval Summary:** Signatory of the Vane elevation instrument; founder of House Mathr in the Törweg council records; 1263; the name attached to a house that had no antecedent.
 

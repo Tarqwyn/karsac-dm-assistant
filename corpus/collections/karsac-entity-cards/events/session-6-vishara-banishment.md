@@ -12,7 +12,7 @@ related:
   items: [the-scroll-case]
   pcs: [ragnfrid]
 summary: "The Campaign 1 ending event: the scroll case opens the binding; Vishara is banished; the dead cross; Ragnfrid speaks with the dead and they answer clearly."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # Session 6 — The Banishment of Vishara
@@ -37,3 +37,5 @@ last_updated: 2026-05-27
 - Ragnfrid — the Skald who speaks with the dead at the end.
 
 **Visibility Note:** DM-only. Speculative — the campaign ending has not been played.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

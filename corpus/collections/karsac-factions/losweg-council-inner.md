@@ -29,7 +29,7 @@ The Lösweg inner council sits in Valweg, the seat of government. It is the gove
 
 ### Mathr's Role
 
-Mathr has held a seat on the inner council for sixty years — since his family's sudden and undocumented appearance in Lösweg political life in 1263. He has served as the council's institutional memory around Dugweb's visits: managing briefings, managing the record of what Dugweb sees, and managing — carefully, for sixty years — what Dugweb does not see. He does not look forty-five years older than when Vane's father began serving him. The council has not noticed. Noticing this is Vishara's work at the political scale: the question that does not get asked.
+Mathr has held a seat on the inner council for sixty years — since his family's sudden and undocumented appearance in Lösweg political life in 1263. He has served as the council's institutional memory around Dugweb's visits: managing briefings, managing the record of what Dugweb sees, and managing — carefully, for sixty years — what Dugweb does not see. He does not look forty-five years older than when Vane's father began serving him. The council has not noticed.
 
 ### Jarl Beorn
 
@@ -39,7 +39,7 @@ Beorn is the happy path to Dugweb. See `npcs/jarl-beorn`.
 
 ### The Dugweb Visit
 
-Dugweb's annual visit is approaching — in seven weeks from the Chapter 2 events. Mathr has managed every visit and kept a carefully constructed silence between Dugweb and the country he has come to see. Qathar has been arranging something around this visit for sixty years. Whether the players arrive in Valweg before Dugweb determines whether they have a chance to put the truth in front of the right man. See `events/dugweb-annual-visit`.
+Dugweb's annual visit is approaching — in seven weeks from the Chapter 2 events. Mathr has managed every visit and kept a carefully constructed silence between Dugweb and the country he has come to see. Whether the players arrive in Valweg before Dugweb determines whether they have a chance to put the truth in front of the right man. See `events/dugweb-annual-visit`.
 
 ## Player Knowledge
 

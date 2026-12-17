@@ -14,7 +14,7 @@ related:
   items: [the-maw-carving, the-spiral-carvers-whittlings]
   events: [halvash-alley-fight, maw-investigation]
 summary: "The bone disc is Vishara's oldest symbol; recovered from the Shadow-Walker killed in the Halvash alley; warm since Halvash; its pattern continues on the Maw walls."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # The Bone Disc
@@ -40,3 +40,5 @@ last_updated: 2026-05-27
 - Floki — said "impossible" when he saw it.
 
 **Visibility Note:** Mixed. The full cosmological significance is DM-layer.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

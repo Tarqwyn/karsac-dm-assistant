@@ -12,8 +12,8 @@ related:
   npcs: [jarl-mathr, brynja-thorgrimsdotter, the-truthspeaker, tor-ashfen]
   items: [mathr-token, aldric-letter]
   events: [south-dock-confrontation]
-summary: "Aldric Vane is the Housecarl-Captain of Törweg; loyal, not a villain; three generations of Vane service to Mathr; beginning to ask questions on the south dock."
-last_updated: 2026-05-27
+summary: "Mathr's sworn man who ran the Törweg removals on Mathr's orders; betrayed by his own housecarls and hunted by Instrument-touched assassins; rescued by the company, he asked Mathr 'did you order my death?' and then surrendered to stand trial"
+last_updated: 2026-12-16
 ---
 
 # Aldric Vane
@@ -24,7 +24,7 @@ last_updated: 2026-05-27
 
 **Entity Type:** NPC — major
 
-**Retrieval Summary:** Aldric Vane is thirty-three, Housecarl-Captain of Törweg for fifteen years. His father held the post for thirty years before him. He serves Jarl Mathr without question — not a villain, a loyal man who has been used. At the south dock he is supervising final cargo loading and beginning, for the first time, to ask why. The Truthspeaker arrives to remove him before he finishes asking.
+**Retrieval Summary:** Mathr's sworn man who ran the Törweg removals on Mathr's orders; betrayed by his own housecarls and hunted by Instrument-touched assassins; rescued by the company, he asked Mathr 'did you order my death?' and then surrendered to stand trial
 
 **Use For:** Identifying Aldric Vane as the Housecarl-Captain, distinguishing him from House Mathr and Vane genealogy figures, and routing to his full NPC file.
 
@@ -39,3 +39,5 @@ last_updated: 2026-05-27
 - The Truthspeaker — escorts Aldric away with council authority at the south dock.
 
 **Visibility Note:** Mixed. Aldric's DM-only fate (death or forced retirement) is in the full canon file.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

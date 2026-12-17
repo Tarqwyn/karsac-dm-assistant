@@ -25,11 +25,11 @@ Tor Ashfen captained the Coldfront out of Törweg, with Brix as his First Mate, 
 
 ## DM-Only
 
-Ashfen has been worked over by Vishara's methodology at the individual scale — the same process the Truthspeaker represents at a more advanced stage. He is alive, held in a small room in Törweg. He will not be in any condition to help the players in this session. His thread resumes in Valweg or later.
+Ashfen has been worked over by Vishara's methodology at the individual scale — the same process that thinned much of Törweg. He is alive, held in a small room in Törweg. He will not be in any condition to help the players in this session. His thread resumes in Valweg or later.
 
 The visit to Halvash is what changed him. He saw something there — or asked the wrong question of the wrong person — and came back different. What he saw or asked is not specified in available sources.
 
-## Ambiguities
+### Ambiguities
 
 - What Ashfen saw or discovered in Halvash is not specified.
 - His current location within Törweg is implied (small room) but not given a specific sub-location.

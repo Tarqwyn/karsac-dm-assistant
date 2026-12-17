@@ -1,5 +1,5 @@
 ---
-id: adversary/yngondi-shadow-walker
+id: adversaries/yngondi-shadow-walker
 proposal_type: adversary
 title: Yngondi Shadow-Walker
 status: promoted

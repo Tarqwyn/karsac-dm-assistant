@@ -3,14 +3,14 @@ id: pcs/rowan
 type: pc
 visibility: player-facing
 canonical: canon
-tags: [rowan, thornevale, fighter, sorcerer, human, tal-dorei, the-crow, exile]
+tags: [rowan, thornevale, fighter, sorcerer, human, tal-dorei, the-crow, exile, as-played, volume-1]
 related:
   pcs: [korvann]
   npcs: [the-sea-hag]
   forces: [vishara]
   concepts: [the-crow]
 summary: "Human Fighter/Sorcerer; Noble Exile / Mercenary; carries a name he does not know he shares with a dead king; the Crow is a promise; magic erupted late and violently"
-last_updated: 2026-05-26
+last_updated: 2026-12-16
 ---
 
 # Rowan Thornevale
@@ -43,9 +43,13 @@ The Crow appears at thresholds. Stepping onto Karsac soil, it was there on a bea
 
 ## Player Knowledge
 
-Rowan knows: his family's sorcerous bloodline; his exile; André's training; Alice; the Crow's appearances. He does not know why the Crow appears, what it represents, or that his family name appears in Karsac history.
+Rowan knows: his family's sorcerous bloodline; his exile; André's training; Alice; the Crow's appearances. His understanding of the Crow is still open.
 
 ## DM-Only
+
+### Not Yet Known To The Player (moved from public text 2026-12-17)
+
+Rowan does not know why the Crow appears, what it represents, or that his family name appears in Karsac history.
 
 ### The Name in Karsac History Books
 
@@ -59,7 +63,15 @@ The Crow is a promise. It is not Thornevale family surveillance — Rowan's inst
 
 André is not from Tal'Dorei originally and never said where he was from. The combat style he taught felt familiar to Rowan because it is, in some sense, Rowan's style — the body memory of a lineage rather than a teacher's instruction. Alice's middle name is not from any tradition Rowan has placed. The two facts about André and Alice are seeds for later investigation.
 
-## Ambiguities
+### Ambiguities
 
 - The connection between House Thornevale and the Karsac name Rowahn is not mechanistically specified.
 - André's actual origin and the nature of the familiar-feeling combat style are not specified.
+
+## Volume One — As Played
+
+> Backfilled 2026-12-16 from session write-ups 08–15. Where this section conflicts with the planning/DM-layer text above, this section records what happened at the table.
+
+- Office: **Sacrifice** (rejects that it means he must die). Light-wreathed rage; sword's dark glow. Executed helpless prisoners twice.
+- Brother Nyx; Andrea; Alice; blue scarf. The raven guided him to the Star-Blessed Awakening passage and later spoke into his mind: "So now you know."
+- Maret translated his book: **Rohan**, an old ruler in Pariana (probably near Yazdan) — likely ancestor. Valweg's oldest letterforms match the book; he felt he had come home. Next research: Vushhir.

@@ -32,4 +32,3 @@ The three dimensions — warrior, memory-keeper, practitioner of the uncanny (in
 
 The skaldic tradition is what Vishara is working against. The specific name. The exact verse. The irreducible individual who waits in the Hall of the Fallen and is still themselves when called. When more than one Skald in a community goes silent — whether unable to reach the dead clearly, or simply not speaking — it is the clearest Vishara symptom in the storyarch.
 
-The Truthspeaker's wrong cadence (the form intact, the weight gone) is the advanced-stage symptom. Ragnfrid can hear it.

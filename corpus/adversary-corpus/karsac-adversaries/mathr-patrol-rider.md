@@ -1,5 +1,5 @@
 ---
-id: adversary/mathr-patrol-rider
+id: adversaries/mathr-patrol-rider
 proposal_type: adversary
 title: Mathr Patrol Rider
 canonical: provisional

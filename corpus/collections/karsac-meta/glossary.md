@@ -51,7 +51,7 @@ This glossary is the player-safe reference for all proper nouns in the Karsac se
 
 **Dhurvaq** *(DHUR-vahk)* — The Holding. The primordial principle of boundary and persistence. See `forces/dhurvaq`.
 
-**Divine Gate** — The barrier raised at the Divergence to seal the Betrayer Gods. Its second, unintended function was the deeper sealing of Karsac from Exandrian awareness. See `forces/the-divine-gate`.
+**Divine Gate** — The barrier raised at the Divergence to seal the Betrayer Gods. See `forces/the-divine-gate`.
 
 **Dugweb** — Hereditary head of Zörsdkog; of legendary personal authority; visits Lösweg once a year. See `npcs/king-dugweb`.
 
@@ -105,7 +105,7 @@ This glossary is the player-safe reference for all proper nouns in the Karsac se
 
 ## K
 
-**Karsac** — The old continent in the northwest of Exandria, sealed from wider Exandrian awareness by the Hiding. The campaign setting. See `places/karsac`.
+**Karsac** — The old continent in the northwest of Exandria, absent from every Exandrian map. The campaign setting. See `places/karsac`.
 
 **Korvann** — Player character; ranger; ten years of guild work as cover for a hunt; the rune keeps appearing. See `pcs/korvann`.
 
@@ -163,7 +163,7 @@ This glossary is the player-safe reference for all proper nouns in the Karsac se
 
 **Ragnfrid** — Player character; young Skald; at the edge of a tradition responding to things it has never encountered. See `pcs/ragnfrid`. *Note: single d. The form Ragnfridd appears in some in-play documents and is non-canonical — see `meta/canonical-conventions`.*
 
-**Rowan** — Player character; sorcerer; carries a name he does not know he shares with a dead king. See `pcs/rowan`.
+**Rowan** — Player character; sorcerer. See `pcs/rowan`.
 
 ---
 
@@ -177,7 +177,7 @@ This glossary is the player-safe reference for all proper nouns in the Karsac se
 
 **Skald** — Lösweg warrior-mystic; keeper of memory; practitioner of capacities the Vushhiri faculty has not been able to classify. See `concepts/skald-tradition`.
 
-**Stormwatch Mountains** — The wall separating Lösweg from the south; the sealed location within them opened itself three months ago, beginning the Waking. See `places/stormwatch-mountains`.
+**Stormwatch Mountains** — The wall separating Lösweg from the south; the sealed location within them opened itself three months ago. See `places/stormwatch-mountains`.
 
 **Sukaveth** — The Third Instrument; principle of equilibrium. The endpoint embodied. The oldest of the three. See `forces/sukaveth`.
 

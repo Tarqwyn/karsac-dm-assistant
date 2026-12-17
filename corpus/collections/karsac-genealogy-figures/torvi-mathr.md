@@ -14,6 +14,8 @@ last_updated: 2026-05-26
 
 # Torvi Mathr
 
+## DM-Only
+
 **Canon File ID:** `npcs/torvi-mathr`
 **Retrieval Summary:** Mathr genealogical figure from the Council Archive page; recorded sixteen winters ago.
 

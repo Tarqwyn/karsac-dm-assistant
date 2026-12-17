@@ -28,7 +28,7 @@ Jarl Mathr was informed immediately. He instructed Aldric Vane to begin moving t
 
 ## Significance
 
-This is the threshold event that marks the Waking's current phase — the moment the Waking crossed from stable pressure into pressure that could no longer be contained. It is also what set Vishara's operational acceleration in motion: Mathr moving the artefacts south is an attempt to disperse the binding components and prevent the scroll case's map from being usable.
+This is the threshold event that marks the current phase of rising pressure — the moment it crossed from stable pressure into pressure that could no longer be contained. It is also what set Vishara's operational acceleration in motion: Mathr moving the artefacts south is an attempt to disperse the binding components.
 
 ## Player Knowledge
 

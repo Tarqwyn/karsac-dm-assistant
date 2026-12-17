@@ -15,15 +15,17 @@ source:
 
 # Karsac Table Ruling Principles
 
+## DM-Only
+
 **Rule ID:** `rules/house/table-ruling-principles`
 
 **Retrieval Summary:** Karsac table rulings start from SRD 5.1, keep house layers separate, and label unresolved fiction-dependent outcomes as DM calls.
 
-## Rule Summary
+### Rule Summary
 
 Karsac uses D&D 5e 2014 as the base ruleset. House interpretation should explain the base rule first, then state any Karsac layer separately.
 
-## Procedure
+### Procedure
 
 1. Identify the base SRD 5.1 rule that governs the situation.
 2. State that rule cleanly before adding any Karsac material.
@@ -31,11 +33,11 @@ Karsac uses D&D 5e 2014 as the base ruleset. House interpretation should explain
 4. If the source material is silent, make a DM call and label it as a DM call rather than presenting it as written rules.
 5. Do not import 2024 rules or non-SRD 2014 content into the core layer.
 
-## At the Table
+### At the Table
 
 Use this when an answer needs to distinguish between what 5e says, what Karsac changes, and what is still a judgment call.
 
-## Common Questions
+### Common Questions
 
 ### When should a Karsac rule override the SRD file?
 
@@ -45,7 +47,7 @@ Only when Karsac-authored material clearly adds or changes the ruling. Otherwise
 
 Give the base rule, explain the fiction-sensitive edge case, and finish with a DM call.
 
-## Related Rules
+### Related Rules
 
 - `rules/core/ability-checks`
 - `rules/house/player-safe-rulings`

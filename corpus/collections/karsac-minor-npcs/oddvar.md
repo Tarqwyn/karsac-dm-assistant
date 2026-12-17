@@ -50,5 +50,5 @@ The party can learn that warriors bearing Mathr's token pass through regularly, 
 
 Oddvar is not part of Mathr's network in any operational sense — he is exactly what he appears to be, a man keeping his business alive under a jarl's shadow. Do not let him know anything about the scroll case theft in advance; if the party suspects him afterward, that suspicion should be a dead end, not a twist.
 
-## Sources
+### Sources
 - None — original ambient content, Chapter 3 design session.

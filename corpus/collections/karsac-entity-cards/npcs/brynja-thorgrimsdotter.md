@@ -13,7 +13,7 @@ related:
   items: [brynjas-hidden-artefact, brynjas-ledger, folded-name-mathr]
   factions: [torweg-council]
 summary: "Brynja Thorgrimsdotter is the sixty-two-year-old head of the Törweg council."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # Brynja Thorgrimsdotter
@@ -39,3 +39,5 @@ last_updated: 2026-05-27
 - Jarl Mathr — the name she circles and will not speak aloud in the hall.
 
 **Visibility Note:** Mixed. Player-known identity and role; DM-only connection to the Holding and artefact pulse detail are in the full canon file.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

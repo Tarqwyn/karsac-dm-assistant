@@ -3,7 +3,7 @@ id: entity-cards/forces/the-waking
 type: entity-card
 entity_type: force
 entity_id: forces/the-waking
-visibility: player-facing
+visibility: dm-only
 canonical: canon
 tags: [the-waking, maharuq, stormwatch, chapter-2, active-condition]
 related:

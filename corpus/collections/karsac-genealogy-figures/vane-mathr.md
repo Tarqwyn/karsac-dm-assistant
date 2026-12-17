@@ -14,6 +14,8 @@ last_updated: 2026-05-26
 
 # Vane-Mathr (genealogical figure)
 
+## DM-Only
+
 **Canon File ID:** `npcs/vane-mathr`
 **Retrieval Summary:** Mathr genealogical figure from the Council Archive page; the Mathr-Vane lineage connection entry.
 

@@ -1,5 +1,5 @@
 ---
-id: proposals/elara-vyn
+id: adversaries/elara-vyn
 proposal_type: adversary
 title: Elara Vyn
 status: promoted

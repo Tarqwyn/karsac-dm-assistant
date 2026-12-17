@@ -12,7 +12,7 @@ related:
   places: [losweg, torweg, bay-of-whales]
   factions: [losweg-council-inner]
 summary: "Valweg is the seat of Lösweg government, deep in the Bay of Whales fjords; the destination of the road north from Törweg."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # Valweg
@@ -37,3 +37,5 @@ last_updated: 2026-05-27
 - King Dugweb — visits annually; Mathr manages the visit.
 
 **Visibility Note:** Player-safe overview. DM-layer material about the civic-memory erasure (burned tapestries) is in the full canon file.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

@@ -12,7 +12,7 @@ related:
   npcs: [jarl-mathr, king-dugweb]
   events: [dugweb-annual-visit]
 summary: "Qathar is the Second Instrument of the Yantravaq; Principle of Irreversibility; works in centuries; has been preparing a threshold around King Dugweb's annual visit."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # Qathar
@@ -36,3 +36,5 @@ last_updated: 2026-05-27
 - Yantravaq Collective — Qathar is one of three.
 
 **Visibility Note:** DM-only.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

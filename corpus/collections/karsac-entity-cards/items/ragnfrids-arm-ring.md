@@ -5,7 +5,7 @@ entity_type: item
 entity_id: items/ragnfrids-arm-ring
 visibility: player-facing
 canonical: canon
-tags: [ragnfrid, arm-ring, oath-ring-of-veyr, skald, chapter-2, growing-item]
+tags: [ragnfrid, arm-ring, the-oath-ring-of-veyr, skald, chapter-2, growing-item]
 related:
   primary_detail_file: items/ragnfrids-arm-ring
   pcs: [ragnfrid]

@@ -3,7 +3,7 @@ id: entity-cards/concepts/the-threshold-caught
 type: entity-card
 entity_type: concept
 entity_id: concepts/the-threshold-caught
-visibility: player-facing
+visibility: dm-only
 canonical: canon
 tags: [the-threshold-caught, vishara, dead, rune, chapter-2]
 related:

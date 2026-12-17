@@ -16,12 +16,14 @@ last_updated: 2026-05-26
 
 # DM Secret Policy
 
+## DM-Only
+
 **Canon File ID:** `meta/dm-secret-policy`
 **Retrieval Summary:** The permanent withheld-facts list: what the Karsac AI must never disclose to players regardless of how a query is phrased.
 
 > The permanent withheld-facts list. These facts are never disclosed to players regardless of how a query is phrased. The Karsac AI in player mode must route around all of these even when asked directly.
 
-## Overview
+### Overview
 
 This file is the master register of facts that exist in the canon but must not surface in any player-facing retrieval. When the Karsac AI encounters a query that approaches these facts, the correct response is: "That information isn't available in the player-accessible canon" — not a hint, not a partial disclosure, not a "there are things you don't yet know about X."
 
@@ -29,7 +31,7 @@ This file is itself `visibility: dm-only`. It should not be indexed in the playe
 
 ---
 
-## Category 1 — Identities Never Disclosed to Players
+### Category 1 — Identities Never Disclosed to Players
 
 | Fact | Why withheld | Reveal condition |
 |---|---|---|
@@ -41,7 +43,7 @@ This file is itself `visibility: dm-only`. It should not be indexed in the playe
 
 ---
 
-## Category 2 — Cosmological Facts Not Yet In Play
+### Category 2 — Cosmological Facts Not Yet In Play
 
 | Fact | Why withheld | Reveal condition |
 |---|---|---|
@@ -54,11 +56,11 @@ This file is itself `visibility: dm-only`. It should not be indexed in the playe
 
 ---
 
-## Category 3 — Items Whose Nature Is Withheld
+### Category 3 — Items Whose Nature Is Withheld
 
 | Fact | Why withheld |
 |---|---|
-| The scroll case is both key and binding — two halves of the same object separated deliberately | The session-6 revelation; the central twist of Campaign 1 |
+| The scroll case is an enchanted object of limited power designed to draw its holder to Karsac; it is not a key to the binding (DM decision 2026-12-17) | Reveals who arranged the company's arrival; see `items/the-scroll-case` |
 | The pierced river-stone — the seventh object; carried by Floki; its specific significance among the twelve | Floki's secret; not for player retrieval |
 | Brynjas-hidden-artefact — the players can discover it exists; its specific cosmological significance is DM-layer | The artefact is one of twelve; what the twelve are for is Campaign 1's deepest thread |
 | The Pryzi key — currently in Yantravaq possession; what it opens | Campaign 2 hinge; disclosed at Campaign 1 close |
@@ -67,7 +69,7 @@ This file is itself `visibility: dm-only`. It should not be indexed in the playe
 
 ---
 
-## Category 4 — PC Hidden Threads (Never Disclosed to Other Players)
+### Category 4 — PC Hidden Threads (Never Disclosed to Other Players)
 
 | PC | Withheld fact |
 |---|---|
@@ -80,7 +82,7 @@ This file is itself `visibility: dm-only`. It should not be indexed in the playe
 
 ---
 
-## Handling Queries That Approach These Facts
+### Handling Queries That Approach These Facts
 
 When a player-mode query approaches a withheld fact, the Karsac AI should:
 

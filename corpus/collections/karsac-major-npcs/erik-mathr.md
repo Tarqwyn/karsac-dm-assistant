@@ -3,14 +3,14 @@ id: npcs/erik-mathr
 type: npc
 visibility: dm-only
 canonical: speculative
-tags: [erik, ezrah, losweg, resistance, cleric, dm-layer, chapter-3-onwards]
+tags: [erik, ezrah, losweg, resistance, cleric, dm-layer, chapter-3-onwards, as-played, volume-1]
 related:
   factions: [cult-of-ezrah, house-mathr]
   forces: [ezrah, dhurvaq]
   npcs: [pell-duvash, erwing]
   items: [the-coded-message]
 summary: "Former companion; cleric of Ezrah; working inside Mathr's network from within; left the note that keeps Pell Duvash in place; is 'the Cleric' in the coded message; not yet revealed by name"
-last_updated: 2026-05-26
+last_updated: 2026-12-16
 ---
 
 # Erik Mathr
@@ -63,3 +63,11 @@ Erik's location in Session 2 is not specified in available sources. He is furthe
 - His current location is unknown to players and not specified in sources.
 - Whether Erwing will become part of his network is unresolved.
 - The full membership of his network beyond himself and the Halvash monk is not described.
+
+## Volume One — As Played
+
+> Moved to the player-facing file `npcs/erik` on 2026-12-17. Do not restate it here.
+
+### DM-Only
+
+- Played simply as "Erik"; his surname was never given at the table — the "Mathr" link here remains speculative.

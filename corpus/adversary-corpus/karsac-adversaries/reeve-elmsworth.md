@@ -1,5 +1,5 @@
 ---
-id: adversary/reeve-elmsworth
+id: adversaries/reeve-elmsworth
 proposal_type: adversary
 title: Reeve Elmsworth
 status: promoted

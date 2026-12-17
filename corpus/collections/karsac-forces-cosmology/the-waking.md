@@ -2,7 +2,7 @@
 id: forces/the-waking
 type: force
 subtype: active-condition
-visibility: player-facing
+visibility: dm-only
 canonical: canon
 tags: [cosmology, maharuq, the-waking, stormwatch, chapter-2, part-iv]
 related:
@@ -81,6 +81,6 @@ This is the reframe that changes the players' understanding of their mission. Th
 
 The Waking has been building since before the current campaign. The sealed location's opening was the most recent threshold, but the pressure has been increasing for longer than sixty years — longer than Mathr's shaping. The Captains' preparation spans centuries. The Waking is the frame inside which all of this is happening.
 
-## Ambiguities
+### Ambiguities
 
 - The precise timeline of when the Waking's current acceleration began (as opposed to the specific threshold event of the vault opening) is not specified in sources. Three months ago marks the vault; the broader intensification has no start date in the corpus.

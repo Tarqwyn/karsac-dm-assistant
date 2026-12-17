@@ -57,7 +57,7 @@ Vushhir is the voice of the Sourcebook's Parts I–III — its in-world scholarl
 - **Maresh ul-Venn** — Senior Archivist; quoted in the Sourcebook preface. See `npcs/maresh-ul-venn`.
 - **Archivist Solenne vel Dravik** — quoted in the Sourcebook's Lösweg chapter epigraph. See `npcs/archivist-solenne-vel-dravik`.
 - **Elder Maren** — holds the minority etymology view on the name *Lösweg*. See `npcs/elder-maren`.
-- **Serris** — Cobalt Soul archivist at Halvash; Vushhiri-trained; closest any scholar has come to connecting the Hiding's fragments. See `npcs/serris`.
+- **Serris** — Cobalt Soul archivist at Halvash; Vushhiri-trained; closest any scholar has come to connecting the fragments of Karsac scattered through Exandrian records. See `npcs/serris`.
 
 ## Connections
 

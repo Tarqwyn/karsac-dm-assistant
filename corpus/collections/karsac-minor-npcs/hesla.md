@@ -53,5 +53,5 @@ The party can learn everything Hesla knows in one conversation: she keeps an inh
 
 Do not resolve this. No follow-up NPC, no hook, no later payoff is currently scheduled. Hesla and the waystone are a self-contained ambient beat demonstrating that the Thinning's damage persists in small, communal ways even after the Chapter 2 artefacts were returned to the Maw. If a visual link to the Maw carving geometry is wanted later, the waystone can be quietly retconned as part of the twelve-point network — but do not seed that connection now, and do not let Hesla or the scene imply it.
 
-## Sources
+### Sources
 - None — original ambient content, Chapter 3 design session.

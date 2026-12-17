@@ -56,7 +56,7 @@ The cosmological tradition centres on Veldrasil — the World-Tree, not metaphor
 
 - **Jarl Mathr** — Lösweg inner council at Valweg; his family appeared sixty years ago with no antecedent. See `npcs/jarl-mathr`.
 - **Jarl Beorn** — leads the Valweg council; deep relationship with King Dugweb; deceived by Mathr, not corrupted. See `npcs/jarl-beorn`.
-- **Brynja Thorgrimsdotter** — head of the Törweg council; the clearest surviving expression of Lösweg particularity in the Waking's current phase. See `npcs/brynja-thorgrimsdotter`.
+- **Brynja Thorgrimsdotter** — head of the Törweg council; the clearest surviving expression of Lösweg particularity in the present age. See `npcs/brynja-thorgrimsdotter`.
 
 ## Connections
 
@@ -68,7 +68,7 @@ The cosmological tradition centres on Veldrasil — the World-Tree, not metaphor
 
 Lösweg is what Vishara is working against — and what the campaign is ultimately defending. The specific name. The exact verse. The irreducible individual. The tradition that refuses to let the dead become general. The fighters who know they will lose and fight anyway because fighting worthily is what the moment requires.
 
-The Waking threatens all of it at once. The question *what is left when the specific is gone?* is, first and most urgently, a question about Lösweg.
+The rising pressure threatens all of it at once. The question *what is left when the specific is gone?* is, first and most urgently, a question about Lösweg.
 
 ## Player Knowledge
 

@@ -12,7 +12,7 @@ related:
   forces: [maharuq]
   npcs: [threshold-bound-echo]
 summary: "Xyrrathh is a Dragonborn Sorcerer Exile and Ruin-Seeker; carries the dark vessel; blood not purely draconic; the Threshold-Bound Echo treated them differently."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # Xyrrathh
@@ -37,3 +37,5 @@ last_updated: 2026-05-27
 - Maharuq — the force their blood and vessel connect to.
 
 **Visibility Note:** Mixed.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

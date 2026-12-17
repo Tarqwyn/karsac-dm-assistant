@@ -12,7 +12,7 @@ related:
   factions: [shadow-walkers]
   events: [halvash-alley-fight]
 summary: "The Pryzi Key opens the sealed Pryzi Mountain vault; recovered by Shadow-Walkers from the Halvash archive in Session 1; currently in Yantravaq possession."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # The Pryzi Key
@@ -36,3 +36,5 @@ last_updated: 2026-05-27
 - Pryzi Mountain Vault — the location it opens.
 
 **Visibility Note:** DM-only. Players know it was taken; its destination and function are DM-layer.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

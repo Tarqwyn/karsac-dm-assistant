@@ -60,6 +60,6 @@ The Carver is a Vishara symptom at the individual scale — the Threshold-Caught
 
 Ragnfrid's tradition will hear what the Carver is doing before Ragnfrid can articulate it. Brynja's tailored hook for Ragnfrid sends him here specifically for this reason.
 
-## Ambiguities
+### Ambiguities
 
 - The precise mechanism of how the geometry propagates through the Carver is not specified in sources — inferred from the Vishara Principle of Dissipation operating at the individual scale.

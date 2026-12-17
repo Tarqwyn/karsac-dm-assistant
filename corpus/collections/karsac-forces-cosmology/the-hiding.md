@@ -2,7 +2,7 @@
 id: forces/the-hiding
 type: force
 subtype: structural-condition
-visibility: player-facing
+visibility: dm-only
 canonical: canon
 tags: [cosmology, dhurvaq, the-hiding, karsac, exandria, divine-gate, part-iv]
 related:
@@ -70,7 +70,7 @@ The Hiding does not command or erase. It conditions: the supporting structure fo
 
 With the Waking advancing, the Hiding's pressure is less consistent. The Captains' pre-Hiding channels to Exandria represent a permanent structural gap. The players themselves — arriving via the Halvash contact point, carrying the scroll case, carrying the bone disc — represent something the Hiding could not redirect. They are the moment Dhurvaq could not predict and has never been able to control.
 
-## Ambiguities
+### Ambiguities
 
 - Whether Halvash is an intentional exception in the Hiding (Dhurvaq permits it as a controlled point) or a gap Dhurvaq cannot close is not specified in sources. The canon preserves this as unknown.
 - The gods could, in principle, choose to end the Hiding if they understood what they were choosing. Whether they would is a question the Sourcebook's author cannot answer.

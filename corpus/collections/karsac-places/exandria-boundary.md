@@ -28,9 +28,9 @@ The Exandrian Boundary is not a geographical feature. It has no cliff, no gate, 
 
 Karsac is reachable. Ships can sail there. Halvash exists as a known contact point. The boundary does not prevent arrival; it prevents the *attention* required to purposefully seek arrival. A thought about Karsac that arises in Exandrian consciousness finds no supporting structure — no other thoughts, no traditions that have prepared the mind to receive it, no network of knowledge in which it can propagate.
 
-The blank spaces on Exandrian maps are not cartographic ignorance. They are the residue of the gods' encounter with Maharuq — the moment when the gods extended their perception toward the northwest, found what was there, and withdrew. Dhurvaq arranged the withdrawal. The gods felt it as their own decision. The blank spaces are what that feels like at the cartographic level.
+The blank spaces on Exandrian maps are not cartographic ignorance. They are the residue of the gods' encounter with Maharuq — the moment when the gods extended their perception toward the northwest, found what was there, and withdrew. The blank spaces are what that feels like at the cartographic level.
 
-Halvash represents the anomalous exception: a known controlled point of contact. Whether this exception is intentional in the Hiding's structure or a gap Dhurvaq cannot close is not specified in available sources.
+Halvash represents the anomalous exception: a known controlled point of contact.
 
 ## Player Knowledge
 
@@ -38,10 +38,12 @@ Players who have come from Exandria already know the boundary in practice — th
 
 ## DM-Only
 
+*Moved from public sections (2026-12-17 review):* Dhurvaq arranged the withdrawal. The gods felt it as their own decision. Whether Halvash is an intentional exception in the Hiding's structure or a gap Dhurvaq cannot close is not specified in available sources.
+
 The full Hiding mechanism — Dhurvaq's structural arrangement, the Divine Gate layer, the gods' unknowing participation — is DM-layer context. See `forces/the-hiding` for full detail.
 
 The boundary is showing cracks under the Waking's pressure. Serris has come closer than any Cobalt Soul scholar to connecting the fragments. The players themselves are the boundary's failure — they crossed, arrived, and are now inside. Dhurvaq cannot account for them.
 
-## Ambiguities
+### Ambiguities
 
 - The Halvash exception (why it is the known contact point) is not explained in available sources. See `forces/the-hiding` — flagged as ambiguity there also.

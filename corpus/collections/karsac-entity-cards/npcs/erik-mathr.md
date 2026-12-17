@@ -13,7 +13,7 @@ related:
   npcs: [pell-duvash, erwing]
   items: [the-coded-message]
 summary: "Erik Mathr is a former companion, cleric of Ezrah, working inside Mathr's network from within; left the note keeping Pell Duvash in place; is 'the Cleric' in the coded message."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # Erik Mathr
@@ -38,3 +38,5 @@ last_updated: 2026-05-27
 - Ezrah — his god; the force of liberation and naming cages.
 
 **Visibility Note:** DM-only. Players know only of "the Cleric" from the coded message.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

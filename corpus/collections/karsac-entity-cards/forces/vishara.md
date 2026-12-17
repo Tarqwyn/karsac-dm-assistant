@@ -13,8 +13,8 @@ related:
   factions: [shadow-walkers, house-mathr]
   concepts: [the-thinning-of-the-particular, the-threshold-caught]
   places: [torweg, losweg, the-maw]
-summary: "Vishara is the First Instrument of the Yantravaq; Principle of Dissipation; works through culture, attention, and political shaping; the active threat in Campaign 1."
-last_updated: 2026-05-27
+summary: "The Instrument of dissipation; manifested in Valweg for sixty years as 'the Custodian', bound to a black monolith beneath the Old Speaking House; admitted ordering the attack on Korvann's people; its tether was severed by Ragnfrid with Dugweb's sword at the end of Volume One — fate unknown"
+last_updated: 2026-12-16
 ---
 
 # Vishara
@@ -25,7 +25,7 @@ last_updated: 2026-05-27
 
 **Entity Type:** Force — Instrument of Maharuq
 
-**Retrieval Summary:** Vishara is the First Instrument of the Yantravaq — one of three intelligences shaped by proximity to Maharuq (the primordial principle of dissolution). Vishara's principle is Dissipation: the gradual removal of the edges of things without destroying them. It operates through culture (the Thinning of the Particular), political shaping (House Mathr, the Truthspeaker's thinning), and field operatives (Shadow-Walkers). It is the active threat in Campaign 1. Its fingerprints are visible in the contraction of Törweg.
+**Retrieval Summary:** The Instrument of dissipation; manifested in Valweg for sixty years as 'the Custodian', bound to a black monolith beneath the Old Speaking House; admitted ordering the attack on Korvann's people; its tether was severed by Ragnfrid with Dugweb's sword at the end of Volume One — fate unknown
 
 **Use For:** Identifying Vishara as the Campaign 1 primary antagonist force, routing to its methodology and instruments, distinguishing it from Maharuq and the other Yantravaq.
 
@@ -40,3 +40,5 @@ last_updated: 2026-05-27
 - The Holding — the counter-force keeping Brynja and others specific.
 
 **Visibility Note:** Mixed. Full cosmological framing is DM-layer.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

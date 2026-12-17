@@ -12,7 +12,7 @@ related:
   concepts: [the-crow]
   forces: [vishara]
 summary: "Rowan Thornevale is a human Fighter/Sorcerer Noble Exile; carries a name he does not know he shares with a dead king; the Crow marks his thresholds."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # Rowan Thornevale
@@ -36,3 +36,5 @@ last_updated: 2026-05-27
 - Korvann — a fellow PC; they share a connection noted in the canon file.
 
 **Visibility Note:** Mixed. Full background is in the PC file.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

@@ -14,7 +14,7 @@ related:
   events: [dugweb-annual-visit]
   concepts: [losweg-vassalage]
 summary: "King Dugweb is the ancient hereditary head of Zörsdkog; Kurogane-bearing; one of the five who stopped the Shade of Qadim al-Sharr; visits Lösweg annually."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # King Dugweb
@@ -39,3 +39,5 @@ last_updated: 2026-05-27
 - Dugweb Annual Visit — the political deadline of the Chapter 2–3 arc.
 
 **Visibility Note:** Player-safe overview. Kurogane and the Shade of Qadim al-Sharr details are not fully resolved in current Karsac canon.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

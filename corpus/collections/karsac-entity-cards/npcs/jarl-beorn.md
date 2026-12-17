@@ -12,8 +12,8 @@ related:
   npcs: [jarl-mathr, king-dugweb]
   factions: [losweg-council-inner]
   events: [dugweb-annual-visit]
-summary: "Jarl Beorn leads the Valweg council; has a deep personal relationship with King Dugweb; deceived by Mathr for sixty years but not corrupted; Brynja's named route forward."
-last_updated: 2026-05-27
+summary: "Leads the Valweg council; after Mathr's fall he took custody of the accused, received Dugweb's petition, granted the five the Freedom of Lösweg and 1,500 gp each, and holds Dugweb's sword in trust"
+last_updated: 2026-12-16
 ---
 
 # Jarl Beorn
@@ -24,7 +24,7 @@ last_updated: 2026-05-27
 
 **Entity Type:** NPC — major
 
-**Retrieval Summary:** Jarl Beorn leads the Lösweg inner council at Valweg and has a deep personal relationship with King Dugweb built across decades of annual visits. He has trusted Mathr for sixty years with no reason not to. He is deceived, not shaped — his convictions are his own. Brynja identifies him as the route forward: if shown the evidence, he will act, and acting means taking it to Dugweb.
+**Retrieval Summary:** Leads the Valweg council; after Mathr's fall he took custody of the accused, received Dugweb's petition, granted the five the Freedom of Lösweg and 1,500 gp each, and holds Dugweb's sword in trust
 
 **Use For:** Identifying Jarl Beorn as the happy-path council contact and Brynja's named route north, distinguishing him sharply from Jarl Mathr.
 
@@ -38,3 +38,5 @@ last_updated: 2026-05-27
 - Brynja — she names Beorn as the route forward from Törweg.
 
 **Visibility Note:** DM-only. Players know only his name from Brynja; the full detail is DM-layer.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

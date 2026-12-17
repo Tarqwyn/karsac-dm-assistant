@@ -3,7 +3,7 @@ id: entity-cards/forces/the-holding
 type: entity-card
 entity_type: force
 entity_id: forces/the-holding
-visibility: player-facing
+visibility: dm-only
 canonical: canon
 tags: [the-holding, dhurvaq, brynja, protection, torweg]
 related:

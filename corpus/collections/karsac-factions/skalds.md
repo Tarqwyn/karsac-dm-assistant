@@ -42,20 +42,15 @@ Those who encounter a Skald who has chosen to make their nature felt report a re
 
 ### Silenced Skalds — Vishara Symptom
 
-The silenced skald is one of the clearest Vishara indicators in the storyarch. Skalds do not go silent. The tradition is kept alive by being spoken — if it is not spoken, it ends. When more than one report of a silenced skald arrives, the players understand they are running out of time. The struggling speaking — Skalds who cannot reach the dead clearly, presence without clarity, like speaking through water — is the intermediate stage. The Truthspeaker is an advanced stage: tradition intact in form, wrong in weight.
+The silenced skald is one of the clearest Vishara indicators in the storyarch. Skalds do not go silent. The tradition is kept alive by being spoken — if it is not spoken, it ends. The struggling speaking — Skalds who cannot reach the dead clearly, presence without clarity, like speaking through water — is the intermediate stage.
 
 ### Ragnfrid
 
-Ragnfrid is a Skald travelling with the company — young, at the edge of a tradition responding to things it has never encountered. His Verse of the Sea in Session 1 landed on Xyrrathh at the moment of impact and something in Xyrrathh's presence answered the words themselves. His recognition of the Truthspeaker's wrong cadence at the south dock is the first moment in the campaign where a player character directly perceives Vishara's work. See `pcs/ragnfrid`.
-
-### The Truthspeaker's Wrongness
-
-The Truthspeaker is a real Skald — his tradition is intact in form, his formal cadence precise, his old metres correct. The weight underneath them is wrong. Ragnfrid hears it before he can articulate it. A Skald who carries the tradition and uses it in service of Mathr's political operations is not a Skald who has been destroyed. They are one who has been thinned. The form remains. The specific gravity has been removed.
+Ragnfrid is a Skald travelling with the company — young, at the edge of a tradition responding to things it has never encountered. His Verse of the Sea in Session 1 landed on Xyrrathh at the moment of impact and something in Xyrrathh's presence answered the words themselves. See `pcs/ragnfrid`.
 
 ## Connections
 
 - `pcs/ragnfrid` — the Skald in the party.
-- `npcs/the-truthspeaker` — a Skald whose tradition has been thinned.
 - `concepts/skald-tradition` — the broader concept file.
 - `forces/vishara` — silenced skalds as the clearest symptom.
 - `forces/ragnarholm` — the Skalds' eschatological function; connecting the living to the dead before the final battle.

@@ -15,15 +15,17 @@ source:
 
 # Karsac Mechanical Language
 
+## DM-Only
+
 **Rule ID:** `rules/house/karsac-mechanical-language`
 
 **Retrieval Summary:** Karsac rules text uses explicit wording for permission, prohibition, recharge, duration, and unresolved DM judgment.
 
-## Rule Summary
+### Rule Summary
 
 Karsac rule writing should be compact and unambiguous, with a clear split between written effect and DM interpretation.
 
-## Procedure
+### Procedure
 
 1. Use `can` for permission and `cannot` for prohibition.
 2. Use `must` only for compulsory outcomes.
@@ -31,11 +33,11 @@ Karsac rule writing should be compact and unambiguous, with a clear split betwee
 4. Use `DM call` when the source does not lock down the exact outcome.
 5. Keep retrieval summaries plain and table-facing rather than literary.
 
-## At the Table
+### At the Table
 
 Use this when drafting or revising Karsac rules so item text, house text, and profile answers stay consistent.
 
-## Common Questions
+### Common Questions
 
 ### When should a rule say DM call?
 
@@ -45,7 +47,7 @@ When current source material does not define the exact mechanical outcome and th
 
 No. Flavour can support the rule, but the procedure still needs to be explicit.
 
-## Related Rules
+### Related Rules
 
 - `rules/house/table-ruling-principles`
 - `rules/house/player-safe-rulings`

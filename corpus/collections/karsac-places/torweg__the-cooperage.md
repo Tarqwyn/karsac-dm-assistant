@@ -42,6 +42,6 @@ Players can see: the Carver carves the same spiral every afternoon. He cannot sa
 
 Hjalmar went into the Maw fracture and became the Threshold-Bound Echo — or encountered it, or was absorbed into its function in some way the sources do not fully specify. The Carver's compulsive spiral-carving is Vishara's work at the individual scale — specifically, the Threshold-Caught adjacent effect, where someone in proximity to deep Vishara influence picks up compulsive repetition without understanding it. The Carver has not been reached the way Vishara's willing servants are reached. He has simply been eroded to the point where the pattern leaks through.
 
-## Ambiguities
+### Ambiguities
 
 - The precise mechanism by which Hjalmar became the Threshold-Bound Echo is not specified in available sources.

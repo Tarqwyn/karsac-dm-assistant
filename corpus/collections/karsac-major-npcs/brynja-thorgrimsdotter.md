@@ -3,7 +3,7 @@ id: npcs/brynja-thorgrimsdotter
 type: npc
 visibility: player-facing
 canonical: provisional
-tags: [brynja, brynja-thorgrimsdotter, torweg, losweg, chapter-2, major-npc, council-head, artefact-keeper, dhurvaq-resistance]
+tags: [brynja, brynja-thorgrimsdotter, torweg, losweg, chapter-2, major-npc, council-head, artefact-keeper, dhurvaq-resistance, as-played, volume-1]
 related:
   places: [torweg]
   factions: [torweg-council]
@@ -12,7 +12,7 @@ related:
   forces: [vishara, dhurvaq, the-holding]
   events: [torweg-arrival, brynjas-briefing, south-dock-confrontation]
 summary: "Sixty-two-year-old head of the Törweg council; on the council since her thirties; widowed forty-one years; has kept a private record for two years; holds one of the twelve artefacts behind a hearth stone; DM-only: not reached by Vishara's fog."
-last_updated: 2026-06-29
+last_updated: 2026-12-16
 ---
 
 # Brynja Thorgrimsdotter
@@ -31,7 +31,7 @@ Active. Törweg. Commands ten Lösweg commandos holding the Maw under council au
 
 ## Knowledge State
 
-Fully read into the conspiracy at the level the Truthspeaker has shared. Knows Mathr is the operative problem. Knows the artefact network and its broad purpose. Does not know the Yngondi dimension fully — the Truthspeaker held that detail back.
+Fully read into the conspiracy at the level the Truthspeaker has shared. Knows Mathr is the operative problem. Knows the artefact network and its broad purpose.
 
 ## Overview
 
@@ -80,6 +80,13 @@ Brynja is Dhurvaq's quiet operation. She does not know this. The Holding distrib
 
 When the players tell her the Truthspeaker escorted Vane away, *"something happens in her face that is very controlled and very brief."* She knows what a polite escort by the Truthspeaker means. She knows Vane will not be questioned. She knows what the estate in the north means. She will not say so aloud.
 
-## Ambiguities
+### Ambiguities
 
 - Why Vishara's fog has not reached Brynja specifically is not mechanistically explained in sources. The DM layer attributes it to the Holding, but the Holding's mechanism in her case is suggestive rather than specified.
+
+## Volume One — As Played
+
+> Backfilled 2026-12-16 from session write-ups 08–15. Where this section conflicts with the planning/DM-layer text above, this section records what happened at the table.
+
+- Arranged Vane's passage south after Törweg (his escort betrayed him).
+- Letter after Volume One: Halvard is arguing about his ship again (he is recovering); Pell found a packet describing the key stolen at Halvash being sent on toward Pryz, with the White Hawk in the accounts again; papers held in Törweg. "For now, rest. You have earned that much. There will be a table waiting for you here."

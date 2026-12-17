@@ -52,6 +52,6 @@ Players who investigate Thread D learn: the Vane family is real and traceable. T
 
 Aldric does not know any of this. He has never needed to. He serves because his family has always served. When he begins to ask on the south dock — "that is forty-five years, and he does not look forty-five years older" — he is doing the arithmetic for the first time. The question is new. The Truthspeaker arrives to prevent it from becoming an answer.
 
-## Ambiguities
+### Ambiguities
 
 - The archivist who wrote the Vane lineage note ("traced to Havnarvik") is identified only by initials H-D in the archive records. See `npcs/archivist-h-d`.

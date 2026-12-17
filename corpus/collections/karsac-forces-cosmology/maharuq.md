@@ -4,13 +4,13 @@ type: force
 subtype: primordial
 visibility: player-facing
 canonical: canon
-tags: [cosmology, primordial, dissolution, maharuq, dm-layer, part-iv]
+tags: [cosmology, primordial, dissolution, maharuq, dm-layer, part-iv, as-played, volume-1]
 related:
   forces: [dhurvaq, yantravaq-collective, vishara, qathar, sukaveth, the-waking, the-hiding]
   places: [karsac, the-maw, yngondi-wastes]
   concepts: [the-thinning-of-the-particular, the-paradox-of-instruments]
 summary: "The primordial principle of dissolution; the direction toward undifferentiation; not evil, not hungry — moves as entropy moves"
-last_updated: 2026-05-26
+last_updated: 2026-12-16
 ---
 
 # Maharuq
@@ -42,11 +42,11 @@ This is the act that made Karsac. Not intention. Perception.
 
 Since that moment, Maharuq has had a location. A place where its pressure is most concentrated. The Stormwatch Mountains above Törweg sit above the deepest part of that concentration.
 
-### The Waking
+### Rising Pressure
 
-Maharuq does not sleep. What the oral traditions call sleeping and waking are the difference between a pressure that is stable and a pressure that is increasing. The current age is one of increasing pressure — the Waking. The sealed location in the Stormwatch Mountains opened itself three months before the campaign's Chapter 2 events because the pressure from below had increased to the point where the seal could no longer hold. See `forces/the-waking`.
+Maharuq does not sleep. What the oral traditions call sleeping and waking are the difference between a pressure that is stable and a pressure that is increasing. The current age is one of increasing pressure. The sealed location in the Stormwatch Mountains opened itself three months before the campaign's Chapter 2 events because the pressure from below had increased to the point where the seal could no longer hold.
 
-The Yantravaq are not causing the Waking. They are responding to it — positioning themselves for a world in which Maharuq is fully expressed.
+The Yantravaq are not causing the rising pressure. They are responding to it — positioning themselves for a world in which Maharuq is fully expressed.
 
 ### Relationship to Dhurvaq
 
@@ -83,7 +83,15 @@ The Dark Captains are intelligences that have been in relationship with Maharuq 
 
 Maharuq as a named cosmological entity arrives for players via the First Speaking fragment in Session 3. Full understanding of its nature arrives in fragments across Sessions 4–6. The Appendix C Yantravaq entry is never found complete in player-facing material — only fragments, always through discovery.
 
-## Ambiguities
+### Ambiguities
 
 - The Sourcebook's cosmology author notes that the "older feeling" claim — that Maharuq is the older of the two primordials — is the unanimous testimony of every tradition that has preserved knowledge of it, and acknowledges this is a claim difficult to verify. The canon treats it as true.
 - Whether Maharuq registers the Yantravaq's work in any sense analogous to awareness is explicitly left unresolved in the Sourcebook. The canon follows suit.
+
+## Volume One — As Played
+
+> Backfilled 2026-12-16 from session write-ups 08–15. Where this section conflicts with the planning/DM-layer text above, this section records what happened at the table.
+
+- First named to the party in Erik's letter (Ch3 S2): a pressure within the world toward a place where one thing ceases to remain separate from another; does not hate, does not plan; things near it learned to plan on its behalf (the Yantravaq).
+- Skuli: older than the gods; Karsac is the scar where the gods looked toward it and turned away; the great binding lies beneath Yngondi.
+- Maret: "the dark that exists before light has even been conceived"; not evil (no intention); like gravity or a river toward the sea; in **harmony**, not conflict, with Dhurvaq. "If enough boundaries fail… we're not only gone. We were never here."

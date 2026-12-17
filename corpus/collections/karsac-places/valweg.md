@@ -4,14 +4,14 @@ type: place
 subtype: city
 visibility: player-safe
 canonical: canon
-tags: [valweg, losweg, seat-of-government, fjords, chapter-3-onwards]
+tags: [valweg, losweg, seat-of-government, fjords, chapter-3-onwards, as-played, volume-1]
 related:
   places: [losweg, torweg, bay-of-whales, stormwatch-mountains]
   npcs: [jarl-mathr, jarl-beorn, king-dugweb, maret]
   factions: [losweg-council-inner]
   events: [dugweb-annual-visit]
 summary: "Seat of Lösweg government; deep in the Bay of Whales fjords; dark timber, fire-lit mead halls, longships in silhouette at dawn; the destination of the road north from Törweg"
-last_updated: 2026-05-26
+last_updated: 2026-12-16
 ---
 
 # Valweg
@@ -29,7 +29,7 @@ Valweg is nestled deep within the fjords of the Bay of Whales — the seat of L�
 
 Valweg sits more protected than Törweg — deeper in the fjords, further from the open Whale-Road, harder to reach. Where Törweg is the harder, more exposed of the two cities, Valweg is the political centre: seat of the inner council, home of Jarl Mathr's formal authority, and the destination of King Dugweb's annual visit.
 
-The inner council sits in Valweg. Jarl Beorn leads it; Jarl Mathr sits on it and has shaped it for sixty years. The annual visit from King Dugweb is managed from here — Mathr has handled every visit for sixty years, keeping the council, keeping the city, keeping a carefully constructed silence between Dugweb and the country he has come to see.
+The inner council sits in Valweg. Jarl Beorn leads it; Jarl Mathr sits on it and has shaped it for sixty years. The annual visit from King Dugweb is managed from here — Mathr has handled every visit for sixty years, keeping the council, keeping the city.
 
 A specific note from the Ch 2 BETA: the tapestries in Valweg's council chamber — the old ones that recorded specific battles, specific names, specific defeats as well as victories — have been burned. The new ones are beautiful and general. This is Vishara's work at the civic-memory scale.
 
@@ -59,6 +59,15 @@ Mathr's presence in Valweg is the political centre of Vishara's campaign-1 opera
 
 The Truthspeaker operates from Valweg — he was sent from Valweg when Mathr's intelligence confirmed the Greyback was coming back with strangers. His arrival in Törweg the night before the company's arrival is not coincidental.
 
-## Ambiguities
+### Ambiguities
 
 - The specific geography of Valweg relative to Törweg (sailing time, road distance) is not specified in the Sourcebook's Chapter 2 §I beyond "deeper in the fjords." The Chapter 2 BETA references sailing along the coast for the Bay of Whales as the next leg.
+
+## Volume One — As Played
+
+> Backfilled 2026-12-16 from session write-ups 08–15. Where this section conflicts with the planning/DM-layer text above, this section records what happened at the table.
+
+- Four times the size of Törweg; walls, gates, districts; newer streets wrapped around an old city whose oldest street signs share letterforms with Rowan's book. Grew around the Skald Academy.
+- Gate registry desk; the company was "expected" and lodged in watchable prepared rooms near the council hall; relay surveillance (porters, clerks).
+- Sub-locations (as played): `valweg/skald-academy`, `valweg/old-speaking-court`, `valweg/off-records-annex`, `valweg/old-speaking-house`; a waterfront rope yard; the civic district courtyard; the Darren/Darin Inn road; three approaches — Drovers Road, the coach yard on the old King's Road, the old Skald Road.
+- Valweg Watch requires formal statements after violence. The company holds the Freedom of Lösweg.

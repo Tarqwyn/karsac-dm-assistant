@@ -21,7 +21,3 @@ last_updated: 2026-05-26
 ## Overview
 
 The company entered Salsvault, an Aeorian pre-Calamity bioweapons laboratory under the ice of Eiselcross, because someone was sick and the antidote was there. They destroyed the Frigid Woe phials. They left with the scroll case — priced at fifteen gold, stored as ordinary inventory.
-
-No intelligence arranged this. No plan produced it. It is the purest accident in a chain of events otherwise shaped at every point by someone's intention.
-
-*They are carrying the answer since Session 1. They do not know this until Session 6.*

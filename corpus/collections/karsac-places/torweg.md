@@ -74,13 +74,13 @@ Törweg is Vishara's most-worked town in Lösweg — the Thinning is measurable 
 
 The Truthspeaker was in Törweg the day before the company arrived. His arrival is not coincidental — someone in Mathr's network was warned the Greyback was coming back with strangers.
 
-## Recent Events
+### Recent Events
 
 - Three months ago: a sealed location in the Stormwatch Mountains opened itself. Twelve objects were recovered. Vane began moving them south on Mathr's orders.
 - Two weeks ago: Vane's men took Captain Tor Ashfen (Coldfront) after he came back from Halvash asking different questions.
 - Yesterday: the man with the black pin arrived from Valweg.
 - This morning: the Greyback came in with the company.
 
-## Ambiguities
+### Ambiguities
 
 - The Sourcebook TOC spells the town *Torweg* (without umlaut); Chapter 2 BETA and performance doc spell it *Törweg*. Normalised to **Törweg** throughout per canonical conventions.

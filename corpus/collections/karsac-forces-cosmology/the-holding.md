@@ -2,7 +2,7 @@
 id: forces/the-holding
 type: force
 subtype: active-condition
-visibility: player-facing
+visibility: dm-only
 canonical: canon
 tags: [cosmology, dhurvaq, the-holding, brynja, protection, storyarch]
 related:
@@ -62,6 +62,6 @@ The Holding's presence in Törweg is why the players have someone to brief them.
 
 This is also the thematic answer to the portent question — *what is left when the specific is gone?* — at the scale of a single person. Brynja is left. Holding a record. Holding a stone in front of an artefact she doesn't understand. Being, specifically, herself, in a town where everyone else has gotten slightly less specific.
 
-## Ambiguities
+### Ambiguities
 
 - The storyarch attributes Brynja's resistance to Dhurvaq's quiet operation but does not specify a mechanism — only that the Holding distributes protection in small unnoticed acts. The canon preserves this as suggestive rather than mechanically precise.

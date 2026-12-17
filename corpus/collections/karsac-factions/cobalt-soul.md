@@ -19,7 +19,7 @@ last_updated: 2026-05-26
 **Canon File ID:** `factions/cobalt-soul`
 **Retrieval Summary:** Order within the church of Ioun; dedicated to the preservation and distribution of truth; maintains an archive at Halvash; Serris is their operative in the campaign.
 
-> Order within the church of Ioun; dedicated to the preservation and distribution of truth; archive at Halvash; the closest any organisation has come to connecting the Hiding's fragments.
+> Order within the church of Ioun; dedicated to the preservation and distribution of truth; archive at Halvash; the closest any organisation has come to connecting the fragments of Karsac scattered through Exandrian records.
 
 ## Overview
 
@@ -29,7 +29,7 @@ The Cobalt Soul is an order within the church of Ioun, the Knowing Mistress, ded
 
 ### Mission
 
-The Cobalt Soul's mission is epistemic: find, preserve, and distribute truth. In Halvash, this mandate runs directly into the Hiding's mechanisms — the absence of supporting structure that prevents knowledge of Karsac from propagating. The archive holds records that do not connect to each other because the connections require knowledge no Exandrian scholar has been prepared to receive.
+The Cobalt Soul's mission is epistemic: find, preserve, and distribute truth. In Halvash, this mandate runs directly into the absence of supporting structure that prevents knowledge of Karsac from propagating. The archive holds records that do not connect to each other because the connections require knowledge no Exandrian scholar has been prepared to receive.
 
 Serris has been building that preparatory knowledge piece by piece for three years. She is the closest any Cobalt Soul scholar has come to connecting the fragments.
 
@@ -45,7 +45,6 @@ Erwing Smallfoot was tasked with delivering a coded message to Serris from a Cob
 
 - `npcs/serris` — the Halvash operative; travels with the company from Chapter 2.
 - `places/halvash` — the archive's location; the anomalous controlled contact point.
-- `forces/the-hiding` — the Hiding's mechanisms are what make the Cobalt Soul's work in Halvash so difficult; the archive's fragments don't connect because Dhurvaq has ensured the supporting structure doesn't exist.
 
 ## Ambiguities
 

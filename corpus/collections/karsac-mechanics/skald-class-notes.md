@@ -13,6 +13,8 @@ last_updated: 2026-05-26
 
 # Skald Class Notes
 
+## DM-Only
+
 **Canon File ID:** `mechanics/skald-class-notes`
 **Retrieval Summary:** Reference to the Skald class draft document for Ragnfrid's custom class; not reproduced here
 > Custom class for Ragnfrid; full mechanics 

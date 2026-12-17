@@ -21,7 +21,7 @@ last_updated: 2026-05-26
 
 ## Overview
 
-King Dugweb visits Lösweg once a year. Jarl Mathr has managed every visit for sixty years — keeping the council, keeping the city, keeping a carefully constructed silence between Dugweb and the country he has come to see.
+King Dugweb visits Lösweg once a year. Jarl Mathr has managed every visit for sixty years — keeping the council, keeping the city.
 
 The visit is approaching in seven weeks from the Chapter 2 events. Brynja's closing recommendation: if the players can reach Valweg before Dugweb's visit and put the truth in front of Jarl Beorn, they may have the only chance anyone has had to show Dugweb what Mathr has kept him from seeing.
 

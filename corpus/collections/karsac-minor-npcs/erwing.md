@@ -47,7 +47,7 @@ The Cobalt monk who gave Erwing the message was part of Erik Mathr's network —
 
 Whether Erwing becomes part of Erik's network is not resolved in available sources. He carries the message because a dying man asked him to. That is the full scope of his known intention.
 
-## Ambiguities
+### Ambiguities
 
 - No background document exists for Erwing in the current corpus.
 - His extended characterisation, history, and motivations are not developed in available sources.

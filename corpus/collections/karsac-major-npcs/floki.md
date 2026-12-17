@@ -59,6 +59,6 @@ The seventh object is the pierced river-stone. It is the binding artefact's most
 
 The second half of the prophecy (for the DM only): *"And those who come from the wrong direction will stand at the place where the sleeping thing has been bound, and they will be asked to choose. And the choice will not be the one they came expecting."* — Suggested text only; adjust when the players reach Session 5 or the Mathr confrontation.
 
-## Ambiguities
+### Ambiguities
 
 - The exact nature of Floki's grandmother's gift (sea-reader vs Skald tradition) is deliberately left vague in sources. She is described as a sea-reader, not a Skald, as a distinct category. What that category entails is not specified.

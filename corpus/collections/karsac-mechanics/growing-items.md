@@ -13,19 +13,21 @@ last_updated: 2026-06-29
 
 # Growing Magic Items — PC Artefacts
 
+## DM-Only
+
 **Canon File ID:** `mechanics/growing-items`
 **Retrieval Summary:** Design principles and growth tables for the four PC growing artefacts; level opens the door, story turns the key; Ravenwake, The Black Question, Caeli's Vigil, The Oath-Ring of Veyr.
 
 > Level opens the door; story turns the key. Four items that reveal why they matter, not just what they do.
 
-## Design Principles
+### Design Principles
 
 - Items do not gain automatically on level-up — each awakening needs a story trigger.
 - Early growth is sideways: names, senses, reactions, recognition before raw attack bonuses.
 - +3 is the practical ceiling; a legendary item changes what is possible rather than just adding bigger numbers.
 - Each item solves a specific story problem once per arc: not more damage, but permission to do something otherwise impossible.
 
-## The Four Items
+### The Four Items
 
 | Character | Item | Origin | Core Identity |
 |---|---|---|---|
@@ -34,7 +36,7 @@ last_updated: 2026-06-29
 | Korvann | Caeli's Vigil | Given by NPC | Boundary, grief, undead, true trails, holding the line |
 | Ragnfrid | The Oath-Ring of Veyr | Floki, before Törweg | Names, oaths, memory, truth, witness |
 
-## Hidden Legendary Purposes by Arc
+### Hidden Legendary Purposes by Arc
 
 | Arc | Item | Hidden Purpose |
 |---|---|---|
@@ -43,7 +45,7 @@ last_updated: 2026-06-29
 | Arc 3 | Ravenwake | Master blood, fear, shame, and violent inheritance |
 | Arc 4 | All three + Oath-Ring as witness | Truth named, boundary held, choice free |
 
-## Growth Tables
+### Growth Tables
 
 Full growth tables for each item are in , §§5–8. Each table covers: item state (Sleeping / Named / Stirred / Awakened / Ascendant), story trigger, mechanical benefit, and DM reveal flavour. Reference the source document for full mechanical text.
 
@@ -53,7 +55,7 @@ Key awakening triggers (condensed):
 - **Caeli's Vigil Named (Level 5):** Korvann protects someone from undead, shadow, or a false trail.
 - **Oath-Ring Named (Level 5):** Ragnfrid uses verse to stop violence, reveal truth, or make someone keep faith.
 
-## DM Running Notes
+### DM Running Notes
 
 When an item awakens, describe perception first: warmth, pressure, sound, wind, grain, old verse, silence. Never announce: "your item has levelled up."
 

@@ -11,7 +11,7 @@ related:
   forces: [maharuq, yantravaq-collective, vishara, qathar]
   places: [the-maw]
 summary: "Sukaveth is the Third Instrument of the Yantravaq; Principle of Equilibrium; the oldest; the endpoint embodied; players should finish Campaign 1 knowing it exists — not what it is."
-last_updated: 2026-05-27
+last_updated: 2026-12-16
 ---
 
 # Sukaveth
@@ -34,3 +34,5 @@ last_updated: 2026-05-27
 - Yantravaq Collective — Sukaveth is the oldest of three.
 
 **Visibility Note:** DM-only. Detail limited in current canon.
+
+**Volume One As-Played:** see the "Volume One — As Played" section of the primary detail file.

@@ -48,9 +48,9 @@ Five objects remain in and around Törweg. Vane has been moving the most signifi
 
 ### The Pattern
 
-The bronze disc's markings match the bone disc and the scroll case geometry. The pattern is the binding. Each artefact is a face of the same structure. Together they form the map of what holds Vishara to material existence on this plane.
+The bronze disc's markings match the bone disc. The pattern is the binding. Each artefact is a face of the same structure. Together they form the map of what holds Vishara to material existence on this plane.
 
-When the recovered artefacts came near the remaining Törweg objects and the scroll case at the south dock, something happened — a low hum at the edge of hearing; the scroll case opened once on its own; the warmth in Floki's coat increased briefly. The pattern recognises itself across the components.
+When the recovered artefacts came near the remaining Törweg objects at the south dock, something happened — a low hum at the edge of hearing; the warmth in Floki's coat increased briefly. The pattern recognises itself across the components.
 
 ## DM-Only
 
@@ -58,7 +58,7 @@ The twelve objects together constitute the binding mechanism. Their dispersal is
 
 The fact that Vane has been moving them south on Mathr's orders without knowing what they are is the most politically significant operational fact: Mathr knows what the artefacts are and wants them removed from Lösweg. He does not want the binding accessible. This is either because he is genuinely loyal to Vishara's direction (keep the binding dispersed) or because the binding's location, if found, would point back to him.
 
-## Ambiguities
+### Ambiguities
 
 - The specific identities of the three smaller objects Floki does not open are not described in sources.
 - The total distribution of the twelve (how many with Kohlmar in Bruithwr, how many Vane still has, how many Brynja has secured) is not precisely specified beyond "seven on the Greyback, five in Törweg."

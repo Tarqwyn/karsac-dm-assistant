@@ -31,7 +31,7 @@ Ashvein is a rare material — volcanic in colour, dark, neither quite glass nor
 
 Ashvein predates the arcane framework. It does not register to arcane detection — not because it is hidden, but because the category of detection does not apply to it. Confirmed in Session 3: Rowan reached for Ragnfrid's Oath-Ring and Korvann's bow and found the same absence in both. Any item bearing Ashvein is expected not to register. The Oath-Ring is such an item: on closer inspection its inscription is Ashvein worked into the old silver, which is why it does not register despite reading as an ordinary heirloom. See `items/ragnfrids-arm-ring`, `pcs/korvann`.
 
-Ashvein maintains boundaries. It holds the edge of the particular in place, and it appears to protect its bearer from the smoothing to some extent. The clearest case is the Truthspeaker, whose Ashvein pin of office has kept his Skald tradition intact through twenty years of proximity to Mathr that would otherwise have thinned it — he does not know this is why. This binding, boundary-holding quality stands structurally opposite the smoothing's erosive, dissolving quality. The full relationship between the two is not yet understood. See `npcs/the-truthspeaker`, `concepts/the-smoothing`.
+Ashvein maintains boundaries. It holds the edge of the particular in place. This boundary-holding quality stands structurally opposite the smoothing's erosive, dissolving quality. The full relationship between the two is not yet understood. See `concepts/the-smoothing`.
 
 ## The Cross-Reference
 

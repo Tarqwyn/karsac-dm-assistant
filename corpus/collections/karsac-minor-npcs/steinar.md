@@ -2,7 +2,7 @@
 id: npcs/steinar
 type: npc
 subtype: null
-visibility: mixed
+visibility: player-facing
 canonical: provisional
 tags: [ambient, north-road, chapter-3-onwards, mathr-network]
 related:
@@ -50,5 +50,5 @@ The party can tell they're being watched and that Steinar is uncomfortable about
 
 Steinar is not a Mathr agent in any meaningful sense — he's the most human-scale demonstration available that Mathr's reach doesn't require malice or awareness at every level, just habit and small compliances. This is the "even Mathr's men are not evil" beat. Do not let him know or reveal anything about Vishara, the artefacts, or the network. His report simply confirms strangers are moving north, on foot, no accounted-for business.
 
-## Sources
+### Sources
 - None — original ambient content, Chapter 3 design session.

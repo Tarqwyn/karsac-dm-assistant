@@ -4,7 +4,7 @@ type: concept
 subtype: null
 visibility: player-facing
 canonical: provisional
-tags: [xyrrathh, whispers, ashvein, the-silence, the-balance, chapter-2-onwards]
+tags: [xyrrathh, whispers, ashvein, the-silence, the-balance, chapter-2-onwards, as-played, volume-1]
 related:
   pcs: [xyrrathh]
   items: [the-black-question, the-dark-vessel]
@@ -14,7 +14,7 @@ sources:
   - merged-timeline.md
   - Xyrrathh_-_Background.docx
 summary: "A presence or presences bound to Xyrrathh, of contested number and origin; withdrew in anger after seizing control during an outburst; their return and intentions remain unresolved."
-last_updated: 2026-07-04
+last_updated: 2026-12-16
 ---
 
 # The Whispers
@@ -64,3 +64,9 @@ Planned reveal (hold until Arc 1 closes): a whisper states, unprompted, *"One of
 | Late, unprompted, unrelated to the scene at hand | "One of the three is gone. The others will feel it." |
 
 Design reference: Elric/Stormbringer (tone and bond-logic only) — must never surface in player-facing text, NPC dialogue, or session material.
+
+## Volume One — As Played
+
+> Backfilled 2026-12-16 from session write-ups 08–15. Where this section conflicts with the planning/DM-layer text above, this section records what happened at the table.
+
+- Silent after Erik's letter (Ch3 S2); one calm voice returned ("Not his. Taken."); defended him against Vishara ("He is ours"); a bigger voice in the void; see `pcs/xyrrathh` As-Played.

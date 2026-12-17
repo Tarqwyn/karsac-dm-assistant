@@ -10,22 +10,22 @@ related:
   npcs: [edvar-solm, erwing]
   items: [the-coded-message, the-maw-carving, the-bone-disc]
   forces: [the-hiding]
-summary: "Cobalt Soul archivist at Halvash; closest any scholar has come to connecting the Hiding's fragments; asked to travel with the company after three years of working up to it"
+summary: "Cobalt Soul archivist at Halvash; closest any scholar has come to connecting the fragments of Karsac scattered through Exandrian records; asked to travel with the company after three years of working up to it"
 last_updated: 2026-05-26
 ---
 
 # Serris
 
 **Canon File ID:** `npcs/serris`
-**Retrieval Summary:** Cobalt Soul archivist at Halvash; closest any scholar has come to connecting the Hiding's fragments; asked to travel with the company after three years of working up to it.
+**Retrieval Summary:** Cobalt Soul archivist at Halvash; closest any scholar has come to connecting the fragments of Karsac scattered through Exandrian records; asked to travel with the company after three years of working up to it.
 
-> Cobalt Soul archivist at Halvash; closest any scholar has come to connecting the Hiding's fragments; has been working up to asking for three years.
+> Cobalt Soul archivist at Halvash; closest any scholar has come to connecting the fragments of Karsac scattered through Exandrian records; has been working up to asking for three years.
 
 ## Overview
 
 Serris is a Cobalt Soul archivist at the Halvash archive. They asked to travel with the company. They had been working up to asking for three years. The company said yes.
 
-The Sourcebook's Appendix A notes: Serris is the closest any Cobalt Soul scholar has come to connecting the fragments the Hiding has left in Exandrian consciousness — the disconnected records, the charts that don't connect, the knowledge that fails to propagate because the supporting structure isn't there. They have been building that supporting structure piece by piece.
+The Sourcebook's Appendix A notes: Serris is the closest any Cobalt Soul scholar has come to connecting the fragments Karsac's absence has left in Exandrian consciousness — the disconnected records, the charts that don't connect, the knowledge that fails to propagate because the supporting structure isn't there. They have been building that supporting structure piece by piece.
 
 ## Description
 
@@ -39,7 +39,7 @@ Careful, precise, quietly excited when they find what they are looking for. They
 
 ## Motivations
 
-**What they want:** to connect the fragments. To understand what the Hiding is. To not be the person who was closest and missed it.
+**What they want:** to connect the fragments. To understand why Karsac has dropped out of Exandrian knowledge. To not be the person who was closest and missed it.
 
 **What they carry:** the coded message, after Erwing delivers it. They read it in Brynja's hall and go very quiet — a different quiet than the Maw quiet. They do not know who the Cleric is.
 

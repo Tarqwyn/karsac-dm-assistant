@@ -3,35 +3,37 @@ id: npcs/aldric-vane
 type: npc
 visibility: player-facing
 canonical: provisional
-tags: [torweg, housecarl, losweg, chapter-2, major-npc, vishara-instrument]
+tags: [torweg, housecarl, losweg, chapter-2, major-npc, vishara-instrument, as-played, volume-1]
 related:
   places: [torweg, torweg/south-dock, valweg]
   factions: [house-vane-mathr, losweg-council-inner]
   npcs: [jarl-mathr, brynja-thorgrimsdotter, the-truthspeaker, tor-ashfen]
   items: [mathr-token, aldric-letter]
   events: [south-dock-confrontation]
-summary: "Housecarl-Captain of Törweg, fifteen years; loyal Lösweg housecarl serving Jarl Mathr without question; not a villain — exactly what he appears to be; on the south dock, beginning to ask"
-last_updated: 2026-06-29
+summary: "Mathr's sworn man who ran the Törweg removals on Mathr's orders; betrayed by his own housecarls and hunted by Instrument-touched assassins; rescued by the company, he asked Mathr 'did you order my death?' and then surrendered to stand trial"
+last_updated: 2026-12-16
 ---
 
 # Aldric Vane
 
 **Canon File ID:** `npcs/aldric-vane`
-**Retrieval Summary:** Housecarl-Captain of Törweg, fifteen years; loyal Lösweg housecarl serving Jarl Mathr without question; not a villain — exactly what he appears to be; on the south dock, beginning to ask.
+**Retrieval Summary:** Mathr's sworn man who ran the Törweg removals on Mathr's orders; betrayed by his own housecarls and hunted by Instrument-touched assassins; rescued by the company, he asked Mathr 'did you order my death?' and then surrendered to stand trial
 
 > Housecarl-Captain of Törweg, fifteen years; loyal; not a villain — exactly what he appears to be; the trail goes north, not through him.
 
 ## Status
 
-Alive. Taken by the Truthspeaker following dock confrontation. Being honoured, retired, and quietly removed — as Brynja described. Not available as a witness. Location undisclosed.
+Alive. Fought and killed his own infiltrated housecarls at the south dock when they refused his stand-down order, then surrendered the shipment. Taken by the Truthspeaker following the confrontation. Being honoured, retired, and quietly removed — as Brynja described. Not available as a witness. Location undisclosed.
 
 ## Canonical Role
 
-Unwitting pawn. Served Mathr faithfully for fifteen years without questioning orders. Turned at the south dock after connecting four pieces of evidence: the quiet transit passengers, the wrong-hand letter, the Ashvein token worn by housecarls, and the logic of collection vs preservation. Did not fight. Stood down voluntarily.
+Unwitting pawn. Served Mathr faithfully for fifteen years without questioning orders. Turned at the south dock after connecting four pieces of evidence: the quiet transit passengers, the wrong-hand letter, the Ashvein token worn by housecarls, and the logic of collection vs preservation.
+
+**As actually played (Chapter 2, Session 4 — "Reckoning at the South Dock"):** Vane ordered his own housecarls to stand down. Five of them broke formation instead and attacked — loyal to Mathr, not to him, overheard saying "we must stop this, he would want us to stop this." Convinced by their refusal as much as by the evidence, Vane turned his own blade on his own infiltrated men; the decisive blow was his. He did not seek the fight, but he did not stand aside from it either. Afterward, he surrendered the shipment outright: "Take the crates. I will not stop you."
 
 ## Do Not Play As
 
-Do not play Vane as corrupted, complicit, or ideologically aligned with Mathr. He is a good man who served loyally and never asked why. His turn is the result of evidence, not conscience failure.
+Do not play Vane as corrupted, complicit, or ideologically aligned with Mathr. He is a good man who served loyally and never asked why. His turn is the result of evidence, not conscience failure. Do not play the south dock fight as Vane initiating violence, either — he gave the stand-down order first; the housecarls' refusal and attack is what forced his hand.
 
 ## Overview
 
@@ -78,3 +80,13 @@ Working-man's directness. Speaks Lösweg first; broken Common when he has to. Th
 Vane is going to be silenced. He has begun to ask questions and Mathr cannot have a Housecarl-Captain who asks questions. Whether he is killed outright, memory-adjusted, or genuinely retired to an estate in the north is DM discretion. Brynja's read: the estate is real, the retirement is not voluntary, and he will not be seen again.
 
 The most recent letter of authority — the one with Mathr's seal but not Mathr's handwriting — is the tell that Vane himself has not processed. If the players recover it from his body or from the warehouse, it establishes that someone else is now writing Mathr's orders. Vane has been carrying orders whose authorship he has not examined. See `items/aldric-letter`.
+
+## Volume One — As Played
+
+> Backfilled 2026-12-16 from session write-ups 08–15. Where this section conflicts with the planning/DM-layer text above, this section records what happened at the table.
+
+- Moved what Mathr ordered moved (Truthspeaker's letter); the Valweg public story tried to make him the sole author.
+- After the company left Törweg, Brynja arranged his ship south; his three housecarls attacked him at a launch — he killed two, the third fled. Wounded and on foot, he went to ground in the mountains.
+- Answered Xyrrath's Sending; met at the broken witness stone on the old Skald Road; rescued at a stream crossing fighting an ash-bound captain and false Walkers who ignored everyone but him; directed the bridge defence.
+- Read the order for his death beside the order for his return alive. Still believes in independence; doubts independence bought with debt. "My loyalty entitles him to be heard. It does not entitle him to my agreement."
+- Entered Valweg openly; survived the courtyard ambush; asked Mathr his question; surrendered after Mathr's arrest; contrite; to stand trial; Mathr asked leniency for him.
