@@ -32,7 +32,7 @@ source_prompt: >-
       - places/the-road-north
       - places/valweg
     npcs:
-      - npcs/ragnfrid
+      - pcs/ragnfrid
     items:
       - items/the-scroll-case
     events: []
@@ -155,7 +155,7 @@ promoted_at: '2026-07-04T17:39:42.206Z'
 
 A short length of waxed cord, snapped rather than untied, with a small strip of paper still knotted to one end. The paper is blank on both sides except for a single pressed mark near the torn edge — not writing exactly, more a stamp, pressed into the wax while it was still soft.
 
-## Narrative Significance
+## DM-Only — Narrative Significance
 
 This item establishes a concrete link between the party's pursuers and Valweg, providing a geographic anchor to their investigation without revealing specific individuals or motives. It serves as a breadcrumb leading towards potential allies or enemies within Valweg’s council. Provisional: The stamp itself is likely copied, not unique, allowing for deception.
 

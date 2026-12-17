@@ -1,0 +1,32 @@
+{
+  "id": "chapter-4-progress",
+  "type": "chapter-progress",
+  "campaign": "karsac",
+  "chapterId": "chapter-4",
+  "source": "chapter-plan",
+  "importStatus": "live",
+  "currentCheckpoint": {
+    "id": "checkpoint-0",
+    "index": 0,
+    "label": "Opening",
+    "pauseLabel": null,
+    "pauseClass": null,
+    "recap": []
+  },
+  "checkpoints": [],
+  "coverage": {
+    "facts": {
+      "completed": 9,
+      "total": 26
+    },
+    "handouts": {
+      "completed": 1,
+      "total": 7
+    },
+    "beats": {
+      "completed": 28,
+      "total": 54
+    },
+    "percent": 44
+  }
+}

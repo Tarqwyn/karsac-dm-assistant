@@ -1,0 +1,552 @@
+{
+  "id": "chapter-1-scenes",
+  "type": "chapter-scenes",
+  "campaign": "karsac",
+  "chapterId": "chapter-1",
+  "source": "Karsac Chp1.docx (The Edge of Everything) — reverse-engineered from prose + DM plan",
+  "importStatus": "reconstructed",
+  "scenes": [
+    {
+      "id": "departure",
+      "label": "1 · The Departure",
+      "kind": "scene",
+      "order": 10,
+      "meta": "Scene 1 · Syrinlya · The Buyer",
+      "title": "The Departure",
+      "summary": "The Buyer pays out the Frozen Sick reward, then sets a gilded Aeorian scroll case on the table and offers passage east — toward a place no chart agrees on.",
+      "facts": [
+        "scroll-case-margin",
+        "buyer-offer"
+      ],
+      "handouts": [
+        "H1"
+      ],
+      "beats": [
+        "beat-the-map",
+        "beat-the-silence",
+        "beat-the-offer"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "Scene Target",
+          "bodyHtml": "Three beats only. The Buyer does not make speeches. Wrap up the Frozen Sick reward efficiently, then pause and set the scroll case on the table. The care with which they handle it is itself a statement."
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "The Buyer",
+          "bodyHtml": "The Buyer turns the case in their hands, studying it the way you study a thing you are not certain is safe to hold. &quot;The cosmological charts are standard Aeorian work. Competent. Unremarkable. But here —&quot; a finger traces the margin &quot;— this is not the same hand. This is not the same purpose.&quot; They set it flat on the table. &quot;These bearings run northwest. Beyond Eiselcross. Beyond the Frigid Depths. Beyond anything on any map I have held in thirty years.&quot;"
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "The Buyer, translating the margin phrase",
+          "bodyHtml": "&quot;Where the gods did not reach — it was already old.&quot;"
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "The Buyer",
+          "bodyHtml": "&quot;I have found references to Halvash before. I have found references to eastern traders. I have found references to a cold current in the Frigid Depths. I had never, until this morning, understood that these were the same subject.&quot;"
+        },
+        {
+          "type": "actions",
+          "label": "Handout",
+          "actions": [
+            { "kind": "handout", "id": "H1", "label": "Scroll Case Fragment" }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "slate",
+          "label": "Beat Three · The Offer",
+          "bodyHtml": "&quot;I have arranged passage on the Windmere. Captain Cumbria makes the Halvash run quarterly. She knows the Glasswake — a current through the Frigid Depths that most captains don't know exists and fewer can find. With fair conditions she puts you at Halvash in five or six days.&quot; A pause. &quot;The passage is not cheap. And Halvash is not the destination. It is the threshold. I cannot tell you what lies beyond it. I can tell you that Aeor stored this knowledge in a weapons laboratory. Not a library. Not an archive. A laboratory where they built diseases to kill gods. That choice means something. I suspect you will find out what.&quot; The cost is significant — not ruinous, enough that the players feel the commitment. When they agree, the Buyer simply nods. They were expecting this."
+        },
+        {
+          "type": "actions",
+          "label": "Mark what landed",
+          "actions": [
+            { "kind": "fact", "id": "scroll-case-margin", "label": "The scroll case margin is not Aeorian cosmology — it points northwest, beyond every known chart" },
+            { "kind": "fact", "id": "buyer-offer", "label": "The Buyer arranges passage on the Windmere toward Halvash" },
+            { "kind": "beat", "id": "beat-the-map", "label": "Beat One — The Map" },
+            { "kind": "beat", "id": "beat-the-silence", "label": "Beat Two — The Silence" },
+            { "kind": "beat", "id": "beat-the-offer", "label": "Beat Three — The Offer" }
+          ]
+        }
+      ],
+      "notesMd": "Reconstructed scene for the campaign opener. Establishes the scroll case as the throughline object and commits the party to sailing east.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T16:00:00.000Z",
+      "played": true
+    },
+    {
+      "id": "glasswake-crossing",
+      "label": "2 · The Glasswake Crossing",
+      "kind": "scene",
+      "order": 20,
+      "meta": "Scene 2 · Aboard the Windmere · Five to Six Days",
+      "title": "The Glasswake Crossing",
+      "summary": "Captain Cumbria finds the hidden current. Sailor lines drop one per night. On night three, the Deepwhale keeps pace beneath the hull for an hour, then is gone.",
+      "facts": [
+        "glasswake-found",
+        "deepwhale-sighting"
+      ],
+      "handouts": [],
+      "beats": [
+        "sailor-lines-dropped",
+        "deepwhale-recognition"
+      ],
+      "blocks": [
+        {
+          "type": "npc-card",
+          "id": "c-cumbria",
+          "name": "Captain Cumbria",
+          "role": "Captain, the Windmere",
+          "rows": [
+            { "label": "Who", "textHtml": "One of perhaps four or five living western captains who know the Glasswake. Learned it from her father, who learned it from his — corrected by experience, never written fully in one place." },
+            { "label": "Sound", "textHtml": "Experienced, direct, curious about her unusual passengers in a way she keeps tightly contained." }
+          ]
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Cumbria, day three, not looking at the passengers",
+          "bodyHtml": "&quot;We're on it. The Glasswake. You won't find it on any chart you've ever seen. My father found it from his father's notes, corrected by thirty years of sailing it himself. I've corrected it further.&quot; A pause. &quot;Stay on it and Halvash is two more days. Lose it in the night and we could be out here considerably longer.&quot;"
+        },
+        {
+          "type": "lines",
+          "who": "Sailor lines — one dropped per quiet night",
+          "hint": "never explained, never followed up",
+          "lines": [
+            { "cue": "Night one, a young deckhand coiling rope", "textHtml": "&quot;First time this far north? You get used to the dark. The dark doesn't get used to you, though. Just something I was told.&quot;" },
+            { "cue": "Night two, an older sailor at dusk", "textHtml": "&quot;We'll find the current in the morning or we won't. Captain always finds it. Her father always found it. I've never asked what happens to the ships that don't.&quot;" },
+            { "cue": "Night three, a crew member making the flat-hand gesture as the Deepwhale surfaces", "textHtml": "&quot;Deepwhale. Don't come this far east normally. My grandfather saw one once. He said they're older than the ocean itself. Said when they follow a ship it's because they recognise something aboard.&quot; He doesn't look at the scroll case. He doesn't need to." },
+            { "cue": "Day four, Cumbria, watching Halvash appear on the horizon", "textHtml": "&quot;There she is. Every time I see her I think — what does a place have to be, to be the last place anyone has ever heard of? And what does it take to go further?&quot;" }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "The Deepwhale",
+          "bodyHtml": "Night three. Whoever stands watch sees it alongside the hull — longer than the Windmere, moving without effort, keeping perfect pace in the black water beneath the surface. It does not surface fully. An hour, then it descends; the sea closes over it as though it was never there. In the morning Cumbria increases speed. No explanation. Don't answer what the Deepwhale recognised — let it sit in the ship's wake all the way to Halvash and beyond."
+        },
+        {
+          "type": "actions",
+          "label": "Mark what landed",
+          "actions": [
+            { "kind": "fact", "id": "glasswake-found", "label": "Cumbria finds the Glasswake current on day three" },
+            { "kind": "fact", "id": "deepwhale-sighting", "label": "The Deepwhale keeps pace beneath the hull for an hour, unprecedented" },
+            { "kind": "beat", "id": "sailor-lines-dropped", "label": "Sailor lines dropped across the crossing" },
+            { "kind": "beat", "id": "deepwhale-recognition", "label": "The Deepwhale 'recognises something aboard' — left unanswered" }
+          ]
+        }
+      ],
+      "notesMd": "Five to six days of voyage compressed to table time. Establishes Cumbria and plants the Deepwhale as a recurring unexplained presence.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T16:02:00.000Z",
+      "played": true
+    },
+    {
+      "id": "arriving-halvash",
+      "label": "3 · Arriving at Halvash",
+      "kind": "scene",
+      "order": 30,
+      "meta": "Scene 3 · Dawn of Day Six · Halvash Harbour",
+      "title": "Arriving at Halvash",
+      "summary": "Halvash rises from the sea like the bones of an ancient world. Edvar Solm processes their arrival and quietly sends a boy running to the Lösweg quarter.",
+      "facts": [
+        "halvash-first-sight",
+        "losweg-quarter-quiet",
+        "edvar-tip-off"
+      ],
+      "handouts": [
+        "H2"
+      ],
+      "beats": [
+        "edvar-processed-arrival"
+      ],
+      "blocks": [
+        {
+          "type": "read-aloud",
+          "bodyHtml": "Halvash rises from the sea like the bones of an ancient world laid bare. No green shore, no welcoming light — only dark volcanic rock and the permanent grey crown of the Tooth, the peak that catches cloud even in clear weather. The sea around it is darker than the water you have crossed, as though the island draws shadow to itself. Yet coming into the harbour mouth: a belt of tough, wind-scoured vegetation clinging to the lower slopes. Life, insisting on itself. The harbour is split — Issylran stone buildings to the east, Lösweg timber-and-rock structures cut into the western cliff face, and between them an open covered market belonging to neither side, and therefore everyone. You count the Lösweg vessels in the harbour. There are fewer than there should be."
+        },
+        {
+          "type": "actions",
+          "label": "Handout",
+          "actions": [
+            { "kind": "handout", "id": "H2", "label": "Halvash Map" }
+          ]
+        },
+        {
+          "type": "npc-card",
+          "id": "c-edvar",
+          "name": "Edvar Solm",
+          "role": "Harbourmaster",
+          "rows": [
+            { "label": "Who", "textHtml": "Second generation Halvashi — Issylran mother, Lösweg father. Professionally neutral on everything during working hours." },
+            { "label": "Sound", "textHtml": "Dry. Precise. A faint weariness underneath — the fatigue of perpetual diplomacy." }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "Processing arrival",
+          "bodyHtml": "Edvar reads the Buyer's letter. Something shifts in his expression — almost nothing, but it's there. He sends a boy running to the Lösweg quarter without explanation."
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Edvar",
+          "bodyHtml": "&quot;Find the Meridian Inn. Tell D'rek you came on the Windmere. She'll give you a fair rate and information worth considerably more than the room. Don't go into the Lösweg quarter uninvited. And whatever Halvash shows you, don't assume you understand it. The last group of outsiders who assumed that spent three days untangling what they'd broken.&quot;"
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Edvar, as if remembering something",
+          "bodyHtml": "&quot;One more thing. There is a man who has been watching the dock since yesterday morning. He was watching when your ship came in. He is still watching now. He is not a local. I would suggest you find him before he decides you are not interesting enough to approach.&quot;"
+        },
+        {
+          "type": "actions",
+          "label": "Mark what landed",
+          "actions": [
+            { "kind": "fact", "id": "halvash-first-sight", "label": "Halvash: volcanic, split Issylran/Lösweg harbour, fewer Lösweg vessels than there should be" },
+            { "kind": "fact", "id": "losweg-quarter-quiet", "label": "The Lösweg quarter has gone quiet — third month running" },
+            { "kind": "fact", "id": "edvar-tip-off", "label": "Edvar points them to the Meridian Inn and flags the watcher on the dock (Davan)" },
+            { "kind": "beat", "id": "edvar-processed-arrival", "label": "Edvar processed their arrival and sent word ahead" }
+          ]
+        },
+        {
+          "type": "link",
+          "label": "Continue to Scene 3a — Davan Reish →",
+          "target": "scene",
+          "href": "davan-reish"
+        }
+      ],
+      "notesMd": "First landfall. Establishes cultural dislocation and seeds both the Lösweg silence and Davan Reish.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T16:04:00.000Z",
+      "played": true
+    },
+    {
+      "id": "davan-reish",
+      "label": "3a · Davan Reish",
+      "kind": "thread",
+      "order": 31,
+      "meta": "Scene 3a · The Halvash Docks",
+      "title": "Davan Reish",
+      "summary": "A professional watcher, made and cornered. Gives up his employer freely — there is no loyalty there to protect.",
+      "facts": [
+        "davan-employer-vague",
+        "two-watchers-not-one"
+      ],
+      "handouts": [],
+      "beats": [
+        "davan-cornered"
+      ],
+      "blocks": [
+        {
+          "type": "npc-card",
+          "id": "c-davan",
+          "name": "Davan Reish",
+          "role": "Paid Watcher",
+          "rows": [
+            { "label": "Who", "textHtml": "A professional. Former dockworker, now sells discretion. Paid fifteen gold to follow the party from their last significant port, find out where they were going, report back." },
+            { "label": "Sound", "textHtml": "Quiet. Unbothered. Has been caught before and survived it by being honest about what he knows and doesn't." },
+            { "label": "Want", "textHtml": "To walk away with his life and, preferably, the fifteen gold he's already spent." },
+            { "label": "Hides", "textHtml": "He's more curious about what the party actually is than he lets on — not what his employer described at all." }
+          ]
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Davan, hands up, cornered",
+          "bodyHtml": "&quot;Alright. You found me. Let's talk about what happens next.&quot;"
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "What Davan knows",
+          "bodyHtml": "Paid fifteen gold to follow the party from their last significant port. Met his employer hooded in a dockside tavern — voice educated, smelled of salt and something herbal. Told to find out where they were going, nothing more. Genuinely does not know who hired him or why the party matters. Has noticed the quiet Lösweg quarter and the Greyback sitting unloaded — professionally curious."
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "Two watchers, not one",
+          "bodyHtml": "Davan's employer description will not match the thief's employer description in Scene 6. Two separate people watching the party for two separate reasons. Plant quietly — the players may not notice until much later."
+        },
+        {
+          "type": "callout",
+          "variant": "slate",
+          "label": "Recurring thread",
+          "bodyHtml": "If released fairly, Davan owes the party one. A professional with no loyalty to whoever hired him is a useful thread for later sessions — don't close that door."
+        },
+        {
+          "type": "actions",
+          "label": "Mark what landed",
+          "actions": [
+            { "kind": "fact", "id": "davan-employer-vague", "label": "Davan's employer: hooded, educated voice, smelled of salt and herbs — identity unknown" },
+            { "kind": "fact", "id": "two-watchers-not-one", "label": "Davan's employer and the archive thief's employer are two separate people" },
+            { "kind": "beat", "id": "davan-cornered", "label": "Davan Reish cornered and questioned" }
+          ]
+        },
+        {
+          "type": "link",
+          "label": "← back to Arriving at Halvash",
+          "target": "scene",
+          "href": "arriving-halvash"
+        }
+      ],
+      "notesMd": "First of two parallel 'watcher' threads that pay off across the campaign. Davan may recur.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T16:05:00.000Z",
+      "played": true
+    },
+    {
+      "id": "meridian-meeting",
+      "label": "4 · The Meridian Meeting",
+      "kind": "scene",
+      "order": 40,
+      "meta": "Scene 4 · The Meridian Inn · Centrepiece",
+      "title": "The Meridian Meeting",
+      "summary": "Floki arrives. Through Edvar's translation, and then Serris with a matching document, the party learns they were expected — and that something is waking under the Yngondi Wastes.",
+      "facts": [
+        "threshold-dispute",
+        "floki-cargo-recipient-silent",
+        "maw-opened-three-months",
+        "matched-symbols",
+        "yngondi-prophecy"
+      ],
+      "handouts": [
+        "H3"
+      ],
+      "beats": [
+        "meridian-situation",
+        "meridian-cargo",
+        "meridian-symbols"
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The Threshold"
+        },
+        {
+          "type": "paragraph",
+          "bodyHtml": "The players cross the neutral trading ground to reach the Meridian. A dispute is already playing out between an Issylran wool merchant and a Lösweg fur trader, escalating. Siding with either costs standing with the other; mediating (DC 14 Persuasion) earns advantage on Charisma checks in the Threshold for the rest of the session; staying out entirely earns quiet Halvashi respect."
+        },
+        {
+          "type": "npc-card",
+          "id": "c-floki",
+          "name": "Floki",
+          "role": "Crew Chief, the Greyback",
+          "rows": [
+            { "label": "Who", "textHtml": "Not young, not old. Enormous capability, patience running out. Six weeks on Halvash waiting for something he doesn't understand." },
+            { "label": "Sound", "textHtml": "Almost no Common. Communicates through Edvar's translation and through stillness, glance, the angle of his shoulders. Short declarations." },
+            { "label": "Hides", "textHtml": "His grandmother's prophecy is not a story to him — it's a fact he's carried since childhood, and the party arriving from the wrong direction just made it the most important fact in the world." }
+          ]
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Floki, through Edvar, Beat One — The Situation",
+          "bodyHtml": "&quot;He says you came from the wrong direction. He says his grandmother told him that was possible. He says he has been waiting here six weeks and would very much like to know why you are here before he decides what to do next.&quot;"
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Floki, through Edvar, Beat Two — The Cargo",
+          "bodyHtml": "&quot;The cargo was meant for someone specific. That someone did not come. The captain went back to Torweg twelve days ago to find out why. No word since.&quot; Something has been wrong in Lösweg for three months — he uses a word in his own tongue; Edvar translates it simply as: wrong. Then nothing. The crew will not go near certain parts of the hold after dark. Three months ago, objects were found in the Stormwatch Mountains, in a place sealed since before memory. It opened by itself, two days before the autumn equinox. The objects were being brought here for safe keeping. That person did not come."
+        },
+        {
+          "type": "npc-card",
+          "id": "c-serris",
+          "name": "Serris",
+          "role": "Cobalt Soul Scholar",
+          "rows": [
+            { "label": "Who", "textHtml": "Appears young, almost certainly isn't. Requested the Halvash posting specifically. Three years documenting Lösweg oral history, growing increasingly unsettled by what it implies." },
+            { "label": "Sound", "textHtml": "Intense about ideas, slightly awkward otherwise. Speaks quickly, breathlessly." }
+          ]
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Serris, arriving mid-scene, Beat Three — The Symbols",
+          "bodyHtml": "&quot;Show me the scroll case.&quot; Serris carries a document from the Greyback they cannot identify — sets it beside the scroll case. When the two fragments go side by side, don't describe the match. Post the handout and let the players see it themselves. Then wait."
+        },
+        {
+          "type": "actions",
+          "label": "Handout",
+          "actions": [
+            { "kind": "handout", "id": "H3", "label": "The Matched Symbols" }
+          ]
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Floki, one sentence, through Edvar",
+          "bodyHtml": "&quot;His grandmother said: when they come from the east, the thing sleeping under the Yngondi Wastes will be close to waking.&quot;"
+        },
+        {
+          "type": "callout",
+          "variant": "slate",
+          "label": "Restraint",
+          "bodyHtml": "Don't explain the Yngondi Wastes. Don't define what sleeping means. A stone dropped into deep water — trust the ripples."
+        },
+        {
+          "type": "actions",
+          "label": "Mark what landed",
+          "actions": [
+            { "kind": "fact", "id": "threshold-dispute", "label": "The Threshold merchant dispute and how the party handled it" },
+            { "kind": "fact", "id": "floki-cargo-recipient-silent", "label": "The intended cargo recipient never arrived; the captain went to investigate and hasn't reported back" },
+            { "kind": "fact", "id": "maw-opened-three-months", "label": "A sealed Stormwatch Mountains location opened itself three months ago, two days before the autumn equinox" },
+            { "kind": "fact", "id": "matched-symbols", "label": "Serris's Greyback document and the Aeorian scroll case bear the same symbols" },
+            { "kind": "fact", "id": "yngondi-prophecy", "label": "Floki's grandmother's prophecy: arrival from the wrong direction means the thing under the Yngondi Wastes nears waking" },
+            { "kind": "beat", "id": "meridian-situation", "label": "Beat One — The Situation" },
+            { "kind": "beat", "id": "meridian-cargo", "label": "Beat Two — The Cargo" },
+            { "kind": "beat", "id": "meridian-symbols", "label": "Beat Three — The Symbols" }
+          ]
+        }
+      ],
+      "notesMd": "Centrepiece scene. The players learn they were expected, without being told why or by whom.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T16:08:00.000Z",
+      "played": true
+    },
+    {
+      "id": "decision",
+      "label": "5 · The Decision",
+      "kind": "scene",
+      "order": 50,
+      "meta": "Scene 5 · The Meridian Inn · Committing",
+      "title": "The Decision",
+      "summary": "The party commits to sailing with Floki at dawn. Ten seconds of stillness — then shouting from outside.",
+      "facts": [
+        "party-commits-to-sail"
+      ],
+      "handouts": [],
+      "beats": [
+        "decision-made"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "bodyHtml": "Let the players talk. Answer some questions, not all. When they commit, Floki nods once."
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Floki, through Edvar",
+          "bodyHtml": "&quot;Good. We leave at dawn. He says you should sleep well. He says the waters between here and Torweg are not always easy.&quot;"
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "Transition trigger",
+          "bodyHtml": "Floki stands, looks at the scroll case one final time — not the symbols, the object itself — then leaves without ceremony. The door closes. The fire settles. Stillness. Give it ten seconds. Then, from outside: shouting."
+        },
+        {
+          "type": "actions",
+          "label": "Mark what landed",
+          "actions": [
+            { "kind": "fact", "id": "party-commits-to-sail", "label": "The party commits to sailing for Törweg aboard the Greyback at dawn" },
+            { "kind": "beat", "id": "decision-made", "label": "The party formally committed to the voyage" }
+          ]
+        }
+      ],
+      "notesMd": "Short bridge scene. Its entire function is the ten-second stillness before the alarm.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T16:09:00.000Z",
+      "played": true
+    },
+    {
+      "id": "archive-shadowwalkers",
+      "label": "6 · The Archive & The Shadow-Walkers",
+      "kind": "scene",
+      "order": 60,
+      "meta": "Scene 6 · The Cobalt Soul Archive · Combat",
+      "title": "The Archive & The Shadow-Walkers",
+      "summary": "A thief tries the Cobalt Soul archive. Three Yngondi Shadow-Walkers step from shadow to silence him — restraint, not mercy. One dies in the alley; a bone disc is left behind.",
+      "facts": [
+        "thief-hired-details",
+        "shadow-walkers-appear",
+        "bone-disc-found",
+        "shadow-walkers-restraint"
+      ],
+      "handouts": [
+        "H4",
+        "H5"
+      ],
+      "beats": [
+        "thief-cornered",
+        "shadow-walkers-combat-resolved",
+        "bone-disc-shown-to-floki"
+      ],
+      "blocks": [
+        {
+          "type": "read-aloud",
+          "bodyHtml": "Someone is trying to get into the Cobalt Soul archive. Tonight. Right now."
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "The Thief",
+          "bodyHtml": "Young. Local. Halvashi shoes. Terrified when cornered. DC 12 Persuasion or Intimidation: hired three days ago, before the party arrived, by someone older in the Issylran quarter. Described the document as 'a piece of paper with strange marks.' Said nobody would get hurt. Can describe the employer but not name them — this description does not match Davan's employer. Two watchers, two separate threads."
+        },
+        {
+          "type": "read-aloud",
+          "bodyHtml": "They step from shadow without announcement. One from the mouth of the alley. One dropping from the rooftop, landing without sound. Then, a moment later, from deeper shadow, a third. They were never meant to be visible at once. Dressed for a climate that is not Halvash — layered wrappings, wasteland material. They move with absolute economy. They do not speak. They assess. Nobody on Halvash has ever seen them before."
+        },
+        {
+          "type": "actions",
+          "label": "Handout",
+          "actions": [
+            { "kind": "handout", "id": "H4", "label": "Yngondi Shadow-Walker Portrait" }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "Discipline, not mercy",
+          "bodyHtml": "Their objective is the thief. Killing six adventurers creates exactly the kind of noise they came here to avoid — one dead beggar raises no questions on Halvash, six dead adventurers raise every question there is. Restraint is discipline, not compassion. Positions: Alley Walker (ground, pressure), Roof Walker (targets the thief directly), Shadow Walker (hidden until the Alley Walker falls or the mission shifts)."
+        },
+        {
+          "type": "table",
+          "columns": ["Outcome", "What's left behind"],
+          "rows": [
+            { "cellsHtml": ["All three escape", "One throwing spike, dark metal, embedded in the archive wall."] },
+            { "cellsHtml": ["Thief silenced, all escape", "One bone disc, dropped in the moment of killing — almost deliberately placed."] },
+            { "cellsHtml": ["One falls, two retreat (actual outcome)", "The body, its bone disc, and geometric markings on the skin matching the oldest Lösweg oral histories. Floki: 'He has heard of these people. They have not been seen outside the Wastes in living memory. He is afraid.'"] },
+            { "cellsHtml": ["Two fall, one retreats", "Two bodies, two bone discs, carvings that don't match — not rank insignia."] },
+            { "cellsHtml": ["All three fall", "Self-inflicted death rather than capture on the last. Three bodies, three bone discs."] }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "The Bone Disc",
+          "bodyHtml": "Small. Bone or stone, impossible to tell which. Carved with a symbol matching nothing on the scroll case and nothing in Serris's archive. Shown to Floki in the morning: he goes very still. One word in Lösweg. Edvar's translation: Impossible."
+        },
+        {
+          "type": "actions",
+          "label": "Handout",
+          "actions": [
+            { "kind": "handout", "id": "H5", "label": "Bone Disc" }
+          ]
+        },
+        {
+          "type": "actions",
+          "label": "Mark what landed",
+          "actions": [
+            { "kind": "fact", "id": "thief-hired-details", "label": "The thief was hired three days before the party's arrival by someone in the Issylran quarter — description doesn't match Davan's employer" },
+            { "kind": "fact", "id": "shadow-walkers-appear", "label": "Three Yngondi Shadow-Walkers appear on Halvash for the first time in living memory" },
+            { "kind": "fact", "id": "bone-disc-found", "label": "A bone disc is recovered — Floki: 'Impossible'" },
+            { "kind": "fact", "id": "shadow-walkers-restraint", "label": "The Shadow-Walkers' restraint is discipline, not mercy — their objective was the thief alone" },
+            { "kind": "beat", "id": "thief-cornered", "label": "The archive thief cornered and questioned" },
+            { "kind": "beat", "id": "shadow-walkers-combat-resolved", "label": "Combat with the Shadow-Walkers resolved (one killed, two escaped)" },
+            { "kind": "beat", "id": "bone-disc-shown-to-floki", "label": "The bone disc shown to Floki — his reaction" }
+          ]
+        }
+      ],
+      "notesMd": "Chapter closer. Per Session 1 close notes (session-1-chapter-1.summary), the actual table outcome was one Shadow-Walker killed, two escaped with the pouch/manifest.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T16:12:00.000Z",
+      "played": true
+    }
+  ]
+}

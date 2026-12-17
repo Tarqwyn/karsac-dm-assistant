@@ -3,8 +3,8 @@
   "type": "chapter-radar",
   "campaign": "karsac",
   "chapterId": "chapter-2",
-  "source": "corpus/state/radar/session-2.json",
-  "importStatus": "migrated",
+  "source": "corpus/state/radar/session-2.json — full rebuild",
+  "importStatus": "reconstructed",
   "radar": [
     {
       "id": "a",
@@ -13,13 +13,9 @@
       "title": "Brix & the Coldfront",
       "surface": "Brynja, Brix, Saltbone regulars",
       "relation": "Ashfen, the black pin, and Aldric's reach into quiet arrests.",
-      "hook": "If the table stalls, let someone mention Brix is in the Saltbone again and drunk enough to talk to anyone patient.",
-      "cueScenes": [
-        "scene4",
-        "scene5",
-        "scene6"
-      ],
-      "cueText": "Brynja, tavern chatter, or dock pressure can steer them toward Brix right now.",
+      "hook": "Ashfen is alive but in no condition to help — his thread resumes in Valweg or later.",
+      "cueScenes": ["scene4", "scene5", "scene6"],
+      "cueText": "Brynja, tavern chatter, or dock pressure can steer them toward Brix.",
       "currentThreadStatus": "simmering",
       "type": "chapter-radar-entry",
       "chapter": "chapter-2"
@@ -31,15 +27,10 @@
       "title": "The Maw",
       "surface": "Brynja, the Carver, Ragnfridd",
       "relation": "The artefacts, the spiral geometry, and the same wrongness that touched Halvash.",
-      "hook": "If the mountain feels optional, use the Carver's spiral work or Brynja's warning to make it feel like an unanswered wound.",
-      "cueScenes": [
-        "scene2",
-        "scene4",
-        "scene5",
-        "scene6"
-      ],
-      "cueText": "The cargo, the Carver, or any talk of the mountain can make the Maw feel urgent here.",
-      "currentThreadStatus": "dormant",
+      "hook": "The Maw network handout and the Aeorian note carried this thread all the way to the South Dock scene.",
+      "cueScenes": ["scene2", "scene4", "scene5", "scene6"],
+      "cueText": "The cargo, the Carver, or any talk of the mountain makes the Maw feel urgent.",
+      "currentThreadStatus": "hot",
       "type": "chapter-radar-entry",
       "chapter": "chapter-2"
     },
@@ -50,13 +41,9 @@
       "title": "Pell Duvash",
       "surface": "Brynja, Duvash, Rowan's Crow",
       "relation": "The letters, Kohlmar, and proof that someone is watching the traders tied to Vane.",
-      "hook": "If Rowan drifts or the market scene needs heat, the Crow or a market whisper can point straight at Duvash before the assassins land.",
-      "cueScenes": [
-        "scene4",
-        "scene5",
-        "scene6"
-      ],
-      "cueText": "A Crow beat, market whisper, or Brynja prod can pull Duvash forward right now.",
+      "hook": "Resolved this chapter — Duvash survived, gave up Kohlmar's name and the wrong-handed letter.",
+      "cueScenes": ["scene4", "scene5", "scene6"],
+      "cueText": "A Crow beat, market whisper, or Brynja prod pulled Duvash forward.",
       "currentThreadStatus": "simmering",
       "type": "chapter-radar-entry",
       "chapter": "chapter-2"
@@ -68,15 +55,38 @@
       "title": "The Records",
       "surface": "Serris, the archives clerk, council scraps",
       "relation": "Mathr's missing origin story and the Vane family's elevation sixty years ago.",
-      "hook": "If the conspiracy still feels abstract, let Serris or the clerk flag that Mathr enters the record fully formed and never quite ages.",
-      "cueScenes": [
-        "scene4",
-        "scene5",
-        "scene6",
-        "scene7"
-      ],
-      "cueText": "Serris or any council paperwork moment can turn the abstract conspiracy into evidence here.",
-      "currentThreadStatus": "dormant",
+      "hook": "Confirmed and escalated — the genealogy is now load-bearing evidence for Valweg, not abstract suspicion.",
+      "cueScenes": ["scene4", "scene5", "scene6"],
+      "cueText": "Serris or any council paperwork moment turned the abstract conspiracy into evidence.",
+      "currentThreadStatus": "hot",
+      "type": "chapter-radar-entry",
+      "chapter": "chapter-2"
+    },
+    {
+      "id": "e",
+      "nav": "scene5",
+      "worldThreadId": "vane-token-mathr",
+      "title": "Aldric Vane",
+      "surface": "The south dock, the housecarls' collar tokens",
+      "relation": "Vane's loyalty to Mathr versus what his own men turned out to be carrying.",
+      "hook": "Closed as a mystery, opened as a wound — Vane is now an ally, not a target.",
+      "cueScenes": ["scene5", "scene6"],
+      "cueText": "The token comparison is the mic-drop of the chapter.",
+      "currentThreadStatus": "closed",
+      "type": "chapter-radar-entry",
+      "chapter": "chapter-2"
+    },
+    {
+      "id": "f",
+      "nav": "scene6",
+      "worldThreadId": "operation-mathr",
+      "title": "The Road to Valweg",
+      "surface": "The Truthspeaker, Brynja, Floki",
+      "relation": "The chapter's mic-drop widens into a chapter-3 premise: Jarl Mathr, Jarl Beorn, and Dugweb's approaching visit.",
+      "hook": "The party chose to be visible bait heading to Valweg while Törweg works covertly behind them.",
+      "cueScenes": ["scene6"],
+      "cueText": "This is the seam into Chapter 3.",
+      "currentThreadStatus": "hot",
       "type": "chapter-radar-entry",
       "chapter": "chapter-2"
     }

@@ -55,10 +55,11 @@ entity_types:
   - prefix: adversaries
     description: >-
       Combat-statted opposition. Canonical home is adversary-corpus/; draft
-      home is proposals/adversaries/. Note the alternate singular
-      `adversary/` prefix appears in a handful of older files (e.g.
-      hired-muscle-north-road-second-attempt) — treat as a synonym for
-      `adversaries/`, not a distinct type. New files should use `adversaries/`.
+      home is proposals/adversaries/. All 24 adversary-corpus files were
+      normalised to this prefix on 2026-07-17 (previously a mix of
+      `adversaries/`, singular `adversary/`, and unrewritten `proposals/`
+      ids); the promoter (proposalPromoter.ts) was also fixed to stop
+      emitting singular `adversary/` on future promotions.
     requires_declaring_file: true
 
   - prefix: events
@@ -112,6 +113,28 @@ entity_types:
     requires_declaring_file: false
     excluded_from_dangling_check: true
 
+  - prefix: facts
+    description: >-
+      Facts tracked per chapter in state/chapters/chapter-N/facts.json, and
+      promotable via a `fact` proposal to corpus/planning/facts. Like
+      threads/scenes, a fact may legitimately exist only as a state-tracked
+      entry plus `related.facts` references, without a declaring markdown
+      file — check chapter-N/facts.json before treating a `facts/X`
+      reference as dangling.
+    requires_declaring_file: false
+    alternate_declaration: state/chapters/chapter-N/facts.json
+
+  - prefix: beats
+    description: >-
+      Beats tracked per chapter in state/chapters/chapter-N/beats.json, and
+      promotable via a `beat` proposal to corpus/planning/beats. Like
+      threads/scenes, a beat may legitimately exist only as a state-tracked
+      entry plus `related.beats` references, without a declaring markdown
+      file — check chapter-N/beats.json before treating a `beats/X`
+      reference as dangling.
+    requires_declaring_file: false
+    alternate_declaration: state/chapters/chapter-N/beats.json
+
   - prefix: proposals
     description: >-
       Namespace prefix for draft-stage content, not a type of its own — a
@@ -141,7 +164,7 @@ id_namespace_rules:
       When a file moves from proposals/ to its promoted home
       (adversary-corpus/, planning/), its `id:` field MUST be rewritten to
       drop the `proposals/` prefix and take the id appropriate to its real
-      type (e.g. `proposals/captain-brynn-stonehand` ->
+      type (e.g. `adversaries/captain-brynn-stonehand` ->
       `adversaries/captain-brynn-stonehand`). The draft file, if kept
       alongside rather than deleted, should either be marked
       `status: superseded` with `superseded_by` pointing at the promoted
@@ -156,18 +179,15 @@ id_namespace_rules:
         correctly but proposals/ kept a plain id too; check both are
         intentional before assuming this rule was violated)
       - >-
-        proposals/captain-brynn-stonehand (adversary-corpus copy needs
-        reissued id — adversaries/captain-brynn-stonehand)
-      - >-
-        proposals/elara-vyn (adversary-corpus copy needs reissued id —
-        adversaries/elara-vyn)
+        FIXED 2026-07-17: adversaries/captain-brynn-stonehand,
+        adversaries/elara-vyn, adversaries/the-ledger-keeper — the three
+        adversary-corpus copies were reissued their canonical ids; the
+        matching proposals/ drafts are now marked status: superseded with
+        superseded_by pointing at the promoted id, per the rule above.
       - >-
         proposals/mountain-ambush (planning/scenes copy needs reissued id —
         encounters/mountain-ambush or scenes/mountain-ambush per
         encounter_vs_scene convention below)
-      - >-
-        proposals/the-ledger-keeper (adversary-corpus copy needs reissued
-        id — adversaries/the-ledger-keeper)
       - >-
         proposals/the-market-inspection (planning/scenes copy needs
         reissued id)
@@ -352,7 +372,7 @@ cross_collection_roles:
 
     - role: promoted_scene_or_content
       location_pattern: planning/<subtype>/X.md
-      purpose: "Promoted (status: promoted) scene/encounter/chapter/handout/clue content."
+      purpose: "Promoted (status: promoted) scene/encounter/chapter/handout/fact/beat/clue content."
 
   known_legitimate_multi_role_slugs_at_time_of_writing:
     - brynjas-hidden-artefact  # entity-card + mechanic entity-card + items + mechanics + rules
@@ -394,19 +414,48 @@ visibility_values: [player-facing, dm-only]
 # ---------------------------------------------------------------------------
 # 7. Tags
 # ---------------------------------------------------------------------------
-# Tags are currently freeform (any string, no controlled vocabulary), which
-# is fine for now — the corpus is small enough that freeform tags haven't
-# caused a collision or drift problem the way ids have. This is a
-# deliberate non-decision, not an oversight: introducing a controlled tag
-# vocabulary is lower priority than the id/reference rules above and should
-# wait until tag-based filtering/retrieval is actually built and needs one.
+# Tags are bucketed by tag_types (below) rather than one flat freeform
+# list — each bucket names a relationship-nature predicate; the values
+# inside a bucket remain freeform (any string, or a corpus entity id — no
+# controlled vocabulary for the values themselves). This is a deliberate
+# non-decision on VALUE vocabulary, not an oversight: introducing a
+# controlled value vocabulary is lower priority than the id/reference rules
+# above and should wait until tag-based filtering/retrieval is actually
+# built and needs one.
 
-tags_policy: freeform
+tags_policy: bucketed-freeform
 tags_policy_note: >-
-  Revisit if/when tag-based retrieval tooling is built. Until then, prefer
-  reusing an existing tag over inventing a near-synonym (e.g. use
-  `north-road`, not `north-rd` or `road-north`) but this is a style
-  preference, not an enforced rule.
+  Revisit VALUE vocabulary if/when tag-based retrieval tooling is built.
+  Until then, prefer reusing an existing tag value over inventing a
+  near-synonym (e.g. use `north-road`, not `north-rd` or `road-north`) but
+  this is a style preference, not an enforced rule. The BUCKET vocabulary
+  (tag_types below) is controlled, unlike the values inside each bucket.
+
+# ---------------------------------------------------------------------------
+# 7b. Tag types (relationship-nature predicates, distinct from related.*)
+# ---------------------------------------------------------------------------
+# related.* (section 4) is bucketed by target entity TYPE (npcs, places,
+# factions...) — it answers "what kind of thing is this pointing at," not
+# "how does it relate." tag_types is the other axis: relationship NATURE.
+# A value in one of these buckets may be a corpus entity id (of any type)
+# or a freetext subject that isn't itself a corpus entity — unlike
+# related.*, which is id-only.
+
+tag_types:
+  - key: about
+    description: >-
+      Subject matter — what the content is substantively concerned with.
+      Value may be a corpus entity id (any type) or a freetext subject.
+  - key: mentions
+    description: >-
+      A weak/passing reference — an entity or subject the content touches
+      on without it being load-bearing. Same value rules as `about`.
+
+tag_types_note: >-
+  Deliberately minimal starting set (mirrors tags_policy's existing
+  non-decision framing) — add more tag types here as real needs surface
+  (e.g. theme, tone, content-notice) rather than inventing a full taxonomy
+  up front.
 
 # ---------------------------------------------------------------------------
 # Migration note

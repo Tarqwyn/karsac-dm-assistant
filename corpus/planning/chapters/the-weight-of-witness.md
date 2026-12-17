@@ -486,31 +486,31 @@ promoted_at: '2026-06-18T20:58:36.011Z'
 promoted_from: corpus/proposals/chapters/the-weight-of-witness.proposed.md
 ---
 
-멈추지 않고 그대로 복사해서 붙여넣기 하세요.
-
 # Chapter Outline: The Weight of Witness
+
+## DM-Only
 
 Suggested state updates are suggestions only. Do not apply them until after play.
 
-## Chapter Purpose
+### Chapter Purpose
 
 To move the party from Törweg to Valweg while demonstrating the insidious nature of a compromised truth system. The chapter will explore the difficulty of carrying inconvenient truths within a seemingly legitimate structure, highlighting the subtle pressures and dangers of pursuing a powerful, entrenched figure like Mathr. The chapter also begins to deepen the mystery surrounding the shared language and the artefacts’ resonance.
 
-## Starting State
+### Starting State
 
 The party is either departing Törweg aboard the Greyback, preparing to leave Törweg after receiving information from Brynja, or already on the road towards Valweg. They possess Brynja’s records (likely incomplete), the folded note naming Mathr, and a growing sense of unease regarding the normalcy of Törweg’s response to Aldric’s disappearance. The Ashvein resonance is active, softening language barriers but not eliminating the need for skilled interpretation.
 
-## Player Knowledge
+### Player Knowledge
 
 The party knows that Aldric Vane has been taken by the Truthspeaker, implying a deliberate attempt to bury information. They have a name – Mathr – but lack concrete evidence of his involvement. They are aware that the journey to Valweg will be fraught with subtle dangers, as official structures may be complicit in concealing the truth. They are beginning to understand the potential power and limitations of the Ashvein resonance.
 
-## Core Pressure
+### Core Pressure
 
 The pressure stems from the knowledge that pursuing Mathr will be difficult, not due to overt hostility, but due to the pervasive influence of his authority and the potential for official channels to be manipulated. The party must navigate a landscape where appearances of legitimacy can mask deeper corruption, and where speaking truth can have unforeseen consequences. The constant threat of being silenced or discredited looms large.
 
 Model note: each scene below is a container. Use subscenes for local transitions and encounters for discrete social or combat pressure inside that container. Beats, facts, and handouts should sit inside the narrowest relevant scope.
 
-## Scene Spine
+### Scene Spine
 
 ### Scene 1 — The Greyback's Departure (or Brynja's Last Room)
 - Scope: scene container
@@ -584,11 +584,11 @@ Model note: each scene below is a container. Use subscenes for local transitions
 - Failure: Loss of the manifest and bone disc, possible casualties
 - Exit State: The party are reminded this is bigger than just Lösweg 
 
-## End Conditions
+### End Conditions
 
 The party arrives closer to Valweg, having navigated the initial challenges of the journey. They possess a clearer understanding of the scope of Mathr's influence and the dangers of pursuing him. They have experienced the subtle pressures of a system designed to silence dissent. The Ashvein resonance has proven useful but also highlighted its limitations.
 
-## Suggested State Updates After Play
+### Suggested State Updates After Play
 
 *   Ragnfridd’s distrust of official accounts has deepened.
 *   Korvann’s connection to the ancient threat feels more personal.
@@ -596,26 +596,26 @@ The party arrives closer to Valweg, having navigated the initial challenges of t
 *   The party’s reputation in Törweg is now “troublemakers” (if they investigated).
 *   A minor NPC (e.g., the ferryman) may reappear later as an antagonist or reluctant informant.
 
-## Starting Emotional State
+### Starting Emotional State
 
 Unease, determination, a growing sense of paranoia, and a quiet frustration at the difficulty of pursuing the truth.
 
-## Central Pressure
+### Central Pressure
 
 The constant threat of being silenced or discredited, and the realization that the pursuit of truth is not a straightforward matter of uncovering facts, but a battle against a system of control.
 
-## Repeated Motif
+### Repeated Motif
 
 The motif of “witness” – the act of observing, remembering, and speaking truth – is repeatedly challenged and corrupted throughout the chapter.
 
-## Midpoint Turn
+### Midpoint Turn
 
 The realization that the seemingly harmless ferryman was subtly warning them, not threatening them, highlighting the pervasive nature of Mathr’s influence.
 
-## End State
+### End State
 
 The party is closer to Valweg, but the journey has been a stark reminder of the challenges ahead. They are more aware of the dangers they face and more determined to uncover the truth, but also more cautious and wary of those around them.
 
-## What This Chapter Changes
+### What This Chapter Changes
 
 This chapter establishes the tone and themes of the campaign, demonstrating the insidious nature of corruption and the difficulty of pursuing truth in a world where appearances can be deceiving. It deepens the mystery surrounding Mathr and the artefacts, and it sets the stage for the challenges that lie ahead in Valweg. The shared language and its resonance become a more nuanced tool, requiring careful interpretation and understanding.

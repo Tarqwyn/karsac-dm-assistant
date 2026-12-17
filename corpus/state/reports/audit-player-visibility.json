@@ -1,0 +1,1754 @@
+[
+  {
+    "file": "collections/karsac-concepts/kindred-speech.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 44,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-concepts/the-crow.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 27,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-concepts/xyrrathh-whispers.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 43,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-concepts/xyrrathh-whispers.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 68,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/entity-card-report-phase2.md",
+    "code": "V0",
+    "detail": "no frontmatter: non-entity document, excluded from the player index",
+    "line": null,
+    "visibility": "(missing)",
+    "level": "needs-review"
+  },
+  {
+    "file": "collections/karsac-entity-cards/entity-card-report.md",
+    "code": "V0",
+    "detail": "no frontmatter: non-entity document, excluded from the player index",
+    "line": null,
+    "visibility": "(missing)",
+    "level": "needs-review"
+  },
+  {
+    "file": "collections/karsac-entity-cards/events/chapter-2-close.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Party intervened at the south dock; five of Mathr's housecarls dispatched (see `npcs/aldric-vane` for the actual play reconciliation \u2014 hi",
+    "line": 26,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/events/chapter-2-close.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. Mathr's continued ignorance of the turn is DM-only.",
+    "line": 39,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/events/duvash-attack.md",
+    "code": "V6",
+    "detail": "inline marker: - Erik Mathr \u2014 DM-only: identified Duvash as a node; someone else noticed.",
+    "line": 35,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/events/genealogical-reveal.md",
+    "code": "V4",
+    "detail": "summary: The Genealogical Reveal is Thread D: players find in the council archives that House Mathr appeared in 1263 with no antecedent; the Vane lineage is real and con",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/events/genealogical-reveal.md",
+    "code": "V5",
+    "detail": "preamble: **Canon File ID:** `events/genealogical-reveal`",
+    "line": 21,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/events/genealogical-reveal.md",
+    "code": "V5",
+    "detail": "preamble: **Entity Card ID:** `entity-cards/events/genealogical-reveal`",
+    "line": 23,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/events/genealogical-reveal.md",
+    "code": "V5",
+    "detail": "preamble: **Use For:** Identifying the Genealogical Reveal as the Thread D discovery event and the proof of House Mathr's structural impossibility.",
+    "line": 29,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/events/genealogical-reveal.md",
+    "code": "V5",
+    "detail": "preamble: **Primary Detail File:** `events/genealogical-reveal`",
+    "line": 31,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/events/session-3-the-silence-has-a-shape.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Street-level investigation of the Smoothing across T\u00f6rweg (the fisherman, the woman with the flag, the two arguing fishermen) establishes",
+    "line": 25,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/events/session-3-the-silence-has-a-shape.md",
+    "code": "V5",
+    "detail": "preamble: **Visibility Note:** Mixed. The nature of the presence at the back of the Maw chamber is not yet identified \u2014 DM discretion on reveal pacing.",
+    "line": 37,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/events/south-dock-confrontation.md",
+    "code": "V5",
+    "detail": "preamble: **Use For:** Identifying the South Dock Confrontation as the Scene 5 convergence and the Mathr-reveal event, routing to the token and letter evidence items.",
+    "line": 28,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/events/south-dock-confrontation.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. Vane's fate after the scene is DM-only.",
+    "line": 39,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/forces/dhurvaq.md",
+    "code": "V5",
+    "detail": "preamble: **Do Not Confuse With:** Maharuq (the opposing primordial; dissolution vs boundary), The Hiding (Dhurvaq's instrument that keeps Karsac hidden; a distinct entit",
+    "line": 32,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/brynjas-hidden-artefact.md",
+    "code": "V4",
+    "detail": "summary: One of the twelve artefacts; hidden by Brynja behind a stone in her hearth; she does not know what it is, only that it should not leave.",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/brynjas-hidden-artefact.md",
+    "code": "V5",
+    "detail": "preamble: **Canon File ID:** `items/brynjas-hidden-artefact`",
+    "line": 20,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/brynjas-hidden-artefact.md",
+    "code": "V5",
+    "detail": "preamble: **Entity Card ID:** `entity-cards/items/brynjas-hidden-artefact`",
+    "line": 22,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/brynjas-hidden-artefact.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** One of the twelve artefacts from the Stormwatch vault, kept by Brynja Thorgrimsdotter behind a stone in her hearth. She does not know wha",
+    "line": 26,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/brynjas-hidden-artefact.md",
+    "code": "V5",
+    "detail": "preamble: **Primary Detail File:** `items/brynjas-hidden-artefact`",
+    "line": 30,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/brynjas-hidden-artefact.md",
+    "code": "V5",
+    "detail": "preamble: - Brynja \u2014 holds it; does not know what it is; has told no one.",
+    "line": 35,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/brynjas-ledger.md",
+    "code": "V5",
+    "detail": "preamble: **Use For:** Identifying Brynja's Ledger as the cargo record handout, distinguishing it from Brynja's Hidden Artefact and from Aldric's Letter.",
+    "line": 28,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/brynjas-ledger.md",
+    "code": "V5",
+    "detail": "preamble: **Do Not Confuse With:** Brynja's Hidden Artefact (the artefact behind the hearthstone; a physical object, not a document), Aldric's Letter (Vane's letter of au",
+    "line": 32,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/caelis-vigil.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. Growth mechanics are DM-only.",
+    "line": 38,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/mathr-family-archive-page.md",
+    "code": "V5",
+    "detail": "preamble: **Use For:** Identifying the archive page as the genealogical-reveal handout and the proof of House Mathr's structural impossibility.",
+    "line": 29,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/ragnfrids-arm-ring.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. Growth mechanics are DM-only.",
+    "line": 39,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/ravenwake.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. Future Growth tiers are DM-only until their story triggers occur at the table.",
+    "line": 36,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/the-black-question.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. Future Growth tiers are DM-only until their story triggers occur at the table.",
+    "line": 37,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/the-coded-message.md",
+    "code": "V4",
+    "detail": "summary: The Coded Message is carried by Erwing from a dying Cobalt monk to Serris; decoded text names 'the Cleric' and warns they are discovered; Serris does not know w",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/the-coded-message.md",
+    "code": "V6",
+    "detail": "inline marker: **Retrieval Summary:** A coded message carried by Erwing from a dying Cobalt Soul monk to Serris. Decoded: \"Get word to the Cleric. I am discovered, trust no on",
+    "line": 25,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/the-coded-message.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. The decoded text is player-accessible; the Cleric's identity is DM-only.",
+    "line": 38,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/the-spiral-carvers-whittlings.md",
+    "code": "V4",
+    "detail": "summary: The Spiral Carver's Whittlings are scraps of wood carved by the Carver every afternoon; the spiral matches the bone disc geometry; he does not know why he carve",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/the-spiral-carvers-whittlings.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Scraps of wood produced each afternoon by the Carver at the Cooperage in T\u00f6rweg's upper market. The spiral he carves is structurally iden",
+    "line": 26,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/the-twelve-artefacts.md",
+    "code": "V5",
+    "detail": "preamble: **Do Not Confuse With:** Brynja's Hidden Artefact (one specific artefact of the twelve, held by Brynja; file at items/brynjas-hidden-artefact), The Pierced Rive",
+    "line": 34,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/the-twelve-artefacts.md",
+    "code": "V6",
+    "detail": "inline marker: **Do Not Confuse With:** Brynja's Hidden Artefact (one specific artefact of the twelve, held by Brynja; file at items/brynjas-hidden-artefact), The Pierced Rive",
+    "line": 34,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/aldric-vane.md",
+    "code": "V4",
+    "detail": "summary: Mathr's sworn man who ran the T\u00f6rweg removals on Mathr's orders; betrayed by his own housecarls and hunted by Instrument-touched assassins; rescued by the compa",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/aldric-vane.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Mathr's sworn man who ran the T\u00f6rweg removals on Mathr's orders; betrayed by his own housecarls and hunted by Instrument-touched assassin",
+    "line": 27,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/aldric-vane.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. Aldric's DM-only fate (death or forced retirement) is in the full canon file.",
+    "line": 41,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/archivist-h-d.md",
+    "code": "V5",
+    "detail": "preamble: **Use For:** Identifying the initials H-D on the archive page, routing to the genealogical reveal.",
+    "line": 27,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/brynja-thorgrimsdotter.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Brynja Thorgrimsdotter is the sixty-two-year-old head of the T\u00f6rweg council. She has been on the council since her thirties, widowed fort",
+    "line": 27,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/brynja-thorgrimsdotter.md",
+    "code": "V5",
+    "detail": "preamble: - Brynjas Hidden Artefact \u2014 held behind a stone in her hearth; reacted at the session close.",
+    "line": 38,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/brynja-thorgrimsdotter.md",
+    "code": "V6",
+    "detail": "inline marker: **Retrieval Summary:** Brynja Thorgrimsdotter is the sixty-two-year-old head of the T\u00f6rweg council. She has been on the council since her thirties, widowed fort",
+    "line": 27,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/brynja-thorgrimsdotter.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. Player-known identity and role; DM-only connection to the Holding and artefact pulse detail are in the full canon file.",
+    "line": 41,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/brynjar-vane.md",
+    "code": "V5",
+    "detail": "preamble: - Thread D / Genealogical Reveal \u2014 the event in which players discover this record.",
+    "line": 36,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/erwing.md",
+    "code": "V4",
+    "detail": "summary: Erwing is a Cobalt Soul halfling monk who arrives in T\u00f6rweg carrying a coded message from a dying monk for Serris; does not know what it says.",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/erwing.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Erwing is a Cobalt Soul halfling monk who arrives in T\u00f6rweg by a separate vessel \u2014 present if the player attends. He carries a coded mess",
+    "line": 26,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/erwing.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. Erik's identity as the Cleric is DM-only.",
+    "line": 39,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/floki.md",
+    "code": "V6",
+    "detail": "inline marker: - The pierced river-stone \u2014 the seventh object, kept separate in his coat; DM-only.",
+    "line": 36,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/floki.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. The second half of the grandmother's prophecy is DM-only.",
+    "line": 40,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/halvor-vane.md",
+    "code": "V5",
+    "detail": "preamble: - Thread D / Genealogical Reveal \u2014 the event in which players discover this record.",
+    "line": 36,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/hesla.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. Nothing DM-only beyond the instruction not to resolve or seed a later connection.",
+    "line": 36,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/kjald-vane.md",
+    "code": "V5",
+    "detail": "preamble: - Thread D / Genealogical Reveal \u2014 the event in which players discover this record.",
+    "line": 36,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/maret.md",
+    "code": "V4",
+    "detail": "summary: Skald Academy recorder and preserver in Valweg (not a Skald) and Erik's secret collaborator; copies and safeguards evidence, translated Rowan's book, delivered ",
+    "line": null,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/maret.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Skald Academy recorder and preserver in Valweg (not a Skald) and Erik's secret collaborator; copies and safeguards evidence, translated R",
+    "line": 24,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/oddvar.md",
+    "code": "V5",
+    "detail": "preamble: **Visibility Note:** Mixed. He genuinely does not know about the scroll case theft in advance \u2014 do not let players' suspicion of him pay off.",
+    "line": 36,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/pell-duvash.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. Erik Mathr's identity as the note-leaver is DM-only.",
+    "line": 40,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/ragnar-vane.md",
+    "code": "V5",
+    "detail": "preamble: - Thread D / Genealogical Reveal \u2014 the event in which players discover this record.",
+    "line": 36,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/the-carver.md",
+    "code": "V4",
+    "detail": "summary: The Carver is a Cooperage worker in T\u00f6rweg's upper market who carves the same spiral every afternoon and does not know why; his brother Hjalmar went into the Ma",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/the-carver.md",
+    "code": "V6",
+    "detail": "inline marker: **Retrieval Summary:** The Carver is an unnamed male worker at the Cooperage in T\u00f6rweg's upper market. His brother Hjalmar went into the Maw three months ago an",
+    "line": 26,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/the-truthspeaker.md",
+    "code": "V6",
+    "detail": "inline marker: **Visibility Note:** Mixed. The Ashvein-pin shielding behind his intact tradition is DM-only.",
+    "line": 42,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/torger-vane.md",
+    "code": "V5",
+    "detail": "preamble: - Thread D / Genealogical Reveal \u2014 the event in which players discover this record.",
+    "line": 36,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/pcs/rowan.md",
+    "code": "V4",
+    "detail": "summary: Rowan Thornevale is a human Fighter/Sorcerer Noble Exile; carries a name he does not know he shares with a dead king; the Crow marks his thresholds.",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/pcs/rowan.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Rowan Thornevale is a human Fighter/Sorcerer, Noble Exile and Mercenary. He carries a name he does not know he shares with a dead king. H",
+    "line": 26,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-events/chapter-2-close.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 37,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-events/dugweb-annual-visit.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 30,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-events/genealogical-reveal.md",
+    "code": "V5",
+    "detail": "preamble: **Canon File ID:** `events/genealogical-reveal`",
+    "line": 18,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-events/maw-investigation.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 28,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-events/south-dock-confrontation.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 28,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-events/stormwatch-vault-opening.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 37,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-events/the-divergence.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 24,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-factions/house-vane-mathr.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 51,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-factions/losweg-council-inner.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 48,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-factions/shadow-walkers.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 42,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-factions/shadow-walkers.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 54,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-factions/torweg-council.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 46,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-forces-cosmology/dhurvaq.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 57,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-forces-cosmology/dhurvaq.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 96,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-forces-cosmology/ezrah.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 61,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-forces-cosmology/maharuq.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 70,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-forces-cosmology/maharuq.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 91,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-forces-cosmology/the-divine-gate.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 50,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-forces-cosmology/vishara.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 80,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-forces-cosmology/vishara.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 103,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-forces-cosmology/yantravaq-collective.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 56,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-forces-cosmology/yantravaq-collective.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe",
+    "detail": "summary repeats DM-only text: \"serve a nature that abhors everything they are\""
+  },
+  {
+    "file": "collections/karsac-items-artifacts/aldric-letter.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 27,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/ashvein.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 52,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/brynjas-hidden-artefact.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 35,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/brynjas-hidden-artefact.md",
+    "code": "V4",
+    "detail": "summary: One of the twelve artefacts; hidden by Brynja behind a stone in her hearth; she does not know what it is, only that it should not leave",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/brynjas-hidden-artefact.md",
+    "code": "V5",
+    "detail": "preamble: **Canon File ID:** `items/brynjas-hidden-artefact`",
+    "line": 18,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/brynjas-hidden-artefact.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** One of the twelve artefacts; hidden by Brynja behind a stone in her hearth; she does not know what it is, only that it should not leave.",
+    "line": 19,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/brynjas-hidden-artefact.md",
+    "code": "V5",
+    "detail": "preamble: > One of the twelve artefacts; behind a stone in Brynja's hearth; she does not know what it is.",
+    "line": 21,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/mathr-family-archive-page.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 30,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/mathr-token.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 27,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-bone-disc.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 45,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-bone-disc.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 57,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-bone-disc.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe",
+    "detail": "public section repeats DM-only text: \"the shadow walkers carry it because their tradition\""
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-coded-message.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 34,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-coded-message.md",
+    "code": "V4",
+    "detail": "summary: A coded message carried by Erwing from a dying Cobalt monk to Serris; decoded text names 'the Cleric' and warns they are discovered; Serris does not know who th",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-coded-message.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** A coded message carried by Erwing from a dying Cobalt monk to Serris; decoded text names 'the Cleric' and warns they are discovered; Serr",
+    "line": 18,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-dark-vessel.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 33,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-dark-vessel.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 37,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-scroll-case.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 35,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-spiral-carvers-whittlings.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 29,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-spiral-carvers-whittlings.md",
+    "code": "V4",
+    "detail": "summary: Scraps of wood carved by the Carver every afternoon; the spiral matches the bone disc geometry fragment; he does not know why he carves",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-spiral-carvers-whittlings.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Scraps of wood carved by the Carver every afternoon; the spiral matches the bone disc geometry fragment; he does not know why he carves.",
+    "line": 19,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-items-artifacts/the-twelve-artefacts.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 55,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/aldric-vane.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 78,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/aldric-vane.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 84,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/aldric-vane.md",
+    "code": "V4",
+    "detail": "summary: Mathr's sworn man who ran the T\u00f6rweg removals on Mathr's orders; betrayed by his own housecarls and hunted by Instrument-touched assassins; rescued by the compa",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/aldric-vane.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Mathr's sworn man who ran the T\u00f6rweg removals on Mathr's orders; betrayed by his own housecarls and hunted by Instrument-touched assassin",
+    "line": 20,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/brynja-thorgrimsdotter.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 77,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/brynja-thorgrimsdotter.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 87,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/brynja-thorgrimsdotter.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Brynja Thorgrimsdotter is the sixty-two-year-old head of the T\u00f6rweg council. She has served on the council since her thirties, was widowe",
+    "line": 22,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/brynja-thorgrimsdotter.md",
+    "code": "V5",
+    "detail": "preamble: > Sixty-two; head of the T\u00f6rweg council; Vishara's fog has not reached her; holds one of the twelve artefacts and does not know what it is.",
+    "line": 26,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/brynja-thorgrimsdotter.md",
+    "code": "V6",
+    "detail": "inline marker: **Retrieval Summary:** Brynja Thorgrimsdotter is the sixty-two-year-old head of the T\u00f6rweg council. She has served on the council since her thirties, was widowe",
+    "line": 22,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/floki.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 56,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/floki.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe",
+    "detail": "summary repeats DM-only text: \"the seventh object is the pierced river stone\""
+  },
+  {
+    "file": "collections/karsac-major-npcs/pell-duvash.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 63,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/the-carver.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 57,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/the-carver.md",
+    "code": "V4",
+    "detail": "summary: Cooperage carver; his brother Hjalmar went into the Maw and came out wrong; carves the same spiral every afternoon and does not know why",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/the-carver.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Cooperage carver; his brother Hjalmar went into the Maw and came out wrong; carves the same spiral every afternoon and does not know why.",
+    "line": 18,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/the-carver.md",
+    "code": "V5",
+    "detail": "preamble: > Cooperage carver; his brother went into the Maw and came out wrong; carves the same spiral every afternoon and does not know why.",
+    "line": 20,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/the-truthspeaker.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 134,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/the-truthspeaker.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 175,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-major-npcs/the-truthspeaker.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe",
+    "detail": "public section repeats DM-only text: \"by the time the companions arrive at valweg\""
+  },
+  {
+    "file": "collections/karsac-meta/canonical-conventions.md",
+    "code": "V2",
+    "detail": "DM section 'Future Decisions' relies on the section filter",
+    "line": 72,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-meta/identity-prompt.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 56,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-meta/identity-prompt.md",
+    "code": "V6",
+    "detail": "heading 'DM-Mode System Prompt Addition' looks DM-facing but is not matched by the filter",
+    "line": 58,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-meta/identity-prompt.md",
+    "code": "V6",
+    "detail": "inline marker: narrative consistency for the DM and players.",
+    "line": 27,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-meta/identity-prompt.md",
+    "code": "V6",
+    "detail": "inline marker: tagged visibility: dm-only or contained within a ## DM-Only section of any file.",
+    "line": 35,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-minor-npcs/erwing.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 44,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-minor-npcs/erwing.md",
+    "code": "V4",
+    "detail": "summary: Cobalt Soul halfling monk; arrives in T\u00f6rweg by a separate vessel if the player attends; carries a coded message from a dying Cobalt monk for Serris; does not k",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-minor-npcs/erwing.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Cobalt Soul halfling monk; arrives in T\u00f6rweg by a separate vessel if the player attends; carries a coded message from a dying Cobalt monk",
+    "line": 18,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-minor-npcs/erwing.md",
+    "code": "V5",
+    "detail": "preamble: > Cobalt Soul halfling monk; carries a coded message for Serris; does not know what it says.",
+    "line": 20,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-minor-npcs/hesla.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 52,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-minor-npcs/maret.md",
+    "code": "V4",
+    "detail": "summary: Skald Academy recorder and preserver in Valweg (not a Skald) and Erik's secret collaborator; copies and safeguards evidence, translated Rowan's book, delivered ",
+    "line": null,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-minor-npcs/maret.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Skald Academy recorder and preserver in Valweg (not a Skald) and Erik's secret collaborator; copies and safeguards evidence, translated R",
+    "line": 19,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-minor-npcs/oddvar.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 49,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-minor-npcs/steinar.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 49,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-minor-npcs/tor-ashfen.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 26,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-monsters-karsac/README.md",
+    "code": "V0",
+    "detail": "no frontmatter: non-entity document, excluded from the player index",
+    "line": null,
+    "visibility": "(missing)",
+    "level": "needs-review"
+  },
+  {
+    "file": "collections/karsac-monsters-srd-2014/berserker.md",
+    "code": "V4",
+    "detail": "summary: Berserker is a CR 2 medium humanoid (any race) with AC 13 (hide armor), 67 hp, and a skirmisher, raider, sentry profile; signature actions include Greataxe.",
+    "line": null,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-monsters-srd-2014/berserker.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Berserker is a CR 2 medium humanoid (any race) with AC 13 (hide armor), 67 hp, and a skirmisher, raider, sentry profile; signature action",
+    "line": 111,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-monsters-srd-2014/bugbear.md",
+    "code": "V4",
+    "detail": "summary: Bugbear is a CR 1 medium humanoid (goblinoid) with AC 16 (hide armor, shield), 27 hp, and a skirmisher, raider, sentry profile; signature actions include Mornin",
+    "line": null,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-monsters-srd-2014/bugbear.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Bugbear is a CR 1 medium humanoid (goblinoid) with AC 16 (hide armor, shield), 27 hp, and a skirmisher, raider, sentry profile; signature",
+    "line": 114,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-monsters-srd-2014/gnoll.md",
+    "code": "V4",
+    "detail": "summary: Gnoll is a CR 1/2 medium humanoid (gnoll) with AC 15 (hide armor, shield), 22 hp, and a skirmisher, raider, sentry profile; signature actions include Bite, Spea",
+    "line": null,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-monsters-srd-2014/gnoll.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Gnoll is a CR 1/2 medium humanoid (gnoll) with AC 15 (hide armor, shield), 22 hp, and a skirmisher, raider, sentry profile; signature act",
+    "line": 113,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-monsters-srd-2014/ogre.md",
+    "code": "V4",
+    "detail": "summary: Ogre is a CR 2 large giant with AC 11 (hide armor), 59 hp, and a bruiser, siege, territorial-threat profile; signature actions include Greatclub, Javelin.",
+    "line": null,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-monsters-srd-2014/ogre.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Ogre is a CR 2 large giant with AC 11 (hide armor), 59 hp, and a bruiser, siege, territorial-threat profile; signature actions include Gr",
+    "line": 112,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-monsters-srd-2014/orc.md",
+    "code": "V4",
+    "detail": "summary: Orc is a CR 1/2 medium humanoid (orc) with AC 13 (hide armor), 15 hp, and a skirmisher, raider, sentry profile; signature actions include Greataxe, Javelin.",
+    "line": null,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-monsters-srd-2014/orc.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Orc is a CR 1/2 medium humanoid (orc) with AC 13 (hide armor), 15 hp, and a skirmisher, raider, sentry profile; signature actions include",
+    "line": 113,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-monsters-srd-2014/tribal-warrior.md",
+    "code": "V4",
+    "detail": "summary: Tribal Warrior is a CR 1/8 medium humanoid (any race) with AC 12 (hide armor), 11 hp, and a skirmisher, raider, sentry profile; signature actions include Spear,",
+    "line": null,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-monsters-srd-2014/tribal-warrior.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Tribal Warrior is a CR 1/8 medium humanoid (any race) with AC 12 (hide armor), 11 hp, and a skirmisher, raider, sentry profile; signature",
+    "line": 113,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-pcs/korvann.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 53,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-pcs/korvann.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 69,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-pcs/korvann.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 77,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-pcs/paladin.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 34,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-pcs/ragnfrid.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 51,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-pcs/ragnfrid.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 67,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-pcs/ragnfrid.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe",
+    "detail": "summary repeats DM-only text: \"at the edge of a tradition responding to\""
+  },
+  {
+    "file": "collections/karsac-pcs/rowan.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 48,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-pcs/rowan.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 67,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-pcs/rowan.md",
+    "code": "V4",
+    "detail": "summary: Human Fighter/Sorcerer; Noble Exile / Mercenary; carries a name he does not know he shares with a dead king; the Crow is a promise; magic erupted late and viole",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-pcs/rowan.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Human Fighter/Sorcerer; Noble Exile / Mercenary; carries a name he does not know he shares with a dead king; the Crow is a promise; magic",
+    "line": 19,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-pcs/rowan.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe",
+    "detail": "summary repeats DM-only text: \"carries a name he does not know he\""
+  },
+  {
+    "file": "collections/karsac-pcs/xyrrathh.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 54,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-pcs/xyrrathh.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 83,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/exandria-boundary.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 39,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/fiska.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 75,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/halvash.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 60,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/isle-of-mist.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 44,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/isle-of-mist.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe",
+    "detail": "public section repeats DM-only text: \"whether the old people are mythic extinct or\""
+  },
+  {
+    "file": "collections/karsac-places/karsac.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 61,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/karveld.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 66,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/salsvault.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 48,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/salsvault.md",
+    "code": "V4",
+    "detail": "summary: Aeorian pre-Calamity weapons facility under the ice of Eiselcross; where the scroll case was hidden as ordinary stock; where the campaign began",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/salsvault.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe",
+    "detail": "public section repeats DM-only text: \"priced at fifteen gold see items the scroll\""
+  },
+  {
+    "file": "collections/karsac-places/the-maw.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 88,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/torweg.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 71,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/torweg__brynjas-hall.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 46,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/torweg__council-archives.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 47,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/torweg__council-archives.md",
+    "code": "V4",
+    "detail": "summary: Old trade ledgers and L\u00f6sweg oral histories Brynja keeps for the council; site of the Mathr\u2013Vane genealogical reveal",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/torweg__council-archives.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Old trade ledgers and L\u00f6sweg oral histories Brynja keeps for the council; site of the Mathr\u2013Vane genealogical reveal.",
+    "line": 21,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/torweg__pell-duvashs-trading-house.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 46,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/torweg__south-dock.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 54,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/torweg__the-cooperage.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 41,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/torweg__the-cooperage.md",
+    "code": "V4",
+    "detail": "summary: The Spiral Carver works here; he carves the same spiral every afternoon and does not know why; his brother went into the Maw and came out wrong",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/torweg__the-cooperage.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** The Spiral Carver works here; he carves the same spiral every afternoon and does not know why; his brother went into the Maw and came out",
+    "line": 19,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/torweg__the-cooperage.md",
+    "code": "V5",
+    "detail": "preamble: > Where the Spiral Carver works every afternoon; he carves the same pattern and does not know why.",
+    "line": 21,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/torweg__western-dock.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 41,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/valweg.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 56,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/valweg.md",
+    "code": "V3p",
+    "detail": "'Volume One \u2014 As Played' (h2) follows DM section 'DM-Only' (h2) and is treated as public",
+    "line": 66,
+    "visibility": "player-safe",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-places/yngondi-wastes.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only' relies on the section filter",
+    "line": 49,
+    "visibility": "player-facing",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-dnd-2014-core/dash-disengage-dodge-help-hide-ready.md",
+    "code": "V4",
+    "detail": "summary: Dash adds movement, Disengage prevents opportunity attacks, Dodge defends, Help grants advantage, Hide starts a Stealth attempt, and Ready prepares a reaction.",
+    "line": null,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-dnd-2014-core/dash-disengage-dodge-help-hide-ready.md",
+    "code": "V5",
+    "detail": "preamble: **Rule ID:** `rules/core/dash-disengage-dodge-help-hide-ready`",
+    "line": 18,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-dnd-2014-core/dash-disengage-dodge-help-hide-ready.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Dash adds movement, Disengage prevents opportunity attacks, Dodge defends, Help grants advantage, Hide starts a Stealth attempt, and Read",
+    "line": 20,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-items/caelis-vigil.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only \u2014 Future Growth' relies on the section filter",
+    "line": 48,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-items/caelis-vigil.md",
+    "code": "V6",
+    "detail": "inline marker: Use this card for all current mechanical questions. Consult the Future Growth section below only for planning ahead \u2014 do not reveal or apply these until their s",
+    "line": 36,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-items/ravenwake.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only \u2014 Future Growth' relies on the section filter",
+    "line": 50,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-items/ravenwake.md",
+    "code": "V6",
+    "detail": "inline marker: Use this card for all current mechanical questions. Consult the Future Growth section below only for planning ahead \u2014 do not reveal or apply these until their s",
+    "line": 34,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-items/the-black-question.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only \u2014 Future Growth' relies on the section filter",
+    "line": 56,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-items/the-black-question.md",
+    "code": "V6",
+    "detail": "inline marker: Use this card for all current mechanical questions. Consult the Future Growth section below only for planning ahead \u2014 do not reveal or apply these until their s",
+    "line": 39,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-items/the-oath-ring-of-veyr.md",
+    "code": "V2",
+    "detail": "DM section 'DM-Only \u2014 Future Growth' relies on the section filter",
+    "line": 60,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-items/the-oath-ring-of-veyr.md",
+    "code": "V6",
+    "detail": "inline marker: Use this card for all current mechanical questions. Consult the Future Growth section below only for planning ahead \u2014 do not reveal or apply these until their s",
+    "line": 44,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-karsac-house/player-safe-rulings.md",
+    "code": "V4",
+    "detail": "summary: Player-safe Karsac rulings should answer the rules question directly without exposing DM-only campaign facts unless the table has already revealed them.",
+    "line": null,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-karsac-house/player-safe-rulings.md",
+    "code": "V5",
+    "detail": "preamble: **Retrieval Summary:** Player-safe Karsac rulings should answer the rules question directly without exposing DM-only campaign facts unless the table has already",
+    "line": 20,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-karsac-house/player-safe-rulings.md",
+    "code": "V6",
+    "detail": "inline marker: **Retrieval Summary:** Player-safe Karsac rulings should answer the rules question directly without exposing DM-only campaign facts unless the table has already",
+    "line": 20,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-karsac-house/player-safe-rulings.md",
+    "code": "V6",
+    "detail": "inline marker: 3. Leave out DM-only item states, unrevealed lore, hidden triggers, and secret consequences.",
+    "line": 30,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-rules-karsac-house/player-safe-rulings.md",
+    "code": "V6",
+    "detail": "inline marker: Use this when answering a player-facing rules question from the shared profile or when preparing text that should stay spoiler-safe.",
+    "line": 35,
+    "visibility": "dm-and-player",
+    "level": "player-safe"
+  },
+  {
+    "file": "collections/karsac-entity-cards/forces/the-divine-gate.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-safe",
+    "level": "player-safe",
+    "detail": "card repeats DM-only text of collections/karsac-forces-cosmology/the-divine-gate.md: \"in the noise of every boundary being redrawn\""
+  },
+  {
+    "file": "collections/karsac-entity-cards/items/aldric-letter.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe",
+    "detail": "card repeats DM-only text of collections/karsac-items-artifacts/aldric-letter.md: \"seal is correct the signature is correct the\""
+  },
+  {
+    "file": "collections/karsac-entity-cards/npcs/floki.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe",
+    "detail": "card repeats DM-only text of collections/karsac-major-npcs/floki.md: \"the seventh object is the pierced river stone\""
+  },
+  {
+    "file": "collections/karsac-entity-cards/pcs/ragnfrid.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe",
+    "detail": "card repeats DM-only text of collections/karsac-pcs/ragnfrid.md: \"at the edge of a tradition responding to\""
+  },
+  {
+    "file": "collections/karsac-entity-cards/pcs/rowan.md",
+    "code": "V7",
+    "line": null,
+    "visibility": "player-facing",
+    "level": "player-safe",
+    "detail": "card repeats DM-only text of collections/karsac-pcs/rowan.md: \"carries a name he does not know he\""
+  }
+]

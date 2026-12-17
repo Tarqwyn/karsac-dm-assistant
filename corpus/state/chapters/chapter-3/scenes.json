@@ -15,7 +15,7 @@
       "title": "Prelude - The Cliff's Vigil",
       "summary": "Xyrrath is missing after the south dock combat, and the party must decide how to find him.",
       "artifactRef": "proposals/xyrrath-took-himself-off-the-coast-after-the-combat-on-the-s",
-      "completed": false,
+      "completed": true,
       "checkpoint": null,
       "npcs": [
         "npcs/brynja-thorgrimsdotter",
@@ -28,7 +28,7 @@
       ],
       "items": [
         "items/the-bone-disc",
-        "items/caeli-vigil",
+        "items/caelis-vigil",
         "items/ragnfrids-arm-ring",
         "items/ravenwake",
         "items/the-black-question",
@@ -54,7 +54,7 @@
           "location": "The Saltbourn inn, morning after the dock combat.",
           "pressure": "Time is passing. The Shadow-Walkers with the Pryzi key are moving east. The party has momentum and Xyrrath's absence breaks it. Innkeeper or locals may have seen him leave; the cliff edge is not far.",
           "choices": [
-            "** Ask the innkeeper",
+            "Ask the innkeeper",
             "search the docks",
             "follow the cliff path",
             "send someone to scout",
@@ -62,7 +62,7 @@
             "split the party."
           ],
           "clues": [
-            "** Someone saw a figure in dark clothes heading toward the cliffs at dusk. No one has seen him since. The cliff edge is accessible but dangerous."
+            "Someone saw a figure in dark clothes heading toward the cliffs at dusk. No one has seen him since. The cliff edge is accessible but dangerous."
           ],
           "failure": "The party wastes significant time searching the wrong locations. Xyrrath remains missing long enough that worry becomes anger.",
           "exitState": "The party locates Xyrrath on the rocks, or decides to move forward without him (which carries its own weight).",
@@ -86,7 +86,7 @@
           "location": "Rocks at the cliff edge, overlooking the Glasswake. Wind, spray, the sound of waves. The space is exposed and uncomfortable.",
           "pressure": "Xyrrath does not immediately respond to them. He is present but not engaged. The Whispers' absence is a physical weight on him. He is -2 to all actions and cannot access the clarity they normally provide. The party must decide how to reach him.",
           "choices": [
-            "** Sit with him in silence",
+            "Sit with him in silence",
             "ask direct questions",
             "try to pull him back to the inn",
             "leave him alone",
@@ -95,7 +95,7 @@
             "ask what he experienced."
           ],
           "clues": [
-            "** Xyrrath will speak",
+            "Xyrrath will speak",
             "but slowly and without his usual precision. He will mention the pain",
             "the sudden absence",
             "the silence. He does not know if the Whispers are coming back. He does not know what he did wrong. He assumes the withdrawal is punishment",
@@ -123,7 +123,7 @@
           "location": "The Halvash inn, morning or early afternoon.",
           "pressure": "Time is moving. The Shadow-Walkers are ahead of them. The party must decide what to do next: pursue the key, investigate the bone disc further, move toward Torweg, wait for Erwing. Xyrrath's presence is a reminder that the mysteries are not just external—they are embedded in the party itself.",
           "choices": [
-            "** Debrief Xyrrath on what happened at the dock",
+            "Debrief Xyrrath on what happened at the dock",
             "plan the next move without him",
             "ask him if he can travel",
             "give him space",
@@ -131,7 +131,7 @@
             "move forward."
           ],
           "clues": [
-            "** Xyrrath will confirm the Whispers withdrew during the combat. He will not have new information about the Shadow-Walkers or the key. He will be aware that his absence has cost the party time and momentum. This awareness will sit uncomfortably with him."
+            "Xyrrath will confirm the Whispers withdrew during the combat. He will not have new information about the Shadow-Walkers or the key. He will be aware that his absence has cost the party time and momentum. This awareness will sit uncomfortably with him."
           ],
           "failure": "The party moves forward without resolving the tension. Xyrrath feels abandoned or blamed. The Whispers' absence becomes a wedge between him and the group.",
           "exitState": "The party is ready to move into Chapter 3 proper, but with a new vulnerability. Xyrrath is with them, but the question of the Whispers' return is a live thread. The party knows now that the Whispers are not invulnerable, and that Xyrrath's connection to them is not guaranteed.",
@@ -163,7 +163,7 @@
           "bodyHtml": "<p>Xyrrath is missing after the south dock combat, and the party must decide how to find him.</p>"
         }
       ],
-      "notesMd": "Artifact: `proposals/xyrrath-took-himself-off-the-coast-after-the-combat-on-the-s`\nNPCs: `npcs/brynja-thorgrimsdotter`, `npcs/floki`\nPlaces: `places/torweg/south-dock-warehouse`, `places/torweg`\nItems: `items/the-bone-disc`, `items/caeli-vigil`, `items/ragnfrids-arm-ring`, `items/ravenwake`, `items/the-black-question`, `items/the-dark-vessel`, `items/the-scroll-case`, `items/mathr-token`\nFaction refs: `factions/cobalt-soul`, `factions/great-library`, `factions/shadow-walkers`, `factions/torweg-council`"
+      "notesMd": "Artifact: `proposals/xyrrath-took-himself-off-the-coast-after-the-combat-on-the-s`\nNPCs: `npcs/brynja-thorgrimsdotter`, `npcs/floki`\nPlaces: `places/torweg/south-dock-warehouse`, `places/torweg`\nItems: `items/the-bone-disc`, `items/caelis-vigil`, `items/ragnfrids-arm-ring`, `items/ravenwake`, `items/the-black-question`, `items/the-dark-vessel`, `items/the-scroll-case`, `items/mathr-token`\nFaction refs: `factions/cobalt-soul`, `factions/great-library`, `factions/shadow-walkers`, `factions/torweg-council`"
     },
     {
       "id": "scene-1",
@@ -174,7 +174,7 @@
       "title": "Departure from Torweg",
       "summary": "Establish the party's visible departure and Mathr's awareness of it. Set the emotional tone of being noticed. The party are on the road north, visibly moving. Mathr's network begins to assemble information about their pace, direction, and apparent resources.",
       "artifactRef": "proposals/01-departure-from-trweg-the-party-leave-trweg-on-foot",
-      "completed": false,
+      "completed": true,
       "checkpoint": null,
       "npcs": [
         "npcs/erik-mathr",
@@ -192,7 +192,7 @@
         "items/ravenwake",
         "items/the-black-question",
         "items/ragnfrids-arm-ring",
-        "items/caeli-vigil",
+        "items/caelis-vigil",
         "items/the-dark-vessel",
         "items/the-scroll-case"
       ],
@@ -318,7 +318,7 @@
           "bodyHtml": "<p>Establish the party&#39;s visible departure and Mathr&#39;s awareness of it. Set the emotional tone of being noticed. The party are on the road north, visibly moving. Mathr&#39;s network begins to assemble information about their pace, direction, and apparent resources.</p>"
         }
       ],
-      "notesMd": "Artifact: `proposals/01-departure-from-trweg-the-party-leave-trweg-on-foot`\nNPCs: `npcs/erik-mathr`, `proposals/torin`, `npcs/hesla`\nPlaces: `places/torweg`, `places/kroshonok`\nItems: `items/mathr-token`, `items/the-bone-disc`, `items/ravenwake`, `items/the-black-question`, `items/ragnfrids-arm-ring`, `items/caeli-vigil`, `items/the-dark-vessel`, `items/the-scroll-case`\nHandout refs: `proposals/a-map-of-loweg-gifted-by-brynja-copied-from-an-old-survey-b`, `proposals/handouts/waystones-and-shrines-of-the-north-road`\nFaction refs: `factions/torweg-council`"
+      "notesMd": "Artifact: `proposals/01-departure-from-trweg-the-party-leave-trweg-on-foot`\nNPCs: `npcs/erik-mathr`, `proposals/torin`, `npcs/hesla`\nPlaces: `places/torweg`, `places/kroshonok`\nItems: `items/mathr-token`, `items/the-bone-disc`, `items/ravenwake`, `items/the-black-question`, `items/ragnfrids-arm-ring`, `items/caelis-vigil`, `items/the-dark-vessel`, `items/the-scroll-case`\nHandout refs: `proposals/a-map-of-loweg-gifted-by-brynja-copied-from-an-old-survey-b`, `proposals/handouts/waystones-and-shrines-of-the-north-road`\nFaction refs: `factions/torweg-council`"
     },
     {
       "id": "scene-2",
@@ -329,7 +329,7 @@
       "title": "The Road North",
       "summary": "Establish ambient texture. The party are strangers in a country that watches strangers. Begin the accumulation of being noticed. The party have travelled one day north. They are tired. They have been observed multiple times. No direct threat has manifested, but the sense of being watched is clear.",
       "artifactRef": "proposals/02-the-road-north-day-one-two-overview-no-single-npc",
-      "completed": false,
+      "completed": true,
       "checkpoint": null,
       "npcs": [
         "npcs/steinar"
@@ -509,7 +509,7 @@
       "title": "The Wrong Inn",
       "summary": "Social pressure and minor combat. A location where Mathr's agents attempt to gather intelligence or provoke the party into revealing themselves. The party leave the inn (either peacefully or after minor combat). They have learned that Mathr's agents are actively tracking them. They have not been detained or seriously harmed, but the threat is now explicit.",
       "artifactRef": "proposals/03-the-wrong-inn-overview-an-inn-recommended-by-someone",
-      "completed": false,
+      "completed": true,
       "checkpoint": {
         "label": "The Wrong Inn",
         "pauseLabel": "End on a cliffhanger"
@@ -697,6 +697,1249 @@
         }
       ],
       "notesMd": "Artifact: `proposals/03-the-wrong-inn-overview-an-inn-recommended-by-someone`\nNPCs: `npcs/oddvar`\nPlaces: `places/torweg`, `places/the-road-north`\nAdversaries: `proposals/mathr-patrol-rider`, `proposals/hired-muscle-north-road-second-attempt`\nItems: `items/mathr-token`, `items/the-bone-disc`, `items/the-pryzi-key`\nClue refs: `proposals/scrap-of-cloth`, `clue/id-proposalstorn-tally-slip-proposaltype-clue-title`\nHandout refs: `handout/id-proposalstorn-tally-slip-proposaltype-handout-tit`\nFaction refs: `factions/torweg-council`, `factions/house-mathr`, `factions/house-vane-mathr`"
+    },
+    {
+      "id": "scene-4",
+      "label": "The Blocked Road",
+      "kind": "opening",
+      "order": 50,
+      "meta": "opening",
+      "title": "The Blocked Road",
+      "summary": "Ambush and moderate combat. Mathr escalates from observation to active obstruction. The party have fought or negotiated their way past the checkpoint. They are now aware that Mathr is actively trying to stop them. They have sustained injuries or lost supplies. The road ahead is open but clearly hostile.",
+      "artifactRef": "proposals/04-the-blocked-road-the-kings-messenger",
+      "completed": true,
+      "checkpoint": {
+        "label": "The Blocked Road",
+        "pauseLabel": null
+      },
+      "npcs": [],
+      "adversaries": [
+        "proposals/roadblock-captain",
+        "proposals/roadblock-guard",
+        "proposals/roadblock-scout"
+      ],
+      "places": [
+        "places/losweg",
+        "places/torweg"
+      ],
+      "items": [
+        "items/the-bone-disc",
+        "items/eriks-sealed-packet"
+      ],
+      "clueRefs": [],
+      "handoutRefs": [],
+      "factionRefs": [],
+      "subscenes": [
+        {
+          "id": "scene-4-subscene-1",
+          "label": "The King’s Messenger",
+          "summary": "Introduce the paladin as Dugweb’s messenger and place them visibly between the party and the checkpoint. Establish that the roadblock was prepared for both bearer and recipients, while giving the players time to recognise the trap and choose how they meet it. The checkpoint’s pretence has broken. The party and paladin know they were expected, and the captain has either demanded the packet openly or ordered the force to take it. Move to Subscene 2.",
+          "order": 10,
+          "purpose": "Introduce the paladin as Dugweb’s messenger and place them visibly between the party and the checkpoint. Establish that the roadblock was prepared for both bearer and recipients, while giving the players time to recognise the trap and choose how they meet it.",
+          "location": "A narrow coastal road about three days from Törweg. A freshly felled pine blocks the track. Forest rises steeply on the inland side; the ground falls towards a narrow fjord shelf on the other. The checkpoint controls the only easy passage between them.",
+          "pressure": "The paladin has already been delayed and questioned. Six armed people hold prepared positions. The approaching party matches the description on the captain’s instruction. If bearer and recipients openly recognise one another, the checkpoint will demand Erik’s Sealed Packet and Korvann’s copied markings.",
+          "choices": [
+            "- The paladin can identify the party, warn them, conceal the commission or invoke Dugweb’s authority.",
+            "- The party can negotiate, challenge the checkpoint’s legitimacy, bluff, inspect the obstruction, withdraw or attack.",
+            "- Either side can pretend not to know the other.",
+            "- The packet can be concealed, handed over, passed between characters or used as leverage."
+          ],
+          "clues": [
+            "- The checkpoint was built recently and faces south, towards the expected party.",
+            "- The warriors’ armour is mismatched, but their weapons, bolts and drill are standardised.",
+            "- The captain’s instruction describes the party and contains a crude version of Korvann’s corrupted angular markings.",
+            "- The order bears no recognised crest, signature or named authority.",
+            "- The captain avoids directly insulting Dugweb or claiming lawful authority equal to his."
+          ],
+          "failure": "The checkpoint separates the paladin from the party, identifies the packet bearer or forces the group into exposed ground. Failure should increase the opposition’s advantage, not end the scene: the party can still fight, flee, surrender or recover the packet later.",
+          "exitState": "The checkpoint’s pretence has broken. The party and paladin know they were expected, and the captain has either demanded the packet openly or ordered the force to take it. Move to Subscene 2.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-4-subscene-1-beat-1",
+            "scene-4-subscene-1-beat-2",
+            "scene-4-subscene-1-beat-3",
+            "scene-4-subscene-1-beat-4",
+            "scene-4-subscene-1-beat-5"
+          ],
+          "facts": [
+            "scene-4-subscene-1-fact-1",
+            "scene-4-subscene-1-fact-2",
+            "scene-4-subscene-1-fact-3",
+            "scene-4-subscene-1-fact-4",
+            "scene-4-subscene-1-fact-5",
+            "scene-4-subscene-1-fact-6"
+          ],
+          "handouts": [
+            "scene-4-subscene-1-handout-1",
+            "scene-4-subscene-1-handout-2"
+          ],
+          "completed": false
+        },
+        {
+          "id": "scene-4-subscene-2",
+          "label": "The Pretence Breaks",
+          "summary": "Resolve the roadblock as a contest over people, position and Erik’s Sealed Packet. Make the opposition’s objective unmistakable without requiring the encounter to become a fight to the death. The checkpoint no longer controls the immediate road. The party has escaped, broken the force, surrendered or lost the contested item. Record the packet’s exact holder and state, survivors, prisoners and whether a runner escaped. Move to Subscene 3 if delivery remains possible; otherwise make recovery the immediate bridge.",
+          "order": 20,
+          "purpose": "Resolve the roadblock as a contest over people, position and Erik’s Sealed Packet. Make the opposition’s objective unmistakable without requiring the encounter to become a fight to the death.",
+          "location": "The checkpoint battlefield: the blocked road, wooded inland slope, narrow fjord shelf, the paladin’s horse and pack, and the open ground between the party and the felled pine.",
+          "pressure": "The captain wants the packet and Korvann’s copied markings intact. His force will separate the bearer from the recipients, pin exposed characters with crossbows and extract rather than pursue a general victory. The party must protect the packet while deciding whether to break through, withdraw, surrender or turn the terrain against the checkpoint.",
+          "choices": [
+            "- Fight through the checkpoint.",
+            "- Withdraw into the trees or back along the road.",
+            "- Use the fjord shelf to bypass the pine at physical risk.",
+            "- Hand off, conceal or decoy the packet.",
+            "- Surrender while attempting to preserve information or create a later opening.",
+            "- Break morale by dropping the captain or two of his people."
+          ],
+          "clues": [
+            "- The crossbowmen shoot to isolate and control movement rather than maximise casualties.",
+            "- Guards converge on the packet bearer while the captain directs the extraction.",
+            "- The opposition does not deliberately attack unconscious characters.",
+            "- The captain protects his instruction and reporting route more carefully than the road itself.",
+            "- If withdrawal becomes necessary, a runner attempts to carry news north."
+          ],
+          "failure": "The packet or Korvann’s copied markings are seized, the party is captured, or a runner escapes with a clear report. None is a dead end. A seized packet creates a recovery problem; capture leads to interrogation and escape; an escaped report advances the opposition’s alert state.",
+          "exitState": "The checkpoint no longer controls the immediate road. The party has escaped, broken the force, surrendered or lost the contested item. Record the packet’s exact holder and state, survivors, prisoners and whether a runner escaped. Move to Subscene 3 if delivery remains possible; otherwise make recovery the immediate bridge.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-4-subscene-2-beat-1",
+            "scene-4-subscene-2-beat-2",
+            "scene-4-subscene-2-beat-3",
+            "scene-4-subscene-2-beat-4",
+            "scene-4-subscene-2-beat-5"
+          ],
+          "facts": [
+            "scene-4-subscene-2-fact-1",
+            "scene-4-subscene-2-fact-2",
+            "scene-4-subscene-2-fact-3",
+            "scene-4-subscene-2-fact-4",
+            "scene-4-subscene-2-fact-5",
+            "scene-4-subscene-2-fact-6",
+            "scene-4-subscene-2-fact-7",
+            "scene-4-subscene-2-fact-8"
+          ],
+          "handouts": [],
+          "completed": false
+        },
+        {
+          "id": "scene-4-subscene-3",
+          "label": "The Packet",
+          "summary": "Complete the paladin’s commission and reveal Erik’s message in two controlled stages. Turn the party’s immediate objective from striking at Mathr to observing the structure acting through and around him. The party has either read Erik’s warning or made a deliberate choice to defer it. The paladin’s delivery is complete once the packet reaches the intended recipients, regardless of whether they open it. Record who knows the inner contents and whether the documents remain intact. Move to Subscene 4.",
+          "order": 30,
+          "purpose": "Complete the paladin’s commission and reveal Erik’s message in two controlled stages. Turn the party’s immediate objective from striking at Mathr to observing the structure acting through and around him.",
+          "location": "Wherever the party first gains enough safety to handle the packet: beyond the broken checkpoint, under cover in the woods, beside the fjord shelf or in a temporary camp. The location should still feel watched until the players actively secure it.",
+          "pressure": "The packet may have been fought over, its delivery was anticipated, and survivors may still be nearby. Opening it carelessly risks exposing its contents. Delaying preserves secrecy but leaves the party without Erik’s warning while they choose their next movement.",
+          "choices": [
+            "- Open the packet immediately or first find privacy.",
+            "- Inspect it for tampering.",
+            "- Read only the outer sheet or open the enclosed warning as well.",
+            "- Include or exclude the paladin from the second reading.",
+            "- Trust Erik, doubt him, or seek corroboration before changing plans.",
+            "- Preserve, copy, conceal or destroy the documents after reading."
+          ],
+          "clues": [
+            "- The outer sheet is addressed to Dugweb and has already been opened by him.",
+            "- It explicitly says the enclosed warning is not for Dugweb.",
+            "- The inner document remains sealed until the party opens it in play.",
+            "- Erik expected the foreigners carrying the Salsvault case to act soon.",
+            "- Erik believes Mathr is useful to a larger Instrument but may not serve it knowingly.",
+            "- Erik’s advice is observation, not passivity: learn what reaches Mathr, whom he warns, who warns him and what persists without him."
+          ],
+          "failure": "The party opens the packet while watched, refuses it, loses it before reading or fractures over who may know its contents. Keep the information recoverable: the paladin can restate Dugweb’s commission, the outer sheet can establish urgency, and a lost packet creates a concrete recovery trail.",
+          "exitState": "The party has either read Erik’s warning or made a deliberate choice to defer it. The paladin’s delivery is complete once the packet reaches the intended recipients, regardless of whether they open it. Record who knows the inner contents and whether the documents remain intact. Move to Subscene 4.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-4-subscene-3-beat-1",
+            "scene-4-subscene-3-beat-2",
+            "scene-4-subscene-3-beat-3",
+            "scene-4-subscene-3-beat-4",
+            "scene-4-subscene-3-beat-5"
+          ],
+          "facts": [
+            "scene-4-subscene-3-fact-1",
+            "scene-4-subscene-3-fact-2",
+            "scene-4-subscene-3-fact-3",
+            "scene-4-subscene-3-fact-4",
+            "scene-4-subscene-3-fact-5",
+            "scene-4-subscene-3-fact-6",
+            "scene-4-subscene-3-fact-7",
+            "scene-4-subscene-3-fact-8",
+            "scene-4-subscene-3-fact-9"
+          ],
+          "handouts": [
+            "scene-4-subscene-3-handout-1",
+            "scene-4-subscene-3-handout-2"
+          ],
+          "completed": false
+        },
+        {
+          "id": "scene-4-subscene-4",
+          "label": "The Shared Road",
+          "summary": "Let the consequences settle, turn Erik’s warning into usable investigative questions, resolve evidence and prisoners, and give the paladin a credible choice to return, remain temporarily or join the party. The party has chosen one next observation and one next movement. Prisoners, survivors, packet state and alert level are recorded. The paladin has chosen to return to Dugweb, travel until safety, remain for one more road or join the party.",
+          "order": 40,
+          "purpose": "Let the consequences settle, turn Erik’s warning into usable investigative questions, resolve evidence and prisoners, and give the paladin a credible choice to return, remain temporarily or join the party.",
+          "location": "A defensible resting place beyond the checkpoint: a screened bend in the road, a hunter’s hollow above the fjord or the abandoned checkpoint after it has been secured.",
+          "pressure": "Wounds need treatment, survivors may carry reports, prisoners require decisions and the road remains watched. The party needs a next movement before the opposition reorganises. The paladin’s task is complete, so continued travel must be chosen rather than imposed.",
+          "choices": [
+            "- Rest, move immediately or conceal the scene.",
+            "- Search the checkpoint and question prisoners.",
+            "- Release, bind, take or misdirect captives.",
+            "- Follow a runner, reporting route or supply clue.",
+            "- Continue towards Mathr openly or alter the approach.",
+            "- Send the paladin back to Dugweb, travel together until safe, or invite them to remain."
+          ],
+          "clues": [
+            "- Standardised bolts, maintenance and rations suggest shared supply beyond a chance gathering.",
+            "- Orders pass through runners and relays rather than recognised public authority.",
+            "- The checkpoint can be removed while its reporting habits and supply chain remain.",
+            "- Ordinary guards know procedures, not ultimate purpose.",
+            "- The captain knows more about the chain than the rank and file but cannot prove Mathr personally ordered it."
+          ],
+          "failure": "The party leaves without tending wounds, controlling prisoners or accounting for survivors. This advances the opposition’s alert state: descriptions travel, the packet’s fate becomes known and the next interception is better prepared. The paladin may also leave feeling used or excluded, closing the immediate route to joining without turning them hostile.",
+          "exitState": "The party has chosen one next observation and one next movement. Prisoners, survivors, packet state and alert level are recorded. The paladin has chosen to return to Dugweb, travel until safety, remain for one more road or join the party.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-4-subscene-4-beat-1",
+            "scene-4-subscene-4-beat-2",
+            "scene-4-subscene-4-beat-3",
+            "scene-4-subscene-4-beat-4",
+            "scene-4-subscene-4-beat-5",
+            "scene-4-subscene-4-beat-6",
+            "scene-4-subscene-4-beat-7",
+            "scene-4-subscene-4-beat-8"
+          ],
+          "facts": [
+            "scene-4-subscene-4-fact-1",
+            "scene-4-subscene-4-fact-2",
+            "scene-4-subscene-4-fact-3",
+            "scene-4-subscene-4-fact-4"
+          ],
+          "handouts": [
+            "scene-4-subscene-4-handout-1",
+            "scene-4-subscene-4-handout-2"
+          ],
+          "completed": false
+        }
+      ],
+      "encounters": [],
+      "facts": [
+        "scene-4-subscene-1-fact-1",
+        "scene-4-subscene-1-fact-2",
+        "scene-4-subscene-1-fact-3",
+        "scene-4-subscene-1-fact-4",
+        "scene-4-subscene-1-fact-5",
+        "scene-4-subscene-1-fact-6",
+        "scene-4-subscene-2-fact-1",
+        "scene-4-subscene-2-fact-2",
+        "scene-4-subscene-2-fact-3",
+        "scene-4-subscene-2-fact-4",
+        "scene-4-subscene-2-fact-5",
+        "scene-4-subscene-2-fact-6",
+        "scene-4-subscene-2-fact-7",
+        "scene-4-subscene-2-fact-8",
+        "scene-4-subscene-3-fact-1",
+        "scene-4-subscene-3-fact-2",
+        "scene-4-subscene-3-fact-3",
+        "scene-4-subscene-3-fact-4",
+        "scene-4-subscene-3-fact-5",
+        "scene-4-subscene-3-fact-6",
+        "scene-4-subscene-3-fact-7",
+        "scene-4-subscene-3-fact-8",
+        "scene-4-subscene-3-fact-9",
+        "scene-4-subscene-4-fact-1",
+        "scene-4-subscene-4-fact-2",
+        "scene-4-subscene-4-fact-3",
+        "scene-4-subscene-4-fact-4"
+      ],
+      "handouts": [
+        "scene-4-subscene-1-handout-1",
+        "scene-4-subscene-1-handout-2",
+        "scene-4-subscene-3-handout-1",
+        "scene-4-subscene-3-handout-2",
+        "scene-4-subscene-4-handout-1",
+        "scene-4-subscene-4-handout-2"
+      ],
+      "beats": [
+        "scene-4-subscene-1-beat-1",
+        "scene-4-subscene-1-beat-2",
+        "scene-4-subscene-1-beat-3",
+        "scene-4-subscene-1-beat-4",
+        "scene-4-subscene-1-beat-5",
+        "scene-4-subscene-2-beat-1",
+        "scene-4-subscene-2-beat-2",
+        "scene-4-subscene-2-beat-3",
+        "scene-4-subscene-2-beat-4",
+        "scene-4-subscene-2-beat-5",
+        "scene-4-subscene-3-beat-1",
+        "scene-4-subscene-3-beat-2",
+        "scene-4-subscene-3-beat-3",
+        "scene-4-subscene-3-beat-4",
+        "scene-4-subscene-3-beat-5",
+        "scene-4-subscene-4-beat-1",
+        "scene-4-subscene-4-beat-2",
+        "scene-4-subscene-4-beat-3",
+        "scene-4-subscene-4-beat-4",
+        "scene-4-subscene-4-beat-5",
+        "scene-4-subscene-4-beat-6",
+        "scene-4-subscene-4-beat-7",
+        "scene-4-subscene-4-beat-8"
+      ],
+      "bodyMd": "# Chapter Outline: The Blocked Road\n\n## Chapter Purpose\n\nTo escalate the conflict around Mathr from surveillance to active obstruction, introduce the paladin PC through the same pressure placed upon the existing party, and deliver Erik’s warning about the Instrument at the moment it becomes most relevant.\n\nThe roadblock was built to intercept two things: the party and the sealed packet being carried to them. The paladin does not arrive with answers or privileged campaign knowledge. They arrive with a duty: find the foreigners who came from beyond Karsac carrying the Salsvault case, place Erik’s packet in their hands and make sure they understand that it matters.\n\nThe scene gives the paladin an immediate reason to stand with the party without demanding instant friendship or permanent commitment. Once the packet is delivered, the original commission is complete. What the character does next belongs to the player.\n\n## Starting State\n\nThe party is travelling along a narrow fjord-valley road approximately two days from Törweg, pursuing the Shadow-Walker trail and the questions raised by the bone disc. The route follows the lower ground between a wooded slope and a steep drop towards the water; it is one of the few reliable inland approaches in this part of Lösweg.\n\nThe manifest remains unreadable. Korvann still carries his corrupted copies of the bone-disc markings. The party suspect they are being watched but do not know how precisely their movements are being followed.\n\nAhead of them, a human paladin from Zörsdkog has already been stopped. The paladin carries **Erik’s Sealed Packet** under Dugweb’s authority and has been searching for the party. The checkpoint captain has demanded the packet. The paladin has refused.\n\n## The Paladin’s Starting Position\n\nThe paladin is not yet a prisoner when the scene opens, but is close to becoming one.\n\nTheir horse has been led beyond the felled tree. Their travelling pack has been opened and searched. Two warriors stand near enough to prevent them simply walking away. The captain remains outwardly courteous because the paladin’s service to Dugweb is credible, but the courtesy is wearing thin.\n\nThe paladin knows:\n\n- Dugweb commissioned them to find the foreigners who recently arrived in Karsac carrying the Salsvault case.\n- They must place Erik’s packet in the party’s hands and make sure the recipients understand that it matters.\n- The outer message was addressed to Dugweb and has been read by him.\n- The enclosed warning is not for Dugweb and must remain unopened until the packet reaches the party.\n- Dugweb trusted Erik enough to forward the packet without reading the enclosed warning.\n- The checkpoint displays no lawful mark or authority they recognise.\n- The warriors have repeatedly asked whether they have met a group of foreign travellers.\n- Whatever nervousness they feel, refusing to surrender the packet is the one part of the situation they understand completely.\n\nThe paladin does not know what the enclosed warning says. They have a duty, not advance knowledge of the campaign’s answers.\n\n## Player Knowledge\n\nCurrent player knowledge is detailed in CAMPAIGN STATE. Specifically, the existing party know:\n\n- Vane serves Mathr.\n- Mathr’s age is suspicious.\n- Brix has noticed changes in Tor Ashfen.\n- Their movements are attracting attention.\n- The anonymous operational pattern seen in Törweg avoids names, crests and traceable authority.\n\nThe paladin knows only what their commission and journey would reasonably provide. Their player should not be asked to carry campaign exposition on first joining the table.\n\n## Core Pressure\n\nSomeone has identified both the party and Dugweb’s messenger and has enough local power to close the road against them.\n\nThe immediate problem is the barricade. The deeper problem is that the opposition knows a message is moving towards the party and is willing to obstruct Dugweb’s agent to prevent its delivery. The party and the paladin must decide whether to trust one another before either knows what the packet contains.\n\n## Scene Spine\n\n### Scene 1 — The King’s Messenger\n\n- **Purpose:** Introduce the paladin already holding a clear position under pressure rather than waiting to be recruited.\n- **Location:** A narrow fjord-valley road between wooded high ground and a steep descent towards the water, approximately two days from Törweg.\n- **Pressure:** The party sees the paladin being detained on the far side of a freshly felled tree. The captain is demanding Erik’s packet. The paladin has refused to surrender it.\n- **Opening change:** When the party comes into view, the captain compares them with the instruction in his hand. The paladin recognises the travellers from Dugweb’s description at almost the same moment.\n- **Choices:** Intervene openly; claim no connection to the paladin; challenge the checkpoint’s authority; submit temporarily; create a distraction; withdraw into the wooded slope; attack.\n- **Clues:** The warriors were expecting both bearer and recipients. They recognise the paladin by description rather than reputation. The checkpoint carries no crest, toll board or lawful notice.\n- **Failure:** The captain gains control of the packet or separates the paladin from the party before the pretence collapses.\n- **Exit State:** The party and paladin understand that they have been named separately in the same operation.\n\n### Scene 2 — The Pretence Breaks\n\n- **Purpose:** Turn the checkpoint from an ambiguous obstruction into a direct threat and provide the session’s tactical encounter.\n- **Pressure:** A watcher in the treeline signals that the party match their descriptions. The captain stops asking general questions and orders Korvann’s copied markings, Erik’s packet and the party’s surrender.\n- **The checkpoint’s objectives:** Seize Korvann’s copied markings; take the packet before it reaches the party; capture at least one traveller for questioning; prevent anyone continuing until further orders arrive.\n- **Choices:** Fight through; negotiate from the paladin’s service to Dugweb; surrender in order to learn where prisoners are taken; break into the trees; retreat down the road; use the geography to split the checkpoint force.\n- **Clues:** The warriors are disciplined and properly supplied. Although they display no common crest, their armour has been maintained by the same hand: straps cut alike, spearheads sharpened to the same angle, crossbow cases made to the same pattern.\n- **Failure:** Capture does not end the session. Prisoners are restrained, kept apart and moved towards a temporary holding place while the warriors wait for further instruction, creating an escape and interrogation scene. The checkpoint is concerned with Erik’s packet and Korvann’s copied markings; it does not conduct a general inventory of the party’s other possessions. The packet remains physically recoverable unless play establishes otherwise.\n- **Exit State:** The party has overcome, escaped or been taken by a force whose preparation cannot plausibly be dismissed as ordinary banditry.\n\n### Scene 3 — The Packet\n\n- **Purpose:** Complete the paladin’s commission and turn the party’s understanding of Mathr and the opposition around him.\n- **Location:** Beyond the broken checkpoint, in hiding after escape, or during a private moment in captivity if the paladin retained the packet.\n- **Pressure:** The packet was important enough for someone to close a road against both Dugweb’s messenger and its intended recipients. Opening it may provide answers, but it also confirms that the message reached the people the checkpoint was built to stop.\n- **Outer sheet:** Erik’s message to Dugweb says the enclosed warning concerns Qadim and what they found beneath Yngondi. It tells Dugweb that the sealed contents are not for him and must be sent unopened to the foreigners carrying the Salsvault case. Dugweb has read and obeyed this instruction.\n- **Enclosed warning:** The Instrument is addressed to the party. It remains sealed when the packet is placed in their hands.\n- **Delivery:** The paladin’s commission ends when the intact packet is given to the party. The decision to open the enclosed warning belongs to them.\n- **Revelation if opened:** The place beneath Yngondi remains sealed. What is happening in Lösweg did not escape from there. Maharuq is a pressure towards the dissolution of distinction. The Yantravaq are Instruments that plan on its behalf. Mathr is not the Instrument; he is one of the hands through which it presently acts.\n- **Instruction if opened:** Do not move against Mathr yet. Watch what reaches him, whom he warns, who warns him and what would remain if he disappeared. Understand the structure before striking.\n- **Exit State:** The party either carries an unopened warning whose delivery someone tried to prevent, or knows that removing Mathr without understanding the surrounding structure may help the Instrument disappear back into ordinary Löswegiann life.\n\n### Scene 4 — The Shared Road\n\n- **Purpose:** Give the characters space to absorb Erik’s warning, speak after the confrontation and decide whether the paladin remains with the party.\n- **Pressure:** The checkpoint knew the paladin’s route and the party’s appearance. If any warriors escaped, word may already be travelling ahead. If the enclosed warning has been opened, the party must also decide how to pursue Mathr without teaching the Instrument how they think.\n- **The paladin has completed:** The packet has reached its intended recipients. Dugweb asked no more of them than delivery and the assurance that the party understood its importance.\n- **The party gains:** Erik’s warning; evidence that someone feared its delivery; a witness acting under Dugweb’s authority; healing and protection after the confrontation.\n- **Reasons to remain:** The packet was nearly taken while in the paladin’s care; the roadblock unlawfully obstructed Dugweb’s commission; Erik asks the recipients to protect those they can; the party may ask the paladin to help them reach safety before returning.\n- **Reasons to leave:** The commission is complete; Dugweb should learn that the packet was intercepted; the paladin may return with evidence from the checkpoint and an account of the party’s response.\n- **Choices:** Travel together openly; leave the road and seek another route; conceal the paladin’s identity; separate once the party reaches safety; return immediately to Dugweb.\n- **Exit State:** The player has a credible choice to join the party or conclude the guest role without either decision feeling imposed by the plot.\n\n## Adversary Shape\n\n- One bandit captain or equivalent professional leader.\n- Three scouts with crossbows positioned on the wooded slope.\n- Two guards holding the near side of the barricade and watching the paladin.\n- Opening threat: a prepared crossbow volley if the party advances through the open road.\n- Tactical weakness: the checkpoint is designed to intimidate and contain separate travellers, not withstand a coordinated assault from both sides of the felled tree.\n- Disengagement: once the captain falls or three warriors are incapacitated, the remainder attempt to scatter. At least one tries to carry warning towards the next contact point.\n\nThe warriors should not be described as ragged bandits. Their anonymity is deliberate, not the result of poverty or disorganisation.\n\n## End Conditions\n\nThe party and paladin escape, break or are taken by the roadblock. In every branch they learn that the same network has taken an interest in Korvann’s copied markings and Erik’s packet.\n\nThey do not yet know that Mathr personally ordered the checkpoint. If they read the enclosed warning, they know something more important: Mathr is not the Instrument. Removing him too quickly may cause the structure around him to retreat from view.\n\nThe Shadow-Walker trail remains unresolved. Reaching Mathr is no longer simply a confrontation. It is an opportunity to watch what reaches him, whom he warns and which arrangements move when he acts.\n\n## Suggested State Updates After Play\n\n- Add `roadblock_encountered` to player knowledge.\n- Add `royal_messenger_intercepted` to player knowledge.\n- Record whether Erik’s Sealed Packet reached the party.\n- Record whether Erik’s Sealed Packet remains intact, was opened, was seized or was lost.\n- If opened, add `mathr_is_a_hand_not_the_instrument` to player knowledge.\n- If opened, add `do_not_move_against_mathr_yet` to player knowledge.\n- Record whether any checkpoint warrior escaped with warning.\n- Add the paladin PC as a provisional travelling companion only if the player remains.\n\n## Starting Emotional State\n\nThe existing party are cautious but may feel increasingly confident after surviving Törweg. The paladin is isolated, outnumbered and operating beyond familiar support, holding tightly to the one clear rule of the commission: the packet belongs in the hands of the foreigners from Salsvault.\n\nThe arrival of the party initially makes the situation more dangerous. It also places the intended recipients within reach for the first time.\n\n## Central Pressure\n\nThe immediate obstacle is a felled tree and six armed professionals. The real pressure is interception: someone knows that Erik sent a message through Dugweb and has identified both the bearer and the people meant to receive it.\n\n## Repeated Motif\n\nHands and instruments.\n\nThe checkpoint’s warriors act as instruments of an authority they cannot or will not name. Their equipment, positions and instructions show coordination while removing attribution. Erik’s Sealed Packet, once opened, supplies the language the party lacked: Mathr is a hand, not the thing that moves it.\n\nThe paladin provides the counterpoint. They also act on another’s instruction, but Dugweb’s commission is bounded, named and consciously accepted. Service is not the same as erasure.\n\n## Midpoint Turn\n\nThe party discovers that Dugweb’s messenger was not travelling towards Mathr. The paladin was searching for them.\n\nTheir arrival does not merely interrupt the checkpoint. It completes the paladin’s mission. The sealed packet at the centre of the confrontation belongs to the party, and someone knew enough about its journey to try to stop it reaching them.\n\n## Scene Purpose\n\nTo introduce the paladin through action and shared danger; test the party tactically; establish that the opposition can predict their movements; deliver Erik’s warning; and redirect the party from striking at Mathr towards understanding the structure that acts through him.\n\nThe scene should leave the paladin useful but not over-informed, connected but not automatically trusted, and free either to become a lasting party member or complete a bounded guest role.\n\n## Opening Image\n\nThe road narrows where the valley wall presses close to the water. Above it, dark pines climb a wet slope of stone and root. Below, the land falls sharply towards the grey line of the fjord.\n\nA freshly felled pine lies across the road, its crown hanging over the drop and pale splinters showing where axes bit through the trunk. The cut is too clean and too recent to be storm damage.\n\nSix armed figures hold the ground around it. Their armour bears no shared crest, but every buckle, strap and sharpened edge has been maintained to the same standard. Two crossbowmen are visible among the trees. There are almost certainly more.\n\nOn the far side of the trunk stands a lone human in the travelling armour of a Zörsdkogi paladin. Their horse has been tethered out of reach. Their pack lies open in the road. A broad-shouldered captain holds out one hand towards them.\n\n“The packet,” he says. “Then you may continue.”\n\nThe paladin does not move.\n\nThat is when the captain looks up and sees the party.\n\n## Dramatic Question\n\nWhat was important enough for Erik to ask for Dugweb’s unquestioning trust—and for someone else to close a road rather than let the party read it?\n\n## Escalation\n\nThe checkpoint begins behind a thin legal fiction. The warriors claim to be searching for bandits and protecting Lösweg’s peace. They speak carefully in front of the paladin and avoid naming whoever authorised them.\n\nThe party’s arrival makes that fiction harder to maintain. The captain compares them with the parchment in his hand. A signal comes from the wooded slope. Crossbows shift from readiness to aim.\n\n“Good,” the captain says. “The rest of you have arrived. That saves us the trouble of looking.”\n\nThe paladin recognises them too: foreigners, travelling together, carrying the Salsvault case Dugweb described. The people they were sent to find have arrived at the moment the packet is about to be taken.\n\nThe captain asks Korvann for every copy he made of the markings. He orders the paladin to surrender Erik’s packet. When either refuses, he gives the same answer:\n\n“You misunderstand. I was being courteous.”\n\nIf the party fights, the first crossbow volley punishes anyone caught in the open while the guards attempt to hold the felled trunk. If they negotiate, the captain tries to separate bearer from recipients and learn how much they have already shared. If they retreat, the checkpoint pursues only far enough to keep them from returning to the road while a runner carries warning ahead.\n\nEvery response reveals the same priority: the warriors care more about Korvann’s copied markings and Erik’s packet than the people carrying them.\n\n## Turn\n\nThe paladin gives the packet to the party.\n\nThe outer sheet tells them why Dugweb sent it. Erik invoked Qadim, Yngondi and an old trust strong enough that Dugweb obeyed without opening the enclosed warning.\n\nThe enclosed warning tells them why someone tried to stop it.\n\n> Mathr is not the Instrument.\n>\n> He is one of the hands through which it is presently acting.\n\nThe roadblock is no longer evidence of a single antagonist protecting himself. It is a demonstration of the structure Erik is warning them about: arrangements, offices, habits, loyalties and silences capable of acting together while leaving the authority behind them unseen.\n\nErik’s instruction is not to abandon Mathr. It is to use him.\n\n> Watch what reaches him. Watch whom he warns and who warns him.\n\n## Exit State\n\nIf the characters fight through, the road is open but warning may be moving ahead of them. The packet reaches the party unless play establishes otherwise, and the broken checkpoint provides evidence that its route was known.\n\nIf they negotiate, they may pass at the cost of information, a copied marking, their visible route or a promise they have no intention of keeping. The paladin’s responsibility remains delivery, not preserving the party’s innocence of what the packet contains.\n\nIf captured, they are kept apart and questioned before being moved together. The guards pursue Erik’s Sealed Packet and Korvann’s copied markings, but the scene does not establish discovery or confiscation of any other carried item. Recovering or concealing the packet becomes the immediate objective. If the party receive it in captivity, Erik’s warning can become the basis of their escape plan: watch the chain around the checkpoint rather than merely overpowering its guards.\n\nOnce delivered, the paladin’s commission is complete. If the player wishes to remain, the attempted interception and the danger now facing the party provide sufficient reason to stay until they reach safety—and perhaps longer. If the player does not remain, returning to Dugweb with an account of the roadblock is a complete and honourable conclusion.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "bodyHtml": "<p>Ambush and moderate combat. Mathr escalates from observation to active obstruction. The party have fought or negotiated their way past the checkpoint. They are now aware that Mathr is actively trying to stop them. They have sustained injuries or lost supplies. The road ahead is open but clearly hostile.</p>"
+        }
+      ],
+      "notesMd": "Artifact: `proposals/04-the-blocked-road-the-kings-messenger`\nPlaces: `places/losweg`, `places/torweg`\nAdversaries: `proposals/roadblock-captain`, `proposals/roadblock-guard`, `proposals/roadblock-scout`\nItems: `items/the-bone-disc`, `items/eriks-sealed-packet`"
+    },
+    {
+      "id": "scene-5",
+      "label": "The Smoothed Settlement",
+      "kind": "middle",
+      "order": 60,
+      "meta": "middle",
+      "title": "The Smoothed Settlement",
+      "summary": "Investigation and social pressure. A location where the party can gather intelligence about what lies ahead, but where Mathr's influence is pervasive. The party have gathered intelligence about the road ahead and Mathr's reach. They understand that Valweg is significant and that Mathr's influence extends throughout the region. They are rested and resupplied but more aware of the danger ahead.",
+      "artifactRef": "proposals/05-the-smoothed-settlement-overview-a-settlement-on-the",
+      "completed": true,
+      "checkpoint": null,
+      "npcs": [
+        "npcs/jarl-mathr",
+        "npc/aldis",
+        "npc/gerd",
+        "npc/ketil"
+      ],
+      "adversaries": [
+        "adversaries/karveld-watch"
+      ],
+      "places": [
+        "places/karveld"
+      ],
+      "items": [
+        "items/the-bone-disc",
+        "items/the-pryzi-key",
+        "items/mathr-token"
+      ],
+      "clueRefs": [],
+      "handoutRefs": [],
+      "factionRefs": [
+        "factions/house-mathr"
+      ],
+      "subscenes": [
+        {
+          "id": "scene-5-subscene-1",
+          "label": "Arrival in Karveld",
+          "summary": "Establish the setting and the core pressure: unnerving pleasantness at community scale. First contact with what the Smoothing looks like when it's had time to settle. The party enters Karveld proper — subtly unnerved, aware something is off, without yet being able to name it.",
+          "order": 10,
+          "purpose": "Establish the setting and the core pressure: unnerving pleasantness at community scale. First contact with what the Smoothing looks like when it's had time to settle.",
+          "location": "The north road, outskirts of Karveld, golden hour.",
+          "pressure": "Overly welcoming locals. A palpable lack of genuine emotion or dissenting opinion. Gardens that are unnaturally tidy. Every smile pitched to the same warmth.",
+          "choices": [
+            "Engage with the locals",
+            "observe from afar before entering",
+            "attempt to bypass the settlement entirely."
+          ],
+          "clues": [
+            "A child stares at a party member from across the road",
+            "then looks away as if compelled to. An elderly woman tending a garden pauses mid-motion when approached — offers only vague answers",
+            "and for one unguarded second looks like she was about to cry before the pleasant mask resets."
+          ],
+          "failure": "No hard failure state here — this scene is atmosphere, not obstacle. If you want a soft consequence for a party that pushes hard immediately, have them absorb enough forced pleasantness to feel briefly disoriented, or a flicker of unearned irritation with each other. Nothing mechanical; a mood, not a penalty.",
+          "exitState": "The party enters Karveld proper — subtly unnerved, aware something is off, without yet being able to name it.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-5-subscene-1-beat-1"
+          ],
+          "facts": [],
+          "handouts": [],
+          "completed": false
+        },
+        {
+          "id": "scene-5-subscene-2",
+          "label": "The Hearth & Hollow Words",
+          "summary": "Investigate the settlement's social dynamics. Identify the unsmoothed local. The party identifies a potential unsmoothed individual (the child or the elderly woman) and comes away with a vague, uncomfortable sense that something is deeply wrong with how this place holds itself together.",
+          "order": 20,
+          "purpose": "Investigate the settlement's social dynamics. Identify the unsmoothed local.",
+          "location": "Karveld's central marketplace / common area. Karveld's market is small, three or four stalls and a well at the centre, and it has the same texture the whole town does: pleasant, frictionless, and very slightly off, the way a held note that's a hair sharp still sounds like the right note until you set it next to something true.",
+          "pressure": "Every conversation feels rehearsed. Questions about recent events or local history get generic answers that deflect into praise of Jarl Mathr. A local \"welcomer\" is present and watching for anyone steering off-script.",
+          "choices": [
+            "Question residents directly",
+            "manipulate conversation indirectly",
+            "seek out someone who seems different."
+          ],
+          "clues": [
+            "Overhearing conversational snippets that mildly contradict each other.",
+            "The child from Scene 1 reappears watching.",
+            "The elderly woman's mask slips again briefly."
+          ],
+          "failure": "Attracting the appointed \"welcomer,\" who steers the party toward pre-approved topics and activities — not hostile, just relentlessly redirecting.",
+          "exitState": "The party identifies a potential unsmoothed individual (the child or the elderly woman) and comes away with a vague, uncomfortable sense that something is deeply wrong with how this place holds itself together.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-5-subscene-2-beat-1",
+            "scene-5-subscene-2-beat-3",
+            "scene-5-subscene-2-beat-2"
+          ],
+          "facts": [],
+          "handouts": [],
+          "completed": false
+        },
+        {
+          "id": "scene-5-subscene-3",
+          "label": "Whispers in the Dusk",
+          "summary": "Get specific, confirmed information about Jarl Mathr through the unsmoothed local. The party cannot take the unsmoothed local north — they leave them behind. They carry one true, confirmed piece of information about Mathr, and now understand what council-scale Smoothing produces in the people living inside it. --",
+          "order": 30,
+          "purpose": "Get specific, confirmed information about Jarl Mathr through the unsmoothed local.",
+          "location": "A secluded spot at the settlement's edge — a hidden corner of the woman's garden, or wherever the child plays unsupervised.",
+          "pressure": "The unsmoothed local is wary, hushed, afraid of being overheard. They are visibly distressed by what they've witnessed and reluctant to share it.",
+          "choices": [
+            "Earn trust through empathy",
+            "offer protection",
+            "demonstrate that the party already suspects Mathr isn't what he appears — risky",
+            "since it shows the local how much they already know",
+            "and there's no guarantee that lands as reassuring rather than alarming."
+          ],
+          "clues": [
+            "See Facts below — these are confirmed",
+            "not implied",
+            "once trust is earned."
+          ],
+          "failure": "The unsmoothed local panics and flees, or alerts the authorities (feeds into the Scene 2 \"welcomer\" failure state, or into the contingency adversary card in the appendix if it escalates further).",
+          "exitState": "The party cannot take the unsmoothed local north — they leave them behind. They carry one true, confirmed piece of information about Mathr, and now understand what council-scale Smoothing produces in the people living inside it. --",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-5-subscene-3-beat-1"
+          ],
+          "facts": [],
+          "handouts": [],
+          "completed": false
+        }
+      ],
+      "encounters": [],
+      "facts": [],
+      "handouts": [],
+      "beats": [
+        "scene-5-subscene-1-beat-1",
+        "scene-5-subscene-2-beat-1",
+        "scene-5-subscene-2-beat-3",
+        "scene-5-subscene-2-beat-2",
+        "scene-5-subscene-3-beat-1"
+      ],
+      "bodyMd": "# 05 — The Smoothed Settlement (Karveld)\n\n> The party's first sight of what council-scale Smoothing looks like from the inside — and their first hard fact about Mathr, told to them by a man's own household.\n\n## Starting State\n\nThe party is travelling north from Törweg toward Yngondi/Valweg. They carry the manifest, which they're attempting to decipher. They do **not** have the Pryzi key — it went with the two escaping Shadow-Walkers back in Session 1. Korvann may be feeling growing unease about the bone disc markings.\n\n## Player Knowledge\n\n- Jarl Mathr is a figure of interest — unnatural longevity, possible involvement in unsettling events.\n- The party has encountered signs of an unknown coordinating force behind events in Lösweg. Its nature and scope are still unclear to them — Vishara is not a name they have.\n- They're tracking Pell Duvash's movements.\n\n## Core Pressure\n\nKarveld is pleasant in a way that has no seams. Nobody disagrees with anybody. Nobody has a strong opinion about anything, including Jarl Mathr, who is spoken of the way you'd describe good weather. Push on anything specific — a name, a recent event, Lösweg history before the council — and the answers go slightly wrong. Not lies. Gaps. The particular has thinned here, the way it has everywhere Mathr's order runs deep and long enough.\n\n---\n\n## Scene Spine\n\n### Scene 1 — Arrival in Karveld\n\n**Purpose:** Establish the setting and the core pressure: unnerving pleasantness at community scale.\n\n**Location:** The north road, outskirts of Karveld, golden hour.\n\n**Pressure:** Overly welcoming locals. A palpable lack of genuine emotion or dissenting opinion. Gardens that are unnaturally tidy. Every smile pitched to the same warmth.\n\n**Choices:** Engage with the locals / observe from afar before entering / attempt to bypass the settlement entirely.\n\n**Clues:** A child stares at a party member from across the road, then looks away as if compelled to. An elderly woman tending a garden pauses mid-motion when approached — offers only vague answers, and for one unguarded second looks like she was about to cry before the pleasant mask resets.\n\n**Failure:** No hard failure state — atmosphere, not obstacle. A party that pushes hard immediately can absorb enough forced pleasantness to feel briefly disoriented, or a flicker of unearned irritation with each other. Mood, not penalty.\n\n**Exit State:** The party enters Karveld proper — subtly unnerved, aware something is off, without yet being able to name it.\n\n**Beats (prose):**\nThe road into Karveld is well-kept in the way everything under Mathr's order is well-kept, but Karveld takes it further than the road ever did. Cottages cluster at distances that read as unplanned and are not — close enough for neighbourliness, far enough that no wall touches another. Every garden blooms in the same three flowers: nothing else grows here, or nothing else has been allowed to. Smoke rises from every chimney at the same thin, unhurried rate, in columns that don't bend, even where the evening has a breeze in it everywhere else. There isn't a dog in the whole town. Nobody in the party will clock that immediately. Someone will, eventually, and once they do they won't be able to stop noticing it.\n\nChildren's laughter carries from somewhere out of sight — pleasant, and identical each time it repeats, like the same four bars of a song looping. A child on the roadside watches a party member with the flat, open attention of someone who hasn't yet learned to hide it, then turns away sharply, as though someone unseen has called them back, though no one has. Further in, an elderly woman kneels at a garden bed. She startles almost imperceptibly at the party's approach, sits back on her heels, and answers whatever's asked with warmth that has nothing behind it. For one second — no more — her face does something that isn't a smile. Then it's a smile again, and she offers to fetch them water. *(This is Karveld's unsmoothed local — full cards at `proposals/gerd` (adult) and `proposals/aldis` (child); use one or the other.)*\n\n**Lines to Inhabit:** Mostly nonverbal here. If a villager speaks in passing: *\"Lovely evening for travelling, isn't it.\"* Nothing more elaborate — Karveld doesn't do elaborate.\n\n**Facts (ambient — can land any time, none of these are revelations, just texture that rewards attention):**\n- No dogs anywhere in Karveld. No cats either, if anyone thinks to check.\n- Every hearth's smoke rises identically — same rate, same thinness, undisturbed by wind that moves everything else.\n- Only three flower varieties grow anywhere in town, in every garden, in the same proportions.\n\n**Handouts:** None currently produced. If you want a posted establishing image, here's a working spec you could hand to an image tool: *\"A small northern village at golden hour, cottages with identical, too-tidy gardens, smoke rising in perfectly straight columns from every chimney, warm light, an unsettling uniformity beneath an otherwise idyllic scene. No dogs, no clutter, no disorder anywhere in frame.\"*\n\n### Scene 2 — The Hearth & Hollow Words\n\n**Purpose:** Investigate the settlement's social dynamics. Identify the unsmoothed local.\n\n**Location:** Karveld's central marketplace / common area.\n\n**Pressure:** Every conversation feels rehearsed. Questions about recent events or local history get generic answers that deflect into praise of Jarl Mathr. Ketil, Karveld's appointed Welcomer, is present and watching for anyone steering off-script. *(Full card: `proposals/ketil`.)*\n\n**Choices:** Question residents directly / manipulate conversation indirectly / seek out someone who seems different.\n\n**Clues:** Overhearing conversational snippets that mildly contradict each other. The child from Scene 1 reappears, watching. The elderly woman's mask slips again, briefly.\n\n**Failure:** Attracting Ketil, who steers the party toward pre-approved topics and activities — not hostile, just relentlessly redirecting. Mechanically: after the second pointed question inside a single conversation (asking for a name, a date, a specific event — not general chat), Ketil finds a reason to join it within a minute.\n\n**Exit State:** The party identifies a potential unsmoothed individual and comes away with a vague, uncomfortable sense that something is deeply wrong with how this place holds itself together.\n\n**Beats (prose):**\nConversation in the market has a texture to it — pleasant, frictionless, and very slightly off, the way a held note that's a hair sharp still sounds like the right note until you compare it to something true. A baker insists, unprompted, that the town's bread is the finest anywhere, and seems unable to answer what was different about last year's harvest. A merchant, asked about Karveld's history, says only that he has no memory of how things were before — not evasively, but as if the question itself doesn't parse, as if the past simply isn't a category he has access to. The child watches again, longer this time, unblinking. In her garden corner, the elderly woman's flowers seem to wilt faster than they should when the party lingers near her. By the second or third exchange, a sharp-eared player might notice their own voices starting to smooth out too — a sentence a little too agreeable, a little too easy.\n\nIf the manifest comes out here — checked against a shop sign, compared to a posted notice, anything that puts pre-council Lösweg script in front of a local's eyes — play the resolved beat: whoever's looking doesn't recoil or comment. Their sentence just breaks. A word repeats itself once, involuntarily, like a needle skipping — *\"that's — that's the old — that's\"* — and then the smile reasserts and the sentence finishes as though nothing happened, usually with something anodyne. They won't remember stumbling if asked about it afterward. This is the closest thing Karveld has to a tell, and it's small enough that a table not looking for it will miss it entirely, which is the point.\n\n**Lines to Inhabit:**\n- Baker: *\"Best in the realm, or so I've always been told — and I believe it.\"*\n- Merchant: *\"I've no memory of how things were before. There isn't really a before, is there.\"*\n- Any villager on Mathr: *\"The Jarl? Met him once. Very reasonable man.\"*\n- Ketil, arriving to redirect: *\"Now then — you'll want to see the well, everyone does, it's the prettiest thing in Karveld.\"*\n\n**Facts (can land any time this beat):**\n- Pre-council Lösweg script produces a visible glitch in smoothed speech — a stutter, a repeated word, immediately self-corrected and immediately forgotten by the speaker. This is new, specific, and consistent: it will happen every time, not just once, if the party think to test it.\n- Ketil has held the role of Welcomer for as long as anyone in town can say — including, if pushed, Ketil himself.\n\n**Handouts:** None needed for this beat.\n\n### Scene 3 — Whispers in the Dusk\n\n**Purpose:** Get specific, confirmed information about Jarl Mathr through the unsmoothed local.\n\n**Location:** A secluded spot at the settlement's edge — a hidden corner of the garden, or wherever the child plays unsupervised.\n\n**Pressure:** The unsmoothed local is wary, hushed, afraid of being overheard. They are visibly distressed by what they've witnessed and reluctant to share it.\n\n**Choices:** Earn trust through empathy / offer protection / demonstrate that the party already suspects Mathr isn't what he appears — risky, since it shows the local how much they already know, and there's no guarantee that lands as reassuring rather than alarming.\n\n**Failure:** The unsmoothed local panics and flees, or alerts the authorities — feeds into Ketil's redirect, or into `adversaries/karveld-watch` if it escalates further.\n\n**Exit State:** The party cannot take the unsmoothed local north — they leave them behind. They carry one true, confirmed piece of information about Mathr, and now understand what council-scale Smoothing produces in the people living inside it.\n\n**Beats (prose):**\nWhoever it is speaks in pieces, not sentences, checking the tree line or the doorway between each one. They are not performing distress; the fear is real and specific — the fear of someone who has noticed something they were never supposed to notice and hasn't found a safe place to put it down. What they give the party isn't rumour. It's testimony. It's the first time anyone has described Mathr's private habits from inside his own hall.\n\nNear the end, without being asked, they press something small into a PC's hand — a scrap of instinct more than a decision, the kind of gesture a person makes when they need to give something away and don't have the words to explain why. *(See Handouts below.)* Then the moment closes. Whatever's kept them in Karveld — fear of the road, fear of being seen leaving, fear of something less nameable — it holds, and it holds visibly; if the party push on why they won't just walk out with them tonight, the honest answer they'll get is that it isn't that simple, and that they've tried. The road north feels heavier for it, like the Smoothing's reach extends past the town's edge and into what the party now carries with them.\n\n**Lines to Inhabit:**\n- *\"The Jarl does not sleep.\"*\n- *\"He doesn't eat with us anymore.\"*\n- *\"My cousin serves in Vane's household. Thirty years she's watched him from a distance, the way you watch a man like that — and she's never seen anything like this. Not until three weeks back, maybe less. Vane himself's hardly been seen since. She doesn't know why. Just that the timing matches.\"*\n- If pressed on why they can't leave: *\"I've tried. It isn't — it isn't a wall. It's more like forgetting why you walked into a room. You just... turn back.\"*\n\n**Facts (DM-confirmed accurate, not rumour):**\n- Jarl Mathr does not sleep.\n- He no longer eats at table with others.\n- This is recent — roughly three weeks, not a long-standing condition. The source is specific that nothing like this was true before that point, which matters: sixty years of successful concealment doesn't square with a permanent leak, but it squares fine with something changing three weeks ago and the facade fraying since. Anchor this against your own campaign calendar if you want it to cross-reference later.\n- Aldric Vane has been strange and hard to find since roughly the same three-week window — the source doesn't know why, only that the timing lines up. This independently corroborates `proposals/torin`'s separate observation of Vane's disappearance from his usual duties; neither source knows about the other, which is worth letting attentive players notice on their own rather than pointing it out.\n- Source is secondhand but reliable — a cousin serving in Vane's household directly, not a generic hall staffer.\n\n*DM-only: the unsmoothed local is not a plant or an agent. They are genuinely unaffected — too particular, too old, or too rooted in something pre-council for the Smoothing to have taken hold. This is the first cosmological symptom the party have encountered described from inside Mathr's own household, not inferred from the outside.*\n\n*DM-only, on the recency: treat \"three weeks\" as a live ticking clock, not settled history. A man disciplined enough to hide unnatural longevity for sixty years doesn't get sloppy by accident — something changed, recently, and his facade has stopped holding since. Don't resolve what changed through this NPC; that's a hook for later, tied to whatever's escalating in the wider plot, not a fact Gerd or Aldis can supply.*\n\n*DM-only, proposed (not confirmed lore — your call): why can't they leave? One clean option is that the Smoothing doesn't hold people by force so much as by habit grown physical — the same mechanism that erases \"before\" from a merchant's memory quietly erases the intention to leave from anyone who tries. Not a ward, not a curse. Closer to gravity. If that reads as too big a commitment this early, leave it exactly as vague as the local themselves can manage: they don't know why either.*\n\n**Handouts — the token:**\nA small, hand-carved wooden charm, palm-sized, worn smooth from handling. Two versions depending on how much you want to commit tonight:\n- **Plain version (no commitment):** A single crude notch cut into one face. Nothing else. It reads as private and unexplained — a worry-stone, not a clue — and can stay that way indefinitely.\n- **Seeded version (pays off later):** A small spiral scratched into the wood, rough, clearly done by an untrained hand. This is Vishara's symbol, already established in the sourcebook as recurring wherever the force has been — the Maw, the Yngondi Wastes. Giving it to the local's own carving quietly plants that Mathr's household carries the mark somewhere physical, without saying what it means yet. This is a real commitment to a later payoff; only take it if you want that thread live.\n\nNot currently produced as an image — the above is descriptive enough to hand to an art tool directly if you want a rendered version, or simply describe it at the table.\n\n---\n\n## End Conditions\n\nThe party leaves Karveld carrying: confirmation that Mathr doesn't sleep or eat with others, and hasn't been seen in his hall in three weeks. They understand what council-scale Smoothing looks like from the inside. The unsmoothed local stays behind — their fear of travelling north left unspoken and unresolved, though now at least partially explained if you used the \"habit grown physical\" DM-only note above.\n\n## Suggested State Updates After Play\n\n- Add `karveld-unnerving-settlement` to player knowledge.\n- Update `npcs/jarl-mathr` with confirmed traits: does not sleep, does not eat with others, absent from his hall three weeks.\n- `proposals/gerd` / `proposals/aldis` — mark as a potential recurring contact if you want that thread alive (once promoted, this becomes a single `npcs/...` id per whichever variant you ran).\n- New fact rule available for reuse anywhere: pre-council script glitches smoothed speech. Worth remembering if the party carry the manifest into Valweg too.\n- Optional new thread: the token, and whether it's plain or seeded (see Handouts).\n\n## Appendix A — Adversary Cards\n\nNo required combat in this scene as written. `adversaries/karveld-watch` remains the contingency card for the Scene 2/3 failure states — unchanged from the prior pass, not reproduced here to avoid duplication across files.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "bodyHtml": "<p>Investigation and social pressure. A location where the party can gather intelligence about what lies ahead, but where Mathr&#39;s influence is pervasive. The party have gathered intelligence about the road ahead and Mathr&#39;s reach. They understand that Valweg is significant and that Mathr&#39;s influence extends throughout the region. They are rested and resupplied but more aware of the danger ahead.</p>"
+        }
+      ],
+      "notesMd": "Artifact: `proposals/05-the-smoothed-settlement-overview-a-settlement-on-the`\nNPCs: `npcs/jarl-mathr`, `npc/aldis`, `npc/gerd`, `npc/ketil`\nPlaces: `places/karveld`\nAdversaries: `adversaries/karveld-watch`\nItems: `items/the-bone-disc`, `items/the-pryzi-key`, `items/mathr-token`\nFaction refs: `factions/house-mathr`"
+    },
+    {
+      "id": "scene-6",
+      "label": "The Unseen Listener",
+      "kind": "middle",
+      "order": 70,
+      "meta": "middle",
+      "title": "The Unseen Listener",
+      "summary": "Social pressure and intelligence trap. A scene where someone appears to offer help but is actually gathering intelligence for Mathr. The party have encountered Mathr's intelligence network directly. They understand that they are being actively tracked and manipulated. They may have gained some useful information, but at the cost of revealing more about themselves.",
+      "artifactRef": "proposals/06-the-helpful-local-overview-a-traveller-heading-south",
+      "completed": true,
+      "checkpoint": {
+        "label": "The Unseen Listener",
+        "pauseLabel": null
+      },
+      "npcs": [
+        "npcs/skuli"
+      ],
+      "adversaries": [],
+      "places": [
+        "places/valweg"
+      ],
+      "items": [
+        "items/the-bone-disc"
+      ],
+      "clueRefs": [],
+      "handoutRefs": [
+        "handout/the-abandoned-boot"
+      ],
+      "factionRefs": [],
+      "subscenes": [
+        {
+          "id": "scene-6-subscene-1",
+          "label": "The Shared Fire",
+          "summary": "Establish the encounter and initial social dynamic. Introduce the traveller and his friendly demeanour. An initial assessment of his intentions is made, but no clear conclusion has been reached.",
+          "order": 10,
+          "purpose": "Establish the encounter and its social dynamic. Introduce the traveller as genuinely warm — a mask over intent, not over hostility. The unease here should come from calibration, not menace.",
+          "location": "A roadside camp, evening, somewhere on the road between Karveld and Valweg.",
+          "pressure": "His questions about their journey, origin, and possessions feel slightly too calibrated once you notice it — but he's genuinely warm, not performing, and those two things sit together more comfortably than they should.",
+          "choices": [
+            "- Engage openly — pleasant, low friction, gives away the most information.",
+            "- Engage cautiously — slower, and he notices the caution, which shifts his approach without ever confronting it.",
+            "- Refuse engagement entirely — he leaves without incident, but the encounter itself still extracts something: a party matching a certain description, travelling this road, at this time, is now an observed fact regardless of what's said.",
+            "- Test him directly — risks revealing suspicion before the party has any real evidence to act on."
+          ],
+          "clues": [
+            "His knowledge of Valweg's politics, offered in general terms early, is a touch too fluent for a man claiming to be a wandering trader. His questions about their purpose are subtle enough to miss on a first pass — nothing here should read as an obvious tell yet."
+          ],
+          "failure": "The party reads his questions as ordinary road-curiosity and answers more fully than they meant to.",
+          "exitState": "An initial read on him is formed — friendly stranger, or something else — but nobody's certain yet. That uncertainty is the point; Scene 2 is where it sharpens.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-6-subscene-1-beat-1"
+          ],
+          "facts": [],
+          "handouts": [],
+          "completed": false
+        },
+        {
+          "id": "scene-6-subscene-2",
+          "label": "Valweg's Troubles",
+          "summary": "Deepen the social interaction while further probing the party's knowledge and motivations. The traveller shares opinions on local politics, subtly steering the conversation to elicit more. Suspicion is heightened, but concrete evidence remains elusive.",
+          "order": 20,
+          "purpose": "Deepen the interaction. The traveller shares political opinions calibrated to draw out a reaction, not just gather facts. The party has to sort which of his details are genuinely suspicious versus merely well-travelled colour — and it's easy to get that sorting wrong.",
+          "location": "The same roadside camp, later into the evening — direct continuation from Subscene 1.",
+          "pressure": "His opinions are provocative and pitched to draw a reaction, not to make conversation. He steers deliberately toward Valweg's unrest and corruption, watching how the party responds rather than what they say.",
+          "choices": [
+            "- Agree with his assessments — reveals where the party stands, gives him something real to work with.",
+            "- Disagree — risks confrontation, and the specifics of the disagreement can reveal as much as agreement would.",
+            "- Deflect — raises his suspicion of them just as surely as evasion would; he notices a dodge as clearly as he'd notice enthusiasm."
+          ],
+          "clues": [
+            "- His opinions on Valweg's politics are slightly biased or inaccurate — a genuine local wouldn't get these details quite wrong in this particular way.",
+            "- His questions about why they're headed to Valweg have shifted from asking to leading.",
+            "- **The real tell:** a whispered mention of a reeve's corruption — something the party hasn't overheard from anyone they've actually spoken to. This is the detail that should genuinely not add up.",
+            "- **Not a real tell, but plays like one:** a recent tax dispute in Törweg. It sounds like privileged information delivered with the same confident warmth as everything else — but it's ordinary road gossip, verifiable, the kind of thing any well-travelled man would know. If the party fixates here, let them — and let it check out as harmless. That's part of the trap: the alarming-sounding detail is a decoy, and the real one is quieter.",
+            "- Optional, DM's discretion: his gaze lingers on the outline of the bone disc through the cloth of the nearest pack a moment too long. The disc has been warm since Halvash (canon property) — if he leans in close enough, he may register the warmth through the cloth. He won't understand what it means. Play it as a flicker, not a reaction."
+          ],
+          "failure": "The party gets drawn into defending or arguing a political position and gives away more about their plans than intended — or they spend their suspicion entirely on the tax dispute, confirm it's harmless, and relax too soon, missing that the reeve-corruption comment was the actual anomaly all along.",
+          "exitState": "Suspicion is heightened, but nothing here is proof — just accumulating unease. Nobody should feel certain yet. That's Subscene 3's job.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-6-subscene-2-beat-1"
+          ],
+          "facts": [
+            "scene-6-subscene-2-fact-1"
+          ],
+          "handouts": [],
+          "completed": false
+        },
+        {
+          "id": "scene-6-subscene-3",
+          "label": "Footprints in the Morning",
+          "summary": "Confirm the traveller's unusual behaviour and solidify his role as an intelligence operative. The party understands they've been read, and that their information is likely moving north ahead of them.",
+          "order": 30,
+          "purpose": "Confirm what Subscene 2 only implied. Solidify that this was never idle company, and connect the party's exposure directly to Valweg possibly knowing they're coming before they arrive.",
+          "location": "The same camp, dawn, the morning after.",
+          "pressure": "The party wakes to find him gone — no farewell, no sound of leaving — and his footprints heading north, the same direction they're travelling, not away from it.",
+          "choices": [
+            "- Investigate the footprints — costs time, confirms deliberate departure and direction.",
+            "- Discuss it amongst themselves first — processes what happened, but surfaces nothing new on its own.",
+            "- Ignore it and move on — misses the clue entirely; Valweg still finds out either way, they just lose the chance to know it's coming."
+          ],
+          "clues": [
+            "The footprints are deep and deliberate — a man moving with purpose, not wandering.",
+            "A single boot lies abandoned near the fire, its leather worn in a way that doesn't match the rest of his kit — a sign of hasty, deliberate departure rather than a casual one."
+          ],
+          "failure": "The party dismisses the footprints as insignificant and misses the implication — Valweg still learns of them regardless, they simply don't know to expect it.",
+          "exitState": "The party comes away suspecting — not confirmed, just suspecting — that they've been read, and that their movements are likely moving north ahead of them toward Valweg. Nobody should feel certain. That uncertainty is the honest note to end the scene on.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-6-subscene-3-beat-1"
+          ],
+          "facts": [
+            "scene-6-subscene-3-fact-1",
+            "scene-6-subscene-3-fact-2"
+          ],
+          "handouts": [
+            "scene-6-subscene-3-handout-1"
+          ],
+          "completed": false
+        }
+      ],
+      "encounters": [],
+      "facts": [
+        "scene-6-subscene-2-fact-1",
+        "scene-6-subscene-3-fact-1",
+        "scene-6-subscene-3-fact-2"
+      ],
+      "handouts": [
+        "scene-6-subscene-3-handout-1"
+      ],
+      "beats": [
+        "scene-6-subscene-1-beat-1",
+        "scene-6-subscene-2-beat-1",
+        "scene-6-subscene-3-beat-1"
+      ],
+      "bodyMd": "# Chapter Outline: The Unseen Listener\n\n## Corpus Flags — check before promoting over the existing entry\n\n- **Direction and destination corrected.** The currently-promoted version has the party \"travelling south towards Yngondi\" throughout. Every other Chapter 3 document has them travelling north from Törweg toward Valweg, and this scene's own Exit State already sends the intelligence leak to \"Valweg's reeve system\" — a different city than the stated destination. That's an internal contradiction inside the promoted version itself. Corrected to north/Valweg throughout below.\n- **Footprints reframed as a result.** \"Heading north, away from Yngondi\" only makes sense for a southbound party. Corrected to: heading north, the same direction the party is travelling — the traveller moving fast, ahead of them, to report before they arrive, not fleeing at random.\n- **R07 restored.** The original ai_review recommended a DM-Only callout on what the traveller knows, who paid him, and where he reports — marked `applied: true` but absent from the promoted body. Recovered from the original source_prompt and added below.\n- **`related` trimmed.** The promoted version's related list included places and NPCs from unrelated South Dock / Chapter 2 material — inherited chapter-level tags, not content that appears in this scene. Trimmed to what's actually used.\n- **Manifest dependency flagged.** See `pending_item_dependency` in frontmatter — this scene references \"the manifest\" as though it has its own canon entry; unconfirmed.\n- **Traveller named, kept out of the registry-checked field.** Proposing **Skuli** — tracked under `pending_npc_stubs` in frontmatter rather than `related.npcs`, since no canon file exists for him yet and adding him there would fail registry validation.\n- **Cosmological phrasing softened.** The Exit State no longer states as fact that Mathr's network causally routes through Valweg's reeve system — that relationship isn't canonised. Reframed as the party's own inference.\n- **`status: draft` isn't valid** — corrected to `proposed`.\n\n## Chapter Purpose\n\nTo illustrate the pervasive nature of Jarl Mathr's influence through a seemingly innocuous encounter, revealing that his network extends beyond obvious agents and into the everyday populace. This establishes a baseline understanding of how information flows within Lösweg, setting the stage for future investigations and highlighting the difficulty in isolating Jarl Mathr's direct involvement. The chapter serves as an intelligence trap, demonstrating that even casual conversation can be leveraged against the party.\n\n## Starting State\n\nThe party is travelling north from Törweg toward Valweg. They have been on the road for several days and are currently stopping at a roadside camp somewhere between Karveld and Valweg. They possess the manifest and the bone disc. *(See pending_item_dependency above — the manifest's canon status as a standalone item entry is unconfirmed.)*\n\n## Player Knowledge\n\nExisting player knowledge is as detailed in the campaign state document. Specifically, they are aware of:\n- Their general destination (Valweg)\n- The fact that they've been travelling for a period of time\n- That they possess documents relating to the Shadow-Walkers — specifically the manifest (see pending_item_dependency) — and the bone disc; they do not hold the Pryzi Key, which is in Yantravaq possession\n\n## Core Pressure\n\nThe party must navigate an interaction with a seemingly friendly traveller without revealing more information than necessary, while also discerning the true nature of his interest. They are under pressure to maintain their operational security against a subtle form of intelligence gathering.\n\n## Scene Spine\n\n### Scene 1 — The Shared Fire\n- Purpose: Establish the encounter and initial social dynamic. Introduce the traveller and his friendly demeanour.\n- Location: Roadside camp, evening.\n- Pressure: The traveller's persistent questions about their journey, origin, and possessions feel overly calibrated. He is genuinely warm but intensely curious.\n- Choices: Engage openly; engage cautiously; refuse engagement; test him directly.\n- Clues: His detailed knowledge of Valweg politics in general terms; subtle probing into their purpose in Valweg.\n- Failure: The party dismisses his questions as harmless curiosity and reveals more information than they should.\n- Exit State: An initial assessment of his intentions is made, but no clear conclusion has been reached.\n\n### Scene 2 — Valweg's Troubles\n- Purpose: Deepen the social interaction while further probing the party's knowledge and motivations. The traveller shares opinions on local politics, subtly steering the conversation to elicit more.\n- Location: Roadside camp, continuing from Scene 1.\n- Pressure: The traveller's opinions are provocative and designed to gauge the party's reactions. He steers toward Valweg's unrest and corruption specifically.\n- Choices: Agree with his assessments (reveals alignment); disagree (risks confrontation); deflect (raises his suspicion instead).\n- Clues: His opinions are slightly biased or inaccurate, suggesting an agenda beyond conversation. He asks leading questions about their reasons for travelling to Valweg.\n- Failure: The party becomes embroiled in a heated debate, revealing more than intended.\n- Exit State: Suspicion is heightened, but concrete evidence remains elusive.\n\n### Scene 3 — Footprints in the Morning\n- Purpose: Confirm the traveller's unusual behaviour and solidify his role as an intelligence operative.\n- Location: Outside the roadside camp, morning after Scene 2.\n- Pressure: The party discovers the traveller's footprints leading north — the same direction they themselves are travelling, not away from it.\n- Choices: Investigate the footprints (costs time); discuss the situation amongst themselves; ignore the footprints (misses the clue).\n- Clues: The footprints are deep and deliberate. A single abandoned boot near the fire, its leather worn in a way that doesn't match the rest of his kit — a sign of hasty, deliberate departure rather than a casual one.\n- Failure: The party dismisses the footprints as insignificant, missing the implication that Valweg may learn they're coming.\n- Exit State: The party understands they've been read, and that their information is likely moving north ahead of them.\n\n## End Conditions\n\nThe chapter concludes when the party fully understand that they were being observed and come to suspect their information is reaching a contact within Valweg ahead of their own arrival. They are left with the unsettling realisation that seemingly innocuous interactions can have significant consequences.\n\n## Suggested State Updates After Play\n\n- New NPC: the Traveller — proposed name **Skuli**, pending his own canon file (see pending_npc_stubs).\n- Thread update: if you're tracking an \"Operation Mathr\" thread, add a note that the party's information has been passed on via this roadside encounter, likely routed north toward Valweg through Mathr's network — framed as the party's working suspicion, not a confirmed mechanism.\n- Player knowledge: add \"The Helpful Local — Intelligence Trap\" to player knowledge, marking their experience with subtle manipulation.\n\n## Starting Emotional State\n\nCautious optimism — the party is making progress toward Valweg and feeling relatively safe on their journey. This will be challenged by the unsettling nature of the encounter.\n\n## Central Pressure\n\nMaintaining operational security while interacting with a seemingly friendly local who is subtly probing for information.\n\n## Scene Purpose\n\nTo create a tense, socially charged encounter that masks an intelligence operation. The scene forces players to navigate a seemingly benign interaction that subtly probes their secrets, revealing how Jarl Mathr's influence operates through ordinary people rather than overt agents. It challenges the party to balance trust, caution, and the risk of exposure in a moment that feels personal and intimate rather than confrontational.\n\n## Opening Image\n\nA weary but genial traveller, his cloak patched and his boots muddy from the road, approaches the party's fire. His smile is warm, his voice carries the rough edge of someone who's spent years trading stories in taverns. He offers a flask of amber liquor and settles cross-legged on the ground, his eyes lingering too long on the bundle — the manifest, rolled and half-visible at the top of the party's pack (see pending_item_dependency). The air is thick with the scent of woodsmoke and the faint metallic tang of distant rain.\n\n## Dramatic Question\n\nCan the party trust this traveller's friendliness without betraying their mission — or will their attempts to mask their true purpose only feed a network that doesn't need any single person to have planned this encounter for it to work?\n\n## Escalation\n\nThe traveller's questions grow more precise: \"How long have you been travelling?\" \"What's in that bundle you carry?\" \"You're heading to Valweg, aren't you?\" His curiosity is disarming, but his knowledge of Valweg's politics is unnervingly specific — mentions of a recent tax dispute in Törweg, whispers of a reeve's corruption that the party hasn't overheard from anyone they've actually spoken to. He leans in too close when discussing their reasons for travelling, his gaze settling on the outline of the bone disc through the cloth of the nearest pack, just a moment too long. *(DM note: the disc has been warm since Halvash — if Skuli gets close enough, he may react to the heat through the cloth; this is a canon property, handle it at your discretion.)*\n\n## Turn\n\nAt dawn, the party notices the traveller's footprints — deep, deliberate, and heading north, the same direction they themselves are travelling. A single boot lies abandoned near the fire, its leather worn in a way that suggests it's not his usual footwear, or was never his at all. He is gone. No farewell, no sound of departure. Only the prints and the boot by the ashes.\n\n## Exit State\n\nThe party comes away believing they've been read by a man who may believe he was acting on someone else's behalf entirely — perhaps paid to gather exactly this kind of information without ever being told why. The footprints are enough to convince them the conversation was never incidental. Though he doesn't know Jarl Mathr's name, the party is left suspecting — not confirmed, just suspecting — that their movements are now being reported toward Valweg ahead of their own arrival. The road ahead feels less like a path to Valweg and more like a corridor of unseen watchers, whether or not that suspicion turns out to be the whole picture.\n\n## DM-Only\n\n*Restored from the original source_prompt (ai_review R07, previously unimplemented) and consolidated with table-ready dialogue in one place, so nothing here gets silently dropped by a validator that discards freestanding non-schema sections.*\n\n**What Skuli actually knows:** He received coin from someone passing through the last settlement and believed it was payment for something else entirely — a delivery, a favour, nothing to do with spying. He is not malicious and not aware of what he actually did. He doesn't know who ultimately receives the information, only that he was asked to take note of northbound travellers asking after Valweg or carrying anything unusual, and to mention it when he next passes a particular contact point further up the road. He is a link in a chain, not the chain itself. The tax dispute in Törweg he references is real enough as local gossip — he picked it up on the road, not from his handler. It is not secret knowledge; it is the kind of thing a well-travelled man would know. Its use here is to sound credible, not to reveal classified information. — if the party ever catches him, he has almost nothing to give up, because almost nothing was ever explained to him. Do not let players (or the DM, mid-session) treat this as evidence that Jarl Mathr personally arranged this encounter — the network is diffuse enough that no one architect needs to exist for it to function.\n\n**Lines to Inhabit:**\n- Arriving: \"Mind if I share your fire? Long way to the next one, and mine's gone out.\"\n- \"How long have you been on the road, if you don't mind my asking?\"\n- \"And what's in the bundle — no offence meant, just habit of a man who's had things stolen before.\"\n- \"Valweg, is it? Rough season for it. Heard the reeve's been lining pockets that shouldn't be lined. Tax business too, over in Törweg — but I suppose you'd have heard that already, coming from that way.\"\n- If pressed on how he knows so much: \"Man hears things, travelling as much as I do. Comes with the boots.\"",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "bodyHtml": "<p>Social pressure and intelligence trap. A scene where someone appears to offer help but is actually gathering intelligence for Mathr. The party have encountered Mathr&#39;s intelligence network directly. They understand that they are being actively tracked and manipulated. They may have gained some useful information, but at the cost of revealing more about themselves.</p>"
+        }
+      ],
+      "notesMd": "Artifact: `proposals/06-the-helpful-local-overview-a-traveller-heading-south`\nNPCs: `npcs/skuli`\nPlaces: `places/valweg`\nItems: `items/the-bone-disc`\nHandout refs: `handout/the-abandoned-boot`"
+    },
+    {
+      "id": "scene-8",
+      "label": "The Shadow-Walker Ambush",
+      "kind": "climax",
+      "order": 80,
+      "meta": "climax",
+      "title": "The Shadow-Walker Ambush",
+      "summary": "Tension and intelligence beat. The party encounter a Shadow-Walker presence that is NOT Mathr's agent—something older and more dangerous. The party have encountered something older than Mathr. They understand that the conspiracy is deeper and more complex than they thought. They have sustained serious injuries or losses. They are now in direct danger from multiple factions.",
+      "artifactRef": "proposals/08-the-shadow-walker-combat-speak-overview-night-on",
+      "completed": true,
+      "checkpoint": {
+        "label": "The Shadow-Walker Ambush",
+        "pauseLabel": null
+      },
+      "npcs": [
+        "npcs/jarl-mathr"
+      ],
+      "adversaries": [
+        "adversaries/yngondi-shadow-stalker"
+      ],
+      "places": [
+        "places/losweg",
+        "places/the-road-north"
+      ],
+      "items": [
+        "items/ragnfrids-arm-ring",
+        "items/the-bone-disc",
+        "items/the-black-question",
+        "items/the-scroll-case",
+        "items/pryzi-manifest",
+        "items/the-dark-vessel",
+        "proposals/items/the-wax-tablet-yngondi-report"
+      ],
+      "clueRefs": [],
+      "handoutRefs": [
+        "handout/the-wax-tablet-yngondi-report"
+      ],
+      "factionRefs": [
+        "factions/yantravaq",
+        "factions/shadow-walkers"
+      ],
+      "subscenes": [
+        {
+          "id": "scene-8-subscene-1",
+          "label": "Ambush on the Road",
+          "summary": "Introduce the Shadow-Walker ambush and initiate combat. Combat concludes (either in victory or defeat).",
+          "order": 10,
+          "purpose": "Introduce the Shadow-Walker ambush and initiate combat. A sudden, lethal, no-warning strike establishes that the threat around Xyrrathh's phial is immediate and real, not theoretical.",
+          "location": "The road between Karveld and Valweg, at night, late in the day — the same day as Skuli's encounter.",
+          "pressure": "Sudden, coordinated attack; no warning; terrain disadvantage at night.",
+          "choices": [
+            "- Fight — lethal difficulty, real risk of character death or serious injury.",
+            "- Flee — costs the group's cohesion and possibly abandons someone mid-fight.",
+            "- Surrender the phial — ends the immediate threat but at a direct narrative cost."
+          ],
+          "clues": [
+            "The Shadow-Walkers' Ashvein-edged weapons ignore resistance to piercing damage — a mechanical surprise the party should discover in the moment, not be warned about in advance.",
+            "One carries a wax tablet marked with Yngondi script and the Maw seal. Xyrrathh's staff — already Named as The Black Question — reacts specifically to the Ashvein weapons in play: its dark grain arranges itself into almost-letters, the same confirmed imagery from when it was first Named. This isn't a mysterious new event; it's the item doing what it already does, in a moment significant enough to trigger it."
+          ],
+          "failure": "The party is captured, or the phial is taken.",
+          "exitState": "Combat concludes (either in victory or defeat).",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-8-subscene-1-beat-1"
+          ],
+          "facts": [],
+          "handouts": [],
+          "completed": false
+        },
+        {
+          "id": "scene-8-subscene-2",
+          "label": "Aftermath & Assessment",
+          "summary": "Allow for recovery and examination of clues after the combat. The party have secured (or failed to secure) the area, possess the wax tablet, and are aware of its contents.",
+          "order": 20,
+          "purpose": "Allow for recovery and examination of clues after the combat.",
+          "location": "The immediate area of the ambush site.",
+          "pressure": "Lingering danger, potential pursuit; exhaustion and injuries.",
+          "choices": [
+            "Tend to wounds",
+            "examine the wax tablet",
+            "secure the area",
+            "track any pursuers."
+          ],
+          "clues": [
+            "Deciphering the Yngondi script on the wax tablet reveals a copy of an unsent report or response related to the Pryzi Mountain vault key. Korvann’s reaction to the Maw seal is significant."
+          ],
+          "failure": "Pursued by remaining Shadow-Walkers; further injuries and exhaustion.",
+          "exitState": "The party have secured (or failed to secure) the area, possess the wax tablet, and are aware of its contents.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-8-subscene-2-beat-1"
+          ],
+          "facts": [],
+          "handouts": [],
+          "completed": false
+        }
+      ],
+      "encounters": [],
+      "facts": [],
+      "handouts": [],
+      "beats": [
+        "scene-8-subscene-1-beat-1",
+        "scene-8-subscene-2-beat-1"
+      ],
+      "bodyMd": "# Chapter Outline: The Silent Approach\n\n## Chapter Purpose\n\nThis chapter serves as a brutal escalation, demonstrating the reach and power of forces aligned against the party. It introduces the Shadow-Walkers as a direct threat, targeting Xyrrathh specifically and revealing their connection to the Maw and Yantravaq influence within Lösweg. The encounter is designed to be lethal and impactful, forcing difficult choices and highlighting the fragility of the party’s position.\n\n## Starting State\n\nThe party are travelling on the road between Karsac and Torweg, one or two nights after Session 2's conclusion. They have Xyrrathh with them, carrying his phial. Korvann is present as an uneasy ally. The Pryzi key archival manifest (a document referencing the key, not the key itself) remains unread. Tensions regarding Mathr’s longevity linger.\n\n## Player Knowledge\n\nThe party possess all previously established player knowledge (see CAMPAIGN STATE). Specifically:\n- They know of the Maw's presence in Torweg.\n- They are aware that someone is after Xyrrathh, and likely his phial.\n- They have a vague understanding of the threat posed by Shadow-Walkers.\n\n## Core Pressure\n\nSurvival. The party must overcome an immediate, overwhelming lethal threat with little to no warning. The encounter demands resource expenditure and tactical decision-making under duress.\n\n## Scene Spine\n\n### Scene 1 — Ambush on the Road\n- Purpose: Introduce the Shadow-Walker ambush and initiate combat.\n- Location: A dark section of road between Karsac and Torweg.\n- Pressure: Sudden, coordinated attack; no warning; terrain disadvantage at night.\n- Choices: Fight (lethal difficulty), flee, surrender the phial, call for aid from Korvann or Ragnfrid's Ring.\n- Clues: The Shadow-Walkers’ Ashvein weapons ignore resistance to piercing damage; one carries a wax tablet with Yngondi script and the Maw seal. Xyrrathh's staff reacts with visible unease to the encounter (exact nature unspecified — DM to determine consistent with established item lore).\n- Failure: Party are captured, or the phial is stolen.\n- Exit State: Combat concludes (either in victory or defeat).\n\n### Scene 2 — Aftermath & Assessment\n- Purpose: Allow for recovery and examination of clues after the combat.\n- Location: The immediate area of the ambush site.\n- Pressure: Lingering danger, potential pursuit; exhaustion and injuries.\n- Choices: Tend to wounds; examine the wax tablet; secure the area; track any pursuers.\n- Clues: Deciphering the Yngondi script on the wax tablet reveals a copy of an unsent report or response related to the Pryzi Mountain vault key. Korvann’s reaction to the Maw seal is significant.\n- Failure: Pursued by remaining Shadow-Walkers; further injuries and exhaustion.\n- Exit State: The party have secured (or failed to secure) the area, possess the wax tablet, and are aware of its contents.\n\n## End Conditions\n\nThe chapter concludes when the immediate threat is resolved (either through victory, capture, or escape) and the party possess the wax tablet with the Yngondi script and seal.\n\n## Suggested State Updates After Play\n\n- **[HOT] The Shadow-Walkers — connected to the Maw:** Add a new hot thread explicitly linking the Shadow-Walkers to the Maw organization.\n- **[NEW] Wax Tablet – Yngondi Report:** Create an item record for the wax tablet, detailing its contents and significance.\n\n\n## Starting Emotional State\n\nCautious optimism mixed with underlying anxiety about Xyrrathh's safety and the unknown forces pursuing them\n\n## Scene Purpose\n\nThis scene is a high-stakes, lethal combat encounter designed to underscore the immediacy of the Shadow-Walkers’ threat. It forces the party to confront a coordinated, silent assault with no room for negotiation—only survival. The fight is not just about combat mechanics but about testing the party’s resolve, resourcefulness, and willingness to make morally fraught choices (e.g., sacrificing the phial, relying on allies like Korvann). The outcome directly impacts the campaign’s trajectory, cementing the Shadow-Walkers’ connection to the Maw and raising the stakes of the phial’s significance.\n\n## Opening Image\n\nThe road is a black ribbon under a moonless sky, broken only by the faint glow of Xyrrathh’s phial in his satchel. The party moves in tense silence, Korvann’s blade unsheathed but motionless at his side. A sudden rustle—too quiet to be wind. Then, a blade flashes at Xyrrathh’s throat. The Shadow-Walkers strike without warning, their movements liquid and silent. One closes on Xyrrathh instantly, another blocks retreat, and a third watches the party’s spellcasters with cold, calculating stillness. No words. No demands. Just the glint of Ashvein-edged weapons and the sickening *thud* of a blow that ignores resistance to piercing damage.\n\n## Dramatic Question\n\n**Can the party survive the Shadow-Walkers’ ambush without losing the phial, sacrificing an ally, or revealing the extent of their vulnerability to forces tied to the Maw?**\n\n## Escalation\n\nThe combat escalates through relentless pressure: the perimeter Shadow-Walker denies escape, the third hunter zeroes in on spellcasters, and Xyrrathh’s staff erupts with unstable energy when threatened. The Shadow-Walkers’ weapons ignore resistance to piercing damage, forcing the party to expend rare resources (e.g., *Absorb Elements*, *Protection from Energy*) or risk being overwhelmed. If the fight drags on, the third Shadow-Walker retrieves a wax tablet—its Yngondi script and Maw seal triggering Korvann’s visceral reaction. The party must choose: fight to the death, surrender the phial, or call on allies (Korvann’s Vigil or Ragnfrid’s Ring), each choice carrying dire consequences.\n\n## Turn\n\nThe turning point occurs when Xyrrathh's staff reacts violently to the Shadow-Walkers' presence, hinting at a possible connection to the phial — the nature of which remains unconfirmed. If the party survives, they recover the wax tablet, its contents hinting at the Pryzi key’s purpose. If they fail, the phial is taken, and the Shadow-Walkers vanish with a whisper of Ashvein smoke—leaving the party to grapple with the implications of their loss. Either way, the Maw’s influence is no longer a distant threat but a tangible, immediate danger.\n\n## Exit State\n\nIf the party survives, they retain the phial and the wax tablet, but Korvann is forever marked by the Maw seal’s image, his demeanor haunted. The Shadow-Walkers’ connection to the Maw is now undeniable, and the wax tablet’s Yngondi script becomes a critical clue. If the party is defeated, the phial is lost, shifting the campaign’s focus to recovering it or dealing with the consequences of its absence. Either outcome leaves the party with no illusions about the Shadow-Walkers’ role in the larger conspiracy.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "bodyHtml": "<p>Tension and intelligence beat. The party encounter a Shadow-Walker presence that is NOT Mathr&#39;s agent—something older and more dangerous. The party have encountered something older than Mathr. They understand that the conspiracy is deeper and more complex than they thought. They have sustained serious injuries or losses. They are now in direct danger from multiple factions.</p>"
+        }
+      ],
+      "notesMd": "Artifact: `proposals/08-the-shadow-walker-combat-speak-overview-night-on`\nNPCs: `npcs/jarl-mathr`\nPlaces: `places/losweg`, `places/the-road-north`\nAdversaries: `adversaries/yngondi-shadow-stalker`\nItems: `items/ragnfrids-arm-ring`, `items/the-bone-disc`, `items/the-black-question`, `items/the-scroll-case`, `items/pryzi-manifest`, `items/the-dark-vessel`, `proposals/items/the-wax-tablet-yngondi-report`\nHandout refs: `handout/the-wax-tablet-yngondi-report`\nFaction refs: `factions/yantravaq`, `factions/shadow-walkers`"
+    },
+    {
+      "id": "scene-9",
+      "label": "10 — The Road Remembers",
+      "kind": "escalation",
+      "order": 90,
+      "meta": "escalation",
+      "title": "10 — The Road Remembers",
+      "summary": "In the aftermath of the first attack, the road yields four connected signs: borrowed passage, an old promise, the burden of witness and the instrument's corrupted hand.",
+      "artifactRef": "proposals/10-the-road-remembers",
+      "completed": false,
+      "checkpoint": null,
+      "npcs": [],
+      "adversaries": [
+        "adversaries/yngondi-shadow-stalker"
+      ],
+      "places": [
+        "places/losweg",
+        "proposals/places/the-road-north"
+      ],
+      "items": [],
+      "clueRefs": [
+        "proposals/clue-bone-passage-mark",
+        "proposals/clue-ravens-attention",
+        "proposals/clue-old-witness-post",
+        "proposals/clue-two-hands-one-grammar"
+      ],
+      "handoutRefs": [
+        "proposals/handouts/the-wax-tablet-yngondi-report",
+        "proposals/handout-bone-passage-mark",
+        "proposals/handout-torweg-book-margin",
+        "proposals/handout-witness-post-fragment",
+        "proposals/handout-comparison-rubbings"
+      ],
+      "factionRefs": [
+        "factions/house-mathr",
+        "factions/shadow-walkers"
+      ],
+      "subscenes": [
+        {
+          "id": "scene-9-subscene-1",
+          "label": "Subscene 1.1 — After the Four",
+          "summary": "Change the register from combat to investigation and establish that the shadow-walkers were moving under somebody else's permission. The party carry either the mark itself or the suspicion that the shadow-walkers used a road administered by another power.",
+          "order": 10,
+          "purpose": "Change the register from combat to investigation and establish that the shadow-walkers were moving under somebody else's permission.",
+          "location": "The road and broken verge where the fight ended.",
+          "pressure": "Remaining at the site risks another patrol, but leaving quickly means abandoning evidence and possible prisoners.",
+          "choices": [
+            "Tend the fallen, question a survivor or search the bodies.",
+            "Conceal the signs of battle or leave them visible.",
+            "Keep, test, destroy or discard the bone mark.",
+            "Treat the mark as shadow-walker insignia and press on."
+          ],
+          "clues": [
+            "The attackers travelled with discipline and carried nothing associated with banditry.",
+            "The bone disc was wrapped separately rather than worn or displayed.",
+            "Wear around its edge suggests repeated handling at boundaries or checkpoints.",
+            "A surviving shadow-stalker calls it a road-gift or passage mark, never one of their signs."
+          ],
+          "failure": "If the party rush on or misread the token, Skuli can later correct the assumption. The clue is delayed, not lost.",
+          "exitState": "The party carry either the mark itself or the suspicion that the shadow-walkers used a road administered by another power.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-9-subscene-1-beat-1"
+          ],
+          "facts": [
+            "scene-9-subscene-1-fact-1"
+          ],
+          "handouts": [
+            "scene-9-subscene-1-handout-1"
+          ],
+          "completed": false
+        },
+        {
+          "id": "scene-9-subscene-2",
+          "label": "Subscene 1.2 — The Raven Keeps Pace",
+          "summary": "Advance Rowan's Karsac bloodline through recognition and omen without turning the raven into a guide or connecting it to Xyrrath's scroll case. Rowan knows that something old has recognised him and that his family's raw power may predate the story told about the meteorite.",
+          "order": 20,
+          "purpose": "Advance Rowan's Karsac bloodline through recognition and omen without turning the raven into a guide or connecting it to Xyrrath's scroll case.",
+          "location": "The next stretch of road and the party's first halt.",
+          "pressure": "The party want the bird to provide an answer. Its presence offers relationship without explanation: an old promise has noticed Rowan.",
+          "choices": [
+            "Watch, approach, feed, frighten or attack the raven.",
+            "Open the Törweg book or leave the omen alone.",
+            "Share Rowan's recognition or keep it private.",
+            "Treat the raven as a guide, spy or coincidence."
+          ],
+          "clues": [
+            "The raven keeps pace rather than leading.",
+            "Its attention returns to Rowan even when others test it.",
+            "A cadence or marginal form in the book feels familiar to Rowan without becoming readable magic.",
+            "The meteorite in his family story appears to have focused and limited an older power, not created it.",
+            "The raven and book show no interest in Xyrrath's scroll case, the phial or the bone token."
+          ],
+          "failure": "If the raven is attacked or Rowan rejects the connection, it withdraws. The promise remains and the recognition can return later.",
+          "exitState": "Rowan knows that something old has recognised him and that his family's raw power may predate the story told about the meteorite.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-9-subscene-2-beat-1"
+          ],
+          "facts": [
+            "scene-9-subscene-2-fact-1"
+          ],
+          "handouts": [
+            "scene-9-subscene-2-handout-1"
+          ],
+          "completed": false
+        },
+        {
+          "id": "scene-9-subscene-3",
+          "label": "Subscene 1.3 — The Old Witness-Post",
+          "summary": "Prepare Ragnfrid for Skuli's later Rite of Still Witness by establishing that the Witness preserves difficult truth when power attempts to rename it. Ragnfrid understands that witnessing begins with seeing but is fulfilled by carrying and repeating what power would prefer simplified.",
+          "order": 30,
+          "purpose": "Prepare Ragnfrid for Skuli's later Rite of Still Witness by establishing that the Witness preserves difficult truth when power attempts to rename it.",
+          "location": "A ruined witness-post beside an older alignment of the Valweg road.",
+          "pressure": "The party possess incomplete truth. The old place asks for an honest account, not a neat conclusion.",
+          "choices": [
+            "Examine the post or reconstruct its old use.",
+            "Test the bone passage mark against it.",
+            "Ask Ragnfrid to name what happened on the road.",
+            "Pass without engaging."
+          ],
+          "clues": [
+            "Travellers once declared their name, purpose and authority here before a skald who remembered the account.",
+            "The post granted no permission; it made claims accountable.",
+            "The bone token does not answer it because it belongs to a system of permission, not oath.",
+            "Ragnfrid's ring grows heavier when he simplifies events and eases when he preserves contradiction and uncertainty."
+          ],
+          "failure": "Refusal brings no punishment. The ring simply remains cold and heavy, carrying the unanswered burden onwards.",
+          "exitState": "Ragnfrid understands that witnessing begins with seeing but is fulfilled by carrying and repeating what power would prefer simplified.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-9-subscene-3-beat-1"
+          ],
+          "facts": [
+            "scene-9-subscene-3-fact-1"
+          ],
+          "handouts": [
+            "scene-9-subscene-3-handout-1"
+          ],
+          "completed": false
+        },
+        {
+          "id": "scene-9-subscene-4",
+          "label": "Subscene 1.4 — The Wrong Hand",
+          "summary": "Sharpen Korvann's hunt towards the instrument and seed his role as Guardian through chosen action rather than bloodline. Korvann's true quarry is clearer. His continued pursuit protects what the fallen guardians held, making him the guardian of the guardians through action.",
+          "order": 40,
+          "purpose": "Sharpen Korvann's hunt towards the instrument and seed his role as Guardian through chosen action rather than bloodline.",
+          "location": "At the witness-post or during the next quiet watch.",
+          "pressure": "The resemblance is real enough to support Korvann's grief, but careful attention undermines the certainty that every shadow-touched enemy belongs to the same cause.",
+          "choices": [
+            "Compare the token with Korvann's memory or copies of the old rune.",
+            "Ask another character for an independent reading.",
+            "Destroy the mark in anger or retain it as evidence.",
+            "Ask what the instrument gained by moving against the Air Ashari."
+          ],
+          "clues": [
+            "The Ashari rune was rough, blackened and necrotically forced, as if copied from a cleaner symbolic grammar.",
+            "The passage mark uses related turns without the same corruption.",
+            "The shadow-walkers' own ritual signs follow a separate Yngondi tradition.",
+            "The Air Ashari guarded a thinning connected to the Elemental Plane of Air; the instrument may have targeted the guardians and what they protected."
+          ],
+          "failure": "Korvann may reject the distinction. Do not correct him by fiat; Skuli and later evidence can challenge it again.",
+          "exitState": "Korvann's true quarry is clearer. His continued pursuit protects what the fallen guardians held, making him the guardian of the guardians through action.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-9-subscene-4-beat-1"
+          ],
+          "facts": [
+            "scene-9-subscene-4-fact-1"
+          ],
+          "handouts": [
+            "scene-9-subscene-4-handout-1"
+          ],
+          "completed": false
+        }
+      ],
+      "encounters": [],
+      "facts": [
+        "scene-9-subscene-1-fact-1",
+        "scene-9-subscene-2-fact-1",
+        "scene-9-subscene-3-fact-1",
+        "scene-9-subscene-4-fact-1"
+      ],
+      "handouts": [
+        "scene-9-subscene-1-handout-1",
+        "scene-9-subscene-2-handout-1",
+        "scene-9-subscene-3-handout-1",
+        "scene-9-subscene-4-handout-1"
+      ],
+      "beats": [
+        "scene-9-subscene-1-beat-1",
+        "scene-9-subscene-2-beat-1",
+        "scene-9-subscene-3-beat-1",
+        "scene-9-subscene-4-beat-1"
+      ],
+      "bodyMd": "# Scene 1 — The Road Remembers\n\n## Scene Purpose\n\nLet the aftermath of the four shadow-stalkers become a single unfolding investigation rather than a sequence of separate encounters. The party discover that the attackers travelled under borrowed authority, while Rowan, Ragnfrid and Korvann each encounter a different personal consequence of the road's older history.\n\n## Scene Role\n\nAftermath, travel investigation and character arc. Allow **60–90 minutes** across a rest and the following stretch of road. The subscenes can breathe or contract according to player interest; none requires a formal reset.\n\n## Starting State\n\nThe party have just survived the confrontation with four Yngondi shadow-stalkers. They are wounded and exposed on the north road. Rowan carries the book taken in Törweg. Ragnfrid bears the inherited oathring. Korvann knows the corrupted marks associated with the attack on the Air Ashari. Xyrrath carries the scroll case, but it has completed its purpose as a breadcrumb and remains quiet.\n\n## Opening Image\n\nDust settles over black cloth, dropped blades and narrow footprints. The road is quiet again, but the silence feels occupied. One of the fallen shadow-stalkers carries a marked bone disc, carefully wrapped among practical travelling things.\n\n## Dramatic Question\n\nCan the party distinguish the different histories converging on this road before grief and suspicion turn them into a single false answer?\n\n## Core Pressure\n\nThe party need rest and certainty, but the road offers only partial truths. Every clue resembles something they already fear, and the easiest interpretation is repeatedly the wrong one.\n\n## Scene Spine\n\n### Subscene 1.1 — After the Four\n\n**Summary:** The party secure the battlefield, tend the wounded and find a bone passage mark carried by one of the shadow-stalkers.\n\n**Order:** 1\n\n**Purpose:** Change the register from combat to investigation and establish that the shadow-walkers were moving under somebody else's permission.\n\n**Location:** The road and broken verge where the fight ended.\n\n**Pressure:** Remaining at the site risks another patrol, but leaving quickly means abandoning evidence and possible prisoners.\n\n**Choices:**\n\n- Tend the fallen, question a survivor or search the bodies.\n- Conceal the signs of battle or leave them visible.\n- Keep, test, destroy or discard the bone mark.\n- Treat the mark as shadow-walker insignia and press on.\n\n**Clues:**\n\n- The attackers travelled with discipline and carried nothing associated with banditry.\n- The bone disc was wrapped separately rather than worn or displayed.\n- Wear around its edge suggests repeated handling at boundaries or checkpoints.\n- A surviving shadow-stalker calls it a road-gift or passage mark, never one of their signs.\n\n**Failure:** If the party rush on or misread the token, Skuli can later correct the assumption. The clue is delayed, not lost.\n\n**Exit State:** The party carry either the mark itself or the suspicion that the shadow-walkers used a road administered by another power.\n\n#### Beats\n\n1. Let the silence after combat land.\n2. Ask who tends the fallen and who watches the road.\n3. Show the attackers' discipline through what they did not carry.\n4. Put the separately wrapped bone disc into the party's hands.\n\n#### Facts\n\n- The attackers are Yngondi shadow-stalkers.\n- Their shadow rites are ancient Yngondi necrotic practices.\n- The bone marks belong to Mathr and the instrument's passage network, not to shadow-walker identity.\n\n#### Handouts\n\n- Optional Bone Passage Mark image or prop.\n\n### Subscene 1.2 — The Raven Keeps Pace\n\n**Summary:** A raven repeatedly takes position ahead of the party and directs its attention towards Rowan and the book from Törweg.\n\n**Order:** 2\n\n**Purpose:** Advance Rowan's Karsac bloodline through recognition and omen without turning the raven into a guide or connecting it to Xyrrath's scroll case.\n\n**Location:** The next stretch of road and the party's first halt.\n\n**Pressure:** The party want the bird to provide an answer. Its presence offers relationship without explanation: an old promise has noticed Rowan.\n\n**Choices:**\n\n- Watch, approach, feed, frighten or attack the raven.\n- Open the Törweg book or leave the omen alone.\n- Share Rowan's recognition or keep it private.\n- Treat the raven as a guide, spy or coincidence.\n\n**Clues:**\n\n- The raven keeps pace rather than leading.\n- Its attention returns to Rowan even when others test it.\n- A cadence or marginal form in the book feels familiar to Rowan without becoming readable magic.\n- The meteorite in his family story appears to have focused and limited an older power, not created it.\n- The raven and book show no interest in Xyrrath's scroll case, the phial or the bone token.\n\n**Failure:** If the raven is attacked or Rowan rejects the connection, it withdraws. The promise remains and the recognition can return later.\n\n**Exit State:** Rowan knows that something old has recognised him and that his family's raw power may predate the story told about the meteorite.\n\n#### Beats\n\n1. Show the raven once as ordinary background.\n2. Repeat its position until its attention becomes unmistakable.\n3. Draw Rowan back to one phrase or pattern in the book.\n4. Let the raven leave when Rowan acknowledges the recognition, not when he solves it.\n\n#### Facts\n\n- Rowan descends from Karsac ancestors separated during the Sundering.\n- The raven represents a promise to repay their sacrifice.\n- The meteorite gave the family focus, and therefore control and limitation.\n- Rowan holds greater raw potential, with a corresponding danger of losing control.\n- This thread is entirely separate from Xyrrath's scroll case and phial.\n\n#### Handouts\n\n- Optional short extract from the Törweg book.\n\n### Subscene 1.3 — The Old Witness-Post\n\n**Summary:** An abandoned road custom answers Ragnfrid's oathring and begins to reveal what it means to bear witness.\n\n**Order:** 3\n\n**Purpose:** Prepare Ragnfrid for Skuli's later Rite of Still Witness by establishing that the Witness preserves difficult truth when power attempts to rename it.\n\n**Location:** A ruined witness-post beside an older alignment of the Valweg road.\n\n**Pressure:** The party possess incomplete truth. The old place asks for an honest account, not a neat conclusion.\n\n**Choices:**\n\n- Examine the post or reconstruct its old use.\n- Test the bone passage mark against it.\n- Ask Ragnfrid to name what happened on the road.\n- Pass without engaging.\n\n**Clues:**\n\n- Travellers once declared their name, purpose and authority here before a skald who remembered the account.\n- The post granted no permission; it made claims accountable.\n- The bone token does not answer it because it belongs to a system of permission, not oath.\n- Ragnfrid's ring grows heavier when he simplifies events and eases when he preserves contradiction and uncertainty.\n\n**Failure:** Refusal brings no punishment. The ring simply remains cold and heavy, carrying the unanswered burden onwards.\n\n**Exit State:** Ragnfrid understands that witnessing begins with seeing but is fulfilled by carrying and repeating what power would prefer simplified.\n\n#### Beats\n\n1. Present the post as neglected civil memory, not a shrine.\n2. Let the party reconstruct what the old road once asked.\n3. Give the bone token no response.\n4. Ask Ragnfrid for one honest sentence about the four shadow-stalkers.\n\n#### Facts\n\n- The witness-post predates Mathr's present network.\n- The oathring passes to the one who can see and bear the truth.\n- Floki's grandmother was the last known Witness, though she did not know what the next Witness must ultimately see.\n- The ring is not a lie detector.\n\n#### Handouts\n\n- Optional fragment of the old Witness verse.\n\n### Subscene 1.4 — The Wrong Hand\n\n**Summary:** In cleaner light, Korvann sees that the bone mark and the corrupted Air Ashari rune share a grammar but not an author or purpose.\n\n**Order:** 4\n\n**Purpose:** Sharpen Korvann's hunt towards the instrument and seed his role as Guardian through chosen action rather than bloodline.\n\n**Location:** At the witness-post or during the next quiet watch.\n\n**Pressure:** The resemblance is real enough to support Korvann's grief, but careful attention undermines the certainty that every shadow-touched enemy belongs to the same cause.\n\n**Choices:**\n\n- Compare the token with Korvann's memory or copies of the old rune.\n- Ask another character for an independent reading.\n- Destroy the mark in anger or retain it as evidence.\n- Ask what the instrument gained by moving against the Air Ashari.\n\n**Clues:**\n\n- The Ashari rune was rough, blackened and necrotically forced, as if copied from a cleaner symbolic grammar.\n- The passage mark uses related turns without the same corruption.\n- The shadow-walkers' own ritual signs follow a separate Yngondi tradition.\n- The Air Ashari guarded a thinning connected to the Elemental Plane of Air; the instrument may have targeted the guardians and what they protected.\n\n**Failure:** Korvann may reject the distinction. Do not correct him by fiat; Skuli and later evidence can challenge it again.\n\n**Exit State:** Korvann's true quarry is clearer. His continued pursuit protects what the fallen guardians held, making him the guardian of the guardians through action.\n\n#### Beats\n\n1. Begin with an honest and painful resemblance.\n2. Reveal one structural difference a tracker would trust.\n3. Ask what the enemy wanted from the Ashari thinning.\n4. End on what Korvann now chooses to protect by continuing to Valweg.\n\n#### Facts\n\n- The instrument used or corrupted an older symbolic grammar.\n- The shadow-walkers are compromised and culpable, but are not the force that attacked the Air Ashari.\n- Korvann's connection is created by duty and action, not known ancestry.\n- The Air Ashari held a place where the boundary to the Plane of Air thinned.\n\n#### Handouts\n\n- Optional comparison sketch of the corrupted Air Ashari rune and bone passage mark.\n\n## Scene Exit State\n\nThe party leave the old road carrying four distinct truths: the shadow-walkers accepted borrowed passage; Rowan has been recognised by an old promise; Ragnfrid bears the duty of Witness; and Korvann's hunt points beyond the shadow-walkers towards the instrument. Xyrrath's scroll case remains a completed breadcrumb and does not answer any of them.\n\n## DM-Only Guidance\n\nTreat the four subscenes as one arc. Use travel, rest and conversation as connective tissue; do not announce a new scene at each turn. Keep the distinctions crisp:\n\n- **Bone passage mark:** Mathr/instrument authority.\n- **Raven and book:** Rowan's Karsac bloodline and unpaid promise.\n- **Oathring:** Ragnfrid's inherited Witness tradition.\n- **Corrupted Air Ashari marks:** the instrument's violation and Korvann's chosen guardianship.\n- **Scroll case:** spent breadcrumb, unrelated to all four.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "bodyHtml": "<p>In the aftermath of the first attack, the road yields four connected signs: borrowed passage, an old promise, the burden of witness and the instrument&#39;s corrupted hand.</p>"
+        }
+      ],
+      "notesMd": "Artifact: `proposals/10-the-road-remembers`\nPlaces: `places/losweg`, `proposals/places/the-road-north`\nAdversaries: `adversaries/yngondi-shadow-stalker`\nClue refs: `proposals/clue-bone-passage-mark`, `proposals/clue-ravens-attention`, `proposals/clue-old-witness-post`, `proposals/clue-two-hands-one-grammar`\nHandout refs: `proposals/handouts/the-wax-tablet-yngondi-report`, `proposals/handout-bone-passage-mark`, `proposals/handout-torweg-book-margin`, `proposals/handout-witness-post-fragment`, `proposals/handout-comparison-rubbings`\nFaction refs: `factions/house-mathr`, `factions/shadow-walkers`"
+    },
+    {
+      "id": "scene-10",
+      "label": "11 — The Measured Road",
+      "kind": "climax",
+      "order": 100,
+      "meta": "climax",
+      "title": "11 — The Measured Road",
+      "summary": "Evidence of intimate observation gives the party one chance to break their own pattern before Skuli closes the last road to Valweg.",
+      "artifactRef": "proposals/11-the-measured-road",
+      "completed": false,
+      "checkpoint": null,
+      "npcs": [
+        "proposals/skuli"
+      ],
+      "adversaries": [
+        "adversaries/yngondi-shadow-walker",
+        "proposals/skuli-yngondi-shadow-captain"
+      ],
+      "places": [
+        "proposals/places/the-road-north",
+        "places/losweg"
+      ],
+      "items": [],
+      "clueRefs": [
+        "proposals/clue-shelter-fitted-to-the-party",
+        "proposals/clue-skulis-field-papers"
+      ],
+      "handoutRefs": [
+        "proposals/handout-measured-shelter-sketch",
+        "proposals/handout-skulis-field-papers"
+      ],
+      "factionRefs": [
+        "factions/shadow-walkers"
+      ],
+      "subscenes": [
+        {
+          "id": "scene-10-subscene-1",
+          "label": "Subscene 2.1 — The Road Has Been Measured",
+          "summary": "Foreshadow Skuli and convert recognition into a meaningful tactical choice before the showdown. The party enter the final approach with either Skuli's expected formation or a deliberately broken pattern.",
+          "order": 10,
+          "purpose": "Foreshadow Skuli and convert recognition into a meaningful tactical choice before the showdown.",
+          "location": "An abandoned road shelter and the branching approaches beyond it.",
+          "pressure": "The party need rest, but every convenience implies expectation. Changing course costs time and fatigue; keeping to the road gives the unseen planner their chosen battlefield.",
+          "choices": [
+            "Rest under watch, search the shelter or leave immediately.",
+            "Change marching order, visible equipment and habitual roles.",
+            "Send a scout or decoy, circle through harder ground or set a counter-ambush.",
+            "Walk openly towards the roadblock and force the watcher to act."
+          ],
+          "clues": [
+            "Sleeping spaces and sightlines correspond to the party's normal camp arrangement.",
+            "One position overlooks where Xyrrath usually keeps the phial or his pack.",
+            "The most inviting escape route suits the party member most likely to scout ahead.",
+            "The knowledge is too intimate to have come from Mathr's distant reporting network alone.",
+            "The prepared ground aims to separate bearers and force a crisis, not merely kill at range."
+          ],
+          "failure": "If the party miss the signs, the shadow-stalkers begin in their preferred positions. Strong preparation grants surprise, better cover, changed starting positions or a chance to address the captain before initiative; it does not remove the confrontation.",
+          "exitState": "The party enter the final approach with either Skuli's expected formation or a deliberately broken pattern.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-10-subscene-1-beat-1"
+          ],
+          "facts": [
+            "scene-10-subscene-1-fact-1"
+          ],
+          "handouts": [
+            "scene-10-subscene-1-handout-1"
+          ],
+          "completed": false
+        },
+        {
+          "id": "scene-10-subscene-2",
+          "label": "Subscene 2.2 — Skuli, Shadow-Captain",
+          "summary": "Deliver Thorlakk's Skuli revelation, awaken the fifth holding and expose the lie used to turn the shadow-walkers against the party. Skuli is unmasked; Thorlakk knows the apparent chance companion was the shadow-captain; the five offices have answered; and the party understand why the binding in Valweg matters.",
+          "order": 20,
+          "purpose": "Deliver Thorlakk's Skuli revelation, awaken the fifth holding and expose the lie used to turn the shadow-walkers against the party.",
+          "location": "The final roadblock before Valweg: broken ground, height changes and controlled routes through dark stone and wind-bent trees.",
+          "pressure": "Skuli exploits the party's known habits and watches the holdings rather than their wealth. The intended fight cannot reach an ordinary conclusion: when the five answer, both sides must decide whether recognition is enough to stop killing.",
+          "choices": [
+            "Break the shadow-walker formation or rush the captain.",
+            "Protect isolated bearers and exploit the preparation from Subscene 2.1.",
+            "Speak to the captain before or during combat.",
+            "Lower weapons when Skuli invokes stillness or continue attacking at disadvantage.",
+            "Question, spare, capture or kill Skuli after the reveal."
+          ],
+          "clues": [
+            "The captain predicts familiar reactions and watches Xyrrath's phial and the holdings.",
+            "His voice and movement feel faintly familiar before the mask is removed.",
+            "When a bonded bearer falls, four holdings hold the body and Thorlakk's concealed Oath-Pin answers fifth, preserving choice.",
+            "Skuli recognises Remembrance, Guardian, Witness, Sacrifice and Oath.",
+            "His pause uses a Yngondi black cord; it has no connection to the bone passage marks."
+          ],
+          "failure": "If nobody falls, trigger the Fivefold Answer when Skuli reaches 0 HP or his four subordinates fall. If the party attack through the rite, attacks within its 30 ft radius are at disadvantage and damage to Skuli ends it. Essential truths remain recoverable from Skuli's papers and the passage mark if parley fails.",
+          "exitState": "Skuli is unmasked; Thorlakk knows the apparent chance companion was the shadow-captain; the five offices have answered; and the party understand why the binding in Valweg matters.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-10-subscene-2-beat-1"
+          ],
+          "facts": [
+            "scene-10-subscene-2-fact-1"
+          ],
+          "handouts": [
+            "scene-10-subscene-2-handout-1"
+          ],
+          "completed": false
+        }
+      ],
+      "encounters": [],
+      "facts": [
+        "scene-10-subscene-1-fact-1",
+        "scene-10-subscene-2-fact-1"
+      ],
+      "handouts": [
+        "scene-10-subscene-1-handout-1",
+        "scene-10-subscene-2-handout-1"
+      ],
+      "beats": [
+        "scene-10-subscene-1-beat-1",
+        "scene-10-subscene-2-beat-1"
+      ],
+      "bodyMd": "# Scene 2 — The Measured Road\n\n## Scene Purpose\n\nTurn the party's growing sense of observation into direct tactical and personal danger. They discover that the final approach was designed from knowledge gathered at conversational distance, choose how to break their pattern, and then face the masked shadow-captain who gathered it.\n\n## Scene Role\n\nSuspense, tactical preparation, climactic combat and revelation. Allow **100–150 minutes**, with the first subscene setting the position and tempo of the confrontation rather than becoming a separate encounter.\n\n## Starting State\n\nThe party have survived the first attack and separated several overlapping threads. They are within a day's march of Valweg. Skuli's reports have already shaped the final roadblock. He waits there with four shadow-stalkers, all ordinary shadow-stalker abilities and his captain traits; his armour is **AC 17**.\n\n## Opening Image\n\nThe abandoned shelter offers three stone walls, a sound roof and a cold fire pit. It is almost too welcome. Then someone notices that the dry places, sightlines and easiest approaches match the way the party naturally arranges itself.\n\n## Dramatic Question\n\nCan the party break the pattern Skuli learnt from them before he forces the revelation for which the roadblock was built?\n\n## Core Pressure\n\nRest means accepting ground prepared around their habits. Pressing on means arriving tired. Once the roadblock closes, Skuli wants the holdings exposed while the party must survive long enough to choose what their awakening means.\n\n## Scene Spine\n\n### Subscene 2.1 — The Road Has Been Measured\n\n**Summary:** A useful shelter and the approach beyond it reveal that somebody who travelled close to the party reported their habits.\n\n**Order:** 1\n\n**Purpose:** Foreshadow Skuli and convert recognition into a meaningful tactical choice before the showdown.\n\n**Location:** An abandoned road shelter and the branching approaches beyond it.\n\n**Pressure:** The party need rest, but every convenience implies expectation. Changing course costs time and fatigue; keeping to the road gives the unseen planner their chosen battlefield.\n\n**Choices:**\n\n- Rest under watch, search the shelter or leave immediately.\n- Change marching order, visible equipment and habitual roles.\n- Send a scout or decoy, circle through harder ground or set a counter-ambush.\n- Walk openly towards the roadblock and force the watcher to act.\n\n**Clues:**\n\n- Sleeping spaces and sightlines correspond to the party's normal camp arrangement.\n- One position overlooks where Xyrrath usually keeps the phial or his pack.\n- The most inviting escape route suits the party member most likely to scout ahead.\n- The knowledge is too intimate to have come from Mathr's distant reporting network alone.\n- The prepared ground aims to separate bearers and force a crisis, not merely kill at range.\n\n**Failure:** If the party miss the signs, the shadow-stalkers begin in their preferred positions. Strong preparation grants surprise, better cover, changed starting positions or a chance to address the captain before initiative; it does not remove the confrontation.\n\n**Exit State:** The party enter the final approach with either Skuli's expected formation or a deliberately broken pattern.\n\n#### Beats\n\n1. Offer genuine comfort.\n2. Reveal one true habit established in play.\n3. Add enough detail to prove close observation without naming Skuli.\n4. Ask what each character deliberately changes.\n5. Translate those choices into concrete encounter advantages.\n\n#### Facts\n\n- Skuli observed the party while travelling with them.\n- His reports shaped both shadow-walker attacks.\n- Mathr's network could know their route and number, but not these intimate habits.\n\n#### Handouts\n\n- Optional shelter sketch.\n- Final roadblock battle map when the party commit to an approach.\n\n### Subscene 2.2 — Skuli, Shadow-Captain\n\n**Summary:** The masked captain pressures the party until the Fivefold Answer awakens, then invokes the Rite of Still Witness and reveals himself.\n\n**Order:** 2\n\n**Purpose:** Deliver Thorlakk's Skuli revelation, awaken the fifth holding and expose the lie used to turn the shadow-walkers against the party.\n\n**Location:** The final roadblock before Valweg: broken ground, height changes and controlled routes through dark stone and wind-bent trees.\n\n**Pressure:** Skuli exploits the party's known habits and watches the holdings rather than their wealth. The intended fight cannot reach an ordinary conclusion: when the five answer, both sides must decide whether recognition is enough to stop killing.\n\n**Choices:**\n\n- Break the shadow-walker formation or rush the captain.\n- Protect isolated bearers and exploit the preparation from Subscene 2.1.\n- Speak to the captain before or during combat.\n- Lower weapons when Skuli invokes stillness or continue attacking at disadvantage.\n- Question, spare, capture or kill Skuli after the reveal.\n\n**Clues:**\n\n- The captain predicts familiar reactions and watches Xyrrath's phial and the holdings.\n- His voice and movement feel faintly familiar before the mask is removed.\n- When a bonded bearer falls, four holdings hold the body and Thorlakk's concealed Oath-Pin answers fifth, preserving choice.\n- Skuli recognises Remembrance, Guardian, Witness, Sacrifice and Oath.\n- His pause uses a Yngondi black cord; it has no connection to the bone passage marks.\n- The shadow-walkers were told two truths: the party carried weapon-seed towards Valweg, and the phial could damage a binding.\n- The lie was that the holdings would unmake the prison. Their answer shows that they hold and may remake.\n- The bone disc was passage accepted from Mathr's side, not a shadow-walker sign.\n\n**Failure:** If nobody falls, trigger the Fivefold Answer when Skuli reaches 0 HP or his four subordinates fall. If the party attack through the rite, attacks within its 30 ft radius are at disadvantage and damage to Skuli ends it. Essential truths remain recoverable from Skuli's papers and the passage mark if parley fails.\n\n**Exit State:** Skuli is unmasked; Thorlakk knows the apparent chance companion was the shadow-captain; the five offices have answered; and the party understand why the binding in Valweg matters.\n\n#### Beats\n\n1. Show Skuli's command through coordinated movement rather than explanation.\n2. Let the party's preparation defeat at least one expected tactic.\n3. Trigger the Fivefold Answer at the first fitting crisis.\n4. Reveal Thorlakk's Oath-Pin as the fifth answer.\n5. Let Skuli say “Enough” in the familiar voice.\n6. Cut the black cord, invoke stillness and remove the mask.\n7. Pause for Thorlakk's recognition before answering questions.\n8. State the two truths, the decisive lie and the shame of accepting Mathr's road.\n\n#### Facts\n\n- Skuli has all ordinary Yngondi Shadow-Stalker abilities unless his captain card replaces one.\n- His AC is 17.\n- Four holdings stabilise the fallen; five preserve the bearers' choice.\n- The Oath office belongs to Thorlakk.\n- Thorlakk and Dugweb are unknowingly the last descendants of the original Oath-Keeper line through their maternal ancestry.\n- Skuli did not know Thorlakk's office or ancestry while travelling with him.\n- Rite of Still Witness lasts 1 minute in a 30 ft radius; attacks remain possible at disadvantage and non-hostile actions work normally.\n- Skuli was manipulated through fear and partial truth, not controlled, and remains responsible for choosing violence.\n\n#### Handouts\n\n- Skuli / Shadow-Captain adversary card.\n- Yngondi Shadow-Stalker adversary card.\n- Final roadblock battle map.\n- Oath-Pin reveal or item card.\n- Skuli's papers and Bone Passage Mark clarification, if recovered.\n\n## Scene Exit State\n\nThe final roadblock is broken by defeat, parley or both. The party enter the last miles towards Valweg knowing that they were measured by someone they trusted, that the five holdings form a shared answer, and that something behind Mathr fears what the phial and the gathered offices may do to its binding.\n\n## DM-Only Guidance\n\nThe emotional centre is Thorlakk recognising Skuli. Let the combat, awakening, stillness and revelation form one continuous escalation. Skuli should answer only what the players ask and remain morally difficult.\n\nKeep the five threads distinct even when the holdings answer together:\n\n- **Xyrrath:** the phial and his bloodline lead to the original “weapon”, whose nature remains unknown.\n- **Korvann:** the Guardian arises through chosen duty after the instrument struck the Air Ashari.\n- **Rowan:** his Karsac ancestry, raw power and the raven's promise are a separate bloodline thread.\n- **Ragnfrid:** the Witness is carried through the oathring and skaldic tradition.\n- **Thorlakk:** the Oath rests in the surviving blood of the original Oath-Keepers.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "bodyHtml": "<p>Evidence of intimate observation gives the party one chance to break their own pattern before Skuli closes the last road to Valweg.</p>"
+        }
+      ],
+      "notesMd": "Artifact: `proposals/11-the-measured-road`\nNPCs: `proposals/skuli`\nPlaces: `proposals/places/the-road-north`, `places/losweg`\nAdversaries: `adversaries/yngondi-shadow-walker`, `proposals/skuli-yngondi-shadow-captain`\nClue refs: `proposals/clue-shelter-fitted-to-the-party`, `proposals/clue-skulis-field-papers`\nHandout refs: `proposals/handout-measured-shelter-sketch`, `proposals/handout-skulis-field-papers`\nFaction refs: `factions/shadow-walkers`"
+    },
+    {
+      "id": "scene-11",
+      "label": "12 — Arrival at Valweg",
+      "kind": "closing",
+      "order": 110,
+      "meta": "closing",
+      "title": "12 — Arrival at Valweg",
+      "summary": "Valweg receives the weary party with exact hospitality, records their arrival and places them under polite observation, launching the next chapter.",
+      "artifactRef": "proposals/12-arrival-at-valweg",
+      "completed": false,
+      "checkpoint": null,
+      "npcs": [],
+      "adversaries": [
+        "proposals/yngondi-shadow-walker"
+      ],
+      "places": [
+        "places/karveld",
+        "places/valweg"
+      ],
+      "items": [],
+      "clueRefs": [],
+      "handoutRefs": [],
+      "factionRefs": [],
+      "subscenes": [
+        {
+          "id": "scene-11-subscene-1",
+          "label": "Subscene 3.1 — Expected at the Gate",
+          "summary": "Establish that Valweg knew the party's route, number and likely arrival before they reached the gates. The party are admitted and officially recorded, knowing their arrival was anticipated.",
+          "order": 10,
+          "purpose": "Establish that Valweg knew the party's route, number and likely arrival before they reached the gates.",
+          "location": "Valweg's outer gate and registration desk.",
+          "pressure": "Refusal delays entry and increases scrutiny; cooperation gives the city a clean account of the party's condition and intentions.",
+          "choices": [
+            "Accept the welcome and answer plainly.",
+            "Give careful, partial or misleading answers.",
+            "Ask how the functionary knew their number and arrival window.",
+            "Challenge registration or try another gate."
+          ],
+          "clues": [
+            "The document already allows for the correct number of travellers, including Thorlakk.",
+            "The functionary refers delicately to “complications on the Törweg road”.",
+            "A guard's attention lingers on the manifest without openly demanding it.",
+            "Lodging near the council hall has already been paid for."
+          ],
+          "failure": "Resistance produces delay, a visible escort and additional scrutiny, but does not deny entry or derail the chapter.",
+          "exitState": "The party are admitted and officially recorded, knowing their arrival was anticipated.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-11-subscene-1-beat-1"
+          ],
+          "facts": [
+            "scene-11-subscene-1-fact-1"
+          ],
+          "handouts": [
+            "scene-11-subscene-1-handout-1"
+          ],
+          "completed": false
+        },
+        {
+          "id": "scene-11-subscene-2",
+          "label": "Subscene 3.2 — Hospitality with Sightlines",
+          "summary": "Replace the road's threat of ambush with the city's pressure of being continuously accounted for. The party are lodged or have deliberately rejected the offer. Either way, they know Valweg is managing their movement.",
+          "order": 20,
+          "purpose": "Replace the road's threat of ambush with the city's pressure of being continuously accounted for.",
+          "location": "The route from the gate to assigned lodging near the council hall.",
+          "pressure": "Locals are reserved rather than openly afraid. Independent lodging is possible, but choosing it becomes conspicuous.",
+          "choices": [
+            "Accept the assigned rooms.",
+            "Seek independent accommodation.",
+            "Split the party to test the watchers.",
+            "Observe the observers and map their handovers."
+          ],
+          "clues": [
+            "Watchers do not consistently hide; being noticed is part of containment.",
+            "Different people take over at natural junctions.",
+            "A merchant refers to “the Jarl's efficiency” with admiration that may also be caution.",
+            "Routes towards the council hall are easy; routes away from the administrative quarter are less conveniently explained."
+          ],
+          "failure": "Independent lodging brings polite inspection or mysteriously unavailable rooms. Ignoring surveillance lets Valweg establish the party's routine uncontested.",
+          "exitState": "The party are lodged or have deliberately rejected the offer. Either way, they know Valweg is managing their movement.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-11-subscene-2-beat-1"
+          ],
+          "facts": [
+            "scene-11-subscene-2-fact-1"
+          ],
+          "handouts": [
+            "scene-11-subscene-2-handout-1"
+          ],
+          "completed": false
+        },
+        {
+          "id": "scene-11-subscene-3",
+          "label": "Subscene 3.3 — The Book in Valweg",
+          "summary": "Give Rowan a concrete direction for the next chapter without making the book a magical locator. Rowan has a reason to investigate Valweg's past, while the party understand that any such investigation will occur under observation.",
+          "order": 30,
+          "purpose": "Give Rowan a concrete direction for the next chapter without making the book a magical locator.",
+          "location": "The party's lodging, overlooking an old wall, archive roofline or carved civic stone.",
+          "pressure": "Investigating at once may reveal the party's interest to watchers; waiting means sitting with recognition Rowan cannot explain.",
+          "choices": [
+            "Share the connection with the party.",
+            "Compare the book with the city's older fabric.",
+            "Conceal it and plan an archive visit.",
+            "Wait until the rooms and watchers have been assessed."
+          ],
+          "clues": [
+            "A form, phrase or proportion in the book echoes Valweg's older construction or civic language.",
+            "Rowan experiences familiarity rather than an external magical pull.",
+            "The next lead lies in an archive, genealogy, civic record or account of the Sundering.",
+            "Xyrrath's scroll case gives no response and has no relationship to the recognition."
+          ],
+          "failure": "If Rowan does not investigate, the same connection can surface through records or architecture next chapter. No critical clue depends on a successful check.",
+          "exitState": "Rowan has a reason to investigate Valweg's past, while the party understand that any such investigation will occur under observation.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            "scene-11-subscene-3-beat-1"
+          ],
+          "facts": [
+            "scene-11-subscene-3-fact-1"
+          ],
+          "handouts": [
+            "scene-11-subscene-3-handout-1"
+          ],
+          "completed": false
+        }
+      ],
+      "encounters": [],
+      "facts": [
+        "scene-11-subscene-1-fact-1",
+        "scene-11-subscene-2-fact-1",
+        "scene-11-subscene-3-fact-1"
+      ],
+      "handouts": [
+        "scene-11-subscene-1-handout-1",
+        "scene-11-subscene-2-handout-1",
+        "scene-11-subscene-3-handout-1"
+      ],
+      "beats": [
+        "scene-11-subscene-1-beat-1",
+        "scene-11-subscene-2-beat-1",
+        "scene-11-subscene-3-beat-1"
+      ],
+      "bodyMd": "# Scene 3 — Arrival at Valweg\n\n## Scene Purpose\n\nBookend the road chapter and launch the Valweg investigation. Contrast the open violence outside the city with a system that manages the party through foreknowledge, hospitality and constrained choice.\n\n## Scene Role\n\nClosing social scene and next-chapter hook. Allow **35–60 minutes**. End with the party inside Valweg and choosing what to investigate or conceal, not with another confrontation.\n\n## Starting State\n\nThe party arrive weary from the shadow-walker confrontations. They carry the Pryzi manifest, the bone passage mark or knowledge of it, and whatever survived Skuli's reveal. Rowan carries the book from Törweg. Xyrrath carries the scroll case, but it remains quiet and unrelated to Rowan's thread.\n\n## Opening Image\n\nValweg's gates stand open. A council functionary waits beside a writing desk just inside the arch, a fresh sheet already headed for their arrival. Behind him, guards hold the relaxed posture of people told exactly whom to expect.\n\n## Dramatic Question\n\nCan the party enter Mathr's controlled city without surrendering control of the story they have just survived?\n\n## Core Pressure\n\nValweg's welcome is civil, useful and difficult to refuse without appearing hostile. Every convenience narrows the party's choices while every answer becomes part of the city's record.\n\n## Scene Spine\n\n### Subscene 3.1 — Expected at the Gate\n\n**Summary:** A council functionary records the party's arrival and asks precise questions under the guise of hospitality.\n\n**Order:** 1\n\n**Purpose:** Establish that Valweg knew the party's route, number and likely arrival before they reached the gates.\n\n**Location:** Valweg's outer gate and registration desk.\n\n**Pressure:** Refusal delays entry and increases scrutiny; cooperation gives the city a clean account of the party's condition and intentions.\n\n**Choices:**\n\n- Accept the welcome and answer plainly.\n- Give careful, partial or misleading answers.\n- Ask how the functionary knew their number and arrival window.\n- Challenge registration or try another gate.\n\n**Clues:**\n\n- The document already allows for the correct number of travellers, including Thorlakk.\n- The functionary refers delicately to “complications on the Törweg road”.\n- A guard's attention lingers on the manifest without openly demanding it.\n- Lodging near the council hall has already been paid for.\n\n**Failure:** Resistance produces delay, a visible escort and additional scrutiny, but does not deny entry or derail the chapter.\n\n**Exit State:** The party are admitted and officially recorded, knowing their arrival was anticipated.\n\n#### Beats\n\n1. Offer welcome before asking names.\n2. Reveal the prepared party count casually.\n3. Ask origin, duration of travel and intention to petition the council.\n4. Present the lodging direction as though the choice has already been made.\n\n#### Facts\n\n- Mathr's network reported the party's departure and progress.\n- Valweg currently prefers information and containment over confrontation.\n- The functionary is an administrator, not the architect of the surveillance.\n\n#### Handouts\n\n- Optional formal welcome or lodging chit.\n\n### Subscene 3.2 — Hospitality with Sightlines\n\n**Summary:** The party cross the lodging district and see surveillance operating through visible, unhurried presence.\n\n**Order:** 2\n\n**Purpose:** Replace the road's threat of ambush with the city's pressure of being continuously accounted for.\n\n**Location:** The route from the gate to assigned lodging near the council hall.\n\n**Pressure:** Locals are reserved rather than openly afraid. Independent lodging is possible, but choosing it becomes conspicuous.\n\n**Choices:**\n\n- Accept the assigned rooms.\n- Seek independent accommodation.\n- Split the party to test the watchers.\n- Observe the observers and map their handovers.\n\n**Clues:**\n\n- Watchers do not consistently hide; being noticed is part of containment.\n- Different people take over at natural junctions.\n- A merchant refers to “the Jarl's efficiency” with admiration that may also be caution.\n- Routes towards the council hall are easy; routes away from the administrative quarter are less conveniently explained.\n\n**Failure:** Independent lodging brings polite inspection or mysteriously unavailable rooms. Ignoring surveillance lets Valweg establish the party's routine uncontested.\n\n**Exit State:** The party are lodged or have deliberately rejected the offer. Either way, they know Valweg is managing their movement.\n\n#### Beats\n\n1. Let the first watcher appear to be an ordinary guard.\n2. Change the watcher twice without furtive behaviour.\n3. Give the party one genuine opportunity to deviate.\n4. Show the city adjusting rather than confronting.\n\n#### Facts\n\n- Surveillance in Valweg is methodical and normalised.\n- Mathr's agents currently want information and containment.\n- The assigned lodging is comfortable, convenient and observable.\n\n#### Handouts\n\n- Optional Valweg district map with council hall and lodging marked.\n\n### Subscene 3.3 — The Book in Valweg\n\n**Summary:** In private, Rowan recognises that a phrase or form in the Törweg book belongs within Valweg's older cultural fabric.\n\n**Order:** 3\n\n**Purpose:** Give Rowan a concrete direction for the next chapter without making the book a magical locator.\n\n**Location:** The party's lodging, overlooking an old wall, archive roofline or carved civic stone.\n\n**Pressure:** Investigating at once may reveal the party's interest to watchers; waiting means sitting with recognition Rowan cannot explain.\n\n**Choices:**\n\n- Share the connection with the party.\n- Compare the book with the city's older fabric.\n- Conceal it and plan an archive visit.\n- Wait until the rooms and watchers have been assessed.\n\n**Clues:**\n\n- A form, phrase or proportion in the book echoes Valweg's older construction or civic language.\n- Rowan experiences familiarity rather than an external magical pull.\n- The next lead lies in an archive, genealogy, civic record or account of the Sundering.\n- Xyrrath's scroll case gives no response and has no relationship to the recognition.\n\n**Failure:** If Rowan does not investigate, the same connection can surface through records or architecture next chapter. No critical clue depends on a successful check.\n\n**Exit State:** Rowan has a reason to investigate Valweg's past, while the party understand that any such investigation will occur under observation.\n\n#### Beats\n\n1. Let the party secure the room and identify its sightlines.\n2. Draw Rowan's eye from the book to one old element of the city.\n3. Give recognition without translation.\n4. End on the next-chapter choice: whom do they approach first, and what do they conceal?\n\n#### Facts\n\n- Rowan's line descends from Karsac ancestors separated by the Sundering.\n- The book advances that thread through history and recognition, not resonance.\n- The scroll case was a breadcrumb and is now narratively quiet unless the party later identifies who left it.\n\n#### Handouts\n\n- Optional Törweg book extract.\n- Optional Valweg lodging sketch.\n\n## Scene Exit State\n\nThe party are inside Valweg under Mathr's watch, carrying truths the city may attempt to manage. Rowan has a reason to seek old records; Ragnfrid bears the road's true account; Korvann's quarry is sharper; Xyrrath carries the phial tied to the unknown weapon; and Thorlakk knows Skuli was never a chance companion.\n\n## Suggested State Updates After Play\n\n- Add `Rowan — Törweg book echoes Valweg's older culture` if the final subscene lands.\n- Add `Valweg — controlled hospitality and methodical surveillance` to campaign state.\n- Record what account of the road and Skuli confrontation the party gives at the gate.\n- Record whether the party accept the assigned lodging.\n\n## DM-Only Guidance\n\nDo not make Valweg openly sinister. Its discomfort comes from competence, foreknowledge and narrowed choice. This scene closes the chapter by changing the mode of danger and presenting investigatory choices for the next session.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "bodyHtml": "<p>Valweg receives the weary party with exact hospitality, records their arrival and places them under polite observation, launching the next chapter.</p>"
+        }
+      ],
+      "notesMd": "Artifact: `proposals/12-arrival-at-valweg`\nPlaces: `places/karveld`, `places/valweg`\nAdversaries: `proposals/yngondi-shadow-walker`"
     }
   ]
 }

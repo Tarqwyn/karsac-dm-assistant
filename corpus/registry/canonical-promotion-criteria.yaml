@@ -1,0 +1,91 @@
+# Canonical promotion criteria (the "second gate")
+#
+# Background: every proposal in corpus/proposals/ carries two independent
+# status fields. `status: proposed -> promoted` is the first gate — mostly
+# heuristic, checked by validation-rules.yaml pattern matching (stat block
+# completeness, language whitelist, registry conflicts, etc). `canonical:
+# provisional -> canonical` is the second gate, and until 2026-07-06 nothing
+# in the corpus (0 of 42 proposals) had ever crossed it. There was no written
+# criteria for when something should cross it — this file is that criteria,
+# established during the 2026-07-06 proposal triage session.
+#
+# Core principle: this gate is a human+AI judgment call, not a pure
+# heuristic. Validation rules can catch mechanical problems (stat block
+# errors, naming collisions, dangling references) but cannot judge whether
+# something is actually true of the campaign as played. Do not auto-promote
+# based on validation status alone.
+
+criteria:
+  - id: confirmed_played
+    description: >-
+      The content (NPC, adversary, fact, thread) has been referenced or used
+      in an actual session at the table — confirmed by reading the real beat
+      prose or session transcript, not by keyword-matching a title against
+      chapter text. Naive substring matches produce false positives (e.g.
+      "The Shroud" matched on the incidental word "shrouded" describing mist
+      — not the named entity). Read the actual prose before treating
+      anything as confirmed.
+    weight: primary
+    example: >-
+      proposals/mathr-patrol-rider — confirmed via chapter-3
+      scene-2-subscene-3 ("Patrol Leader" dialogue drawn directly from the
+      card) and scene-3-subscene-1-beat-3 (explicit reference to "the Mathr
+      Patrol Leader's register").
+
+  - id: no_blocking_validation_issues
+    description: >-
+      No unresolved FAIL-severity validation issues. Stale FAIL records
+      (issues that were actually fixed by an applied ai_review patch, but
+      whose frontmatter validation block was never refreshed) should be
+      checked against the actual body content, not taken at face value —
+      this was a recurring bug across several proposals (npcs/torin,
+      adversaries/reeve-elmsworth). WARN-severity issues that involve
+      judgment calls (see cosmological_claims_reviewed below) must be
+      explicitly resolved or waived with a documented reason, not silently
+      ignored.
+    weight: primary
+
+  - id: no_entity_collisions
+    description: >-
+      No unresolved naming collisions with other corpus or proposal
+      entities. If two unrelated characters share a name (e.g. the two
+      "Torin"s, the two "Stonehand"s), resolve which one is anchored in
+      actual play or more established, and rename the other before
+      promoting either.
+    weight: primary
+
+  - id: cosmological_claims_reviewed
+    description: >-
+      Any claim about how Vishara, the Maw, Dhurvaq, or other cosmological
+      forces directly and specifically cause an effect (as opposed to
+      operating through Mathr's network in a general sense) has been
+      reviewed by the DM and either kept, softened to DM's-discretion
+      framing, or removed. validation-rules.yaml flags these automatically
+      but only as a WARN requiring human review — it cannot judge whether
+      the specific claim is consistent with canon.
+    weight: primary
+
+  - id: no_unplayed_content
+    description: >-
+      Content for scenes that have not yet been played should NOT be
+      promoted to canonical on this basis alone, even if mechanically
+      clean. Canonical status is a statement about the campaign as it
+      actually happened, not a quality mark for well-written prep. Keep
+      unplayed content at canonical: provisional (or status: proposed)
+      until it's actually used at the table, however polished it is.
+    weight: primary
+
+process_note: >-
+  When multiple draft proposals exist for the same NPC/adversary/encounter
+  role (a real recurring pattern in this corpus — see the Reeve/Guard
+  cluster and the dawn-ambush cluster), resolve the duplication BEFORE
+  considering canonical promotion: pick the version that's either actually
+  played, or better-integrated with established lore, mark the others
+  `status: superseded` with a `superseded_by` pointer and reason, and only
+  then evaluate the survivor against the criteria above.
+
+precedent_log:
+  - proposal: proposals/mathr-patrol-rider
+    date: '2026-07-06'
+    outcome: canonical
+    note: First proposal ever to cross this gate. See canonical_confirmed_basis in the file itself.

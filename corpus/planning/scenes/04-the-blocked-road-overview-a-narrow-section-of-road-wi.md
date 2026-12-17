@@ -1,340 +1,303 @@
 ---
-id: scene/04-the-blocked-road-overview-a-narrow-section-of-road-wi
+id: scene/04-the-blocked-road-the-kings-messenger
 proposal_type: scene
 title: |-
   04 — The Blocked Road
 
-  Overview
-
-  A narrow section of road wi
+  The King’s Messenger
 status: promoted
 canonical: provisional
 visibility: dm-only
-created_at: '2026-06-29T13:13:19.606Z'
-gateway_build: 'karsac-registry@1.0.0#2026-06-29T10:56:57.392Z'
+created_at: '2026-07-16T09:00:00.000Z'
+gateway_build: null
 corpus_named: null
 corpus_anchor_entity: null
 corpus_stub_level: null
 corpus_coverage_level: null
 corpus_policy_id: null
 source_prompt: >-
-  04 — The Blocked Road
-
-
-  Overview
-
-
-  A narrow section of road with forest on both sides. A felled tree and a
-  checkpoint. The warriors have been waiting all morning for this specific
-  party.
-
-
-  Scene Detail
-
-
-  Purpose: Ambush and moderate combat. Mathr escalates from observation to
-  active obstruction.
-
-
-  Location: A narrow section of road with forest on both sides, approximately
-  two days' travel from Törweg.
-
-
-  Pressure: A group of Mathr's warriors has felled a tree across the road and
-  established a checkpoint. They claim to be looking for bandits. The checkpoint
-  is recent — set up specifically for this party. One has a partial written
-  instruction, no name, no seal, just a description of the party.
-
-
-  Choices: Fight through (moderate combat, risk of serious injury); negotiate
-  (risk revealing information); attempt to go around (risk getting lost or
-  delayed); surrender and comply (risk interrogation and potential arrest).
-
-
-  Clues: The warriors are professional and well-armed. They have orders to
-  detain anyone matching the party's description. The instruction they carry has
-  no name and no seal — the same operational security pattern as Törweg.
-
-
-  Failure: If the party are captured, they are taken to a holding location where
-  Mathr's agents interrogate them. If they flee, they are hunted.
-
-
-  Exit State: The party have fought or negotiated their way past the checkpoint.
-  They are now aware that Mathr is actively trying to stop them. They have
-  sustained injuries or lost supplies. The road ahead is open but clearly
-  hostile.
-
-
-  DM-Only
-
-
-  Adversary stat block: 1x bandit captain (leader), 3x scouts with crossbows in
-  treeline. Opening round crossbow volley is the threat window — caught in open
-  ground this hurts. Once party closes, manageable. Disengagement: if two drop,
-  remainder scatter. The leader has a sealed instruction he has not opened. It
-  describes the party. He does not know who sent it.
+  Revise 04 — The Blocked Road for the second session of Chapter 3. Preserve the
+  roadblock, the anonymous operational pattern, Korvann’s copied bone-disc
+  markings and the threat around Mathr. Introduce the temporary level 4 human
+  Oath of the Crown paladin from Zörsdkog as King Dugweb’s messenger. The
+  paladin carries Erik’s Sealed Packet, which contains an outer message already
+  read by Dugweb and an enclosed warning addressed to the party that remains
+  sealed and unread. The paladin has been stopped while searching for the party.
+  Their arrival completes the messenger’s original mission and places both
+  bearer and recipients inside the same roadblock. Preserve a clean route for
+  the paladin either to remain with the party or return to Dugweb after
+  delivery.
 route_profile: state
 validation:
-  status: fail
-  issues:
-    - >-
-      FAIL: Prompt/type mismatch: source_prompt appears to request an adversary
-      (found: "Adversary") but proposal_type is "scene". Use --type adversary or
-      let the router detect it automatically.
+  status: pending
+  issues: []
 repair_log:
-  pruned_sections: []
+  pruned_sections:
+    - The separate messenger NPC in the hunter’s cabin.
+    - The unsupported claim that the message was addressed to Mathr.
+    - >-
+      The oral-message workaround used before the packet had its own corpus
+      identity.
+    - The premature introduction of “the Hand” as a confirmed title.
   auto_repairs: []
   false_positives_suppressed: []
 related:
   chapters: []
   sessions: []
-  factions:
-    - factions/losweg-council-inner
-    - factions/torweg-council
+  factions: []
   places:
-    - places/torweg/south-dock
-    - places/isle-of-mist
     - places/losweg
-    - places/torweg
-    - places/pryzi-mountain-vault
-  npcs:
-    - npcs/jarl-mathr
-    - npcs/tor-ashfen
-    - npcs/kohlmar
+  npcs: []
   items:
     - items/the-bone-disc
-    - items/the-pryzi-key
-    - items/mathr-token
+    - items/eriks-sealed-packet
   scenes: []
   adversaries: []
   threads: []
-  events:
-    - events/south-dock-confrontation
-    - events/halvash-alley-fight
-    - events/chapter-2-close
+  events: []
 promote_target: corpus/planning/scenes
 summary: |-
-  04 — The Blocked Road
-
-  Overview
-
-  A narrow section of road wi
-ai_review:
-  model: claude-sonnet-4-6
-  reviewed_at: '2026-06-29T21:16:37.547Z'
-  verdict: fail
-  summary: >-
-    The proposal is a well-constructed scene outline with solid lore grounding,
-    but it is blocked by a critical validation failure: the source prompt was
-    flagged as requesting an adversary, yet the proposal was submitted as type
-    "scene." The proposal body itself is clearly a scene (chapter outline, scene
-    spine, dramatic question, etc.), so the fix is to correct the type metadata
-    rather than the content.
-  recommendations:
-    - id: fix-proposal-type-mismatch
-      severity: error
-      description: >-
-        The validation failure is a prompt/type mismatch: the source_prompt was
-        detected as requesting an 'adversary' but the proposal_type is 'scene'.
-        The proposal body is unambiguously a scene (it contains a chapter
-        outline, scene spine, dramatic question, opening image, etc.), not an
-        adversary stat block or profile. The fix is to ensure the proposal is
-        submitted with --type scene explicitly, or that the router is allowed to
-        detect the type from the body rather than the prompt wording. No content
-        change is needed — the routing metadata must be corrected.
-      type: note
-      applied: true
-    - id: losweg-not-losweg-road-geography
-      severity: warning
-      description: >-
-        The scene is set on 'a road approximately two days' travel from Törweg.'
-        Canon establishes that Törweg is built into a cliff face above a fjord
-        bay, with the Stormwatch Mountains immediately to the east and water
-        dominating the geography. Roads between settlements in fjord country
-        typically hug coastlines or follow valley floors — a generic forested
-        road with trees felled across it may not fit the terrain. The DM should
-        verify this road exists in canon geography or note it as a fjord-valley
-        track rather than a generic woodland road.
-      type: note
-      applied: true
-    - id: the-hand-new-npc-needs-canon-check
-      severity: warning
-      description: >-
-        'The Hand' is introduced as a title for Mathr's direct agent within
-        Lösweg, and a named messenger NPC is proposed (name TBD). Neither 'The
-        Hand' nor any such agent role appears in existing canon entities. This
-        is additive world-building, which is fine, but the DM should formally
-        add 'The Hand' as a new NPC/faction entry to the corpus after play
-        rather than leaving it as a floating alias. The 'Suggested State
-        Updates' section correctly flags this, but it should be treated as a
-        required corpus update, not optional.
-      type: note
-      applied: true
-    - id: operational-security-pattern-clue-consistency
-      severity: suggestion
-      description: >-
-        Scene 1's clues mention 'Instruction carried lacks name/seal -
-        operational security pattern as Törweg' and 'Bandit captain carries a
-        sealed instruction describing the party.' These two clues appear
-        contradictory: the instruction both lacks a seal and is described as
-        sealed. Clarify: the parchment has a physical seal (wax, closing the
-        document) but no identifying crest or signature — i.e., it is physically
-        sealed but anonymised. The opening image already handles this well
-        ('sealed with a smudge of ink'), so the Scene 1 clue text should be made
-        consistent with that framing.
-      find: >-
-        Instruction carried lacks name/seal - operational security pattern as
-        Törweg. Bandit captain carries a sealed instruction describing the
-        party.
-      replace: >-
-        Instruction carried lacks identifying name or crest — sealed with a
-        plain ink smudge, no sigil, matching the operational security pattern
-        seen in Törweg. The bandit captain carries this parchment; it describes
-        the party's armor, weapons, and a crude rendering of the corrupted bone
-        disc markings.
-      type: text_patch
-      applied: true
-    - id: mathr-location-clarification
-      severity: suggestion
-      description: >-
-        The scene places Mathr's agents blocking a road 'two days from Törweg,'
-        but canon is silent on road infrastructure between Lösweg settlements.
-        The scene would benefit from a brief note acknowledging that overland
-        travel between Lösweg towns is unusual given the fjord geography —
-        either this road leads to an interior settlement, or the party is
-        traveling by a coastal path. This prevents table confusion about why the
-        party is not traveling by boat.
-      type: note
-      applied: true
-    - id: bone-disc-markings-korvann
-      severity: suggestion
-      description: >-
-        The scene states 'Korvann is still carrying corrupted copies of the bone
-        disc markings' in the Starting State, and the escalation section says
-        the bandit captain's instruction includes 'a crude symbol that matches
-        the corrupted bone disc markings Korvann carries.' This is a strong,
-        usable lore hook consistent with the bone disc canon. However, the canon
-        file notes the bone disc's pattern appears wherever Vishara's influence
-        reaches — the DM should be ready to answer why Mathr's agents would have
-        this symbol if Mathr himself does not consciously know he serves
-        Vishara. A brief DM note would help.
-      type: note
-      applied: true
+  The party reaches a covert roadblock and finds Dugweb’s paladin messenger
+  already detained. The messenger carries a sealed packet from Erik addressed
+  to the party. Surviving the interception delivers the warning that Mathr is a
+  hand of the Instrument, not the Instrument itself.
+ai_review: null
 reviewed: true
 review_status: approved
-reviewed_at: '2026-06-29T21:18:11.887Z'
+reviewed_at: '2026-07-16T11:31:29.262Z'
+promoted_at: '2026-07-16T11:31:39.554Z'
+tags: {}
 name: |-
   04 — The Blocked Road
 
-  Overview
-
-  A narrow section of road wi
+  The King’s Messenger
 type: scene
 promoted_from: >-
   corpus/proposals/scenes/04-the-blocked-road-overview-a-narrow-section-of-road-wi.proposed.md
-promoted_at: '2026-06-29T21:18:17.913Z'
 ---
-
 # Chapter Outline: The Blocked Road
 
-## DM-Only
+## Chapter Purpose
 
-### Chapter Purpose
+To escalate the conflict around Mathr from surveillance to active obstruction, introduce the paladin PC through the same pressure placed upon the existing party, and deliver Erik’s warning about the Instrument at the moment it becomes most relevant.
 
-To escalate the conflict between the party and Jarl Mathr, demonstrating his direct intervention and forcing a confrontation. This reveals that Mathr is not simply an anomaly but actively working against the party’s goals. It also provides opportunities to gather clues about his motives and methods.
+The roadblock was built to intercept two things: the party and the sealed packet being carried to them. The paladin does not arrive with answers or privileged campaign knowledge. They arrive with a duty: find the foreigners who came from beyond Karsac carrying the Salsvault case, place Erik’s packet in their hands and make sure they understand that it matters.
 
-### Starting State
+The scene gives the paladin an immediate reason to stand with the party without demanding instant friendship or permanent commitment. Once the packet is delivered, the original commission is complete. What the character does next belongs to the player.
 
-The party is traveling along a road approximately two days' travel from Törweg, pursuing leads related to the Shadow-Walker trail and/or the bone disc (player choice). They are unaware that their movements are being tracked by Mathr’s agents. The manifest remains unreadable. Korvann is still carrying corrupted copies of the bone disc markings.
+## Starting State
 
-### Player Knowledge
+The party is travelling along a narrow fjord-valley road approximately two days from Törweg, pursuing the Shadow-Walker trail and the questions raised by the bone disc. The route follows the lower ground between a wooded slope and a steep drop towards the water; it is one of the few reliable inland approaches in this part of Lösweg.
 
-Current player knowledge as detailed in CAMPAIGN STATE. Specifically, they know:
+The manifest remains unreadable. Korvann still carries his corrupted copies of the bone-disc markings. The party suspect they are being watched but do not know how precisely their movements are being followed.
+
+Ahead of them, a human paladin from Zörsdkog has already been stopped. The paladin carries **Erik’s Sealed Packet** under Dugweb’s authority and has been searching for the party. The checkpoint captain has demanded the packet. The paladin has refused.
+
+## The Paladin’s Starting Position
+
+The paladin is not yet a prisoner when the scene opens, but is close to becoming one.
+
+Their horse has been led beyond the felled tree. Their travelling pack has been opened and searched. Two warriors stand near enough to prevent them simply walking away. The captain remains outwardly courteous because the paladin’s service to Dugweb is credible, but the courtesy is wearing thin.
+
+The paladin knows:
+
+- Dugweb commissioned them to find the foreigners who recently arrived in Karsac carrying the Salsvault case.
+- They must place Erik’s packet in the party’s hands and make sure the recipients understand that it matters.
+- The outer message was addressed to Dugweb and has been read by him.
+- The enclosed warning is not for Dugweb and must remain unopened until the packet reaches the party.
+- Dugweb trusted Erik enough to forward the packet without reading the enclosed warning.
+- The checkpoint displays no lawful mark or authority they recognise.
+- The warriors have repeatedly asked whether they have met a group of foreign travellers.
+- Whatever nervousness they feel, refusing to surrender the packet is the one part of the situation they understand completely.
+
+The paladin does not know what the enclosed warning says. They have a duty, not advance knowledge of the campaign’s answers.
+
+## Player Knowledge
+
+Current player knowledge is detailed in CAMPAIGN STATE. Specifically, the existing party know:
+
 - Vane serves Mathr.
-- Mathr's age is suspicious.
+- Mathr’s age is suspicious.
 - Brix has noticed changes in Tor Ashfen.
-- They are being watched (implied).
+- Their movements are attracting attention.
+- The anonymous operational pattern seen in Törweg avoids names, crests and traceable authority.
 
-### Core Pressure
+The paladin knows only what their commission and journey would reasonably provide. Their player should not be asked to carry campaign exposition on first joining the table.
 
-Mathr’s forces have actively blocked the road ahead of the party, demonstrating a significant escalation in his opposition to their actions. The pressure isn’t just about overcoming this obstacle but understanding *why* they're being targeted and who is orchestrating it.
+## Core Pressure
 
-### Scene Spine
+Someone has identified both the party and Dugweb’s messenger and has enough local power to close the road against them.
 
-### Scene 1 — Roadblock
-- Purpose: Introduce the roadblock and establish the immediate threat.
-- Location: A narrow section of road with forest on both sides, approximately two days’ travel from Törweg.
-- Pressure: The tree has been felled across the road; a checkpoint manned by Mathr's warriors is established. They claim to be searching for bandits.
-- Choices: Fight through (moderate combat), negotiate, attempt to go around, surrender and comply.
-- Clues: Warriors are professional and well-armed. Instruction carried lacks identifying name or crest — sealed with a plain ink smudge, no sigil, matching the operational security pattern seen in Törweg. The bandit captain carries this parchment; it describes the party's armor, weapons, and a crude rendering of the corrupted bone disc markings.
-- Failure: Combat loss or capture. If fleeing, they are pursued.
-- Exit State: The party has either bypassed, fought through, or been captured at the roadblock. They have encountered direct evidence of Mathr’s intervention.
+The immediate problem is the barricade. The deeper problem is that the opposition knows a message is moving towards the party and is willing to obstruct Dugweb’s agent to prevent its delivery. The party and the paladin must decide whether to trust one another before either knows what the packet contains.
 
-### Scene 2 — Whispers in the Woods (Support)
-- Purpose: Provide an opportunity to gather information about the warriors and their orders if they choose to avoid direct confrontation or are being held.
-- Location: The surrounding forest, visible from the roadblock.
-- Pressure: Risk of discovery by pursuing warriors or other patrols. Limited visibility.
-- Choices: Stealthily observe the checkpoint; attempt to eavesdrop on conversations; seek out local wildlife for information (unlikely but possible).
-- Clues: Overheard snippets of conversation reveal the warriors are nervous and expecting orders from someone named “The Hand.” Observation reveals patterns in patrol routes or communication signals.
-- Failure: Capture by Mathr's forces, attracting unwanted attention.
-- Exit State: The party has gathered some information about the checkpoint’s operation and leadership (if successful).
+## Scene Spine
 
-### Scene 3 — The Hand’s Messenger (Thread)
-- Purpose: Introduce a new NPC connected to Mathr’s operations, providing another avenue for information or potential assistance.
-- Location: A hidden location near the roadblock – perhaps a small shrine or abandoned hunter's cabin.
-- Pressure: This messenger is wary and distrustful of outsiders. They are operating under their own constraints.
-- Choices: Persuade the messenger to provide information; offer something in exchange for assistance; attempt to intimidate them.
-- Clues: The messenger reveals that "The Hand" is a title, not a name, and refers to Mathr’s direct agent within Lösweg. They may have seen someone matching Brix's description traveling towards Törweg recently.
-- Failure: The messenger refuses to cooperate or actively hinders the party’s progress.
-- Exit State: The party has gained some insight into Mathr’s network and a potential new contact, but at a cost (information, resources, reputation).
+### Scene 1 — The King’s Messenger
 
-### End Conditions
+- **Purpose:** Introduce the paladin already holding a clear position under pressure rather than waiting to be recruited.
+- **Location:** A narrow fjord-valley road between wooded high ground and a steep descent towards the water, approximately two days from Törweg.
+- **Pressure:** The party sees the paladin being detained on the far side of a freshly felled tree. The captain is demanding Erik’s packet. The paladin has refused to surrender it.
+- **Opening change:** When the party comes into view, the captain compares them with the instruction in his hand. The paladin recognises the travellers from Dugweb’s description at almost the same moment.
+- **Choices:** Intervene openly; claim no connection to the paladin; challenge the checkpoint’s authority; submit temporarily; create a distraction; withdraw into the wooded slope; attack.
+- **Clues:** The warriors were expecting both bearer and recipients. They recognise the paladin by description rather than reputation. The checkpoint carries no crest, toll board or lawful notice.
+- **Failure:** The captain gains control of the packet or separates the paladin from the party before the pretence collapses.
+- **Exit State:** The party and paladin understand that they have been named separately in the same operation.
 
-The party either successfully bypasses the roadblock (with knowledge of Mathr's direct involvement), escapes capture, or is taken prisoner. Regardless, they are now aware that Mathr is actively opposing them and understand this isn’t simply a matter of local bandits. The Shadow-Walker trail remains the party's primary unresolved thread.
+### Scene 2 — The Pretence Breaks
 
-### Suggested State Updates After Play
+- **Purpose:** Turn the checkpoint from an ambiguous obstruction into a direct threat and provide the session’s tactical encounter.
+- **Pressure:** A watcher in the treeline signals that the party match their descriptions. The captain stops asking general questions and orders Korvann’s copied markings, Erik’s packet and the party’s surrender.
+- **The checkpoint’s objectives:** Seize Korvann’s copied markings; take the packet before it reaches the party; capture at least one traveller for questioning; prevent anyone continuing until further orders arrive.
+- **Choices:** Fight through; negotiate from the paladin’s service to Dugweb; surrender in order to learn where prisoners are taken; break into the trees; retreat down the road; use the geography to split the checkpoint force.
+- **Clues:** The warriors are disciplined and properly supplied. Although they display no common crest, their armour has been maintained by the same hand: straps cut alike, spearheads sharpened to the same angle, crossbow cases made to the same pattern.
+- **Failure:** Capture does not end the session. Prisoners are restrained, kept apart and moved towards a temporary holding place while the warriors wait for further instruction, creating an escape and interrogation scene. The checkpoint is concerned with Erik’s packet and Korvann’s copied markings; it does not conduct a general inventory of the party’s other possessions. The packet remains physically recoverable unless play establishes otherwise.
+- **Exit State:** The party has overcome, escaped or been taken by a force whose preparation cannot plausibly be dismissed as ordinary banditry.
 
-- Add "roadblock_encountered" to player knowledge.
-- Update NPC: “The Hand” - establish as an alias for Mathr's direct agent in Lösweg.
-- Introduce new NPC: Messenger (name TBD) – wary contact with information about Mathr’s network.
+### Scene 3 — The Packet
 
-### Starting Emotional State
+- **Purpose:** Complete the paladin’s commission and turn the party’s understanding of Mathr and the opposition around him.
+- **Location:** Beyond the broken checkpoint, in hiding after escape, or during a private moment in captivity if the paladin retained the packet.
+- **Pressure:** The packet was important enough for someone to close a road against both Dugweb’s messenger and its intended recipients. Opening it may provide answers, but it also confirms that the message reached the people the checkpoint was built to stop.
+- **Outer sheet:** Erik’s message to Dugweb says the enclosed warning concerns Qadim and what they found beneath Yngondi. It tells Dugweb that the sealed contents are not for him and must be sent unopened to the foreigners carrying the Salsvault case. Dugweb has read and obeyed this instruction.
+- **Enclosed warning:** The Instrument is addressed to the party. It remains sealed when the packet is placed in their hands.
+- **Delivery:** The paladin’s commission ends when the intact packet is given to the party. The decision to open the enclosed warning belongs to them.
+- **Revelation if opened:** The place beneath Yngondi remains sealed. What is happening in Lösweg did not escape from there. Maharuq is a pressure towards the dissolution of distinction. The Yantravaq are Instruments that plan on its behalf. Mathr is not the Instrument; he is one of the hands through which it presently acts.
+- **Instruction if opened:** Do not move against Mathr yet. Watch what reaches him, whom he warns, who warns him and what would remain if he disappeared. Understand the structure before striking.
+- **Exit State:** The party either carries an unopened warning whose delivery someone tried to prevent, or knows that removing Mathr without understanding the surrounding structure may help the Instrument disappear back into ordinary Löswegiann life.
 
-Cautious, perhaps a little overconfident after recent successes. A growing sense of unease and the feeling that they are being watched.
+### Scene 4 — The Shared Road
 
-### Central Pressure
+- **Purpose:** Give the characters space to absorb Erik’s warning, speak after the confrontation and decide whether the paladin remains with the party.
+- **Pressure:** The checkpoint knew the paladin’s route and the party’s appearance. If any warriors escaped, word may already be travelling ahead. If the enclosed warning has been opened, the party must also decide how to pursue Mathr without teaching the Instrument how they think.
+- **The paladin has completed:** The packet has reached its intended recipients. Dugweb asked no more of them than delivery and the assurance that the party understood its importance.
+- **The party gains:** Erik’s warning; evidence that someone feared its delivery; a witness acting under Dugweb’s authority; healing and protection after the confrontation.
+- **Reasons to remain:** The packet was nearly taken while in the paladin’s care; the roadblock unlawfully obstructed Dugweb’s commission; Erik asks the recipients to protect those they can; the party may ask the paladin to help them reach safety before returning.
+- **Reasons to leave:** The commission is complete; Dugweb should learn that the packet was intercepted; the paladin may return with evidence from the checkpoint and an account of the party’s response.
+- **Choices:** Travel together openly; leave the road and seek another route; conceal the paladin’s identity; separate once the party reaches safety; return immediately to Dugweb.
+- **Exit State:** The player has a credible choice to join the party or conclude the guest role without either decision feeling imposed by the plot.
 
-The immediate obstacle of the blocked road is secondary to the realization that Jarl Mathr is actively targeting them. The party must now grapple with why he’s doing this and what his ultimate goal is.
+## Adversary Shape
 
-### Repeated Motif
+- One bandit captain or equivalent professional leader.
+- Three scouts with crossbows positioned on the wooded slope.
+- Two guards holding the near side of the barricade and watching the paladin.
+- Opening threat: a prepared crossbow volley if the party advances through the open road.
+- Tactical weakness: the checkpoint is designed to intimidate and contain separate travellers, not withstand a coordinated assault from both sides of the felled tree.
+- Disengagement: once the captain falls or three warriors are incapacitated, the remainder attempt to scatter. At least one tries to carry warning towards the next contact point.
 
-The operational security pattern (no names, no seals) continues to appear, reinforcing the idea of a larger conspiracy at play.
+The warriors should not be described as ragged bandits. Their anonymity is deliberate, not the result of poverty or disorganisation.
 
-### Midpoint Turn
+## End Conditions
 
-The discovery that "The Hand" is not a person but a title — a designation for Mathr's unseen enforcer within Lösweg — shifts the party's understanding of the threat from a single antagonist to a network operating beneath him.
+The party and paladin escape, break or are taken by the roadblock. In every branch they learn that the same network has taken an interest in Korvann’s copied markings and Erik’s packet.
 
-### Scene Purpose
+They do not yet know that Mathr personally ordered the checkpoint. If they read the enclosed warning, they know something more important: Mathr is not the Instrument. Removing him too quickly may cause the structure around him to retreat from view.
 
-To force the party into a direct confrontation with Mathr’s forces, revealing his active role in obstructing their progress and deepening the mystery of his motives. This scene escalates the conflict from passive observation to overt hostility, cementing Mathr as a deliberate antagonist with resources and intent. It also provides a tactical test of the party’s abilities while planting clues about the larger conspiracy tied to the artefact chain and the bone disc markings.
+The Shadow-Walker trail remains unresolved. Reaching Mathr is no longer simply a confrontation. It is an opportunity to watch what reaches him, whom he warns and which arrangements move when he acts.
 
-### Opening Image
+## Suggested State Updates After Play
 
-A narrow road is choked by the gnarled trunk of a freshly felled oak, its splintered remains stretching across the path like a wound. On the far side, a half-dozen warriors in mismatched armor stand rigidly, their crossbows slung over shoulders and hands gripping rusted pikes. The air is thick with the scent of pine and damp earth, but beneath it lingers the acrid tang of burning resin—evidence of recent campfires. One warrior clutches a brittle parchment sealed with a smudge of ink, its edges frayed and its contents obscured by a lack of signature or crest. The sun hangs low, casting long shadows that seem to stretch toward the trees, where unseen eyes might be watching.
+- Add `roadblock_encountered` to player knowledge.
+- Add `royal_messenger_intercepted` to player knowledge.
+- Record whether Erik’s Sealed Packet reached the party.
+- Record whether Erik’s Sealed Packet remains intact, was opened, was seized or was lost.
+- If opened, add `mathr_is_a_hand_not_the_instrument` to player knowledge.
+- If opened, add `do_not_move_against_mathr_yet` to player knowledge.
+- Record whether any checkpoint warrior escaped with warning.
+- Add the paladin PC as a provisional travelling companion only if the player remains.
 
-### Dramatic Question
+## Starting Emotional State
 
-Why is Jarl Mathr so determined to stop the party, and what does he hope to gain by obstructing their path?
+The existing party are cautious but may feel increasingly confident after surviving Törweg. The paladin is isolated, outnumbered and operating beyond familiar support, holding tightly to the one clear rule of the commission: the packet belongs in the hands of the foreigners from Salsvault.
 
-### Escalation
+The arrival of the party initially makes the situation more dangerous. It also places the intended recipients within reach for the first time.
 
-The warriors’ initial demand—“Halt in the name of Lösweg's peace!”—carries the hollow ring of a script rehearsed for an audience. When the party refuses, the bandit captain steps forward, his voice a growl as he reveals the instruction: a crude sketch of the party’s armor, weapons, and a crude symbol that matches the corrupted bone disc markings Korvann carries. The crossbowmen take aim, their bolts glinting in the fading light. If the party fights, the treeline erupts with ambushers; if they flee, the forest closes in, its shadows thick with the promise of pursuit. Every choice fractures the illusion that this is merely a local conflict—this is Mathr’s hand, and he is playing a long game.
+## Central Pressure
 
-### Turn
+The immediate obstacle is a felled tree and six armed professionals. The real pressure is interception: someone knows that Erik sent a message through Dugweb and has identified both the bearer and the people meant to receive it.
 
-The discovery that “The Hand” is not a person but a title—a designation for Mathr’s unseen enforcer within Lösweg—shifts the party’s understanding of the threat. The messenger’s cryptic warning (“He who wears the Hand’s mark does not act alone”) hints at a deeper network, one that may extend beyond Mathr’s reach. This revelation forces the party to question whether their true enemy is the Jarl himself or a shadowy figure operating in his name, with motives that could either aid or doom their quest.
+## Repeated Motif
 
-### Exit State
+Hands and instruments.
 
-The road is clear, but the cost is steep. If the party fought through, they are bloodied, their supplies plundered, and their path littered with the broken remains of the checkpoint. If they negotiated, they left with uneasy truces and unanswered questions about the warriors’ true allegiance. If captured, they are now prisoners in a damp cell, their interrogators whispering of “the Hand’s will” as they press for secrets. In all cases, the party now knows Mathr is not merely an obstacle—he is a player in a game whose rules they do not yet understand. The road ahead is no longer just blocked; it is watched, and the watchers are waiting.
+The checkpoint’s warriors act as instruments of an authority they cannot or will not name. Their equipment, positions and instructions show coordination while removing attribution. Erik’s Sealed Packet, once opened, supplies the language the party lacked: Mathr is a hand, not the thing that moves it.
+
+The paladin provides the counterpoint. They also act on another’s instruction, but Dugweb’s commission is bounded, named and consciously accepted. Service is not the same as erasure.
+
+## Midpoint Turn
+
+The party discovers that Dugweb’s messenger was not travelling towards Mathr. The paladin was searching for them.
+
+Their arrival does not merely interrupt the checkpoint. It completes the paladin’s mission. The sealed packet at the centre of the confrontation belongs to the party, and someone knew enough about its journey to try to stop it reaching them.
+
+## Scene Purpose
+
+To introduce the paladin through action and shared danger; test the party tactically; establish that the opposition can predict their movements; deliver Erik’s warning; and redirect the party from striking at Mathr towards understanding the structure that acts through him.
+
+The scene should leave the paladin useful but not over-informed, connected but not automatically trusted, and free either to become a lasting party member or complete a bounded guest role.
+
+## Opening Image
+
+The road narrows where the valley wall presses close to the water. Above it, dark pines climb a wet slope of stone and root. Below, the land falls sharply towards the grey line of the fjord.
+
+A freshly felled pine lies across the road, its crown hanging over the drop and pale splinters showing where axes bit through the trunk. The cut is too clean and too recent to be storm damage.
+
+Six armed figures hold the ground around it. Their armour bears no shared crest, but every buckle, strap and sharpened edge has been maintained to the same standard. Two crossbowmen are visible among the trees. There are almost certainly more.
+
+On the far side of the trunk stands a lone human in the travelling armour of a Zörsdkogi paladin. Their horse has been tethered out of reach. Their pack lies open in the road. A broad-shouldered captain holds out one hand towards them.
+
+“The packet,” he says. “Then you may continue.”
+
+The paladin does not move.
+
+That is when the captain looks up and sees the party.
+
+## Dramatic Question
+
+What was important enough for Erik to ask for Dugweb’s unquestioning trust—and for someone else to close a road rather than let the party read it?
+
+## Escalation
+
+The checkpoint begins behind a thin legal fiction. The warriors claim to be searching for bandits and protecting Lösweg’s peace. They speak carefully in front of the paladin and avoid naming whoever authorised them.
+
+The party’s arrival makes that fiction harder to maintain. The captain compares them with the parchment in his hand. A signal comes from the wooded slope. Crossbows shift from readiness to aim.
+
+“Good,” the captain says. “The rest of you have arrived. That saves us the trouble of looking.”
+
+The paladin recognises them too: foreigners, travelling together, carrying the Salsvault case Dugweb described. The people they were sent to find have arrived at the moment the packet is about to be taken.
+
+The captain asks Korvann for every copy he made of the markings. He orders the paladin to surrender Erik’s packet. When either refuses, he gives the same answer:
+
+“You misunderstand. I was being courteous.”
+
+If the party fights, the first crossbow volley punishes anyone caught in the open while the guards attempt to hold the felled trunk. If they negotiate, the captain tries to separate bearer from recipients and learn how much they have already shared. If they retreat, the checkpoint pursues only far enough to keep them from returning to the road while a runner carries warning ahead.
+
+Every response reveals the same priority: the warriors care more about Korvann’s copied markings and Erik’s packet than the people carrying them.
+
+## Turn
+
+The paladin gives the packet to the party.
+
+The outer sheet tells them why Dugweb sent it. Erik invoked Qadim, Yngondi and an old trust strong enough that Dugweb obeyed without opening the enclosed warning.
+
+The enclosed warning tells them why someone tried to stop it.
+
+> Mathr is not the Instrument.
+>
+> He is one of the hands through which it is presently acting.
+
+The roadblock is no longer evidence of a single antagonist protecting himself. It is a demonstration of the structure Erik is warning them about: arrangements, offices, habits, loyalties and silences capable of acting together while leaving the authority behind them unseen.
+
+Erik’s instruction is not to abandon Mathr. It is to use him.
+
+> Watch what reaches him. Watch whom he warns and who warns him.
+
+## Exit State
+
+If the characters fight through, the road is open but warning may be moving ahead of them. The packet reaches the party unless play establishes otherwise, and the broken checkpoint provides evidence that its route was known.
+
+If they negotiate, they may pass at the cost of information, a copied marking, their visible route or a promise they have no intention of keeping. The paladin’s responsibility remains delivery, not preserving the party’s innocence of what the packet contains.
+
+If captured, they are kept apart and questioned before being moved together. The guards pursue Erik’s Sealed Packet and Korvann’s copied markings, but the scene does not establish discovery or confiscation of any other carried item. Recovering or concealing the packet becomes the immediate objective. If the party receive it in captivity, Erik’s warning can become the basis of their escape plan: watch the chain around the checkpoint rather than merely overpowering its guards.
+
+Once delivered, the paladin’s commission is complete. If the player wishes to remain, the attempted interception and the danger now facing the party provide sufficient reason to stay until they reach safety—and perhaps longer. If the player does not remain, returning to Dugweb with an account of the roadblock is a complete and honourable conclusion.

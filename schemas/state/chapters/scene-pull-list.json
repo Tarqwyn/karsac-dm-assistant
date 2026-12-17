@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://karsac.local/schemas/state/chapters/scene-pull-list.json",
+  "type": "object",
+  "unevaluatedProperties": false,
+  "allOf": [
+    {
+      "$ref": "https://karsac.local/schemas/state/_shared.json#/$defs/campaignFile"
+    },
+    {
+      "type": "object",
+      "required": [
+        "homeChapterId",
+        "title",
+        "scenePullList"
+      ],
+      "properties": {
+        "homeChapterId": {
+          "description": "Chapter directory this pull-list is stored beside. Not an ownership claim — entries may reference any chapter.",
+          "type": "string",
+          "pattern": "^chapter-[A-Za-z0-9._-]+$"
+        },
+        "title": {
+          "$ref": "https://karsac.local/schemas/state/_shared.json#/$defs/nonEmptyString"
+        },
+        "updatedAt": {
+          "type": "string"
+        },
+        "scenePullList": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pullListEntry"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "pullListEntry": {
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": [
+        "chapterId",
+        "sceneId"
+      ],
+      "properties": {
+        "chapterId": {
+          "type": "string",
+          "pattern": "^chapter-[A-Za-z0-9._-]+$"
+        },
+        "sceneId": {
+          "$ref": "https://karsac.local/schemas/state/_shared.json#/$defs/nonEmptyString"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

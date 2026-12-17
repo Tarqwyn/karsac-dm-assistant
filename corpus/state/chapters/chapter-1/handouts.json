@@ -1,0 +1,15 @@
+{
+  "id": "chapter-1-handouts",
+  "type": "chapter-handouts",
+  "campaign": "karsac",
+  "chapterId": "chapter-1",
+  "source": "Karsac Chp1.docx (The Edge of Everything) — reverse-engineered",
+  "importStatus": "reconstructed",
+  "handouts": [
+    { "id": "H1", "label": "Scroll Case Fragment", "scene": "departure", "desc": "Posted as the Buyer places the scroll case on the table.", "posted": true, "visibility": "player-facing-when-posted" },
+    { "id": "H2", "label": "Halvash Map", "scene": "arriving-halvash", "desc": "Posted as the party comes into the harbour mouth.", "posted": true, "visibility": "player-facing-when-posted" },
+    { "id": "H3", "label": "The Matched Symbols", "scene": "meridian-meeting", "desc": "Posted the moment Serris says 'show me the scroll case.'", "posted": true, "visibility": "player-facing-when-posted" },
+    { "id": "H4", "label": "Yngondi Shadow-Walker Portrait", "scene": "archive-shadowwalkers", "desc": "Posted as the third figure steps into the light.", "posted": true, "visibility": "player-facing-when-posted" },
+    { "id": "H5", "label": "Bone Disc", "scene": "archive-shadowwalkers", "desc": "Posted after combat, during the search, since a disc was left behind.", "posted": true, "visibility": "player-facing-when-posted" }
+  ]
+}

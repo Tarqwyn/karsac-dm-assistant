@@ -25,21 +25,31 @@
       "recap": [
         "The Wrong Inn"
       ]
+    },
+    {
+      "id": "checkpoint-scene-4",
+      "index": 1,
+      "label": "The Blocked Road",
+      "pauseLabel": null,
+      "pauseClass": null,
+      "recap": [
+        "The Blocked Road"
+      ]
     }
   ],
   "coverage": {
     "facts": {
-      "completed": 0,
-      "total": 8
+      "completed": 37,
+      "total": 47
     },
     "handouts": {
-      "completed": 0,
-      "total": 3
+      "completed": 10,
+      "total": 19
     },
     "beats": {
-      "completed": 0,
-      "total": 24
+      "completed": 57,
+      "total": 66
     },
-    "percent": 0
+    "percent": 79
   }
 }

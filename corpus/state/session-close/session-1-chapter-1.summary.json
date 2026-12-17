@@ -1,0 +1,71 @@
+{
+  "chapterId": "chapter-1",
+  "sessionId": 1,
+  "clock": {
+    "value": 0,
+    "max": 0
+  },
+  "coverage": {
+    "facts": {
+      "completed": 0,
+      "total": 0
+    },
+    "handouts": {
+      "completed": 0,
+      "total": 0
+    },
+    "beats": {
+      "completed": 0,
+      "total": 0
+    },
+    "percent": 0
+  },
+  "openThreads": [
+    {
+      "id": "alley-fight-aftermath",
+      "name": "Alley fight aftermath — one Shadow-Walker dead, two escaped with the pouch",
+      "status": "hot"
+    },
+    {
+      "id": "davan-informant",
+      "name": "Davan — paid informant, true allegiance unconfirmed",
+      "status": "simmering"
+    },
+    {
+      "id": "scroll-case-manifest-match",
+      "name": "Scroll case markings match the Greyback's cargo manifests",
+      "status": "hot"
+    },
+    {
+      "id": "deepwhale-first-sighting",
+      "name": "The Deepwhale — first appearance, unprecedented",
+      "status": "dormant"
+    },
+    {
+      "id": "threshold-reputation",
+      "name": "Threshold dispute — shifted party's standing in Halvash",
+      "status": "simmering"
+    },
+    {
+      "id": "ragnfrid-assigned-watch",
+      "name": "Ragnfrid assigned by Floki to shadow the party",
+      "status": "simmering"
+    },
+    {
+      "id": "xyrrathh-spike-reaction",
+      "name": "Xyrrathh's whispers reacted oddly to the Shadow-Walker's spike",
+      "status": "simmering"
+    }
+  ],
+  "exportPaths": [
+    "corpus/state/session-close/session-1-chapter-1.summary.json",
+    "corpus/state/session-close/session-1-chapter-1.summary.md"
+  ],
+  "review": {
+    "title": "The Alley in Halvash",
+    "tableSummary": "In Syrinlya, the unnamed Buyer confirmed Xyrrathh's translation of the scroll case recovered at Salsvault — \"Where the gods did not reach, it was already old\" — and connected it to four independent historical references pointing toward Halvash and an uncharted coastline beyond the Frigid Depths. The company took passage with Captain Cumbria aboard the Windmere, crossed the Glasswake current (surviving a near-fatal cross-current), and were shadowed the entire way by an enormous, unprecedented Deepwhale. At Halvash, a paid informant named Davan approached openly, struck an information-exchange deal, and vanished without trace. Korvann defused a public trade dispute in the Threshold district, earning the company unusual standing. At the Meridian Inn, Floki, Serris, and a young Skald named Ragnfrid were introduced; the scroll case's markings were confirmed to match the Löswegi cargo manifests. That night, an attempt to break into the Cobalt Soul archive ended in a fight in a narrow alley: three Shadow-Walkers moved to silence a boy thief and recover a pouch. The boy was killed instantly. One Shadow-Walker fell to the company's combined assault; the other two escaped with the pouch. Rowan took a second, separate sealed document from the boy's body.",
+    "stateChanges": "Scroll case (Salsvault/Eiselcross origin): confirmed by the Buyer as two-authored — standard Aeorian cosmology plus older, pre-Aeorian annotations; translation validated against pre-Calamity Draconic lexicons\nScroll case markings: confirmed by Serris and Floki to match the Greyback's cargo manifests — same hand, same maker\nParty contracted passage to Halvash via Cumbria/Windmere (12 gold each); survived the Glasswake crossing including a near-miss cross-current\nDeepwhale: first appearance, tracked the Windmere the entire crossing — confirmed by crew as unprecedented this far east and this large\nDavan (new NPC): paid informant, works for an unnamed employer (\"a buyer\" — relationship to the Syrinlya Buyer unconfirmed), struck a report-only deal with the party, departed same morning, vanished without visible means\nKorvann resolved a Threshold cloth dispute (Issylran merchant vs. Lösweg trader) — shifted Halvash's read of the party from strangers to people worth acknowledging\nUrdid: near-fatal poisoning (5 days deteriorating, likely reindeer stew) — treated by D'rek's cook at the Meridian, expected to recover\nFloki, Serris, and Ragnfrid introduced; Ragnfrid assigned by Floki to shadow/protect the party's rooms\nAlley fight resolved as Outcome 3 (per chapter1_final.pdf branching): thief (a boy, ~16) killed instantly by a thrown spike; one Shadow-Walker killed by the party; two escaped with a pouch taken from the boy\nRowan looted a separate sealed document from the boy's body during the fight — unopened\nXyrrathh struck by a Shadow-Walker's poisoned/cursed spike; whispers reacted unusually to it; Ragnfrid's Verse (Steadiness/Sea) compressed the damage in the moment — first instance of Ragnfrid's magic affecting Xyrrathh's whispers directly\nCobalt Soul archive: breached; Serris's organisation now aware something was taken",
+    "dmNotes": "Davan is a new named NPC with no existing corpus entry — recommend adding a canon file (paid informant/watcher, 25gp fee from an unnamed employer, vanished without trace); flag whether he's meant to be mundane-but-skilled or something more\nConfirm whether \"the Buyer\" in Syrinlya is the same actor later implied to hold the Pryzi key in Halvash custody, or a distinct NPC — the corpus doesn't currently disambiguate this\nThe pouch taken by the escaping Shadow-Walkers is presumably the Pryzi key (per later session references) — worth confirming explicitly in canon, since this document never names it as such\nTwo near-identical passages describing the same alley-fight beat appear in the source document (likely a duplication artifact from the upload) — treat as one event, not two\nThis session establishes the root of several threads later tracked in Chapter 2's open-threads list (Xyrrathh/Ashvein, the Deepwhale, Korvann's rune disc, Ragnfrid's tradition) — consider linking this session's close as their canonical origin point",
+    "nextSession": "Party regroups at the Meridian Inn before dawn; Edvar reports on the Shadow-Walkers' escape route and vessel; Floki and Sygna arrive with the first prophecy naming the \"Yngondi Walkers.\""
+  }
+}

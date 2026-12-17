@@ -1,0 +1,36 @@
+{
+  "id": "chapter-1-progress",
+  "type": "chapter-progress",
+  "campaign": "karsac",
+  "chapterId": "chapter-1",
+  "source": "Karsac Chp1.docx (The Edge of Everything) — reverse-engineered",
+  "importStatus": "reconstructed",
+  "currentCheckpoint": {
+    "id": "checkpoint-6",
+    "index": 6,
+    "label": "The Archive & The Shadow-Walkers",
+    "pauseLabel": "Chapter end",
+    "pauseClass": "end",
+    "recap": [
+      "Something is wrong in Lösweg — the captain and the contact have both gone silent.",
+      "Three unknown figures were prepared to kill to keep a document from the party.",
+      "The bone disc is a genuine unknown, even to Floki — 'Impossible.'"
+    ]
+  },
+  "checkpoints": [
+    { "id": "checkpoint-0", "index": 0, "label": "The Departure", "pauseLabel": "Soft pause only", "pauseClass": null, "recap": ["The Buyer commits the party to sailing east toward Halvash.", "The scroll case is the throughline object."] },
+    { "id": "checkpoint-1", "index": 1, "label": "The Glasswake Crossing", "pauseLabel": "Soft pause only", "pauseClass": null, "recap": ["Cumbria finds the hidden current.", "The Deepwhale recognises something aboard — unexplained."] },
+    { "id": "checkpoint-2", "index": 2, "label": "Arriving at Halvash", "pauseLabel": "Soft pause only", "pauseClass": null, "recap": ["Halvash is dislocating — split culture, a quiet Lösweg quarter.", "Edvar flags a watcher on the dock."] },
+    { "id": "checkpoint-3", "index": 3, "label": "Davan Reish", "pauseLabel": "Soft pause only", "pauseClass": null, "recap": ["A paid watcher, cornered, gives up what little he knows.", "Two separate people are watching the party for two separate reasons."] },
+    { "id": "checkpoint-4", "index": 4, "label": "The Meridian Meeting", "pauseLabel": "Pause · Strong stop", "pauseClass": "pause", "recap": ["The party learns they were expected.", "Floki's grandmother's prophecy: something wakes under the Yngondi Wastes."] },
+    { "id": "checkpoint-5", "index": 5, "label": "The Decision", "pauseLabel": "Late stop if needed", "pauseClass": null, "recap": ["The party commits to sailing for Törweg at dawn.", "Ten seconds of stillness before the alarm."] },
+    { "id": "checkpoint-6", "index": 6, "label": "The Archive & The Shadow-Walkers", "pauseLabel": "Chapter end", "pauseClass": "end", "recap": ["Something is wrong in Lösweg.", "Three Yngondi Shadow-Walkers appear for the first time in living memory.", "The bone disc is left behind — 'Impossible.'"] }
+  ],
+  "coverage": {
+    "facts": { "completed": 19, "total": 19 },
+    "handouts": { "completed": 5, "total": 5 },
+    "beats": { "completed": 14, "total": 14 },
+    "percent": 100
+  },
+  "notesMd": "Chapter 1 fully closed as of Session 1 ('The Alley in Halvash', reconstructed from Beyond The Edge of Everything.md and Karsac Chp1.docx). Single-session chapter — no further checkpoints follow."
+}

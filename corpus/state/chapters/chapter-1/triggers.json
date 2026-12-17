@@ -1,0 +1,20 @@
+{
+  "id": "chapter-1-triggers",
+  "type": "chapter-triggers",
+  "campaign": "karsac",
+  "chapterId": "chapter-1",
+  "source": "Karsac Chp1.docx (The Edge of Everything) — reverse-engineered",
+  "importStatus": "reconstructed",
+  "triggers": [
+    { "on": "fact", "id": "bone-disc-found", "threadId": "bone-disc", "setStatus": "hot" },
+    { "on": "fact", "id": "shadow-walkers-appear", "threadId": "pryzi-key-gone", "setStatus": "hot" },
+    { "on": "fact", "id": "thief-hired-details", "threadId": "pryzi-key-gone", "setStatus": "simmering" },
+    { "on": "fact", "id": "deepwhale-sighting", "threadId": "deepwhale-followed", "setStatus": "simmering" },
+    { "on": "fact", "id": "davan-employer-vague", "threadId": "davan-reish-debt", "setStatus": "simmering" },
+    { "on": "fact", "id": "two-watchers-not-one", "threadId": "davan-reish-debt", "setStatus": "simmering" },
+    { "on": "fact", "id": "matched-symbols", "threadId": "korvann-rune-disc", "setStatus": "hot" },
+    { "on": "fact", "id": "bone-disc-found", "threadId": "korvann-rune-disc", "setStatus": "hot" },
+    { "on": "fact", "id": "yngondi-prophecy", "threadId": "ragnfridd-tradition-shadow", "setStatus": "simmering" },
+    { "on": "fact", "id": "shadow-walkers-restraint", "threadId": "ragnfridd-tradition-shadow", "setStatus": "simmering" }
+  ]
+}

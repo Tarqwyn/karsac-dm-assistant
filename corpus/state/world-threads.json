@@ -18,8 +18,8 @@
       "type": "world",
       "origin": "ch1",
       "defaultStatus": "hot",
-      "currentStatus": "simmering",
-      "summary": "The bone disc left by the dead Shadow-Walker matches nothing in Serris's archive. Floki said 'impossible.' Nobody has examined it closely yet.",
+      "currentStatus": "closed",
+      "summary": "The bone disc left by the dead Shadow-Walker matches nothing in Serris's archive. Floki said 'impossible.' Nobody has examined it closely yet. [Vol 1 outcome: The Halvash disc bears the mark of the Instrument Vishara (Skuli). Vigil bone discs are passage marks (identity+authority+permitted passage). Mathr held a matching Vishara-marked disc that opened the Old Speaking House.]",
       "players": [
         "korvann",
         "ragnfridd"
@@ -39,7 +39,7 @@
         },
         {
           "on": "fact",
-          "id": "yngondi-named",
+          "id": "yngondi-prophecy",
           "setStatus": "hot"
         }
       ],
@@ -51,8 +51,8 @@
       "type": "world",
       "origin": "ch1",
       "defaultStatus": "hot",
-      "currentStatus": "simmering",
-      "summary": "Two Shadow-Walkers departed Halvash carrying the Pryzi Mountain vault key. The vault can now be opened. The manifest, which may describe its contents, is with the company — but they can't fully read it.",
+      "currentStatus": "hot",
+      "summary": "Two Shadow-Walkers departed Halvash carrying the Pryzi Mountain vault key. The vault can now be opened. The manifest, which may describe its contents, is with the company — but they can't fully read it. [Vol 1 outcome: Brynja's letter: Pell found a packet describing the key stolen at Halvash with instructions to send it on toward Pryz; the White Hawk reappears in the accounts. Wax tablet: the vault key was \"not to be moved\". Erik is following a lead from an agent in Prizober.]",
       "players": [],
       "npcs": [
         "shadow_walkers",
@@ -97,7 +97,7 @@
       "origin": "ch1",
       "defaultStatus": "simmering",
       "currentStatus": "simmering",
-      "summary": "Serris was holding the key pouch AND the manifest. The Shadow-Walkers got the key. The manifest is with the party. Nobody has sat with Serris and asked what exactly was taken and why. The question of the key's origin is open.",
+      "summary": "Serris was holding the key pouch AND the manifest. The Shadow-Walkers got the key. The manifest is with the party. Nobody has sat with Serris and asked what exactly was taken and why. The question of the key's origin is open. [Vol 1 outcome: What was stolen in Halvash is now understood to be the Pryzi key (Pell's packet).]",
       "players": [],
       "npcs": [
         "serris"
@@ -105,7 +105,7 @@
       "pokeWhen": "Any time before Scene 2 ends — Serris is available. 'You've been holding these items for the courier network. What exactly did they take, and where was that key going?'",
       "closesWhen": "Party has the full picture of the key, the vault, and the Lösweg captain who delivered both to Serris.",
       "autoTriggers": [],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "coded-message-incoming",
@@ -113,7 +113,7 @@
       "type": "world",
       "origin": "ch1",
       "defaultStatus": "simmering",
-      "currentStatus": "dormant",
+      "currentStatus": "closed",
       "summary": "Erwing Smallfoot is en route, carrying a coded message from the dying Cobalt monk to Serris. He doesn't know what it says. When decoded: 'Get word to the Cleric. I am discovered. Trust no one. Continue the work.'",
       "players": [
         "erwing_pc"
@@ -158,7 +158,7 @@
       "origin": "ch2",
       "defaultStatus": "dormant",
       "currentStatus": "simmering",
-      "summary": "The Maw is an embedded Yantravaq presence in Torweg, coordinating Vishara's slow influence. Not a single entity but an organisation — they smell. When the party first hears of Ashfen, they are glimpsing its edge.",
+      "summary": "The Maw is an embedded Yantravaq presence in Torweg, coordinating Vishara's slow influence. Not a single entity but an organisation — they smell. When the party first hears of Ashfen, they are glimpsing its edge. [Vol 1 outcome: Artefacts returned to the Maw strengthened the binding; the council is sending people to Törweg to support the affected and recover displaced artefacts. Maret: the Maw entity is not an Instrument but a lesser being of the same nature with a guarding purpose. Halvard (the netting fisherman) is recovering.]",
       "players": [],
       "npcs": [
         "ashfen",
@@ -176,11 +176,6 @@
         {
           "on": "fact",
           "id": "maw-tooling",
-          "setStatus": "hot"
-        },
-        {
-          "on": "fact",
-          "id": "maw-smell",
           "setStatus": "hot"
         }
       ],
@@ -246,8 +241,8 @@
       "type": "world",
       "origin": "ch2",
       "defaultStatus": "simmering",
-      "currentStatus": "simmering",
-      "summary": "Mathr has served on the Lösweg council for sixty years and does not appear to have aged. Vane has been in his service for fifteen years following his father who served before him. Nobody has done the arithmetic.",
+      "currentStatus": "closed",
+      "summary": "Mathr has served on the Lösweg council for sixty years and does not appear to have aged. Vane has been in his service for fifteen years following his father who served before him. Nobody has done the arithmetic. [Vol 1 outcome: Explained: an oath sworn at the Custodian's black stone ~60 years ago preserved him. He renounced it and now looks elderly.]",
       "players": [],
       "npcs": [
         "mathr",
@@ -310,8 +305,8 @@
       "type": "world",
       "origin": "ch2",
       "defaultStatus": "dormant",
-      "currentStatus": "hot",
-      "summary": "To bring down Mathr's influence without destroying Lösweg requires a complete case: the token, the arithmetic, the Shadow-Walker arrangement, Beorn's trust. Each fact the party discovers is a brick in the wall.",
+      "currentStatus": "closed",
+      "summary": "The case against Mathr is assembled: the token, the arithmetic, the Shadow-Walker arrangement (traced back to the Halvash alley fight), Brynja's record, and Beorn's trust as the route in. The party has chosen to travel to Valweg themselves as visible bait, drawing Mathr's attention while the Truthspeaker and Brynja work covertly from Törweg. Dugweb's approaching visit is the clock — reaching Beorn before Dugweb arrives makes the case unassailable. [Vol 1 outcome: Mathr confessed before Vane and the Truthspeaker, gave up the Custodian and registry, and was arrested for treason and insurrection; trial pending.]",
       "players": [],
       "npcs": [
         "mathr",
@@ -319,7 +314,7 @@
         "vane",
         "dugweb"
       ],
-      "pokeWhen": "After Vane realises — when he faces the choice of what to do with the truth. 'If I bring this to Beorn alone, Mathr destroys me. If you take it with me, there's a chance.' This thread becomes active only once Vane realises.",
+      "pokeWhen": "On the road to Valweg — Mathr's patrols, informants, or reactions to the party's visibility. Watch for what Mathr does now that he knows foreigners disrupted a shipment.",
       "closesWhen": "Mathr is removed from power in a way that doesn't shatter Lösweg — complex, future arc.",
       "autoTriggers": [
         {
@@ -331,6 +326,16 @@
           "on": "fact",
           "id": "vane-elevated",
           "setStatus": "simmering"
+        },
+        {
+          "on": "fact",
+          "id": "valweg-expedition-decided",
+          "setStatus": "hot"
+        },
+        {
+          "on": "fact",
+          "id": "dugweb-7wk",
+          "setStatus": "hot"
         }
       ],
       "statusSource": "manual"
@@ -342,7 +347,7 @@
       "origin": "ch2",
       "defaultStatus": "dormant",
       "currentStatus": "simmering",
-      "summary": "Brynja is an archivist in Torweg whose records contain the document that traces where Jarl Mathr's family came from. Nobody has connected this to Serris's flagged 'family with no origin story' yet. The party doesn't know Brynja exists.",
+      "summary": "Brynja is an archivist in Torweg whose records contain the document that traces where Jarl Mathr's family came from. Nobody has connected this to Serris's flagged 'family with no origin story' yet. The party doesn't know Brynja exists. [Vol 1 outcome: Mathr's ~60 years is explained by the Custodian's pact; the bloodline that \"appears\" 61 years ago with no prior history is still unexplained at the table.]",
       "players": [],
       "npcs": [
         "mathr",
@@ -375,8 +380,8 @@
       "type": "world",
       "origin": "ch2",
       "defaultStatus": "dormant",
-      "currentStatus": "simmering",
-      "summary": "A note found in the Torweg scenes references Aeorian materials and mentions Ashvein — the black volcanic glass-metal mined only beneath Halvash. Xyrrath's phial is made of Ashvein. He was already standing over the source and didn't know.",
+      "currentStatus": "hot",
+      "summary": "A note found in the Torweg scenes references Aeorian materials and mentions Ashvein — the black volcanic glass-metal mined only beneath Halvash. Xyrrath's phial is made of Ashvein. He was already standing over the source and didn't know. [Vol 1 outcome: Xyrrath's phial revealed Vishara's tether; he may have \"two mothers\"; drew a cube (key and map, possibly part Ashvein) he believes is his beginning.]",
       "players": [
         "xyrrath"
       ],
@@ -408,8 +413,8 @@
       "type": "player",
       "origin": "ch1",
       "defaultStatus": "hot",
-      "currentStatus": "simmering",
-      "summary": "Korvann has been following corrupted copies of the bone disc markings for ten years. The original is in the party's possession right now. The moment he sees it — really looks — will reframe a decade of his life.",
+      "currentStatus": "closed",
+      "summary": "Korvann has been following corrupted copies of the bone disc markings for ten years. The original is in the party's possession right now. The moment he sees it — really looks — will reframe a decade of his life. [Vol 1 outcome: Korvann learned the mark is Vishara's, confronted the Custodian, heard Vishara admit ordering the attack near Zephrah, and saw the tether severed. The \"Western Records\" he took name his home — he has kept that passage private.]",
       "players": [
         "korvann"
       ],
@@ -435,8 +440,8 @@
       "type": "player",
       "origin": "ch1",
       "defaultStatus": "hot",
-      "currentStatus": "simmering",
-      "summary": "The Shadow-Walker markings correspond to the oldest sections of the Lösweg oral histories that Ragnfridd carries. Something in Karsac recognised the words he spoke at the archive. The tradition is responding to things he has never encountered before.",
+      "currentStatus": "closed",
+      "summary": "The Shadow-Walker markings correspond to the oldest sections of the Lösweg oral histories that Ragnfridd carries. Something in Karsac recognised the words he spoke at the archive. The tradition is responding to things he has never encountered before. [Vol 1 outcome: The witness post accepted his account; he called a spectral Löswegi elder in the final fight; he severed Vishara's tether with Dugweb's blade.]",
       "players": [
         "ragnfridd"
       ],
@@ -450,7 +455,7 @@
       "autoTriggers": [
         {
           "on": "fact",
-          "id": "yngondi-named",
+          "id": "yngondi-prophecy",
           "setStatus": "hot"
         }
       ],
@@ -462,8 +467,8 @@
       "type": "player",
       "origin": "ch1",
       "defaultStatus": "simmering",
-      "currentStatus": "simmering",
-      "summary": "The phial Xyrrath carries is made of Ashvein — black volcanic glass-metal mined only under Halvash. He was standing over its source. The black substance inside it, and what it contains, is his thread to investigate in his own time.",
+      "currentStatus": "hot",
+      "summary": "The phial Xyrrath carries is made of Ashvein — black volcanic glass-metal mined only under Halvash. He was standing over its source. The black substance inside it, and what it contains, is his thread to investigate in his own time. [Vol 1 outcome: The phial reveals active tethers (\"the vessel identifies\"); his whispers returned to defend him against Vishara (\"He is ours\"); a bigger voice in the void invited him home; he sprouted tendrils in the final fight.]",
       "players": [
         "xyrrath"
       ],
@@ -482,7 +487,7 @@
           "setStatus": "simmering"
         }
       ],
-      "statusSource": "derived"
+      "statusSource": "manual"
     },
     {
       "id": "rowan-crow-karsac",
@@ -490,8 +495,8 @@
       "type": "player",
       "origin": "ch1",
       "defaultStatus": "simmering",
-      "currentStatus": "simmering",
-      "summary": "The Crow has appeared to Rowan since boyhood, to him alone. Karsac is where the debt begins to be paid. His ancestor Rowahn is in the history books of Khôràna. Rowan does not know the name Rowahn, does not know they share it, does not know his ancestor died here.",
+      "currentStatus": "hot",
+      "summary": "The Crow has appeared to Rowan since boyhood, to him alone. Karsac is where the debt begins to be paid. His ancestor Rowahn is in the history books of Khôràna. Rowan does not know the name Rowahn, does not know they share it, does not know his ancestor died here. [Vol 1 outcome: Book translated: Rohan, an ancient ruler in Pariana (near present Yazdan) — likely ancestor; the raven spoke to him: \"So now you know.\" Skuli named him Sacrifice.]",
       "players": [
         "rowan"
       ],
@@ -508,6 +513,379 @@
         }
       ],
       "statusSource": "manual"
+    },
+    {
+      "id": "davan-reish-debt",
+      "name": "Davan Reish — a professional with no loyalty to spend",
+      "type": "player",
+      "origin": "ch1",
+      "defaultStatus": "dormant",
+      "currentStatus": "closed",
+      "summary": "Davan Reish, the paid watcher cornered on Halvash, gave up his employer freely and owes the party one if he was released fairly. His employer's description does not match the archive thief's — two separate watchers, two separate threads, planted quietly in Chapter 1.",
+      "players": [],
+      "npcs": [
+        "davan_reish"
+      ],
+      "pokeWhen": "Any future session set in or near a port town — Davan could recur as a recurring contact or informant.",
+      "closesWhen": "Davan's employer is identified, or Davan is called on to repay the debt.",
+      "autoTriggers": [
+        {
+          "on": "fact",
+          "id": "davan-employer-vague",
+          "setStatus": "simmering"
+        },
+        {
+          "on": "fact",
+          "id": "two-watchers-not-one",
+          "setStatus": "simmering"
+        }
+      ],
+      "statusSource": "manual"
+    },
+    {
+      "id": "the-truthspeaker",
+      "name": "The Truthspeaker",
+      "type": "world",
+      "origin": "chapter-3",
+      "defaultStatus": "simmering",
+      "currentStatus": "closed",
+      "statusSource": "manual",
+      "summary": "The companions turned Mathr's own council instrument against him in Törweg. He is now the only unthinned Skald with formal council authority and oath-weight testimony moving covertly inside Valweg and Mathr will find out something is wrong. [Vol 1 outcome: Abducted, rescued, restored; false reports in his name publicly corrected; firm ally.]",
+      "players": [],
+      "npcs": [],
+      "pokeWhen": "When this thread becomes relevant during play.",
+      "closesWhen": "When the thread is resolved at the table.",
+      "autoTriggers": []
+    },
+    {
+      "id": "the-thinning-gradient",
+      "name": "The Thinning Gradient",
+      "type": "world",
+      "origin": "chapter-3",
+      "defaultStatus": "dormant",
+      "currentStatus": "simmering",
+      "statusSource": "manual",
+      "summary": "The road north is the gradient made visible — communities at different stages of the Quieting, the Forgetting, and the Smoothing. Chapter 3 is where the players stop seeing symptoms in isolation and start reading the pattern across the land. [Vol 1 outcome: Vishara named as the principle of dissipation behind the Törweg losses and the damage to the Tradition; Vishara's bound form severed.]",
+      "players": [],
+      "npcs": [],
+      "pokeWhen": "When this thread becomes relevant during play.",
+      "closesWhen": "When the thread is resolved at the table.",
+      "autoTriggers": []
+    },
+    {
+      "id": "the-maw-network",
+      "name": "The Maw Network",
+      "type": "world",
+      "origin": "chapter-3",
+      "defaultStatus": "dormant",
+      "currentStatus": "simmering",
+      "statusSource": "manual",
+      "summary": "The twelve artefacts, the geometry, the bone disc, Korvann's corrupted rune — the road gives time and space for this to start cohering. The Maw pattern is incomplete [Vol 1 outcome: \"The objects are anchors\" (Truthspeaker); twelve positions not twelve objects (Maret); council now recovering displaced artefacts.]",
+      "players": [],
+      "npcs": [],
+      "pokeWhen": "When this thread becomes relevant during play.",
+      "closesWhen": "When the thread is resolved at the table.",
+      "autoTriggers": []
+    },
+    {
+      "id": "the-patrol-and-the-road",
+      "name": "The Patrol and the Road",
+      "type": "world",
+      "origin": "chapter-3",
+      "defaultStatus": "dormant",
+      "currentStatus": "closed",
+      "statusSource": "manual",
+      "summary": "Mathr's patrol presence on the road — the Columbo beat, the hired muscle ambush, the grey-blue cloth and tally slip clues. The road is not safe and Chapter 3 proves it incrementally. [Vol 1 outcome: The road watch was Mathr's arrangement plus the Vigil; the Vigil stood down; Mathr is in custody.]",
+      "players": [],
+      "npcs": [],
+      "pokeWhen": "When this thread becomes relevant during play.",
+      "closesWhen": "When the thread is resolved at the table.",
+      "autoTriggers": []
+    },
+    {
+      "id": "xyrrathh-the-silence",
+      "name": "xyrrathh the silence",
+      "type": "world",
+      "origin": "chapter-3",
+      "defaultStatus": "dormant",
+      "currentStatus": "simmering",
+      "statusSource": "manual",
+      "summary": "The whispers' withdrawal and the prelude RP challenge. The road is where this plays out — three days of travel with a companion who cannot function normally. [Vol 1 outcome: Silence after Erik's letter; one clear whisper returned (\"Not his. Taken.\"); whispers defended him against Vishara.]",
+      "players": [],
+      "npcs": [],
+      "pokeWhen": "When this thread becomes relevant during play.",
+      "closesWhen": "When the thread is resolved at the table.",
+      "autoTriggers": []
+    },
+    {
+      "id": "other-instruments",
+      "name": "Qathar and Sukaveth — the other Instruments",
+      "type": "world",
+      "origin": "chapter-4",
+      "defaultStatus": "simmering",
+      "currentStatus": "simmering",
+      "statusSource": "manual",
+      "summary": "Three Instruments are known: Vishara (dissipation; bound form severed), Qathar (irreversibility, thresholds that cannot be re-crossed) and Sukaveth (least understood; \"equilibrium\", distinct from the primordial balance). Locations and bindings unknown. The binding method may differ from Vishara's stone and tether.",
+      "players": [],
+      "npcs": [
+        "erik",
+        "maret"
+      ],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "An Instrument is located and its binding understood.",
+      "autoTriggers": []
+    },
+    {
+      "id": "vishara-aftermath",
+      "name": "Is Vishara gone?",
+      "type": "world",
+      "origin": "chapter-4",
+      "defaultStatus": "simmering",
+      "currentStatus": "simmering",
+      "statusSource": "manual",
+      "summary": "The tether was cut and the manifestation receded; the monolith cracked. Maret: the binding is \"dismembered\" and not quickly restored. Whether Vishara's essence persists elsewhere is unknown; Vishara claimed the Instruments are everywhere.",
+      "players": [
+        "korvann"
+      ],
+      "npcs": [
+        "vishara"
+      ],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "Vishara's fate is established.",
+      "autoTriggers": []
+    },
+    {
+      "id": "vigil-division",
+      "name": "False Walkers and the divided Vigil",
+      "type": "world",
+      "origin": "chapter-4",
+      "defaultStatus": "simmering",
+      "currentStatus": "simmering",
+      "statusSource": "manual",
+      "summary": "The Halvash disc's bearer looked Vigil but carried Vishara's mark; Walker-like assassins in Valweg carried Instrument tokens (Skuli's token warms near them); corrupted Walkers died with the Custodian. Erik reports continued Walker movement out of Yngondi.",
+      "players": [
+        "ragnfridd"
+      ],
+      "npcs": [
+        "skuli",
+        "shadow_walkers"
+      ],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "The extent of the Vigil's corruption is known.",
+      "autoTriggers": []
+    },
+    {
+      "id": "the-five-offices",
+      "name": "The five offices",
+      "type": "world",
+      "origin": "chapter-4",
+      "defaultStatus": "simmering",
+      "currentStatus": "simmering",
+      "statusSource": "manual",
+      "summary": "Skuli's old Vigil story: five embodiments who break bindings to renew them — Remembrance (Xyrrath), Guardian (Korvann), Witness (Ragnfrid), Sacrifice (Rowan), Oath (Thorlakk). \"Evidence, not instruction.\" How to act on it is unknown.",
+      "players": [
+        "korvann",
+        "ragnfridd",
+        "xyrrath",
+        "rowan",
+        "thorlakk"
+      ],
+      "npcs": [
+        "skuli"
+      ],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "The party learns what the offices require.",
+      "autoTriggers": []
+    },
+    {
+      "id": "xyrrath-cube",
+      "name": "Xyrrath's cube",
+      "type": "player",
+      "origin": "chapter-4",
+      "defaultStatus": "simmering",
+      "currentStatus": "simmering",
+      "statusSource": "manual",
+      "summary": "A cube Xyrrath once paid to find: both key and map; leads to a place and opens a door there; three materials (a metal like Dugweb's sword, something organic, perhaps Ashvein); \"looks back at you\". He believes it is his beginning. Drawing with Maret.",
+      "players": [
+        "xyrrath"
+      ],
+      "npcs": [
+        "maret"
+      ],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "The cube is found or its door located.",
+      "autoTriggers": []
+    },
+    {
+      "id": "vushhir-libraries",
+      "name": "The libraries of Vushhir",
+      "type": "world",
+      "origin": "chapter-4",
+      "defaultStatus": "simmering",
+      "currentStatus": "simmering",
+      "statusSource": "manual",
+      "summary": "Both Rowan's lineage (Rohan, Pariana) and Xyrrath's cube point to Vushhir's great libraries — ~800 miles as the crow flies, ~1,000 by road, ~1,600 by sea. Write-ups spell it \"Vyugasir/Vugarsir\".",
+      "players": [
+        "rowan",
+        "xyrrath"
+      ],
+      "npcs": [
+        "maret"
+      ],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "The party goes to Vushhir or obtains the records.",
+      "autoTriggers": []
+    },
+    {
+      "id": "rohan-ancestry",
+      "name": "Rohan and the Thornevale line",
+      "type": "player",
+      "origin": "chapter-4",
+      "defaultStatus": "simmering",
+      "currentStatus": "simmering",
+      "statusSource": "manual",
+      "summary": "Maret theorises Rohan, an old ruler in Pariana (probably near present Yazdan), was Rowan's ancestor; the family gift may predate the fallen-star legend. The missing journey between Karsac and Tal'Dorei is unexplained. Likely the same figure as the earlier DM note \"Rowahn, the mad king\".",
+      "players": [
+        "rowan"
+      ],
+      "npcs": [
+        "maret"
+      ],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "Rowan's line is traced.",
+      "autoTriggers": []
+    },
+    {
+      "id": "western-records",
+      "name": "Korvann's Western Records",
+      "type": "player",
+      "origin": "chapter-4",
+      "defaultStatus": "hot",
+      "currentStatus": "hot",
+      "statusSource": "manual",
+      "summary": "Two encyclopaedia-sized ledgers from the Speaking House naming Korvann's home and someone he knows. Korvann has not shared the passage. The rest of the Speaking House records went to couriers (short, stocky, hooded); routes untraced; possible second exit beyond the city wall.",
+      "players": [
+        "korvann"
+      ],
+      "npcs": [
+        "maret"
+      ],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "Korvann reveals or acts on the passage.",
+      "autoTriggers": []
+    },
+    {
+      "id": "erik-prizober-lead",
+      "name": "Erik's Prizober lead",
+      "type": "world",
+      "origin": "chapter-4",
+      "defaultStatus": "simmering",
+      "currentStatus": "simmering",
+      "statusSource": "manual",
+      "summary": "Erik turned toward a lead from an agent in Prizober and reports from Vushhir of Walker movements out of Yngondi; hopes to return in weeks; did not ask the party to follow.",
+      "players": [],
+      "npcs": [
+        "erik"
+      ],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "Erik returns or the party follows.",
+      "autoTriggers": []
+    },
+    {
+      "id": "mathr-vane-trials",
+      "name": "The trials of Mathr and Vane",
+      "type": "world",
+      "origin": "chapter-4",
+      "defaultStatus": "dormant",
+      "currentStatus": "dormant",
+      "statusSource": "manual",
+      "summary": "Mathr (treason, insurrection; cooperating; elderly) and Vane (contrite) await trial; Mathr asked leniency for Vane. Eydis Varr already sentenced (≥25 years hard labour; stripped of standing).",
+      "players": [],
+      "npcs": [
+        "mathr",
+        "vane",
+        "beorn"
+      ],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "Verdicts are given.",
+      "autoTriggers": []
+    },
+    {
+      "id": "dugweb-visit-postponed",
+      "name": "Dugweb's postponed visit and his sword",
+      "type": "world",
+      "origin": "chapter-4",
+      "defaultStatus": "dormant",
+      "currentStatus": "dormant",
+      "statusSource": "manual",
+      "summary": "Dugweb will come north once Lösweg has untangled the insurrection; the treaty needs care; his sword is with Jarl Beorn until he collects it.",
+      "players": [
+        "thorlakk"
+      ],
+      "npcs": [
+        "dugweb",
+        "beorn"
+      ],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "Dugweb visits Valweg.",
+      "autoTriggers": []
+    },
+    {
+      "id": "the-smiling-village",
+      "name": "The smiling village on the north road",
+      "type": "world",
+      "origin": "chapter-4",
+      "defaultStatus": "dormant",
+      "currentStatus": "dormant",
+      "statusSource": "manual",
+      "summary": "An unnamed village of perfected, repeating life: no animals, smoke ignoring the wind, \"best in the realm\", a carpenter sanding forever. One aware boy: no one can leave; \"the Jarl never sleeps\". The party bought its ale and debated whether restoring choice is rescue.",
+      "players": [
+        "xyrrath",
+        "rowan",
+        "korvann",
+        "ragnfridd"
+      ],
+      "npcs": [],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "The village is revisited or freed.",
+      "autoTriggers": []
+    },
+    {
+      "id": "roadblock-paymaster",
+      "name": "The roadblock paymaster",
+      "type": "world",
+      "origin": "chapter-4",
+      "defaultStatus": "dormant",
+      "currentStatus": "dormant",
+      "statusSource": "manual",
+      "summary": "The north-road roadblock captain was paid 100 gold by anonymous dispatch; the gold is at his Valweg office (address known to Ragnfrid). Who sent the dispatch was never traced.",
+      "players": [
+        "ragnfridd"
+      ],
+      "npcs": [],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "The dispatch chain is traced.",
+      "autoTriggers": []
+    },
+    {
+      "id": "annual-words",
+      "name": "Why the annual words matter",
+      "type": "world",
+      "origin": "chapter-4",
+      "defaultStatus": "dormant",
+      "currentStatus": "dormant",
+      "statusSource": "manual",
+      "summary": "The Truthspeaker discovered why the annual words (Dugweb's renewal) matter and would only say it in person. Never stated at the table.",
+      "players": [
+        "ragnfridd"
+      ],
+      "npcs": [
+        "truthspeaker",
+        "dugweb"
+      ],
+      "pokeWhen": "Volume Two — when this thread becomes relevant during play.",
+      "closesWhen": "The Truthspeaker explains.",
+      "autoTriggers": []
     }
   ]
 }

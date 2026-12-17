@@ -6,10 +6,11 @@
     "korvann",
     "ragnfridd",
     "xyrrath",
-    "rowan"
+    "rowan",
+    "thorlakk"
   ],
   "partyLevel": null,
-  "partySize": null,
+  "partySize": 5,
   "source": "KarsacTracker/karsac-campaign.js",
   "importStatus": "imported",
   "characters": [
@@ -24,6 +25,18 @@
       "namNote": null,
       "dmNote": null,
       "threads": [
+        {
+          "hot": true,
+          "text": "VOL 1: Learned the mark is Vishara's; the Custodian (Vishara's avatar) admitted ordering the attack near Zephrah; the tether was severed. Promise to his dying sister kept."
+        },
+        {
+          "hot": true,
+          "text": "Took the \"Western Records\" — they name his home and someone he knows; he has not shared the passage."
+        },
+        {
+          "hot": true,
+          "text": "Asked the company for help for the first time; agreed to stop Xyrrath if he loses control. Office: Guardian."
+        },
         {
           "hot": true,
           "text": "The bone disc markings are the original of the rune he has been hunting — he does not know this yet. The disc is in the party's pocket."
@@ -68,6 +81,18 @@
       "threads": [
         {
           "hot": true,
+          "text": "VOL 1: Gave the company's account (incl. the prisoner killings) at the witness post under the name \"the Asylum\". Office: Witness."
+        },
+        {
+          "hot": true,
+          "text": "Severed Vishara's tether with Dugweb's blade; called a spectral Löswegi elder; refused to help excuse Mathr; witnessed Mathr's arrest."
+        },
+        {
+          "hot": true,
+          "text": "Holds Skuli's token (exposes false claims of Vigil authority)."
+        },
+        {
+          "hot": true,
           "text": "Verse of the Sea — spoken at the archive encounter. Xyrrath's whispers reacted in near-affirmation of the words themselves. The tradition was recognised by something that should not know it."
         },
         {
@@ -109,6 +134,18 @@
       "namNote": null,
       "dmNote": "DM note: The phial Xyrrath carries is made of Ashvein — the rare black volcanic glass-metal mined only beneath Halvash. He does not know this yet. When he investigates the material, it will connect him to Halvash and Karsac's deeper geology. The black goo inside is the player's thread to investigate in their own time — hold it open.",
       "threads": [
+        {
+          "hot": true,
+          "text": "VOL 1: Whispers silent after Erik's letter; now casts by asking (sorcerer reading); first Fireball; can reach other minds deliberately (Sending-like). Office: Remembrance."
+        },
+        {
+          "hot": true,
+          "text": "Whispers returned to defend him from Vishara (\"He is ours\"); a bigger voice in the void invited him home; tendrils erupted from him; old visions — lighthouse, figure, darkness."
+        },
+        {
+          "hot": true,
+          "text": "Phial reveals tethers; cube drawing (key and map) with Maret; may have \"two mothers\"."
+        },
         {
           "hot": true,
           "text": "The whispers reacted to Ragnfridd's Verse of the Sea — not to the damage reduction, to the words. Something Xyrrath carries knows the Löswegiann oral tradition."
@@ -155,6 +192,18 @@
       "namNote": "The mad king who died alone in Karsac was named Rowahn. Rowan does not know he is named for his ancestor. He does not know his ancestor's name is in Karsac's history books. He does not know they are the same name.",
       "dmNote": "DM note: Rowahn is a small section in Khôràna's history books — the mad king who died alone knowing a truth nobody else believed. Rowan finds his ancestor through those history books, not through the oral tradition. That is the right path — earned through travel into Karsac.",
       "threads": [
+        {
+          "hot": true,
+          "text": "VOL 1: Book names Rohan, ancient ruler in Pariana (near Yazdan) — likely ancestor; the raven spoke into his mind: \"So now you know.\" Office: Sacrifice (he rejects any implication he must die)."
+        },
+        {
+          "hot": true,
+          "text": "Executed surrendered prisoners twice (north road roadblock; the unconscious Walker)."
+        },
+        {
+          "hot": true,
+          "text": "Brother Nyx; Andrea, Alice; blue scarf."
+        },
         {
           "hot": true,
           "text": "The Crow — has appeared to Rowan since boyhood, to him alone. It is a promise. The time for repayment is getting closer. Karsac is where that promise starts to be kept."
@@ -234,6 +283,36 @@
         "Captain Cumbria — his next step. She will get him to Halvash without asking what he is carrying.",
         "Serris — the intended recipient of the message. Will be changed by receiving it. Erwing will not know what he has set in motion.",
         "The Cobalt Monk — dead. Made Erwing promise something enormous without explaining what it was."
+      ]
+    },
+    {
+      "id": "thorlakk",
+      "name": "Thorlakk",
+      "class": "Paladin · Royal Oath-Courier of Zörsdkog",
+      "status": "present",
+      "wound": "An oath-courier whose message is built into his armour; his mother's line carries the old courier marks.",
+      "karsac": "Sent by King Dugweb with Erik's letter and a petition; joined the company on the north road and became their shield. Planned as guest PC \"Mira Varek\" (pcs/paladin) — played as Thorlakk.",
+      "crow": null,
+      "namNote": null,
+      "dmNote": "Office: Oath. His courier-case catch-pin awakened and transformed (dark metal, black filigree).",
+      "threads": [
+        {
+          "hot": false,
+          "text": "VOL 1: Petition delivered to Jarl Beorn — his charge is complete."
+        },
+        {
+          "hot": true,
+          "text": "Carried Dugweb's sword into the final fight and struck the tether until he fell."
+        },
+        {
+          "hot": true,
+          "text": "Can use and receive messages through \"the Seal\" — Dugweb's trusted-courier network."
+        }
+      ],
+      "npcs": [
+        "Dugweb — his king",
+        "Erik",
+        "Beorn"
       ]
     }
   ]

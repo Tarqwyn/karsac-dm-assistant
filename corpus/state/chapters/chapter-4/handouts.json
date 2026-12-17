@@ -1,0 +1,101 @@
+{
+  "id": "chapter-4-handouts",
+  "type": "chapter-handouts",
+  "campaign": "karsac",
+  "chapterId": "chapter-4",
+  "source": "chapter-plan",
+  "importStatus": "live",
+  "handouts": [
+    {
+      "id": "c4s1-03-sub-1-handout-1",
+      "label": "Handout 1 — Truthspeaker's message to Ragnfrid",
+      "scene": "c4s1-03",
+      "desc": "Vane was moving what Mathr ordered moved. I was wrong about the destination. The road south was not where the work ended. It was how the work disappeared. The objects are anchors. Their replacements conceal absence; they do not repair it. Recovery is not enough. They must be returned to their proper places. I have discovered why the annual words matter. That must be said in person. Come at the low bell to the old speaking court. Bring those who stood with you. Tell no officer of the council.",
+      "artifactRef": "handout/handout-truthspeakers-message-to-ragnfrid",
+      "posted": false,
+      "visibility": "player-facing-when-posted",
+      "type": "chapter-handout",
+      "chapter": "chapter-4",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "c4s1-03-sub-2-handout-2",
+      "label": "Ragnfrid's account options",
+      "scene": "c4s1-03",
+      "desc": "DM quick-reference only; no player handout.",
+      "artifactRef": "handout/handout-ragnfrids-account-options",
+      "posted": false,
+      "visibility": "player-facing-when-posted",
+      "type": "chapter-handout",
+      "chapter": "chapter-4",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "c4s1-04-sub-1-handout-1",
+      "label": "Handout 2 — Oath-keeper route mark",
+      "scene": "c4s1-04",
+      "desc": "A scratched or chalked mark, legible only to Thorlakk through his maternal Oath-keeper line. Meaning: \"One of us passed here under pursuit. Follow only if you are prepared to be known.\"",
+      "artifactRef": "handout/handout-oath-keeper-route-mark",
+      "posted": false,
+      "visibility": "player-facing-when-posted",
+      "type": "chapter-handout",
+      "chapter": "chapter-4",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "c4s1-05-sub-1-handout-1",
+      "label": "Rope-yard evidence summary",
+      "scene": "c4s1-05",
+      "desc": "DM quick-reference only; no complete evidence handout until the party actually finds relevant items in play.",
+      "artifactRef": "handout/handout-rope-yard-evidence-summary",
+      "posted": false,
+      "visibility": "player-facing-when-posted",
+      "type": "chapter-handout",
+      "chapter": "chapter-4",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "c4s1-06-sub-1-handout-1",
+      "label": "Handout 3 — Dugweb's written charge",
+      "scene": "c4s1-06",
+      "desc": "Observe the Jarl. Learn who speaks before him and who is no longer permitted to speak. Learn what has changed in the welcome prepared for me. Commit nothing to an official record until you know whose record it is.",
+      "artifactRef": "handout/handout-dugwebs-written-charge",
+      "posted": true,
+      "visibility": "player-facing-when-posted",
+      "type": "chapter-handout",
+      "chapter": "chapter-4",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "c4s1-08-sub-1-handout-1",
+      "label": "Handout 4 — Council summons",
+      "scene": "c4s1-08",
+      "desc": "The party are formally described as having prevented Vane's unlawful removal and misappropriation of protected cultural objects; the summons claims a preliminary account was already supplied and affirmed by the Truthspeaker's office.",
+      "artifactRef": "handout/handout-council-summons",
+      "posted": false,
+      "visibility": "player-facing-when-posted",
+      "type": "chapter-handout",
+      "chapter": "chapter-4",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    },
+    {
+      "id": "c4s1-09-sub-1-handout-1",
+      "label": "Handout 7 — Mathr's official account",
+      "scene": "c4s1-09",
+      "desc": "DM performance/reference; see handout artefact.",
+      "artifactRef": "handout/handout-mathrs-official-account",
+      "posted": false,
+      "visibility": "player-facing-when-posted",
+      "type": "chapter-handout",
+      "chapter": "chapter-4",
+      "source": "chapter-plan",
+      "importStatus": "live"
+    }
+  ]
+}

@@ -114,7 +114,7 @@ promoted_at: '2026-07-04T14:09:09.338Z'
 
 Small roadside markers, spaced irregularly along the north road — never grand, never maintained by any single visible authority. Weathered stone, sometimes squared and sometimes a natural standing rock adopted into use. Carving on the working face is worn soft, in places past legibility, the way stone wears under generations of touch rather than weather alone. Small offerings collect at the base of the ones still in use: bread, thread, a coin, nothing valuable. Some are upright. Some lean. A few have clearly fallen and been propped rather than re-set.
 
-## Narrative Significance
+## DM-Only — Narrative Significance
 
 These are meant to feel like a single recurring form, not a single recurring encounter. Their sameness — worn stone, small offerings, no one quite able to explain them — is the point: the party should start to notice the *pattern* of not-knowing before any one instance is treated as special. One instance breaks that pattern deliberately: the crow shrine north-east of Törweg (Scene 3, Rowan's Echo) carries a mark identical to the extended geometry at the Maw. This is the first confirmed node of a wider network — not stated outright, only felt by Ragnfrid.
 

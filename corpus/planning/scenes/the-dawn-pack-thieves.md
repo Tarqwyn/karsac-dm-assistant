@@ -277,9 +277,9 @@ The encounter establishes that someone has detailed knowledge of the party's gea
 
 ### Cast
 
-**Lead Thug (the nervous one)** — Role: Melee-focused ambusher. Adversary source: `adversary/hired-muscle-torweg-dockside-thugs`. Mechanical base: `monsters/srd-2014/thug` (CR 1/2, 100 XP). What he wants: to grab the pack and run before the party can mount a real defense. What he knows: a description of the pack, that the party is on this road at dawn, that he will be paid 5 gp upfront and 10 gp on success. What he must not know: who hired him (genuinely does not — the intermediary was anonymous), why the pack matters, what faction is behind this, any connection to Mathr or Vishara.
+**Lead Thug (the nervous one)** — Role: Melee-focused ambusher. Adversary source: `adversaries/hired-muscle-torweg-dockside-thugs`. Mechanical base: `monsters/srd-2014/thug` (CR 1/2, 100 XP). What he wants: to grab the pack and run before the party can mount a real defense. What he knows: a description of the pack, that the party is on this road at dawn, that he will be paid 5 gp upfront and 10 gp on success. What he must not know: who hired him (genuinely does not — the intermediary was anonymous), why the pack matters, what faction is behind this, any connection to Mathr or Vishara.
 
-**Steady Thug (the calm one)** — Role: Ranged suppression and escape coordinator. Adversary source: `adversary/hired-muscle-torweg-dockside-thugs`. Mechanical base: `monsters/srd-2014/thug` (CR 1/2, 100 XP). What he wants: to keep the party at distance while his partner grabs the pack, then coordinate the escape. What he knows: same as the nervous one — pack description, party location, payment terms. What he must not know: the payer's identity, the pack's contents, any faction affiliation, why this matters beyond the coin.
+**Steady Thug (the calm one)** — Role: Ranged suppression and escape coordinator. Adversary source: `adversaries/hired-muscle-torweg-dockside-thugs`. Mechanical base: `monsters/srd-2014/thug` (CR 1/2, 100 XP). What he wants: to keep the party at distance while his partner grabs the pack, then coordinate the escape. What he knows: same as the nervous one — pack description, party location, payment terms. What he must not know: the payer's identity, the pack's contents, any faction affiliation, why this matters beyond the coin.
 
 ---
 

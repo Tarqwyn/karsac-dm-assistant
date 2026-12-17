@@ -147,7 +147,7 @@ promoted_at: '2026-07-04T16:33:52.943Z'
 
 A small scrap of cloth, roughly rectangular, dark grey-blue, tightly woven. The edges are ragged, torn rather than cut. It does not match any local homespun.
 
-## Narrative Significance
+## DM-Only — Narrative Significance
 
 The cloth confirms the theft was carried out by outsiders unconnected to the inn's own traffic, entering and leaving by a hidden route rather than through the common room. It is the first physical evidence the party has that someone beyond Mathr's warriors is taking a direct interest in what they carry.
 

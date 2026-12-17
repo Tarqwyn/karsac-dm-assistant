@@ -32,7 +32,7 @@ source_prompt: >-
       - places/the-road-north
       - places/valweg
     npcs:
-      - npcs/ragnfrid
+      - pcs/ragnfrid
     items:
       - items/the-scroll-case
     events: []
@@ -143,7 +143,7 @@ promoted_at: '2026-07-04T17:33:22.737Z'
 
 A short length of waxed cord, snapped rather than untied, with a small strip of paper still knotted to one end. The paper is blank on both sides except for a single pressed mark near the torn edge — not writing exactly, more a stamp, pressed into the wax while it was still soft.
 
-## Narrative Significance
+## DM-Only — Narrative Significance
 
 This item confirms that the ambush is connected to Valweg and suggests a formal reporting chain exists within the region. It provides a tangible lead for investigation but deliberately obscures the specific individuals or entities involved in the operation, allowing for further exploration of Valweg's political landscape.
 

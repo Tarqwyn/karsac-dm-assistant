@@ -1,0 +1,9 @@
+{
+  "id": "chapter-4-triggers",
+  "type": "chapter-triggers",
+  "campaign": "karsac",
+  "chapterId": "chapter-4",
+  "source": "chapter-plan",
+  "importStatus": "live",
+  "triggers": []
+}

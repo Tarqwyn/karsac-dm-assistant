@@ -153,7 +153,7 @@ promoted_at: '2026-07-04T13:20:10.962Z'
 
 A map of Loweg. The material is not specified but implied to be durable enough for surveying. Roads and fords are depicted, indicating it's a survey of existing routes. It has been copied from an older document. Its size and shape are not specified. The map appears aged, with some discoloration along the edges.
 
-## Narrative Significance
+## DM-Only — Narrative Significance
 
 The map provides accurate information about the established routes through Loweg, bypassing the need for potentially dangerous or time-consuming guesswork when traveling. This allows players to navigate more efficiently and avoid unexpected obstacles. It subtly suggests a history of surveying and cartography in this region.
 

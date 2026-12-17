@@ -1,0 +1,1438 @@
+{
+  "id": "chapter-4-plan",
+  "type": "chapter-plan",
+  "campaign": "karsac",
+  "chapterId": "chapter-4",
+  "source": "authored",
+  "importStatus": "live",
+  "title": "Chapter 4 — The City That Agreed",
+  "updatedAt": "2026-08-05T15:54:29.193Z",
+  "notes": "Session 1 — \"The Account Given\". Ten-scene investigation/social session: the party wake as watched council guests, walk to the Skalds' Academy, receive the Truthspeaker's held message, choose between a meeting timetable and an Oath-keeper pursuit, run the session's one combat set-piece (a rescue, not a resource-exhaustion fight) at the rope yard, receive Dugweb's written charge, investigate the Truthspeaker's empty meeting, prepare for and attend the Council of Valweg, and close on Mathr positioning himself as Valweg's rightful conclusion. Combat adversary stats (adversaries/valweg-operatives) are an explicit balancing placeholder pending confirmed party size/level.\n\n\n### Cross-scene NPC voice summary\n\n| NPC or role | Sound | Wants in the scene | Never default to |\n| --- | --- | --- | --- |\n| Lodging host | Warm, practical, locally proud | Complete the welcome | Sinister hints or knowing smirks |\n| Senior Academy Skald | Exact, patient, grave | Preserve a defensible record | Obedience to Mathr or moral cowardice |\n| Maret | Quietly eager, candid | Make resilient copies and compare fragments | Demanding possession or promising perfect secrecy |\n| Dugweb's messenger | Controlled urgency | Deliver a question without creating a public delegation | Declaring Mathr guilty or explaining the whole lineage |\n| Valweg operatives | Clipped, professional | Complete the limited mission and withdraw | Fanatical speeches or Mathr's name |\n| Civic officer | Sympathetic, procedural | Bring events into managed process | Open threats unless the party turns violent |\n| Council speaker | Formal, economical | Establish agreed facts before responsibility | Obvious partisanship |\n| Mathr | Courteous, attentive, specific | Absorb corrections into his frame | Anger, gloating, flat denial or a villain's monologue |\n",
+  "workingSet": [
+    "scenes/c4s1-01-a-city-already-informed",
+    "npcs/jarl-mathr",
+    "places/valweg",
+    "factions/losweg-council-inner",
+    "scenes/c4s1-02-the-walk-through-valweg",
+    "factions/skalds",
+    "scenes/c4s1-03-the-skalds-academy",
+    "npcs/the-truthspeaker",
+    "npcs/senior-academy-skald",
+    "npcs/maret-c4s1-archive-role",
+    "handout/handout-truthspeakers-message-to-ragnfrid",
+    "handout/handout-ragnfrids-account-options",
+    "scenes/c4s1-04-the-oath-keeper-sign",
+    "handout/handout-oath-keeper-route-mark",
+    "factions/oath-keepers-of-zorsdkog",
+    "scenes/c4s1-05-the-rope-yard",
+    "npcs/dugwebs-messenger",
+    "adversaries/valweg-operatives",
+    "handout/handout-rope-yard-evidence-summary",
+    "encounter/c4s1-rope-yard",
+    "scenes/c4s1-06-dugwebs-charge",
+    "npcs/king-dugweb",
+    "handout/handout-dugwebs-written-charge",
+    "factions/house-mathr",
+    "scenes/c4s1-07-the-meeting-that-does-not-happen",
+    "scenes/c4s1-08-the-summons-and-preparation",
+    "npcs/council-speaker",
+    "handout/handout-council-summons",
+    "scenes/c4s1-09-the-council-of-valweg",
+    "handout/handout-mathrs-official-account",
+    "scenes/c4s1-10-valwegs-rightful-conclusion",
+    "proposals/01-departure-from-trweg-the-party-leave-trweg-on-foot",
+    "proposals/02-the-road-north-day-one-two-overview-no-single-npc",
+    "proposals/03-the-wrong-inn-overview-an-inn-recommended-by-someone",
+    "proposals/04-the-blocked-road-the-kings-messenger",
+    "proposals/04e-the-blocked-road-encounter-encounter-detail-trigge",
+    "proposals/05-the-smoothed-settlement-overview-a-settlement-on-the",
+    "proposals/06-the-helpful-local-overview-a-traveller-heading-south",
+    "proposals/08-the-shadow-walker-combat-speak-overview-night-on",
+    "proposals/the-bone-disc-taken",
+    "proposals/09-the-reeve-overview-the-traveller-from-s3-06-talked-to",
+    "proposals/10-arrival-at-valweg-overview-valweg-is-larger-and-older",
+    "proposals/10-the-road-remembers",
+    "proposals/11-the-measured-road",
+    "proposals/11-the-skald-chapterhouse-overview-only-skalds-may-enter",
+    "proposals/12-arrival-at-valweg",
+    "proposals/handout-torweg-book-margin",
+    "proposals/clue-shelter-fitted-to-the-party",
+    "proposals/beat-after-the-four",
+    "proposals/aldis",
+    "proposals/clue-bone-passage-mark",
+    "proposals/handout-bone-passage-mark",
+    "proposals/beat-break-the-pattern",
+    "proposals/a-map-of-loweg-gifted-by-brynja-copied-from-an-old-survey-b",
+    "proposals/c4s1-01-a-city-already-informed",
+    "proposals/c4s1-06-dugwebs-charge",
+    "proposals/c4s1-09-the-council-of-valweg",
+    "proposals/c4s1-07-the-meeting-that-does-not-happen",
+    "proposals/c4s1-04-the-oath-keeper-sign",
+    "proposals/c4s1-05-the-rope-yard",
+    "proposals/c4s1-03-the-skalds-academy",
+    "proposals/c4s1-08-the-summons-and-preparation",
+    "proposals/c4s1-02-the-walk-through-valweg",
+    "proposals/c4s1-10-valwegs-rightful-conclusion",
+    "proposals/captain-brynn-stonehand",
+    "proposals/handout-checkpoint-instruction",
+    "proposals/handout-comparison-rubbings",
+    "proposals/council-speaker",
+    "proposals/handout-council-summons",
+    "proposals/handout-council-district-directions",
+    "proposals/dugwebs-messenger",
+    "proposals/handout-dugwebs-written-charge",
+    "proposals/elara-vyn",
+    "proposals/beat-fivefold-answer-and-reveal",
+    "proposals/handout-witness-post-fragment",
+    "proposals/gerd",
+    "proposals/hired-muscle-north-road-second-attempt",
+    "proposals/kaelen-vorr",
+    "proposals/karveld-watch",
+    "proposals/ketil",
+    "proposals/fact-korvann-guardian-by-action",
+    "proposals/maret-c4s1-archive-role",
+    "proposals/mathr-patrol-rider",
+    "proposals/handout-mathrs-official-account",
+    "proposals/handout-message-to-dugweb",
+    "proposals/handout-oath-keeper-route-mark",
+    "proposals/oath-keepers-of-zorsdkog",
+    "proposals/beat-one-honest-sentence",
+    "proposals/mountain-ambush",
+    "proposals/handout-ragnfrids-account-options",
+    "proposals/beat-recognition-without-translation",
+    "proposals/reeve-alaric",
+    "proposals/reeve-elmsworth",
+    "proposals/torvin-reeves-guard",
+    "proposals/reeves-hand-dellan",
+    "proposals/roadblock-captain",
+    "proposals/roadblock-guard",
+    "proposals/roadblock-scout",
+    "proposals/handout-rope-yard-evidence-summary",
+    "proposals/fact-rowans-book-is-recognition-not-resonance",
+    "proposals/scrap-of-cloth",
+    "proposals/senior-academy-skald",
+    "proposals/skuli",
+    "proposals/fact-skuli-measured-the-party",
+    "proposals/fact-skuli-used-by-partial-truth",
+    "proposals/clue-skulis-field-papers",
+    "proposals/handout-skulis-field-papers",
+    "npcs/svalfi-konalsson",
+    "proposals/id-proposalstorn-tally-slip-proposaltype-handout-tit",
+    "proposals/handouts/the-abandoned-boot",
+    "proposals/fact-bone-mark-borrowed-passage",
+    "proposals/handout-book-and-stone-comparison",
+    "proposals/clue-book-form-in-valweg-stone",
+    "proposals/chapters/the-city-that-agreed",
+    "proposals/the-dawn-pack-thieves",
+    "proposals/handout-the-instrument",
+    "proposals/the-ledger-keeper",
+    "proposals/the-market-inspection",
+    "proposals/handout-measured-shelter-sketch",
+    "proposals/clue-old-witness-post",
+    "proposals/clue-prefilled-arrival-register",
+    "proposals/beat-the-raven-keeps-pace",
+    "proposals/clue-ravens-attention",
+    "proposals/fact-raven-promise-recognises-rowan",
+    "proposals/chapters/the-road-north",
+    "proposals/places/the-road-north",
+    "proposals/c4s1-rope-yard",
+    "proposals/the-shroud",
+    "proposals/scenes/07-shadow-walker-contact",
+    "proposals/the-silken-hand",
+    "proposals/clue-visible-surveillance-handover",
+    "proposals/beat-the-watch-changes-hands",
+    "proposals/the-weight-of-witness",
+    "proposals/fact-witness-bears-the-account",
+    "proposals/beat-the-wrong-hand",
+    "proposals/the-wrong-inn",
+    "proposals/torin",
+    "proposals/id-proposalstorn-tally-slip-proposaltype-clue-title",
+    "proposals/handout-truthspeakers-message-to-ragnfrid",
+    "proposals/clue-two-hands-one-grammar",
+    "proposals/handout-valweg-lodging-chit",
+    "proposals/fact-valweg-expected-the-party",
+    "proposals/fact-valweg-manages-rather-than-blocks",
+    "proposals/valweg-operatives",
+    "proposals/handouts/the-wax-tablet-yngondi-report",
+    "proposals/handouts/waystones-and-shrines-of-the-north-road",
+    "proposals/beat-welcome-before-names",
+    "proposals/handout-what-to-watch",
+    "proposals/xyrrath-took-himself-off-the-coast-after-the-combat-on-the-s",
+    "proposals/skuli-yngondi-shadow-captain",
+    "proposals/yngondi-shadow-stalker",
+    "proposals/yngondi-shadow-walker",
+    "proposals/handout-paladin-your-position",
+    "proposals/handout-paladin-your-task-is-complete"
+  ],
+  "scenes": [
+    {
+      "id": "c4s1-01",
+      "label": "C4S1 — A City Already Informed",
+      "kind": "opening",
+      "order": 10,
+      "summary": "The party wake as council guests in a lodging that is comfortable, watched, and already anticipates their needs.",
+      "bodyMd": "### Lodging host — quick voice card\n\n**Voice:** Warm, practical and unhurried. Answers the question asked without volunteering who supplied the information. The host is proud of Valweg's hospitality, not knowingly menacing.\n\n**Wants:** The guests fed, presentable and passed safely into the council's care.\n\n**Avoids:** Naming a specific informant because, to the host, \"the council\" is sufficient explanation.\n\nAdaptable lines:\n\n- \"The council likes its guests properly received.\"\n- \"No charge. You have already done Lösweg a service, so I am told.\"\n- \"A guide can be here before the next bell. If you prefer your own road, nobody will be offended.\"\n- \"Your names? They came with the room instructions.\"\n- \"I could ask who wrote them, but I doubt the answer would improve your breakfast.\"",
+      "notesMd": null,
+      "artifactRef": "scenes/c4s1-01-a-city-already-informed",
+      "checkpoint": null,
+      "npcs": [
+        "npcs/jarl-mathr"
+      ],
+      "places": [
+        "places/valweg"
+      ],
+      "adversaries": [],
+      "items": [],
+      "clueRefs": [],
+      "handoutRefs": [],
+      "factionRefs": [
+        "factions/losweg-council-inner"
+      ],
+      "encounterRefs": [],
+      "conceptRefs": [],
+      "forceRefs": [],
+      "subscenes": [
+        {
+          "id": "c4s1-01-sub-1",
+          "label": "Comfort as Threat",
+          "summary": "The party wake in lodging too well-suited to them to be coincidence, talk among themselves, and Xyrrathh is offered a private whisper.",
+          "order": 1,
+          "purpose": "Plant the \"already informed\" motif and give the party room to set their own agenda for the day before the city sets it for them.",
+          "location": "Council guest lodging inside Valweg.",
+          "pressure": "Nothing here is urgent. The pressure is entirely tonal — recognising that welcome this precise is itself information about how closely the party has already been watched.",
+          "choices": [
+            "Discuss openly among themselves what the lodging implies, or say nothing and let it pass.",
+            "Xyrrathh may accept or decline a private whispered approach — his choice alone; others may notice something passed but not what.",
+            "Investigate the room/lodging staff, or simply proceed with the day."
+          ],
+          "clues": [
+            "The room's provisions match each character's actual preferences and needs with a precision that implies observation, not generic hospitality.",
+            "A member of the household staff finds a moment alone with Xyrrathh and offers a brief, quiet word — content at the DM's discretion, drawn from Xyrrathh's established threads (phial, bloodline); it should raise a question, not answer one.",
+            "Nothing here names Mathr directly; the unease is atmospheric, not accusatory."
+          ],
+          "failure": "If the party doesn't engage with the lodging's implications at all, nothing is lost mechanically — the motif recurs explicitly in Scene 3 and Scene 9. This scene is not a gate.",
+          "exitState": "The party head out into the city on the low bell, whatever they decided about the whisper and the lodging.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            {
+              "id": "c4s1-01-sub-1-beat-1",
+              "label": "Present the lodging's excessive correctness without narrating it as sinister.",
+              "desc": "",
+              "prose": "**Read aloud**\n\n> Rain whispers against the shutters. Beneath it, Valweg is already awake: gulls crying over the fjord, rope creaking at the quays and boots passing over wet boards below. Your rooms are warm. Your clothes have been dried. Breakfast waits beside a small jar of salve, the sort used for wounds that have been closed but not yet forgiven by the body. Beside the door lies a neat card giving the quickest route to the Skalds' Academy. None of you asked for it.\n\nPause here. Let the party inspect the room, question the host and discuss what they will disclose in Valweg.\n\n**Lodging host — quick voice cue:** warm, practical, unhurried; proud of the hospitality, not knowingly menacing. \"The council likes its guests properly received.\" Full card is in this scene's notes.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-01-sub-1-beat-2",
+              "label": "Give the party open floor to react and plan.",
+              "desc": "",
+              "prose": "**If they examine the hospitality**\n\n> Nothing has been searched carelessly. Nothing is missing. The unease lies in the opposite direction: whoever prepared this welcome knew enough to get almost everything right.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-01-sub-1-beat-3",
+              "label": "Offer Xyrrathh's whisper privately if he's open to it.",
+              "desc": "",
+              "prose": "**Character prompt (DM-only) — Xyrrathh, if he deliberately listens**\n\n> The whispers do not seize the silence. They wait at its edge. When you turn towards them, one thought separates from the rest: **Open places. Empty places. Something taken out, not brought in.** When you release your attention, it recedes. It does not pursue you.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-01-sub-1-beat-4",
+              "label": "Ring the low bell as the natural exit cue.",
+              "desc": "",
+              "prose": "**Transition**\n\n> Across the roofs, a low bell sounds once. Conversation in the street does not stop, but its pace changes. The Academy receives petitioners after the next bell.\n",
+              "sourceRef": null
+            }
+          ],
+          "facts": [
+            {
+              "id": "c4s1-01-fact-1",
+              "label": "The party are guests of the council, not prisoners — nothing here restricts their movement.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-01-fact-2",
+              "label": "Someone reported on the party in enough detail to stock this room correctly.",
+              "sourceRef": null
+            }
+          ],
+          "handouts": []
+        }
+      ],
+      "encounters": [],
+      "beats": [],
+      "facts": [],
+      "handouts": [],
+      "triggers": []
+    },
+    {
+      "id": "c4s1-02",
+      "label": "C4S1 — The Walk Through Valweg",
+      "kind": "middle",
+      "order": 20,
+      "summary": "The walk to the Academy layers in distributed surveillance, architectural recognition, and the Academy's reveal as an older civic institution than Mathr's council.",
+      "bodyMd": "### Optional vendor — quick voice card\n\n**Voice:** Direct, friendly, easily embarrassed by correction.\n\nAdaptable lines:\n\n- \"For the strangers from Törweg? Take one. You stopped Vane stripping the Maw, didn't you?\"\n- \"That was what was announced. I did not mean to put words in your mouths.\"\n- \"The notice named Vane. It did not name whoever named him.\"\n- \"If the council has it wrong, you are walking towards the right people to correct it.\"",
+      "notesMd": null,
+      "artifactRef": "scenes/c4s1-02-the-walk-through-valweg",
+      "checkpoint": null,
+      "npcs": [],
+      "places": [
+        "places/valweg"
+      ],
+      "adversaries": [],
+      "items": [],
+      "clueRefs": [],
+      "handoutRefs": [],
+      "factionRefs": [
+        "factions/skalds"
+      ],
+      "encounterRefs": [],
+      "conceptRefs": [],
+      "forceRefs": [],
+      "subscenes": [
+        {
+          "id": "c4s1-02-sub-1",
+          "label": "What the City Shows",
+          "summary": "The walk surfaces distributed surveillance (Korvann), architectural recognition (Rowan), an optional vendor repeating the public account of Vane, and the Academy's reveal as an older institution than the council.",
+          "order": 1,
+          "purpose": "Deliver character-specific texture and establish the Academy's independent standing before the party arrive there.",
+          "location": "Valweg's streets between the guest lodging and the Skalds' Academy.",
+          "pressure": "None mechanical — this is a texture scene. The only pressure is pacing: keep it to five brisk beats, not a full city tour.",
+          "choices": [
+            "Engage the vendor in conversation or walk past.",
+            "Korvann may act on the sense of being watched (in whatever way suits his training) or simply note it.",
+            "The party may ask questions of anyone they pass, or move directly to the Academy."
+          ],
+          "clues": [
+            "Korvann: the watching feels distributed — no single tail, but multiple ordinary-looking people who each hold attention a beat too long before returning to their own business. Surveillance as civic habit, not a single agent's work.",
+            "Rowan: a stretch of the Academy district's older stonework carries structural and decorative lines Rowan recognises from Karsac's own architectural tradition — an unexplained, older connection between Valweg and Karsac that predates anything Mathr has built.",
+            "Optional vendor: if engaged, a stallholder repeats the public account of Aldric Vane — a trusted man who took something and ran, the council's business to recover, nothing for ordinary Valweg folk to worry about.",
+            "The Skalds' Academy, visible as the party approach, is architecturally and civically older than the council buildings — its authority in Valweg predates Mathr's."
+          ],
+          "failure": "None of this is gate-critical. If the party rush through, Korvann's and Rowan's observations can be delivered as a single combined beat on arrival at the Academy instead, and the vendor's version of events resurfaces naturally later.",
+          "exitState": "The party arrive at the Skalds' Academy carrying distributed watching, an old Karsac–Valweg architectural link, and the tidy public Vane story.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            {
+              "id": "c4s1-02-sub-1-beat-1",
+              "label": "Set the ordinary bustle of the city.",
+              "desc": "",
+              "prose": "**Read aloud**\n\n> Valweg descends towards the fjord in dark timber, wet stone and narrow flashes of cold water. Smoke lies low between steep roofs. Nets hang like grey curtains. Everywhere there is evidence of age without neglect: old beams repaired rather than replaced, old names cut again where weather has softened them. People notice you. They do not stare for long. A porter looks up as you pass; at the next turning a cloth seller does the same; beyond her, a clerk has paused beside a noticeboard. No single gaze follows you. Taken together, they never quite leave.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-02-sub-1-beat-2",
+              "label": "Give Korvann the distributed-surveillance read.",
+              "desc": "",
+              "prose": "**Character prompt (DM-only) — Korvann**\n\n> This is not a tail. It is a boundary patrol turned inward. Each watcher holds an area and passes responsibility to the next. No one of them needs to follow you, and no one of them could truthfully say that they did.\n\nIf Korvann tests the pattern, confirm that the watchers adjust calmly. A useful additional line is:\n\n> The response is neither alarm nor pursuit. Someone simply becomes interested in the street you have chosen.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-02-sub-1-beat-3",
+              "label": "Give Rowan the architectural recognition.",
+              "desc": "",
+              "prose": "**Character prompt (DM-only) — Rowan**\n\n> In the oldest stone, two structural lines meet. One continues around the weight of the building; the other turns inward and stops before the centre. You have seen that thought before, drawn as a marginal form in the Törweg book. Here it is not decoration. It is holding the building up.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-02-sub-1-beat-4",
+              "label": "Offer the optional vendor exchange.",
+              "desc": "",
+              "prose": "**Optional vendor — quick voice cue:** direct, friendly, easily embarrassed by correction. \"For the strangers from Törweg? Take one. You stopped Vane stripping the Maw, didn't you?\" Full card is in this scene's notes.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-02-sub-1-beat-5",
+              "label": "Arrive at the Academy and let its age and independence register visually.",
+              "desc": "",
+              "prose": "**Read aloud**\n\n> The Skalds' Academy stands above the civic roofs, broad and severe. One wing refuses the line of the surrounding streets; Valweg appears to have grown around it and learnt to call the inconvenience tradition.\n",
+              "sourceRef": null
+            }
+          ],
+          "facts": [
+            {
+              "id": "c4s1-02-fact-1",
+              "label": "Valweg's surveillance of guests is routine and distributed, not a single watcher.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-02-fact-2",
+              "label": "The Skalds' Academy predates the council as a Valweg institution.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-02-fact-3",
+              "label": "The public account of Vane (\"trusted man, took something, ran\") is already the city's default story.",
+              "sourceRef": null
+            }
+          ],
+          "handouts": []
+        }
+      ],
+      "encounters": [],
+      "beats": [],
+      "facts": [],
+      "handouts": [],
+      "triggers": []
+    },
+    {
+      "id": "c4s1-03",
+      "label": "C4S1 — The Skalds' Academy",
+      "kind": "middle",
+      "order": 30,
+      "summary": "Ragnfrid receives the Truthspeaker's held message and must choose how to give an account. Maret and Xyrrathh face a parallel copying dilemma.",
+      "bodyMd": "### Senior Academy Skald — full performance card\n\n**Voice:** Precise, patient and grave. Separates observation, testimony and inference in ordinary speech. Never sneers at Ragnfrid and never sounds like Mathr's functionary.\n\n**Physical habit:** Before answering, touches one finger to the table as if marking where the sentence will enter the record.\n\n**Wants:** To preserve an account that will survive hostile scrutiny. Also wants Ragnfrid to understand that attaching his name to an inference is a serious act, not a forbidden one.\n\n**Avoids:** Claiming Mathr is innocent; offering institutional protection the Academy may not be able to provide.\n\nOpening lines:\n\n- \"You have returned with events following you. Sit. Tell me first what you saw, then what you were told, then what you believe joins the two.\"\n- \"The Truthspeaker left this under witness-form. The form names you. Complete it, and the words are yours.\"\n- \"He lodged it two days ago. He has not crossed this threshold since.\"\n\nDuring Ragnfrid's choice:\n\n- \"I am not asking you to soften the truth. I am asking which part of it you can place beneath your own name.\"\n- \"We witnessed Vane's movement through the accounts of others. We have signs of Mathr's authority. We do not yet possess Mathr's command.\"\n- \"An accusation may be true and still be badly preserved.\"\n- \"If you invoke Contradiction, your account will stand beside ours. It will not be hidden, and neither will you.\"\n- \"Silence protects a witness for a little while. It protects the first account for much longer.\"\n- \"There is no clean choice here. There is only the cost you mean to carry.\"\n\nIf accused of protecting Mathr:\n\n- \"If I wished to protect Mathr, I would refuse the account. I am trying to make it difficult for him to kill with a question.\"\n- \"A record that cannot survive doubt is a gift to the person it accuses.\"\n\n### Maret — full performance card\n\n**Voice:** Quietly eager, candid about uncertainty, protective of copies rather than ownership. Her curiosity is sincere and occasionally outruns her social caution.\n\n**Physical habit:** Uses scraps to trace shapes while thinking; turns the paper so the other person can see it.\n\n**Wants:** To compare Xyrrathh's records with an uncatalogued fragment beneath the civic archive and ensure neither remains a single vulnerable copy.\n\n**Avoids:** Asking for the phial, claiming expertise she lacks or pretending the Academy is secure from Mathr.\n\nOpening lines:\n\n- \"That form above the door—you were not looking at the words. You were looking at the space they leave.\"\n- \"I have seen a related construction below the civic archive. Related, not identical. I would rather be honest before I become interesting.\"\n- \"Let me copy your notes. Not keep them. Copy them. Knowledge with one custodian is only a future absence.\"\n\nIf Xyrrathh distrusts the Academy:\n\n- \"Good. Trust is a poor preservation method.\"\n- \"You may watch every stroke of my pen.\"\n- \"If you give me only selected pages, tell me where the gaps are. A known gap is safer than a false whole.\"\n- \"Refuse if you must. I will still give you this: the fragment marks twelve positions. It does not say twelve objects.\"\n\nIf asked who else can reach the copy:\n\n- \"Anyone with the correct authority, enough patience or the wrong friend. I will not lie to make the offer easier.\"",
+      "notesMd": null,
+      "artifactRef": "scenes/c4s1-03-the-skalds-academy",
+      "checkpoint": null,
+      "npcs": [
+        "npcs/the-truthspeaker",
+        "npcs/senior-academy-skald",
+        "npcs/maret-c4s1-archive-role"
+      ],
+      "places": [
+        "places/valweg"
+      ],
+      "adversaries": [],
+      "items": [],
+      "clueRefs": [],
+      "handoutRefs": [
+        "handout/handout-truthspeakers-message-to-ragnfrid",
+        "handout/handout-ragnfrids-account-options"
+      ],
+      "factionRefs": [
+        "factions/skalds"
+      ],
+      "encounterRefs": [],
+      "conceptRefs": [],
+      "forceRefs": [],
+      "subscenes": [
+        {
+          "id": "c4s1-03-sub-1",
+          "label": "The Truthspeaker's Message",
+          "summary": "Academy staff release the Truthspeaker's held message to Ragnfrid, and confirm the Truthspeaker has not been seen for two days.",
+          "order": 1,
+          "purpose": "Deliver the session's first core clue (clue graph step 1) and set the session's central deadline pressure (the low bell meeting).",
+          "location": "The Skalds' Academy, a private reading room off the main archive hall.",
+          "pressure": "The message is time-sensitive by its own text (\"Come at the low bell\") — the party now know they have a deadline they didn't know about an hour ago.",
+          "choices": [
+            "Read the message immediately as a group, or have Ragnfrid read it privately first.",
+            "Decide, provisionally, whether to honour \"tell no officer of the council.\""
+          ],
+          "clues": [
+            "Handout 1 — the Truthspeaker's message to Ragnfrid, held on explicit prior instruction.",
+            "The Truthspeaker has not been seen in two days — Academy staff confirm this if asked, without alarm.",
+            "Clue graph step 1: Mathr ordered Vane's movement, and the replacement objects conceal absence rather than repairing it."
+          ],
+          "failure": "This message is not roll-gated or missable — it is handed to Ragnfrid directly by Academy staff as part of the Truthspeaker's own prior instructions. It cannot fail to be delivered.",
+          "exitState": "The party know where and when to be for the meeting Scene 7 reveals never happens, and carry the session's central unresolved line: \"I have discovered why the annual words matter.\"",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            {
+              "id": "c4s1-03-sub-1-beat-1",
+              "label": "Academy staff greet the party and confirm the Truthspeaker asked that this message be held for Ragnfrid specifically.",
+              "desc": "",
+              "prose": "**Read aloud**\n\n> Inside, the Academy is quieter than a temple and less peaceful. Voices carry from unseen chambers: a lineage recited without hesitation, two people disputing the exact order of a promise, a blade striking a practice post somewhere below. Names cover the walls. Some are carved deeply. Some have been cut through and then carefully restored. When Ragnfrid gives his name, nobody welcomes him home. They make room for his account.\n\n**Senior Academy Skald — quick voice cue:** precise, patient, grave. \"You have returned with events following you. Sit. Tell me first what you saw, then what you were told, then what you believe joins the two.\" Full card is in this scene's notes.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-03-sub-1-beat-2",
+              "label": "Deliver Handout 1 in full.",
+              "desc": "",
+              "prose": "**Delivery of the Truthspeaker's message**\n\nDo not paraphrase it. Present Handout 1 in full, verbatim. After the players read it, add only:\n\n> The final line is pressed more deeply into the page than the rest. Either the pen was failing, or the writer's hand had begun to shake.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-03-sub-1-beat-3",
+              "label": "Confirm, if asked, that the Truthspeaker has been absent two days.",
+              "desc": "",
+              "prose": "**Response bank — if asked how long the Truthspeaker has been absent**\n\n- \"He lodged it two days ago. He has not crossed this threshold since.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-03-sub-1-beat-4",
+              "label": "Let the party react and plan around the low-bell meeting.",
+              "desc": "",
+              "prose": "**Transition**\n\n> By the time the formalities are complete, the low bell is near. Outside, rainwater runs from the eaves in silver cords. Beneath the direction post, a fresh cut in the wood has not yet darkened.\n",
+              "sourceRef": null
+            }
+          ],
+          "facts": [
+            {
+              "id": "c4s1-03-fact-1",
+              "label": "The Truthspeaker left explicit instructions to hold this message for Ragnfrid.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-03-fact-2",
+              "label": "The Truthspeaker has been absent two days as of this scene.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-03-fact-3",
+              "label": "\"The annual words\" are named but not explained here.",
+              "sourceRef": null
+            }
+          ],
+          "handouts": [
+            {
+              "id": "c4s1-03-sub-1-handout-1",
+              "label": "Handout 1 — Truthspeaker's message to Ragnfrid",
+              "desc": "Vane was moving what Mathr ordered moved. I was wrong about the destination. The road south was not where the work ended. It was how the work disappeared. The objects are anchors. Their replacements conceal absence; they do not repair it. Recovery is not enough. They must be returned to their proper places. I have discovered why the annual words matter. That must be said in person. Come at the low bell to the old speaking court. Bring those who stood with you. Tell no officer of the council.",
+              "artifactRef": "handout/handout-truthspeakers-message-to-ragnfrid"
+            }
+          ]
+        },
+        {
+          "id": "c4s1-03-sub-2",
+          "label": "Ragnfrid's Account, and Maret's Archive",
+          "summary": "Ragnfrid must decide how to characterise events to the Academy's formal record; in parallel, Xyrrathh (through Maret) faces a copying dilemma over restricted archive material relevant to \"twelve positions.\"",
+          "order": 2,
+          "purpose": "Set ragnfridd_account_state and xyrrath_maret_access, both load-bearing for the rest of the session and for Chapter 4's later sessions.",
+          "location": "The Academy's formal record hall (Ragnfrid) and the restricted archive stacks (Xyrrathh/Maret), running in parallel.",
+          "pressure": "Ragnfrid's account becomes part of an institutional record Mathr's council can read; Maret's help is real but bounded by what the Academy will tolerate her granting without authorisation.",
+          "choices": [
+            "Ragnfrid gives a restrained account (facts only, no accusation), lodges contradiction (a full account naming Mathr's implication), or gives withheld (declines an institutional account entirely).",
+            "Xyrrathh/Maret pursue a complete copy, a selected copy (Maret chooses what's relevant), supervised-only access, or the party refuse archive access entirely."
+          ],
+          "clues": [
+            "Maret's fragment (whatever access level is chosen) indicates \"twelve positions,\" not merely twelve objects — clue graph step 2, delivered regardless of access level chosen."
+          ],
+          "failure": "Even under refused archive access, Maret still supplies the \"twelve positions\" clue verbally, cooler and without documentation. No access-level choice blocks this specific clue — only its depth and Maret's later usefulness change.",
+          "exitState": "ragnfridd_account_state and xyrrath_maret_access are set for the rest of the chapter.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            {
+              "id": "c4s1-03-sub-2-beat-1",
+              "label": "Present Ragnfrid's account choice as a real institutional decision, not a roleplay flourish — narrate what happens to the words once spoken.",
+              "desc": "",
+              "prose": "**NPC performance — Senior Academy Skald, during Ragnfrid's choice**\n\n- \"I am not asking you to soften the truth. I am asking which part of it you can place beneath your own name.\"\n- \"We witnessed Vane's movement through the accounts of others. We have signs of Mathr's authority. We do not yet possess Mathr's command.\"\n- \"An accusation may be true and still be badly preserved.\"\n- \"If you invoke Contradiction, your account will stand beside ours. It will not be hidden, and neither will you.\"\n- \"Silence protects a witness for a little while. It protects the first account for much longer.\"\n- \"There is no clean choice here. There is only the cost you mean to carry.\"\n\n**Response bank — if accused of protecting Mathr:**\n\n- \"If I wished to protect Mathr, I would refuse the account. I am trying to make it difficult for him to kill with a question.\"\n- \"A record that cannot survive doubt is a gift to the person it accuses.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-03-sub-2-beat-2",
+              "label": "Present Maret's archive dilemma alongside it, in parallel or sequentially at the table's preference.",
+              "desc": "",
+              "prose": "**NPC performance — Maret, opening**\n\n- \"That form above the door—you were not looking at the words. You were looking at the space they leave.\"\n- \"I have seen a related construction below the civic archive. Related, not identical. I would rather be honest before I become interesting.\"\n- \"Let me copy your notes. Not keep them. Copy them. Knowledge with one custodian is only a future absence.\"\n\n**Response bank — if Xyrrathh distrusts the Academy:**\n\n- \"Good. Trust is a poor preservation method.\"\n- \"You may watch every stroke of my pen.\"\n- \"If you give me only selected pages, tell me where the gaps are. A known gap is safer than a false whole.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-03-sub-2-beat-3",
+              "label": "Deliver the \"twelve positions\" clue regardless of the access level chosen.",
+              "desc": "",
+              "prose": "**Response bank — if asked who else can reach the copy**\n\n- \"Anyone with the correct authority, enough patience or the wrong friend. I will not lie to make the offer easier.\"\n- \"Refuse if you must. I will still give you this: the fragment marks twelve positions. It does not say twelve objects.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-03-sub-2-beat-4",
+              "label": "Record both resulting states.",
+              "desc": "",
+              "prose": "Ragnfrid's account is now on record in whatever form it was given, and Maret's access has been set for however the rest of the chapter will need her.",
+              "sourceRef": null
+            }
+          ],
+          "facts": [
+            {
+              "id": "c4s1-03-fact-4",
+              "label": "The Academy's formal record is readable by the council once lodged.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-03-fact-5",
+              "label": "\"Twelve positions\" implies structure, not just a count of twelve missing objects.",
+              "sourceRef": null
+            }
+          ],
+          "handouts": [
+            {
+              "id": "c4s1-03-sub-2-handout-2",
+              "label": "Ragnfrid's account options",
+              "desc": "DM quick-reference only; no player handout.",
+              "artifactRef": "handout/handout-ragnfrids-account-options"
+            }
+          ]
+        }
+      ],
+      "encounters": [],
+      "beats": [],
+      "facts": [],
+      "handouts": [],
+      "triggers": []
+    },
+    {
+      "id": "c4s1-04",
+      "label": "C4S1 — The Oath-keeper Sign",
+      "kind": "middle",
+      "order": 40,
+      "summary": "A fresh Oath-keeper route mark outside the Academy forces a choice between the low-bell meeting timetable and following someone under pursuit.",
+      "bodyMd": null,
+      "notesMd": null,
+      "artifactRef": "scenes/c4s1-04-the-oath-keeper-sign",
+      "checkpoint": null,
+      "npcs": [],
+      "places": [
+        "places/valweg"
+      ],
+      "adversaries": [],
+      "items": [],
+      "clueRefs": [],
+      "handoutRefs": [
+        "handout/handout-oath-keeper-route-mark"
+      ],
+      "factionRefs": [
+        "factions/oath-keepers-of-zorsdkog"
+      ],
+      "encounterRefs": [],
+      "conceptRefs": [],
+      "forceRefs": [],
+      "subscenes": [
+        {
+          "id": "c4s1-04-sub-1",
+          "label": "A Route Only Thorlakk Can Read",
+          "summary": "Thorlakk automatically recognises a fresh Oath-keeper route mark; the party choose whether to follow it or keep to their existing timetable.",
+          "order": 1,
+          "purpose": "Deliver a genuine timed choice with real, tracked consequences on both branches — no branch is a trap or a non-choice.",
+          "location": "Just outside the Skalds' Academy.",
+          "pressure": "Time. Following the sign eats into the margin before the low bell; not following it leaves someone to face pursuit alone.",
+          "choices": [
+            "Follow the route mark toward the rope yard.",
+            "Hold course for the low-bell meeting and let the mark go.",
+            "Split the party (viable but genuinely risky, not encouraged or discouraged mechanically)."
+          ],
+          "clues": [
+            "Handout 2 — Oath-keeper route mark: legible to Thorlakk through his maternal Oath-keeper line, automatic recognition. Meaning: \"One of us passed here under pursuit. Follow only if you are prepared to be known.\"",
+            "Following the mark leads toward the rope yard."
+          ],
+          "failure": "If the party ignores the sign entirely, the messenger dies in Scene 5/6's off-screen resolution, but the written charge survives in the waxed lining of his coat and is still recovered later — the investigation is not blocked.",
+          "exitState": "The party are either en route to the rope yard (Scene 5 begins) or continuing toward the low-bell meeting.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            {
+              "id": "c4s1-04-sub-1-beat-1",
+              "label": "Present the route mark as background detail first — let Thorlakk's player notice it, don't announce it as significant.",
+              "desc": "",
+              "prose": "**Read aloud**\n\n> The carving is small enough to miss and fresh enough to smell of sap. Three cuts form a broken path beneath the ordinary street marks. It points away from the old speaking court, down towards the waterfront. The low bell has not yet sounded, but there is little generosity left in the hour.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-04-sub-1-beat-2",
+              "label": "Once noticed, reveal its meaning to Thorlakk directly and automatically.",
+              "desc": "",
+              "prose": "**Character prompt (DM-only) — Thorlakk**\n\n> You know this mark before you remember learning it. It was cut inside your mother's old chest, drawn beside family prayers and worked into a clasp she told you never to sell. The meaning rises with the memory: **One of us passed here under pursuit. Follow only if you are prepared to be known.**\n\nDo not say that Thorlakk feels compelled. Ask what he tells the others and what he does.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-04-sub-1-beat-3",
+              "label": "Let the party weigh the timetable against the trail.",
+              "desc": "",
+              "prose": "**If the party follow**\n\n> The marks do not lead by the quickest streets. They choose covered passages, service stairs and lanes where a person might break a line of sight. Whoever made them was not guiding a visitor. They were trying to stay alive.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-04-sub-1-beat-4",
+              "label": "Resolve toward Scene 5 (follow) or Scene 6/7 (don't).",
+              "desc": "",
+              "prose": "If the party do not follow, do not punish the choice with hidden content. Record the messenger's failure branch and let later evidence show what the choice cost.\n",
+              "sourceRef": null
+            }
+          ],
+          "facts": [
+            {
+              "id": "c4s1-04-fact-1",
+              "label": "The mark is a genuine Oath-keeper signal, not a trap or false lead.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-04-fact-2",
+              "label": "It points toward the rope yard.",
+              "sourceRef": null
+            }
+          ],
+          "handouts": [
+            {
+              "id": "c4s1-04-sub-1-handout-1",
+              "label": "Handout 2 — Oath-keeper route mark",
+              "desc": "A scratched or chalked mark, legible only to Thorlakk through his maternal Oath-keeper line. Meaning: \"One of us passed here under pursuit. Follow only if you are prepared to be known.\"",
+              "artifactRef": "handout/handout-oath-keeper-route-mark"
+            }
+          ]
+        }
+      ],
+      "encounters": [],
+      "beats": [],
+      "facts": [],
+      "handouts": [],
+      "triggers": []
+    },
+    {
+      "id": "c4s1-05",
+      "label": "C4S1 — The Rope Yard",
+      "kind": "escalation",
+      "order": 50,
+      "summary": "Urgent rescue/evidence encounter at the rope yard. The party intervene to save Dugweb's messenger from Valweg Operatives.",
+      "bodyMd": "### Operative voice cue\n\n**Voice:** Clipped, professional and impersonal. They use short commands, not threats or ideological slogans.\n\n- \"Finish the charge.\"\n- \"Upper route. Now.\"\n- \"Leave the bodies. Take the coat.\"\n- \"Witnesses in the yard. Withdraw by pairs.\"\n- \"You were not named. Walk away.\"\n\n**Response bank — if captured:**\n\n- \"I was given the yard, the man and the packet. No name came with them.\"\n- \"Council stores issue to half the city. You have proved I own boots.\"\n- \"Kill me, release me or give me to the watch. I cannot manufacture the answer you want.\"",
+      "notesMd": null,
+      "artifactRef": "scenes/c4s1-05-the-rope-yard",
+      "checkpoint": null,
+      "npcs": [
+        "npcs/dugwebs-messenger"
+      ],
+      "places": [
+        "places/valweg"
+      ],
+      "adversaries": [
+        "adversaries/valweg-operatives"
+      ],
+      "items": [],
+      "clueRefs": [],
+      "handoutRefs": [
+        "handout/handout-rope-yard-evidence-summary"
+      ],
+      "factionRefs": [
+        "factions/losweg-council-inner"
+      ],
+      "encounterRefs": [
+        "encounter/c4s1-rope-yard"
+      ],
+      "conceptRefs": [],
+      "forceRefs": [],
+      "subscenes": [
+        {
+          "id": "c4s1-05-sub-1",
+          "label": "Rescue at the Rope Yard",
+          "summary": "A timed combat/rescue against Valweg Operatives, built around the yard's terrain, with Korvann automatically reading the pursuit as constructed rather than opportunistic.",
+          "order": 1,
+          "purpose": "Deliver the session's combat content, protect (or fail to protect) the messenger and packet, and gather clue-graph-step-3 evidence.",
+          "location": "Valweg's rope yard — rope-drying frames (partial cover), a storage shed with a failing barricade, a raised wall walkway, coiled-rope difficult terrain, a crane with a releasable cargo net, an obvious entrance and a concealed timber withdrawal route.",
+          "pressure": "Round-by-round escalation drives urgency without requiring a lethal outcome. The Operatives are trained to withdraw, not fight to the death.",
+          "choices": [
+            "Prioritise the messenger, the packet, or capturing an Operative alive — the party can't optimise for all three at once.",
+            "Use the yard's terrain (frames for cover, the net as a trap, the walkway for height) or ignore it and fight in the open.",
+            "Pursue Operatives who begin withdrawing, or let them go and focus on the messenger/packet."
+          ],
+          "clues": [
+            "Korvann automatically recognises the pursuit as a constructed trail — the Operatives' positioning, timing, and knowledge of the yard show planning, not improvisation.",
+            "Evidence recovered (Operative equipment, tactics, and any capture/interrogation) establishes clue graph step 3: organised, state-adjacent operatives are involved — it does not establish who commands them beyond an intermediary."
+          ],
+          "failure": "No outcome here blocks the rest of the session, only changes what evidence and personnel the party carry forward.",
+          "exitState": "The encounter ends in Operative withdrawal, defeat, or (rarely) full escape — the messenger's fate and packet's location are set by dugweb_messenger_state.",
+          "npcs": [],
+          "adversaries": [
+            "adversaries/valweg-operatives"
+          ],
+          "places": [],
+          "items": [],
+          "beats": [
+            {
+              "id": "c4s1-05-sub-1-beat-1",
+              "label": "Open on the chase already in progress — the party arrive mid-pursuit, not before it starts.",
+              "desc": "",
+              "prose": "**Read aloud**\n\n> The lane opens on a long yard striped with drying frames. Wet rope hangs between them, thick as a wrist. A storage shed leans against the far wall. Its door jumps once under a blow from the other side, then holds. Five figures in dockside coats move through the yard with none of the noise or confusion of dockside thieves. One watches the raised walkway. Two are working at the shed. A third has placed himself where the obvious entrance leaves you exposed. He is already looking towards you.\n\n**Character prompt (DM-only) — Korvann, before initiative**\n\n> The trail into the yard is meant to be read: a dropped knife, blood at the obvious entrance, a clear boot-print turning towards movement behind the frames. You have followed a trail like this before. Its purpose is not concealment. It is to decide where the rescuer will look while the true attack approaches elsewhere. The raised walkway and the timber stacks are the danger.\n\nThis information is automatic. Give Korvann a moment to warn the party or act before initiative is rolled.\n\n**NPC performance — messenger, during combat**\n\n- \"If you are with them, come through the door and earn it!\"\n- \"There are two on the roofward side!\"\n- \"The packet does not leave this yard!\"\n- \"Thorlakk! If that name is yours, answer me!\"\n\n**Operative voice cue:** clipped, professional, impersonal. \"Finish the charge.\" / \"Upper route. Now.\" Full card is in this scene's notes.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-05-sub-1-beat-2",
+              "label": "Run the Battlefield Timing triggers: two Operatives press the messenger, two control the yard, one holds the walkway; by round's end one moves to the shed roof with oil, and the barricade begins failing by round two.",
+              "desc": "",
+              "prose": "**End of round 1**\n\n> Above the shed, an operative swings a small clay flask from beneath his coat. Even before it breaks, the smell of lamp oil reaches the yard.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-05-sub-1-beat-2b",
+              "label": "Round escalation — the shed door begins to fail.",
+              "desc": "End of round 2: the barricade tears open and the messenger is briefly exposed.",
+              "prose": "**End of round 2**\n\n> Wood tears from the shed door with a report like a snapped bone. Through the widening gap you see the messenger brace himself for the next blow.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-05-sub-1-beat-2c",
+              "label": "Round escalation — a measured withdrawal, not a rout.",
+              "desc": "If the operatives begin withdrawing, narrate a disciplined, covered retreat rather than a panic.",
+              "prose": "**If the operatives begin withdrawing**\n\n> Their retreat is not a rout. One moves; another covers. The yard empties in measured pieces.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-05-sub-1-beat-3",
+              "label": "Resolve the messenger's and packet's fates per the Continuity rules.",
+              "desc": "",
+              "prose": "**Read aloud — aftermath**\n\n> When the last weapon falls quiet, the yard fills again with ordinary sounds: rain ticking on the frames, rope shifting in the wind and someone inside the shed trying not to let you hear how hard they are breathing. Then the low bell sounds across Valweg.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-05-sub-1-beat-4",
+              "label": "Allow capture/interrogation if the party corners an Operative.",
+              "desc": "",
+              "prose": "**Response bank — if an operative is captured/interrogated**\n\n- \"I was given the yard, the man and the packet. No name came with them.\"\n- \"Council stores issue to half the city. You have proved I own boots.\"\n- \"Kill me, release me or give me to the watch. I cannot manufacture the answer you want.\"\n",
+              "sourceRef": null
+            }
+          ],
+          "facts": [
+            {
+              "id": "c4s1-05-fact-1",
+              "label": "The Operatives are trained and coordinated, not fanatics.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-05-fact-2",
+              "label": "The packet survives in the messenger's waxed coat lining even if he dies.",
+              "sourceRef": null
+            }
+          ],
+          "handouts": [
+            {
+              "id": "c4s1-05-sub-1-handout-1",
+              "label": "Rope-yard evidence summary",
+              "desc": "DM quick-reference only; no complete evidence handout until the party actually finds relevant items in play.",
+              "artifactRef": "handout/handout-rope-yard-evidence-summary"
+            }
+          ]
+        }
+      ],
+      "encounters": [],
+      "beats": [],
+      "facts": [],
+      "handouts": [],
+      "triggers": []
+    },
+    {
+      "id": "c4s1-06",
+      "label": "C4S1 — Dugweb's Charge",
+      "kind": "middle",
+      "order": 60,
+      "summary": "The messenger (or the recovered packet) delivers a briefing and a partial Oath-keeper revelation. The party receive Dugweb's written charge.",
+      "bodyMd": "### Messenger — full performance card\n\n**Voice:** Controlled urgency from a person trained to carry authority without displaying it. Gives precise answers, then checks how much he has exposed.\n\n**Physical habit:** Presses two fingers to his inner coat to confirm the packet remains there.\n\n**Wants:** To place Dugweb's charge in Thorlakk's hands and survive without turning the party into a public royal delegation.\n\n**Avoids:** Naming his contacts, claiming that Dugweb has already judged Mathr or explaining the complete Oath-keeper lineage.",
+      "notesMd": null,
+      "artifactRef": "scenes/c4s1-06-dugwebs-charge",
+      "checkpoint": null,
+      "npcs": [
+        "npcs/king-dugweb",
+        "npcs/dugwebs-messenger"
+      ],
+      "places": [
+        "places/valweg"
+      ],
+      "adversaries": [],
+      "items": [],
+      "clueRefs": [],
+      "handoutRefs": [
+        "handout/handout-dugwebs-written-charge"
+      ],
+      "factionRefs": [
+        "factions/house-mathr"
+      ],
+      "encounterRefs": [],
+      "conceptRefs": [],
+      "forceRefs": [],
+      "subscenes": [
+        {
+          "id": "c4s1-06-sub-1",
+          "label": "The Charge and the Bell",
+          "summary": "The party receive Dugweb's written charge, a partial revelation about the Oath-keeper line, and face a concealment choice, all while the low bell confirms their lateness if they followed the Scene 4 sign.",
+          "order": 1,
+          "purpose": "Deliver clue graph step 4 (altered audience personnel, three-week deadline) and set dugweb_messenger_state fully alongside the concealment-related tracking.",
+          "location": "Wherever the messenger or packet ends up — a safehouse, the Academy, or another location depending on dugweb_messenger_state.",
+          "pressure": "Time (the low bell) and trust (what to do with a king's private instructions to his own agent).",
+          "choices": [
+            "Read the charge openly, share it selectively, or keep it entirely private within the party.",
+            "Decide whether to reveal the messenger (if he survived) publicly, keep him hidden, or route him through the Academy or Maret.",
+            "Decide whether Mathr is told anything about the packet's recovery."
+          ],
+          "clues": [
+            "Handout 3 — Dugweb's written charge, establishing altered audience personnel around Mathr and the explicit three-week deadline (dugweb_arrival_clock).",
+            "A partial Oath-keeper revelation surfaces, tied to why the messenger's route passed the Oath-keeper mark in Scene 4 — kept partial, not resolved.",
+            "If the party followed the Scene 4 sign, the low bell rings here, confirming they will arrive late to the meeting Scene 7 reveals was never going to happen anyway."
+          ],
+          "failure": "None — this scene has no fail state. Every dugweb_messenger_state value still delivers Handout 3's content, since the packet survives regardless of the messenger's fate.",
+          "exitState": "dugweb_messenger_state is set; the party carry Dugweb's written charge and the three-week clock is now explicit to them.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            {
+              "id": "c4s1-06-sub-1-beat-1",
+              "label": "Establish who is briefing the party (messenger or recovered packet) based on Scene 5's outcome.",
+              "desc": "",
+              "prose": "**NPC performance — Messenger, opening lines**\n\n- \"Your mother's full name was [use canonical name if established]. If I have the wrong man, say so and I will die embarrassed.\"\n- \"I was told to find an Oath-keeper. I found an ambush and hoped the Oath-keeper might find me.\"\n- \"Dugweb sends a question, not a verdict.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-06-sub-1-beat-2",
+              "label": "Deliver Handout 3 in full.",
+              "desc": "",
+              "prose": "**Delivery instruction**\n\nPresent Handout 3 (Dugweb's written charge) in full, verbatim, as a player handout.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-06-sub-1-beat-3",
+              "label": "Offer the partial Oath-keeper revelation.",
+              "desc": "",
+              "prose": "**NPC performance — core briefing lines**\n\n- \"The reports from Lösweg have become more consistent every year and less useful with every agreement.\"\n- \"Different witnesses now remember the same phrases. None remembers learning them.\"\n- \"Mathr has arranged the annual welcome for sixty years. This year, people who have always spoken will not be there.\"\n- \"Dugweb arrives in three weeks.\"\n- \"Learn what Mathr intends. Do not accuse him on Dugweb's authority merely because suspicion has found a royal seal.\"\n- \"He may be disloyal. He may be compromised. He may believe he is preventing something worse. Your task is to know before others decide what you saw.\"\n\n**On Thorlakk's lineage:**\n\n- \"You and Dugweb carry surviving branches of an older obligation.\"\n- \"There are words Mathr can place in another man's mouth. There are words he can make a council remember differently. Some things must still be answered by one who carries the line.\"\n- \"That is all I was authorised to explain. It is also all I know without pretending.\"\n\n**Response bank — if asked who attacked him:**\n\n- \"Men who expected the watch to arrive after they had gone.\"\n- \"They knew my route, not my name. That troubles me more.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-06-sub-1-beat-4",
+              "label": "Ring the low bell if applicable, confirming lateness.",
+              "desc": "",
+              "prose": "Ring the low bell here if the party is running late, confirming the hour has moved on without dwelling on it.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-06-sub-1-beat-5",
+              "label": "Let the party decide what to do with the charge and the messenger's visibility.",
+              "desc": "",
+              "prose": "Ask the party where the messenger will go. Record the answer immediately in `dugweb_messenger_state` and record separately who knows he survived.\n",
+              "sourceRef": null
+            }
+          ],
+          "facts": [
+            {
+              "id": "c4s1-06-fact-1",
+              "label": "Dugweb's audience personnel around Mathr have changed.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-06-fact-2",
+              "label": "The three-week clock to Dugweb's arrival is now explicit and player-known.",
+              "sourceRef": null
+            }
+          ],
+          "handouts": [
+            {
+              "id": "c4s1-06-sub-1-handout-1",
+              "label": "Handout 3 — Dugweb's written charge",
+              "desc": "Observe the Jarl. Learn who speaks before him and who is no longer permitted to speak. Learn what has changed in the welcome prepared for me. Commit nothing to an official record until you know whose record it is.",
+              "artifactRef": "handout/handout-dugwebs-written-charge"
+            }
+          ]
+        }
+      ],
+      "encounters": [],
+      "beats": [],
+      "facts": [],
+      "handouts": [],
+      "triggers": []
+    },
+    {
+      "id": "c4s1-07",
+      "label": "C4S1 — The Meeting That Does Not Happen",
+      "kind": "middle",
+      "order": 70,
+      "summary": "The old speaking court investigation establishes that the Truthspeaker intended to attend and did not simply leave.",
+      "bodyMd": "### Civic officer — quick voice card\n\n**Voice:** Sympathetic, procedural, always turning urgency into an orderly next step.\n\n- \"You were right to raise this. We will preserve the court exactly as found.\"\n- \"The lower passage is unsafe until we have a surveyor.\"\n- \"Give me the names of everyone who knew of the meeting.\"\n- \"No, I cannot explain the gate record. That is why it will be examined.\"\n- \"Please do not mistake procedure for indifference. Procedure is how concern becomes useful.\"\n\n**Response bank — if the party push past:**\n\n- \"I will not threaten guests for seeking a missing man. I will ask whether damaging his last known scene helps him.\"",
+      "notesMd": null,
+      "artifactRef": "scenes/c4s1-07-the-meeting-that-does-not-happen",
+      "checkpoint": null,
+      "npcs": [
+        "npcs/the-truthspeaker"
+      ],
+      "places": [
+        "places/valweg"
+      ],
+      "adversaries": [],
+      "items": [],
+      "clueRefs": [],
+      "handoutRefs": [],
+      "factionRefs": [
+        "factions/losweg-council-inner"
+      ],
+      "encounterRefs": [],
+      "conceptRefs": [],
+      "forceRefs": [],
+      "subscenes": [
+        {
+          "id": "c4s1-07-sub-1",
+          "label": "What the Court Shows",
+          "summary": "Physical investigation of the old speaking court reveals preparation, drugging, struggle, and removal via a lower route; witnesses give calm but impossible accounts; officials are procedurally helpful in a way that closes the investigation down.",
+          "order": 1,
+          "purpose": "Deliver clue graph step 5 — the Truthspeaker intended to attend and did not simply leave — without revealing the Truthspeaker's current location.",
+          "location": "The old speaking court and its lower access routes.",
+          "pressure": "None mechanical; the pressure here is investigative and emotional — the growing realisation that \"helpful\" and \"informative\" are not the same thing in Valweg.",
+          "choices": [
+            "Search the court directly, question the present officials, or both.",
+            "Push on the officials' calm, impossible accounts, or accept them at face value.",
+            "Pursue the lower route physically, or treat it as confirmed without following it further this session."
+          ],
+          "clues": [
+            "Evidence of preparation: seating and privacy arranged for a meeting clearly expected to happen.",
+            "Evidence of drugging: a residue, a discarded cup, or similar trace consistent with the Truthspeaker being subdued rather than persuaded.",
+            "Evidence of a struggle: subtle but real — overturned or displaced items inconsistent with a calm departure.",
+            "Evidence of removal via a lower route bypassing the main hall.",
+            "Witness accounts are calm and specific but mutually impossible when compared closely.",
+            "Officials present are genuinely, procedurally helpful in a way that closes down rather than opens the investigation."
+          ],
+          "failure": "None of these clues are roll-gated behind a single check that can be failed outright — investigation should surface at least the preparation and lower-route evidence through description.",
+          "exitState": "The party know, with physical certainty, that the Truthspeaker was taken, not merely absent — and that Valweg's own procedures are working to contain that knowledge rather than pursue it.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            {
+              "id": "c4s1-07-sub-1-beat-1",
+              "label": "Establish the empty court and the waiting officials.",
+              "desc": "",
+              "prose": "**Read aloud**\n\n> The old speaking court is open to the rain on three sides, its roof held above a circle of worn stone benches. Nobody waits within it. A small fire has been laid beneath the shelter but never lit. Two cups stand under an overturned bowl. One place on the nearest bench is cleaner than the stone around it. The Truthspeaker prepared to meet you. The Truthspeaker is not here.\n\nAfter the players begin investigating, reveal details in response to where they look. Do not front-load all clues.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-07-sub-1-beat-2",
+              "label": "Let the party investigate physically — preparation, drugging, struggle, lower route.",
+              "desc": "",
+              "prose": "**Strong clue prose — bench and floor**\n\n> A dark strand is pinched beneath the bench: part of a formal witness-cord. The stone beside it has been wiped. In one narrow crack, where cloth could not reach, something rust-brown remains.\n\n**Strong clue prose — cups**\n\n> One cup smells faintly bitter beneath the rainwater. Not poison: a calming draught, strong enough to slow a frightened or struggling person.\n\n**Strong clue prose — lower door**\n\n> The side door fits the old stone so closely that it disappears when shut. Its lower edge has recently scraped through settled grit. The passage beyond descends towards the older foundations.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-07-sub-1-beat-3",
+              "label": "Offer witness accounts that are calm and individually convincing but collectively impossible.",
+              "desc": "",
+              "prose": "**Nearby witnesses — voice cues and lines**\n\nThe witnesses are not knowingly lying. Each is calm, helpful and slightly relieved when an official explanation is offered.\n\nMarket porter:\n\n- \"He left alone. I remember the witness-cord against his coat.\"\n- \"Which direction? Towards the civic road, I think. I was lifting by then.\"\n\nCourt cleaner:\n\n- \"Two Academy servants helped him. He had taken ill.\"\n- \"Their faces? Academy faces. You know the sort.\"\n\nClerk:\n\n- \"There was a council carriage. Or perhaps I heard one. The court carries sound strangely.\"\n- \"The departure entry says this morning. If the book says it, someone saw him.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-07-sub-1-beat-4",
+              "label": "Let officials be helpfully, procedurally unhelpful.",
+              "desc": "",
+              "prose": "**NPC performance — Civic officer**\n\n- \"You were right to raise this. We will preserve the court exactly as found.\"\n- \"The lower passage is unsafe until we have a surveyor.\"\n- \"Give me the names of everyone who knew of the meeting.\"\n- \"No, I cannot explain the gate record. That is why it will be examined.\"\n- \"Please do not mistake procedure for indifference. Procedure is how concern becomes useful.\"\n\n**Response bank — if the party push past:**\n\n- \"I will not threaten guests for seeking a missing man. I will ask whether damaging his last known scene helps him.\"\n\n**Transition**\n\n> Before the disagreement can settle, measured footsteps enter the court. A council officer in formal dress stops at its edge, looks once at the unlit fire, and presents a sealed invitation in Mathr's name.\n",
+              "sourceRef": null
+            }
+          ],
+          "facts": [
+            {
+              "id": "c4s1-07-fact-1",
+              "label": "The Truthspeaker was removed, not simply absent.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-07-fact-2",
+              "label": "Valweg's institutions are managing this quietly rather than raising alarm.",
+              "sourceRef": null
+            }
+          ],
+          "handouts": []
+        }
+      ],
+      "encounters": [],
+      "beats": [],
+      "facts": [],
+      "handouts": [],
+      "triggers": []
+    },
+    {
+      "id": "c4s1-08",
+      "label": "C4S1 — The Summons and Preparation",
+      "kind": "middle",
+      "order": 80,
+      "summary": "A formal council summons bearing an appropriated version of the Truthspeaker's account arrives. The party make explicit preparation decisions before the Council.",
+      "bodyMd": null,
+      "notesMd": null,
+      "artifactRef": "scenes/c4s1-08-the-summons-and-preparation",
+      "checkpoint": null,
+      "npcs": [
+        "npcs/jarl-mathr",
+        "npcs/council-speaker"
+      ],
+      "places": [
+        "places/valweg"
+      ],
+      "adversaries": [],
+      "items": [],
+      "clueRefs": [],
+      "handoutRefs": [
+        "handout/handout-council-summons"
+      ],
+      "factionRefs": [
+        "factions/losweg-council-inner"
+      ],
+      "encounterRefs": [],
+      "conceptRefs": [],
+      "forceRefs": [],
+      "subscenes": [
+        {
+          "id": "c4s1-08-sub-1",
+          "label": "The Summons",
+          "summary": "The party receive a formal council summons that claims a preliminary account was already supplied and affirmed by the Truthspeaker's office, and must decide whether to attend, prepare, or refuse.",
+          "order": 1,
+          "purpose": "Deliver clue graph step 6 — the Truthspeaker's office's account has already been appropriated — and set up the Council scene's stakes explicitly.",
+          "location": "Wherever the party are staying or working at this point in the session.",
+          "pressure": "Time before the Council convenes, and the discomfort of preparing a defence against a story built partly from evidence they themselves surfaced.",
+          "choices": [
+            "Attend and prepare a response, attend without preparing, or refuse to attend.",
+            "Decide what to reveal and what to hold back at the Council, based on ragnfridd_account_state and everything gathered so far.",
+            "If refusing: accept that the council proceeds without them."
+          ],
+          "clues": [
+            "Handout 4 — Council summons: the party are formally described as having prevented Vane's unlawful removal and misappropriation of protected cultural objects; the summons claims a preliminary account was already supplied and affirmed by the Truthspeaker's office."
+          ],
+          "failure": "If the party refuse the summons outright, the Council of Valweg proceeds without them in the public record — but Mathr personally sends a separate, private invitation shortly after. Refusal is a real branch, not a dead end.",
+          "exitState": "The party are either preparing to attend the Council on the council's terms, on Mathr's personal invitation after an initial refusal, or (rare) declining entirely.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            {
+              "id": "c4s1-08-sub-1-beat-1",
+              "label": "Deliver the summons and let its claimed-account language land.",
+              "desc": "",
+              "prose": "**Read aloud — summons delivery**\n\nThe formal officer should read only the salutation and request, then hand over the written summons (Handout 6):\n\n> \"The Council of Valweg requests the presence of those who acted in defence of Lösweg. The sitting begins at the evening bell. Your attendance is honoured, not compelled.\"\n\n**Response bank — if challenged about the wording:**\n\n- \"I carried the document. I did not compose the account.\"\n- \"The office of the Truthspeaker supplied the preliminary statement. That is what the seal affirms.\"\n- \"If it is wrong, the council is inviting precisely those able to correct it.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-08-sub-1-beat-2",
+              "label": "Give the party real preparation time — this is a legitimate planning scene, not a formality.",
+              "desc": "",
+              "prose": "**Read aloud — preparation framing**\n\n> You have enough time to choose what Valweg will see, not enough time to make every choice safe. The summons is public. The Truthspeaker's message is private. The messenger may still be hunted. Mathr has asked for your account in a room where his version already has a seat.\n\nThen stop speaking. Put the explicit preparation questions from Scene 8 in front of the players and give them real discussion time.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-08-sub-1-beat-3",
+              "label": "If refused, resolve the council-proceeds-without-them branch and Mathr's personal invitation.",
+              "desc": "",
+              "prose": "If refused, resolve the council-proceeds-without-them branch and Mathr's personal invitation.\n",
+              "sourceRef": null
+            }
+          ],
+          "facts": [
+            {
+              "id": "c4s1-08-fact-1",
+              "label": "The council's summons already asserts an account from the Truthspeaker's office that the office never actually gave through the party.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-08-fact-2",
+              "label": "Mathr personally intervenes if the party initially refuse.",
+              "sourceRef": null
+            }
+          ],
+          "handouts": [
+            {
+              "id": "c4s1-08-sub-1-handout-1",
+              "label": "Handout 4 — Council summons",
+              "desc": "The party are formally described as having prevented Vane's unlawful removal and misappropriation of protected cultural objects; the summons claims a preliminary account was already supplied and affirmed by the Truthspeaker's office.",
+              "artifactRef": "handout/handout-council-summons"
+            }
+          ]
+        }
+      ],
+      "encounters": [],
+      "beats": [],
+      "facts": [],
+      "handouts": [],
+      "triggers": []
+    },
+    {
+      "id": "c4s1-09",
+      "label": "C4S1 — The Council of Valweg",
+      "kind": "climax",
+      "order": 90,
+      "summary": "The session's climactic public hearing. Mathr delivers public gratitude and an official account, invites correction, may face direct challenge, and makes his offer.",
+      "bodyMd": "### Mathr — full performance card\n\n**Voice:** Courteous, attentive and specific. He speaks softly enough that the room must listen. He never mocks weak evidence and never denies a fact he can safely absorb.\n\n**Physical habit:** Turns towards whoever is speaking and lets the recorder finish before responding. When he corrects someone, he corrects the record rather than the person.\n\n**Wants publicly:** Recover the objects, find Vane and the Truthspeaker, thank the party and establish a credible account.\n\n**Wants privately:** Make the party improve his frame with accurate detail; learn what private evidence they possess; place any subsequent investigation within routes he can observe.\n\n**Avoids:** Direct lies that can be disproved, overt threats, premature interest in Thorlakk's lineage and any complete claim about why the anchors matter.\n\nOpening gratitude:\n\n- \"You acted in Lösweg when Lösweg's own servants failed to act. Whatever we dispute tonight, that remains worthy of thanks.\"\n- \"I will not ask strangers to carry the embarrassment of our officers.\"\n- \"Correct us freely. A grateful account is still a poor account if it is wrong.\"\n\nWhen the party correct details:\n\n- \"Record the correction.\"\n- \"Then we are indebted for precision as well as courage.\"\n- \"That distinction matters. Thank you.\"\n- \"So: the object was already loaded, but its destination was not disclosed to you. Have I understood?\"\n\nWhen accused of ordering Vane:\n\n- \"That is a grave claim. I will not insult it by pretending outrage is an answer.\"\n- \"Which order bearing my hand have you seen?\"\n- \"Who heard me give the command?\"\n- \"Did Vane name me, or did he use authority that ought to have served me?\"\n- \"You may be right. But if I enter certainty where you have brought suspicion, I make your account easier to destroy.\"\n- \"Tell the council what you know. Allow the council to distinguish it from what all of us fear may follow.\"\n\nWhen shown the Truthspeaker's private message:\n\n- \"Then he believed Vane acted under my authority. That is not the same as hearing my order, but it is not nothing. Enter the wording exactly.\"\n- \"Why did he ask you to conceal this meeting from the council?\"\n- \"I advised him to rest. He rarely mistook advice for instruction.\"\n\nWhen told the Truthspeaker disappeared:\n\n- \"He left Valweg under his own authority to continue his enquiries into Vane's movements. I advised him to rest. He did not take my advice.\"\n- \"If he failed an arranged meeting, that changes the matter.\"\n- \"Speaker, issue a search under the council's seal. Ask the Academy to name one observer of its own.\"\n\nWhen challenged with rope-yard evidence:\n\n- \"Standard issue proves access to our stores. In this city that narrows the field to an uncomfortable number.\"\n- \"Were any taken alive?\"\n- \"You have evidence of organisation. I agree. Do not weaken it by naming the organiser before we know.\"\n\nWhen Dugweb is invoked:\n\n- \"Dugweb is honoured here because he has never needed borrowed certainty.\"\n- \"If you carry his words, speak them. If you carry concern for him, do not dress it in his authority.\"\n- \"His welcome will proceed according to custom.\"\n\nWhen asked about the altered ceremony:\n\n- \"Custom is not stillness. Officers age, witnesses travel and forms are amended.\"\n- \"Name the omitted response, and the recorders will find when it last carried force.\"\n\n### Council speaker — quick voice card\n\n**Voice:** Formal, economical and convinced that a stable record is a public good.\n\n- \"The council recognises those whose intervention prevented further loss at the Maw.\"\n- \"Captain Aldric Vane supervised the movement. His authority to do so is now disputed.\"\n- \"The office of the Truthspeaker supplied a preliminary account before departing on further enquiry.\"\n- \"The council asks for correction of fact before it considers the matter of responsibility.\"",
+      "notesMd": null,
+      "artifactRef": "scenes/c4s1-09-the-council-of-valweg",
+      "checkpoint": null,
+      "npcs": [
+        "npcs/jarl-mathr",
+        "npcs/council-speaker"
+      ],
+      "places": [
+        "places/valweg"
+      ],
+      "adversaries": [],
+      "items": [],
+      "clueRefs": [],
+      "handoutRefs": [
+        "handout/handout-mathrs-official-account"
+      ],
+      "factionRefs": [
+        "factions/losweg-council-inner"
+      ],
+      "encounterRefs": [],
+      "conceptRefs": [],
+      "forceRefs": [],
+      "subscenes": [
+        {
+          "id": "c4s1-09-sub-1",
+          "label": "Gratitude, Account, and Invitation",
+          "summary": "Mathr opens with public gratitude toward the party and delivers his official account of events, then formally invites correction.",
+          "order": 1,
+          "purpose": "Establish clue graph step 7 — Mathr's frame accepts Vane's acts while separating his own authorship from them — and give the party their first real opening to respond.",
+          "location": "The council chamber, in open session.",
+          "pressure": "Social, not physical. Every word here is being recorded as the official account of this session's events.",
+          "choices": [
+            "Accept the account as given, correct specific details, or challenge it outright.",
+            "Decide how much of the party's private evidence (the Truthspeaker's message, the rope-yard operatives, the messenger, the phial) to introduce publicly."
+          ],
+          "clues": [
+            "Handout 7 — Mathr's official account (DM performance/reference): Vane acted alone or under limited, deniable influence; the council is grateful to the party; nothing in the account requires Mathr's personal knowledge or order.",
+            "Clue graph step 7: the hearing demonstrates Mathr's frame in action — Vane's acts are accepted, Mathr's authorship is kept separate."
+          ],
+          "failure": "None — this subscene cannot be failed, only navigated differently. Every branch (accept/correct/challenge) leads into Subscene 9.2.",
+          "exitState": "The party have stated their position relative to the official account, publicly, on the record.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            {
+              "id": "c4s1-09-sub-1-beat-1",
+              "label": "Mathr's public gratitude, delivered warmly and specifically.",
+              "desc": "",
+              "prose": "**Read aloud — entrance**\n\n> The council chamber is warm, crowded and brighter than the rain-dark streets outside. This is no hidden tribunal. Household representatives stand beside civic officers; Academy witnesses sit within sight of the recorders; every word will leave with someone. Two places remain empty. One bears Vane's captain's token. The other is marked by a dark witness-cord. Mathr sits among the councillors rather than above them. When you enter, he stands.\n\n**Council speaker — quick voice cue:** formal, economical. \"The council recognises those whose intervention prevented further loss at the Maw.\" Full card is in this scene's notes.\n\n**NPC performance — Mathr, opening gratitude**\n\n- \"You acted in Lösweg when Lösweg's own servants failed to act. Whatever we dispute tonight, that remains worthy of thanks.\"\n- \"I will not ask strangers to carry the embarrassment of our officers.\"\n- \"Correct us freely. A grateful account is still a poor account if it is wrong.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-09-sub-1-beat-2",
+              "label": "Mathr's official account (Handout 7), delivered as performance.",
+              "desc": "",
+              "prose": "**NPC performance — Council speaker, delivering the account**\n\n- \"Captain Aldric Vane supervised the movement. His authority to do so is now disputed.\"\n- \"The office of the Truthspeaker supplied a preliminary account before departing on further enquiry.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-09-sub-1-beat-3",
+              "label": "The formal invitation to correct the record.",
+              "desc": "",
+              "prose": "**Response bank — Council speaker, inviting correction**\n\n- \"The council asks for correction of fact before it considers the matter of responsibility.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-09-sub-1-beat-4",
+              "label": "The party's response, whatever form it takes.",
+              "desc": "",
+              "prose": "**Response bank — Mathr, when the party correct details**\n\n- \"Record the correction.\"\n- \"Then we are indebted for precision as well as courage.\"\n- \"That distinction matters. Thank you.\"\n- \"So: the object was already loaded, but its destination was not disclosed to you. Have I understood?\"\n",
+              "sourceRef": null
+            }
+          ],
+          "facts": [
+            {
+              "id": "c4s1-09-fact-1",
+              "label": "Mathr's account is generous toward the party and narrow about himself.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-09-fact-2",
+              "label": "Nothing here is stated as an outright lie — it's an accurate account with a deliberate gap.",
+              "sourceRef": null
+            }
+          ],
+          "handouts": [
+            {
+              "id": "c4s1-09-sub-1-handout-1",
+              "label": "Handout 7 — Mathr's official account",
+              "desc": "DM performance/reference; see handout artefact.",
+              "artifactRef": "handout/handout-mathrs-official-account"
+            }
+          ]
+        },
+        {
+          "id": "c4s1-09-sub-2",
+          "label": "The Empty Seats and Mathr's Offer",
+          "summary": "Two empty seats (Vane, the Truthspeaker) go unexplained until raised; character-specific revelations surface; Mathr makes his closing offer.",
+          "order": 2,
+          "purpose": "Deliver clue graph step 8 (character-specific observations) and set mathr_offer_state.",
+          "location": "The same council chamber, continuing the hearing.",
+          "pressure": "The empty seats are a visible, unaddressed fact the party can choose to name or not — naming them is itself a form of challenge.",
+          "choices": [
+            "Ask about the two empty seats (Vane's and the Truthspeaker's) or let them pass unremarked.",
+            "Reveal or withhold specific evidence (the private Truthspeaker message, the rope-yard operatives, the messenger, the phial); accuse Mathr directly or not; offer corrections; agree or decline to help locate Vane.",
+            "Accept, accept-with-conditions, delay, or refuse Mathr's closing offer."
+          ],
+          "clues": [
+            "The two empty seats belong to Vane and the Truthspeaker — neither is explained by Mathr unless the party raise it.",
+            "Ragnfrid: the institutional language of Mathr's account has already travelled — phrasing recognisable from the Academy's own record-keeping.",
+            "Korvann: Vane himself is the conspicuous trail — too visible, too easy to blame, in a way that reads as designed.",
+            "Xyrrathh: the decisive action was the objects' removal from their positions, not merely their movement south.",
+            "Rowan: Mathr's seat in this chamber stands, physically and structurally, over an older structural line — echoing Scene 2's architectural recognition.",
+            "Thorlakk: the recognised answering role for the Oath-keeper line is conspicuously missing from the chamber's formal audience.",
+            "Mathr's questions to the party are DM-flexible prompts, improvised around what the party actually raised."
+          ],
+          "failure": "None of the character-specific observations are roll-gated; deliver each as the relevant player's moment regardless of how the hearing has gone so far.",
+          "exitState": "mathr_offer_state is set (accepted, accepted_with_conditions, delayed, or refused), and the hearing closes.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            {
+              "id": "c4s1-09-sub-2-beat-1",
+              "label": "Let the empty seats sit unremarked until someone raises them.",
+              "desc": "",
+              "prose": "Let the empty seats sit unremarked until someone raises them. One bears Vane's captain's token; the other is marked by a dark witness-cord.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-09-sub-2-beat-2a",
+              "label": "Character prompt — Ragnfrid",
+              "desc": "Deliver privately at a natural pause, not as a simultaneous list.",
+              "prose": "**Character prompt (DM-only) — Ragnfrid**\n\n> You hear phrases from the Academy's restrained formulation in the council account. The wording has travelled faster than you did.\n\nIf he invoked Contradiction, Mathr may say:\n\n> \"Then Lösweg is fortunate to have two accounts where one would have been easier.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-09-sub-2-beat-2b",
+              "label": "Character prompt — Xyrrathh",
+              "desc": "Deliver privately at a natural pause, not as a simultaneous list.",
+              "prose": "**Character prompt (DM-only) — Xyrrathh**\n\n> When the objects are named, the whispers align with unusual clarity: **Not carried to the place. Carried from their places.** For an instant the absences seem more definite than the objects themselves.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-09-sub-2-beat-2c",
+              "label": "Character prompt — Rowan",
+              "desc": "Deliver privately at a natural pause, not as a simultaneous list.",
+              "prose": "**Character prompt (DM-only) — Rowan**\n\n> Beneath Mathr's place, the oldest foundation makes the unfinished inward turn. His seat was positioned over something older than his office.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-09-sub-2-beat-2d",
+              "label": "Character prompt — Korvann",
+              "desc": "Deliver privately at a natural pause, not as a simultaneous list.",
+              "prose": "**Character prompt (DM-only) — Korvann**\n\n> Vane is visible in every part of this account: his route, his authority, his flight. The pattern is familiar. Vane may be guilty, but he is also the trail Mathr wants followed.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-09-sub-2-beat-2e",
+              "label": "Character prompt — Thorlakk",
+              "desc": "Deliver privately at a natural pause, not as a simultaneous list.",
+              "prose": "**Character prompt (DM-only) — Thorlakk**\n\n> When the annual welcome is named, the formal response is abbreviated. A recognised Oath-keeper should answer for those who cannot safely contradict the speaker. That answer has been removed.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-09-sub-2-beat-3",
+              "label": "Improvise Mathr's questions around what the party actually revealed or withheld.",
+              "desc": "",
+              "prose": "**Response bank — Mathr, when accused of ordering Vane**\n\n- \"That is a grave claim. I will not insult it by pretending outrage is an answer.\"\n- \"Which order bearing my hand have you seen?\"\n- \"Who heard me give the command?\"\n- \"Did Vane name me, or did he use authority that ought to have served me?\"\n- \"You may be right. But if I enter certainty where you have brought suspicion, I make your account easier to destroy.\"\n- \"Tell the council what you know. Allow the council to distinguish it from what all of us fear may follow.\"\n\n**Response bank — when shown the Truthspeaker's private message**\n\n- \"Then he believed Vane acted under my authority. That is not the same as hearing my order, but it is not nothing. Enter the wording exactly.\"\n- \"Why did he ask you to conceal this meeting from the council?\"\n- \"I advised him to rest. He rarely mistook advice for instruction.\"\n\n**Response bank — when told the Truthspeaker disappeared**\n\n- \"He left Valweg under his own authority to continue his enquiries into Vane's movements. I advised him to rest. He did not take my advice.\"\n- \"If he failed an arranged meeting, that changes the matter.\"\n- \"Speaker, issue a search under the council's seal. Ask the Academy to name one observer of its own.\"\n\n**Response bank — when challenged with rope-yard evidence**\n\n- \"Standard issue proves access to our stores. In this city that narrows the field to an uncomfortable number.\"\n- \"Were any taken alive?\"\n- \"You have evidence of organisation. I agree. Do not weaken it by naming the organiser before we know.\"\n\n**Response bank — when Dugweb is invoked**\n\n- \"Dugweb is honoured here because he has never needed borrowed certainty.\"\n- \"If you carry his words, speak them. If you carry concern for him, do not dress it in his authority.\"\n- \"His welcome will proceed according to custom.\"\n\n**Response bank — when asked about the altered ceremony**\n\n- \"Custom is not stillness. Officers age, witnesses travel and forms are amended.\"\n- \"Name the omitted response, and the recorders will find when it last carried force.\"\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-09-sub-2-beat-4",
+              "label": "Deliver Mathr's offer and resolve mathr_offer_state.",
+              "desc": "",
+              "prose": "**NPC performance — Mathr's offer**\n\n- \"Help us find Vane. Use our records, question our officers and travel under the council's protection.\"\n- \"Accept with conditions if you must. Sensible people rarely accept authority without them.\"\n- \"Refuse, and I will not call refusal guilt. But the road will remain, and Vane will remain upon it.\"\n- \"You believe I have shaped the search. Very well. Walk it with your eyes open and tell me where the shape becomes a cage.\"\n\n**If the party refuse to attend, preserve Mathr's voice through a short private message:**\n\n> \"I will not compel testimony from those who believe the record compromised. I ask only that you meet me before absence becomes the only correction entered beside your names.\"\n\n**Transition to the closing image**\n\nOnce the players have answered — or deliberately declined to answer — Mathr turns from them to the room. Do not continue cross-examination after this point unless a player interrupts him.\n",
+              "sourceRef": null
+            }
+          ],
+          "facts": [
+            {
+              "id": "c4s1-09-fact-3",
+              "label": "Vane's and the Truthspeaker's seats are both empty for reasons the hearing does not explain.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-09-fact-4",
+              "label": "Mathr's offer is genuine, not a trap — but its terms depend on what the party revealed.",
+              "sourceRef": null
+            }
+          ],
+          "handouts": []
+        }
+      ],
+      "encounters": [],
+      "beats": [],
+      "facts": [],
+      "handouts": [],
+      "triggers": []
+    },
+    {
+      "id": "c4s1-10",
+      "label": "C4S1 — Valweg's Rightful Conclusion",
+      "kind": "closing",
+      "order": 100,
+      "summary": "Mathr's closing public statement ends the session on the required closing image. The doors close because of rain, not imprisonment.",
+      "bodyMd": null,
+      "notesMd": null,
+      "artifactRef": "scenes/c4s1-10-valwegs-rightful-conclusion",
+      "checkpoint": null,
+      "npcs": [
+        "npcs/jarl-mathr"
+      ],
+      "places": [
+        "places/valweg"
+      ],
+      "adversaries": [],
+      "items": [],
+      "clueRefs": [],
+      "handoutRefs": [],
+      "factionRefs": [
+        "factions/losweg-council-inner"
+      ],
+      "encounterRefs": [],
+      "conceptRefs": [],
+      "forceRefs": [],
+      "subscenes": [
+        {
+          "id": "c4s1-10-sub-1",
+          "label": "The Closing Statement",
+          "summary": "Mathr delivers a brief closing public statement; the session ends on its required image; outstanding decisions are named; the doors close because of rain.",
+          "order": 1,
+          "purpose": "Land the session's required closing beat and hand off cleanly to Session 2.",
+          "location": "The council chamber, as the hearing disperses.",
+          "pressure": "None — purely a landing beat.",
+          "choices": [],
+          "clues": [],
+          "failure": "None.",
+          "exitState": "The session ends with the closing image delivered and the outstanding decisions named aloud: ragnfridd_account_state, xyrrath_maret_access, dugweb_messenger_state, mathr_offer_state, and the dugweb_arrival_clock at three weeks remaining, unless play established a shorter interval.",
+          "npcs": [],
+          "adversaries": [],
+          "places": [],
+          "items": [],
+          "beats": [
+            {
+              "id": "c4s1-10-sub-1-beat-1",
+              "label": "Mathr delivers a short, public closing statement.",
+              "desc": "",
+              "prose": "**Read aloud — Mathr's closing statement**\n\n> \"Lösweg has been fortunate in its strangers. They found a theft we had not yet seen. They preserved what could be preserved. They brought us questions when one of our own gave us only answers.\"\n>\n> He glances towards the Truthspeaker's empty place.\n>\n> \"We shall find Aldric Vane. We shall find our Truthspeaker. And, with the help of those gathered here, we shall return what belongs to Lösweg.\"\n\nAllow any immediate player response.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-10-sub-1-beat-2",
+              "label": "The chamber disperses; doors close as rain begins outside — an ordinary, practical closure, not a detention.",
+              "desc": "",
+              "prose": "**Read aloud — closing**\n\n> The room accepts this. Not magically. Not unwillingly. Mathr has promised to do exactly what you want: find the missing, recover the stolen and correct the record. Around you, councillors rise as an attendant closes the great doors against the rain.\n>\n> Valweg had not denied your account. It had listened carefully, corrected the details, thanked you for your courage—and made Mathr its rightful conclusion.\n",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-10-sub-1-beat-3",
+              "label": "Name the session's outstanding decisions explicitly for the table.",
+              "desc": "",
+              "prose": "**Required end-of-session tracker prompt**\n\nBefore the session artefact is marked complete, record:\n\n- Ragnfrid's account state;\n- Xyrrathh's decision about Maret's copy;\n- the messenger's state and who knows he survived;\n- whether the private Truthspeaker message was revealed;\n- whether Mathr was directly accused;\n- whether Dugweb's authority was invoked;\n- whether the phial was exposed;\n- Mathr's offer state;\n- which rope-yard operatives escaped or were captured;\n- which speaking-court clues the party found;\n- the party's stated next priority.\n",
+              "sourceRef": null
+            }
+          ],
+          "facts": [
+            {
+              "id": "c4s1-10-fact-1",
+              "label": "Nothing about the closing is coercive — the doors close for weather, not to hold anyone.",
+              "sourceRef": null
+            },
+            {
+              "id": "c4s1-10-fact-2",
+              "label": "The three-week clock to Dugweb's arrival begins here and does not advance further just because the session ended.",
+              "sourceRef": null
+            }
+          ],
+          "handouts": []
+        }
+      ],
+      "encounters": [],
+      "beats": [],
+      "facts": [],
+      "handouts": [],
+      "triggers": []
+    }
+  ],
+  "threads": [],
+  "checkpoints": []
+}

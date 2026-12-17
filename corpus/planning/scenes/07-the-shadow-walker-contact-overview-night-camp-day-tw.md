@@ -1,411 +1,229 @@
 ---
-id: scene/07-the-shadow-walker-contact-overview-night-camp-day-tw
+id: scenes/07-shadow-walker-contact
 proposal_type: scene
-title: |-
-  07 — The Shadow-Walker Contact
-
-  Overview
-
-  Night camp, day tw
+chapter: chapters/the-road-north
+sequence: 7
+title: 07 — The Shadow-Walker Contact
 status: promoted
 canonical: provisional
 visibility: dm-only
-created_at: '2026-06-29T13:45:21.041Z'
-gateway_build: 'karsac-registry@1.0.0#2026-06-29T10:56:57.392Z'
-corpus_named: null
-corpus_anchor_entity: null
-corpus_stub_level: null
-corpus_coverage_level: null
-corpus_policy_id: null
-source_prompt: >-
-  07 — The Shadow-Walker Contact
-
-
-  Overview
-
-
-  Night camp, day two or three on the road. The party become aware they are
-  being tracked — something moves when they move, a fire found still warm, a
-  presence in treeline that does not commit. Then a document, left where only
-  the party would find it. Written in Yngondi.
-
-
-  Scene Detail
-
-
-  Purpose: Tension and intelligence beat. First Shadow-Walker contact. Seeds the
-  combat encounter and the cosmological thread.
-
-
-  Location: Road camp, night, day two or three.
-
-
-  Pressure: Something moves when the party moves. A fire found still warm. A
-  presence in the treeline that does not commit to approach. Then — left where
-  only the party would find it — a document in Yngondi script. A report about
-  the party, accurate in every detail. Xyrrathh's phial named as the bound
-  thing. Journey origin noted as Halvash. Addressed not to a location but to a
-  name. Not Mathr's name.
-
-
-  Choices: Examine the document (partial translation available through
-  Xyrrathh's phial connection); leave it (information remains inaccessible);
-  attempt to track the Shadow-Walkers (dangerous in the dark, not recommended);
-  camp defensively (correct response, combat still coming).
-
-
-  Clues: The document bears a second seal — not a signet ring, a shape. The
-  shape matches the gap in the Maw pattern. Xyrrathh's staff responds to the
-  document being read aloud — a single vibration, nothing more. Ragnfrid feels
-  the script is Yngondi but the cadence is older than the language.
-
-
-  Failure: No failure state in this scene. The information is the event. The
-  combat is the consequence.
-
-
-  Exit State: The party hold a document that tells them the Shadow-Walkers are
-  not Mathr's agents. They answer to something older. The report was meant to go
-  north. It went nowhere. That gap is now being noticed.
-
-
-  DM-Only
-
-
-  Handout: H-CH3-01 (Yngondi report). The name the report is addressed to is not
-  yet named in the corpus — DM decision required before play. The second seal
-  shape matching the Maw gap is the critical cosmological tell: the
-  Shadow-Walker operation and the artefact network are connected at source, not
-  through Mathr. The Shadow-Walkers let themselves be found because the report
-  going silent is more alarming to them than the party knowing they are there.
-route_profile: state
-validation:
-  status: pass
-  issues: []
-repair_log:
-  pruned_sections: []
-  auto_repairs: []
-  false_positives_suppressed: []
+tags: {}
+table_order_note: >-
+  Outline sequence lists this as Scene 8, after The Messenger. At table this
+  session, it is being run immediately after Scene 5 (The Smoothed Settlement)
+  and before The Helpful Local / The Messenger, per the session-pacing decision
+  to end the night on this beat as a cliffhanger. The Helpful Local and The
+  Messenger move to after Scene 9 (Combat) next session. Flagging the deviation
+  rather than silently renumbering the master outline.
 related:
-  chapters: []
-  sessions: []
+  chapters:
+    - the-road-north
+  places: []
+  npcs: []
   factions:
     - factions/shadow-walkers
-  places:
-    - places/kroshonok
-    - places/isle-of-mist
-    - places/torweg/council-archives
-    - places/pryzi-mountain-vault
-  npcs:
-    - npcs/jarl-mathr
-    - npcs/the-sea-hag
-    - npcs/threshold-bound-echo
-    - npcs/floki
-    - npcs/edvar-solm
   items:
-    - the-bone-disc
-    - the-pryzi-key
-    - items/the-pryzi-key
     - items/the-bone-disc
-    - items/mathr-token
-    - items/brynjas-ledger
-    - items/the-black-question
-  scenes: []
-  adversaries: []
-  threads: []
-  events:
-    - events/halvash-alley-fight
-    - events/chapter-2-close
+  adversaries:
+    - adversaries/yngondi-shadow-walker
+  events: []
 promote_target: corpus/planning/scenes
-summary: |-
-  07 — The Shadow-Walker Contact
-
-  Overview
-
-  Night camp, day tw
-ai_review:
-  model: claude-sonnet-4-6
-  reviewed_at: '2026-06-29T21:32:48.909Z'
-  verdict: fail
-  summary: >-
-    The proposal contains several lore-critical errors — most significantly
-    misattributing Shadow-Walker allegiance to Mathr (when canon establishes
-    they serve Vishara/the Yantravaq), conflating Xyrrathh's phial and staff as
-    a single translation tool (Xyrrathh is not established in canon), and
-    treating Halvash as a "lost city erased from maps" when canon treats it as a
-    functioning harbour with an active harbourmaster. The structure is otherwise
-    strong and usable, but these contradictions need resolution before
-    promotion.
-  recommendations:
-    - id: R01
-      severity: error
-      type: note
-      description: >-
-        Canon (shadow-walkers, jarl-mathr, pryzi-mountain-vault) is explicit:
-        the Shadow-Walkers are Vishara's/Yantravaq's operatives — not Mathr's.
-        The chapter's central premise ('they are not acting on Jarl Mathr's
-        orders' as a *revelation*) only works if the party currently believes
-        the Shadow-Walkers ARE Mathr's agents. This is not an established player
-        belief in the canon knowledge tags. The DM must decide: either add a
-        prior scene/tag where the party has incorrectly assumed Mathr controls
-        the Shadow-Walkers, or reframe the revelation as 'they serve a power
-        older and stranger than any jarl' without implying Mathr connection.
-        This cannot be fixed by a text patch alone — it requires a structural
-        framing decision.
-      applied: true
-    - id: R02
-      severity: error
-      type: text_patch
-      description: >-
-        Halvash is described as 'a lost city erased from maps' in the Second Act
-        escalation. Canon (edvar-solm, halvash-alley-fight references
-        throughout) establishes Halvash as a functioning harbour city with an
-        active harbourmaster, a Cobalt Soul archive, and a dock from which the
-        party recently departed. Calling it 'lost' and 'erased from maps'
-        directly contradicts this.
-      find: its origin in *Halvash* (a lost city erased from maps)
-      replace: >-
-        its origin in *Halvash* (a city the party knows — but whose archive
-        holds things older than anyone there admits)
-      applied: true
-    - id: R03
-      severity: error
-      type: note
-      description: >-
-        'Xyrrathh's phial' and 'Xyrrathh's staff' are referenced repeatedly
-        across Scenes 2, the Escalation, and the Turn as translation aids and
-        reactive objects. Xyrrathh does not appear in any canon entity provided.
-        Before this chapter can be promoted, the DM must either: (a) confirm
-        Xyrrathh is an established PC with a phial and staff in the campaign's
-        character records, or (b) replace these references with a canon-grounded
-        item (e.g. the bone disc, which is established to resonate with
-        Yngondi-root symbols). If Xyrrathh is a PC, a canon entity file should
-        be added so future proposals can reference them correctly.
-      applied: true
-    - id: R04
-      severity: error
-      type: text_patch
-      description: >-
-        Scene 2 clues describe 'A second seal – a shape matching the gap in the
-        Maw pattern.' The bone disc canon file specifies the disc's pattern
-        *continues* on the Maw walls — the disc is one face of a larger binding
-        geometry. A seal 'matching a gap' inverts this relationship and risks
-        confusing the established discovery path (disc → Maw walls → pattern
-        continues). The clue should align with canon directionality.
-      find: A second seal – a shape matching the gap in the Maw pattern.
-      replace: >-
-        A second seal — its geometry a fragment of the same pattern scored into
-        the Maw's walls, as if torn from the same source as the bone disc.
-      applied: true
-    - id: R05
-      severity: error
-      type: text_patch
-      description: >-
-        The Turn section states the report mentions 'the bound thing' as a
-        reference to Xyrrathh's phial. The bone disc is the canon item the party
-        has been carrying since Session 1 that connects to Vishara's binding
-        geometry. Redirecting this resonance to an unestablished item breaks the
-        Appendix C discovery path (bone disc → same rune as Truthspeaker's pin →
-        Vishara's supply chain). The 'bound thing' reference should point to the
-        bone disc.
-      find: >-
-        The document's mention of *"the bound thing"* (Xyrrathh's phial) and the
-        Maw's gap
-      replace: >-
-        The document's mention of *"the bound thing"* — and the bone disc grows
-        warm in whoever carries it — and the Maw's gap
-      applied: true
-    - id: R06
-      severity: warning
-      type: text_patch
-      description: >-
-        Scene 3 states the Shadow-Walkers are 'not interested in capture or
-        interrogation – only elimination.' Canon (shadow-walkers) describes them
-        as purposeful operatives whose mission in Halvash was targeted
-        extraction (the key), not indiscriminate killing. An elimination-only
-        posture with no intelligence objective is inconsistent with their
-        established operational character. At minimum, the DM should be given
-        the option that they are trying to recover the report, not simply kill
-        the party.
-      find: They are not interested in capture or interrogation – only elimination.
-      replace: >-
-        They are not interested in extended interrogation — they want the report
-        back, and if the party will not yield it, elimination is acceptable.
-        Their priority is silence, not bodies.
-      applied: true
-    - id: R07
-      severity: warning
-      type: text_patch
-      description: >-
-        The Opening Image describes Ragnfrid seeing 'the faint outline of a
-        figure crouched at the edge of the firelight, vanishing the moment she
-        blinks.' If this is meant to be a hard perceptual event (not a dream or
-        hallucination), it effectively resolves the tension of Scene 1 before it
-        begins — the party immediately knows a figure is present. Consider
-        making it explicitly ambiguous (dream-state, half-asleep) to preserve
-        Scene 1's investigative pressure.
-      find: >-
-        When Ragnfrid stirs, her eyes catch the faint outline of a figure
-        crouched at the edge of the firelight, vanishing the moment she blinks.
-      replace: >-
-        When Ragnfrid stirs between sleep and waking, her eyes catch — or
-        believe they catch — the faint outline of a figure crouched at the edge
-        of the firelight, gone before she can be certain she was ever awake.
-      applied: true
-    - id: R08
-      severity: warning
-      type: text_patch
-      description: >-
-        The chapter describes the report as 'addressed to a name not found in
-        existing records' and this name 'looms as a threat' in the Exit State.
-        The Pryzi Mountain Vault canon notes the key is in 'Yantravaq
-        possession' — Yantravaq is the operative faction name. The mystery name
-        should not inadvertently foreclose or contradict Campaign 2 scope. This
-        is flagged as a warning: the DM should ensure the mystery name is either
-        left entirely blank in play or is a confirmed Campaign 2 seed, not
-        improvised at the table.
-      find: The name on the report remains a mystery.
-      replace: >-
-        The name on the report remains a mystery — the DM should not improvise a
-        name at the table; this is a Campaign 2 seed to be established in the
-        storyarch before play.
-      applied: true
-    - id: R09
-      severity: warning
-      type: note
-      description: >-
-        The Suggested State Updates section is truncated mid-sentence: 'A new
-        thread is added documenting the party's direct contact with' — this is
-        incomplete. The DM must write out the full state update text before this
-        chapter is run, so the campaign corpus is updated correctly after play.
-      applied: true
-    - id: R10
-      severity: suggestion
-      type: text_patch
-      description: >-
-        The proposal says 'Ragnfrid recognizes the cadence as older than known
-        Yngondi.' The Shadow-Walkers canon confirms their roots trace to
-        proto-Yngondi cultures — 'the oldest stratum of Karsac's continental
-        memory.' Tightening this line to echo canon language strengthens the
-        lore thread and gives the DM precise language to use at the table.
-      find: Ragnfrid recognizes the cadence as older than known Yngondi.
-      replace: >-
-        Ragnfrid recognizes the cadence as belonging to something older than
-        known Yngondi — the oldest stratum of the continent's memory, before
-        Karsac was named.
-      applied: true
-    - id: R11
-      severity: suggestion
-      type: metadata
-      description: >-
-        The bone disc is central to several clue beats in this chapter (Maw
-        geometry, resonance with the report) but is not listed in related items.
-        It should be added so the corpus links this scene to the established
-        discovery path.
-      field: related.items
-      value:
-        - the-bone-disc
-        - the-pryzi-key
-      applied: true
 reviewed: true
 review_status: approved
-reviewed_at: '2026-06-29T21:35:18.403Z'
-name: |-
-  07 — The Shadow-Walker Contact
-
-  Overview
-
-  Night camp, day tw
+last_updated: '2026-07-16T00:00:00.000Z'
+summary: 07 — The Shadow-Walker Contact
+ai_review:
+  model: claude-sonnet-4-6
+  reviewed_at: '2026-07-17T12:51:58.619Z'
+  verdict: fail
+  summary: >-
+    Three blocking validation failures must be resolved before promotion: the
+    frontmatter ID lacks the required "proposals/" prefix, the source_prompt
+    field is empty, and the scene implies a state change for "Aldric's Letter of
+    Authority" that has no corpus support. The provisional reference to "Yngondi
+    Shadow-Walker" is a minor additional concern.
+  recommendations:
+    - id: fix-frontmatter-id
+      severity: error
+      description: >-
+        FAIL: frontmatter.id must start with 'proposals/'. The current ID does
+        not include this prefix, which means the file will not be correctly
+        routed or indexed in the corpus. The ID should be updated to follow the
+        pattern 'proposals/scenes/07-shadow-walker-contact' (or equivalent).
+      type: metadata
+      field: id
+      value: proposals/scenes/07-shadow-walker-contact
+      applied: true
+    - id: fix-source-prompt
+      severity: error
+      description: >-
+        FAIL: frontmatter.source_prompt is empty. Every proposal must record the
+        prompt or brief that generated it so the corpus can trace provenance.
+        Fill this in with the actual prompt used, or at minimum a descriptive
+        summary of the commissioning intent.
+      type: metadata
+      field: source_prompt
+      value: >-
+        Scene brief: the party's first encounter with a Shadow-Walker operating
+        entirely outside Mathr's authority, used as a session-ending cliffhanger
+        on the road to Valweg. The figure recognises the bone disc; no
+        resolution tonight.
+      applied: true
+    - id: fix-aldric-letter-state-change
+      severity: error
+      description: >-
+        FAIL: The proposal implies a new state for 'Aldric's Letter of
+        Authority' — specifically, the repeated framing that Mathr's name,
+        token, and authority produce no reaction from the Shadow-Walker
+        implicitly deprecates or undermines whatever authority the Letter
+        confers on the party. No canon entry establishes what state the Letter
+        is currently in, what it grants, or that it has been used by the party
+        as leverage on this road. Either (a) remove the implication that the
+        party has been using Mathr's authority as leverage (since the Letter's
+        current state is not corpus-established), or (b) add an explicit note
+        that this scene does not alter the Letter's physical state or granted
+        permissions — only the Shadow-Walker's indifference to it.
+      type: text_patch
+      find: >-
+        It does not respond to anything that would matter to one of Mathr's
+        people.
+      replace: >-
+        It does not respond to anything that would matter to one of Mathr's
+        people. *(Note: this indifference is the Shadow-Walker's own disposition
+        and does not alter the status or validity of any authority document the
+        party carries — Aldric's Letter of Authority remains in whatever state
+        it held before this scene.)*
+      applied: true
+    - id: fix-aldric-letter-leverage-reference
+      severity: error
+      description: >-
+        FAIL (supporting patch): A second passage asserts the party has been
+        actively using Mathr's authority as leverage for two days, which implies
+        the Letter has been in active use — a state change not established in
+        the corpus. Soften the claim so it describes the party's general
+        experience of Mathr's reach rather than asserting their own exercise of
+        his authority.
+      type: text_patch
+      find: >-
+        the party have spent two days learning what it looks like when someone
+        fears or respects or defers to Mathr's reach. This is what it looks like
+        when none of that applies.
+      replace: >-
+        the party have spent two days travelling through territory where Mathr's
+        reach is visible — waymarkers, maintained roads, checkpoints, people who
+        lower their eyes at the name. This is what it looks like when none of
+        that registers at all.
+      applied: true
+    - id: warn-yngondi-shadow-walker-provisional
+      severity: warning
+      description: >-
+        WARN: 'Yngondi Shadow-Walker' is referenced in the Facts section and the
+        Handouts section (e.g. 'Yngondi Shadow-Walker Portrait') as though it is
+        a named canonical entity type, but it exists only in unpromoted
+        proposals. Until that entity is promoted, do not treat the name as
+        canonical. The canon file uses 'Shadow-Walkers'
+        (factions/shadow-walkers). Rename all references in this proposal to
+        match the canonical entity name.
+      type: text_patch
+      find: It speaks Yngondi only — see adversary card.
+      replace: >-
+        It speaks the proto-Yngondi tongue only — see adversary card. *(Entity
+        name: Shadow-Walker, per factions/shadow-walkers. Do not use 'Yngondi
+        Shadow-Walker' as a canonical label until that entity proposal is
+        promoted.)*
+      applied: true
+    - id: warn-yngondi-portrait-handout
+      severity: warning
+      description: >-
+        WARN: The Handouts section references a 'Yngondi Shadow-Walker Portrait'
+        by that exact name. This uses the non-canonical label. Update the
+        reference to use the corpus-canonical entity name 'Shadow-Walker' to
+        avoid embedding a provisional label in the handout description.
+      type: text_patch
+      find: >-
+        Chapter 1's handout sequence already includes a "Yngondi Shadow-Walker
+        Portrait,"
+      replace: >-
+        Chapter 1's handout sequence already includes a "Shadow-Walker Portrait"
+        (filed under the Halvash archive scene),
+      applied: true
+source_prompt: >-
+  Scene brief: the party's first encounter with a Shadow-Walker operating
+  entirely outside Mathr's authority, used as a session-ending cliffhanger on
+  the road to Valweg. The figure recognises the bone disc; no resolution
+  tonight.
+reviewed_at: '2026-07-17T12:53:42.989Z'
+name: 07 — The Shadow-Walker Contact
 type: scene
 promoted_from: >-
   corpus/proposals/scenes/07-the-shadow-walker-contact-overview-night-camp-day-tw.proposed.md
-promoted_at: '2026-06-29T21:35:19.999Z'
+promoted_at: '2026-07-17T12:53:45.767Z'
+---
+# 07 — The Shadow-Walker Contact
+
+> Something older than Mathr, and unimpressed by him, finds the party alone on the road. This session ends the moment it's seen — not a scene to resolve tonight, a scene to end tonight.
+
+## Purpose
+
+Tension and recognition, not combat. The party's first proof that Mathr is not the apex of what's moving against them. One figure, one look, one confirmation that the bone disc is not just valuable — it's *known* to something that has no interest in Mathr's authority at all.
+
+## Location
+
+The road, isolated, on the approach to Valweg — after the last of Mathr's road maintenance has visibly given out and before Valweg's walls or lights are in sight. No settlement, no checkpoint, no help within shouting distance.
+
+## Pressure
+
+A single figure at the treeline, still, watching — not threatening in posture, not hiding, simply present in a way that makes it clear it was waiting rather than passing through. It does not respond to anything that would matter to one of Mathr's people. *(Note: this indifference is the Shadow-Walker's own disposition and does not alter the status or validity of any authority document the party carries — Aldric's Letter of Authority remains in whatever state it held before this scene.)* Its attention is on the bone disc, not on the party as a group.
+
+## Choices
+
+*(For next session, once the cliffhanger resolves — not exercised tonight.)*
+Fight / negotiate / flee / surrender the bone disc. All four are live. None are wrong. The Shadow-Walker's own tactical doctrine (see adversary card) means it will not force the issue immediately — it is here to assess, not to open with violence.
+
+## Clues
+
+It recognises the bone disc on sight — no check required, no ambiguity in its reaction, the same way Floki's people reacted to it back in Halvash. It carries itself like a soldier, not a bandit. It shows no fear of Mathr's territory, Mathr's name, or anything the party has used as leverage so far. Whatever authority runs this stretch of road, it isn't relevant to this creature.
+
+## Failure
+
+There is no failure state for this beat as written — the scene's job is to land the image, not to be survived or won. The real stakes begin in Scene 9 next session.
+
+## Exit State (once played to resolution, next session)
+
+The party understand, concretely, that Mathr is not the top of this. They carry proof that the bone disc is a beacon, not just a curiosity. Depending on the choice made, they enter Valweg either bloodied, having made an enemy of something old, or having bought themselves a very temporary and very strange peace.
+
+## Exit State (tonight — the actual cut point)
+
+The party sees the figure. It sees them — specifically, whichever of them is visibly carrying the bone disc. Nobody has spoken. Nobody has drawn a weapon. That's where the session ends.
+
 ---
 
-# Chapter Outline: The Shadow-Walker Contact
+## Beats (prose)
 
-## DM-Only
+The road stops behaving like Mathr's road somewhere past the last waymarker. It's a small thing at first — the cobbles give out to packed earth, the verges go unmanaged, bramble instead of the tended hedgerow they've had at their shoulder for two days. Nobody says anything about it, but the change registers. Mathr's order has an edge, and they've walked past it without ceremony.
 
-### Chapter Purpose
+The light goes with the road. What's left of the day thins out sideways through the trees, gold going to grey, and the cold that comes up off the ground has a different quality to it than the cold they've been travelling in — older, less lived-in. There's no birdsong. There hasn't been for a while, though it takes a beat to notice its absence rather than its presence. The wind moves through the treeline without quite reaching the road.
 
-This chapter introduces direct contact with the Shadow-Walkers, revealing they are not acting on Jarl Mathr's orders and hinting at a deeper, older power. It establishes a new cosmological thread connected to the Maw and Yngondi’s ancient history while reinforcing the party’s sense of being hunted. The chapter culminates in an encounter that tests their combat prowess and forces them to confront the implications of this revelation.
+It's already there by the time anyone sees it. That's worth playing straight — not stalked up on, not stepped out dramatically. Just present, at the edge of where the trees start, still enough that the eye slides past it once before catching. Dark travelling clothes, nothing about the silhouette that reads as ceremonial or theatrical. No weapon drawn. It isn't moving toward them and it isn't moving away. It is simply looking — and not at the party as a whole. At whoever is carrying the bone disc. The attention has weight to it, the specific kind of being *seen* that makes a person aware of exactly where their hands are.
 
-### Starting State
+Nothing about Mathr's name, his token, his authority, or his territory registers on this thing at all, and that absence is its own kind of information — the party have spent two days travelling through territory where Mathr's reach is visible — waymarkers, maintained roads, checkpoints, people who lower their eyes at the name. This is what it looks like when none of that registers at all.
 
-The party is travelling on the road between Karsac and Yngondi, having left Karsac several days prior (Session 2). They are aware of the Pryzi key being taken east by Shadow-Walkers, and possess the manifest detailing some of its contents. The implications of Brix’s reorientation are beginning to sink in.
+Hold it here. Let the silence run a beat longer than feels comfortable. If a player asks what it's doing, the honest answer is *nothing, yet.* If someone wants to speak first, let them — but do not let the Shadow-Walker answer in words it doesn't have reason to spend. This is the point to stop, mid-breath, without resolving into initiative or dialogue. Don't narrate a cut to black; just close the description on the eye contact and end the session there.
 
-### Player Knowledge
+*(Optional, not scripted: if Korvann's player pushes for more in the moment, this is the first time in ten years they've seen unaltered, uncorrupted markings on someone actually carrying them — not a rubbing, not a forged copy. That's a personal beat worth letting land if they reach for it themselves. Don't offer it unprompted.)*
 
-All previously established player knowledge remains valid. Specifically:
-* edvar-trawler
-* west-closed
-* yngondi-named
-* floki-prophecy
-* six-artefacts
+---
 
-### Core Pressure
+## Facts (can land any time this beat — no roll required, per campaign convention against dice-gated reveals)
 
-The party is being subtly tracked, and their movements are observed by unseen eyes. The discovery of the Yngondi report will confirm this tracking, raising questions about who is observing them and why. This pressure builds towards a combat encounter with the Shadow-Walkers.
+- It has not drawn a weapon.
+- Its attention is fixed on whoever is visibly holding or wearing the bone disc — not on the party as a whole.
+- Nothing associated with Mathr — name, token, territory — produces any visible reaction from it.
+- It has not spoken, in Common or otherwise, and gives no sign it intends to. *(It speaks the proto-Yngondi tongue only — see adversary card. *(Entity name: Shadow-Walker, per factions/shadow-walkers. Do not use 'Yngondi Shadow-Walker' as a canonical label until that entity proposal is promoted.)* There is no translator present. This is not fixable in the moment; lean into it.)*
+- It arrived first. Whatever it's doing here, it was waiting, not passing through.
 
-### Scene Spine
+## Handouts
 
-### Scene 1 — Subtle Signs
-- Purpose: Establish the feeling of being watched and build tension.
-- Location: Road camp, night, day two or three on the road.
-- Pressure: Unexplained disturbances – tracks that disappear, a fire found still warm, rustling in the treeline. The party must discern if this is natural wildlife or intentional observation.
-- Choices: Investigate the signs (risking exposure), ignore them and focus on rest, camp defensively.
-- Clues: None immediately apparent beyond the unsettling feeling of being watched.
-- Failure: A failed perception check results in a near miss – a glimpse of movement too quick to identify, reinforcing the sense of unease without providing concrete information.
-- Exit State: The party feels increasingly uneasy and aware that they are not alone.
+Chapter 1's handout sequence already includes a "Shadow-Walker Portrait" (filed under the Halvash archive scene), posted the moment the figures step from shadow in the Halvash archive scene — reusing that same image here would create a strong visual callback (same people, same iconography, different context) if it's still in your asset folder. It isn't among the files in this project, so I'm not asserting it exists here — just flagging it as the natural reuse if you still have it, rather than commissioning a new image for what is, narratively, the same culture appearing again.
 
-### Scene 2 — The Report
-- Purpose: Introduce the Yngondi report and establish the Shadow-Walkers’ connection to a power beyond Mathr.
-- Location: Road camp, morning after Scene 1.
-- Pressure: The discovery of the document itself – left conspicuously where it will be found. The need to translate it (Xyrrathh's phial provides partial assistance).
-- Choices: Examine the document; leave it; attempt to track the Shadow-Walkers; camp defensively.
-- Clues: The Yngondi script, partially translatable with Xyrrathh’s phial connection. A second seal — its geometry a fragment of the same pattern scored into the Maw's walls, as if torn from the same source as the bone disc. Xyrrathh's staff vibrates subtly when read aloud. Ragnfrid recognizes the cadence as belonging to something older than known Yngondi — the oldest stratum of the continent's memory, before Karsac was named.  The report is addressed to a name not found in existing records. Journey origin noted as Halvash.
-- Failure: A failed translation attempt reveals only fragments of information, increasing frustration and suspicion without providing clarity.
-- Exit State: The party holds the document, aware they are being tracked by Shadow-Walkers who answer to an unknown entity.
-
-### Scene 3 — Ambush
-- Purpose: Culminate the tension with a combat encounter against the Shadow-Walkers.
-- Location: A narrow pass along the road between Karsac and Yngondi.
-- Pressure: The Shadow-Walkers ambush the party, demonstrating their skill and purposefulness. They are not interested in extended interrogation — they want the report back, and if the party will not yield it, elimination is acceptable. Their priority is silence, not bodies.
-- Choices: Fight back; attempt to flee (difficult terrain); negotiate (unlikely to succeed).
-- Clues: Observation of the Shadow-Walker’s tactics reveals a level of coordination beyond simple banditry. A brief glimpse of a symbol on one of their cloaks - echoing the Maw seal.
-- Failure: Significant injuries or loss of equipment. The party realizes they are outmatched and must retreat, further complicating their journey.
-- Exit State: The party has survived an ambush but are shaken by the Shadow-Walkers' skill and the implications of the report. They have confirmed they are being hunted by forces beyond Mathr’s control.
-
-### End Conditions
-
-The chapter ends with the party having successfully (or narrowly) escaped the ambush, possessing the Yngondi report, and understanding that their pursuers serve a power older than Jarl Mathr's influence. The name on the report remains a mystery — the DM should not improvise a name at the table; this is a Campaign 2 seed to be established in the storyarch before play.
-
-### Suggested State Updates After Play
-
-* **[NEW] Shadow-Walker Contact Established:** A new thread is added documenting the party’s direct contact with
-
-### Scene Purpose
-
-This scene escalates the party’s sense of being hunted while introducing a pivotal intelligence beat: the discovery of the Yngondi report. It establishes the Shadow-Walkers as agents of a power older than Jarl Mathr, ties the Maw’s cosmological mystery to the artefact network, and sets the ambush in motion. The tension between subtle surveillance and the sudden, deliberate placement of the report forces the party to confront the reality that their pursuers are not merely mercenaries but something far more inscrutable.
-
-### Opening Image
-
-The campfire flickers under a sky heavy with stars, its embers smoldering despite the party’s extinguishing efforts hours prior. The air is thick with the scent of pine resin, but beneath it lingers something metallic—like blood on stone. In the treeline, shadows shift without wind. A boot print, half-buried in the dirt, points toward the road they traveled hours ago. When Ragnfrid stirs between sleep and waking, her eyes catch — or believe they catch — the faint outline of a figure crouched at the edge of the firelight, gone before she can be certain she was ever awake.
-
-### Dramatic Question
-
-Who is the Shadow-Walkers’ true master, and what does the Yngondi report’s cryptic address—*not to a location, but to a name*—mean for the party’s survival?
-
-### Escalation
-
-- **First Act:** The party notices discrepancies in their camp—tracks that curve away from their path, a fire circle too precise to be accidental. A failed Perception check reveals only the flicker of movement in the treeline.  
-- **Second Act:** A scout finds the Yngondi report buried under a rock, its wax seal cracked but intact. Xyrrathh’s phial glows faintly when touched, offering partial translation. The document’s mention of *“the gap in the Maw”* and its origin in *Halvash* (a city the party knows — but whose archive holds things older than anyone there admits) sends a chill through the group.  
-- **Third Act:** Ragnfrid’s attempt to read the script aloud causes Xyrrathh’s staff to vibrate once—sharp, deliberate. The party realizes the report is a *message*, not a record, and its silence (the document’s journey “going nowhere”) has triggered the Shadow-Walkers’ interest.
-
-### Turn
-
-The report’s discovery is no accident. Its placement—*where only the party would find it*—implies the Shadow-Walkers are testing them, or warning them. The document's mention of *"the bound thing"* — and the bone disc grows warm in whoever carries it — and the Maw's gap suggest the artefacts are not just relics but pieces of a larger, dormant mechanism. When Ragnfrid deciphers the report’s cadence as “older than Yngondi,” the party realizes the Shadow-Walkers’ mission is tied to a force predating even the First War.
-
-### Exit State
-
-The party holds the Yngondi report, its implications burning in their minds. They know the Shadow-Walkers are not Mathr’s agents but something else—something that *wants the report’s silence maintained*. The ambush is imminent, and the name addressed in the document (still unknown) looms as a threat. The Maw’s gap is no longer an abstract mystery; it is a wound in the world, and the Shadow-Walkers are its keepers.
+If you'd rather have something new for this specific moment — the treeline at dusk, the figure mid-recognition — that doesn't exist yet either. Flagging as an open item, not inventing a placeholder.

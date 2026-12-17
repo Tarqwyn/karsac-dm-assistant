@@ -3,20 +3,56 @@
   "type": "player-knowledge",
   "campaign": "karsac",
   "scope": "party",
-  "chapterBasis": "chapter-3",
-  "knownFacts": [],
-  "postedHandouts": [],
-  "knownBeats": [],
+  "chapterBasis": "chapter-4 (closed) — Volume One end",
+  "knownFacts": [
+    "c4s1-01-fact-1",
+    "c4s1-01-fact-2",
+    "c4s1-02-fact-1",
+    "c4s1-02-fact-2",
+    "c4s1-02-fact-3",
+    "c4s1-06-fact-1",
+    "c4s1-06-fact-2",
+    "c4s1-07-fact-1",
+    "c4s1-07-fact-2"
+  ],
+  "postedHandouts": [
+    "c4s1-06-sub-1-handout-1"
+  ],
+  "knownBeats": [
+    "c4s1-01-sub-1-beat-1",
+    "c4s1-01-sub-1-beat-2",
+    "c4s1-02-sub-1-beat-1",
+    "c4s1-02-sub-1-beat-2",
+    "c4s1-02-sub-1-beat-4",
+    "c4s1-02-sub-1-beat-5",
+    "c4s1-03-sub-1-beat-1",
+    "c4s1-03-sub-1-beat-2",
+    "c4s1-03-sub-2-beat-1",
+    "c4s1-03-sub-2-beat-2",
+    "c4s1-03-sub-2-beat-3",
+    "c4s1-03-sub-2-beat-4",
+    "c4s1-04-sub-1-beat-1",
+    "c4s1-04-sub-1-beat-2",
+    "c4s1-04-sub-1-beat-3",
+    "c4s1-05-sub-1-beat-1",
+    "c4s1-05-sub-1-beat-2",
+    "c4s1-05-sub-1-beat-2b",
+    "c4s1-05-sub-1-beat-2c",
+    "c4s1-05-sub-1-beat-3",
+    "c4s1-06-sub-1-beat-1",
+    "c4s1-06-sub-1-beat-2",
+    "c4s1-06-sub-1-beat-3",
+    "c4s1-06-sub-1-beat-4",
+    "c4s1-06-sub-1-beat-5",
+    "c4s1-07-sub-1-beat-1",
+    "c4s1-07-sub-1-beat-2",
+    "c4s1-07-sub-1-beat-3"
+  ],
   "activeThreads": [
-    {
-      "id": "bone-disc",
-      "name": "The bone disc — impossible",
-      "status": "simmering"
-    },
     {
       "id": "pryzi-key-gone",
       "name": "The Pryzi key — gone east",
-      "status": "simmering"
+      "status": "hot"
     },
     {
       "id": "manifest-locked",
@@ -29,19 +65,14 @@
       "status": "simmering"
     },
     {
+      "id": "deepwhale-followed",
+      "name": "The Deepwhale — recognised something",
+      "status": "dormant"
+    },
+    {
       "id": "vishara-maw-torweg",
       "name": "The Maw — Vishara's tooth in Torweg",
       "status": "simmering"
-    },
-    {
-      "id": "mathr-arithmetic",
-      "name": "Jarl Mathr — the ageing that doesn't add up",
-      "status": "simmering"
-    },
-    {
-      "id": "operation-mathr",
-      "name": "Operation Mathr — building the case",
-      "status": "hot"
     },
     {
       "id": "brynja-record",
@@ -51,85 +82,161 @@
     {
       "id": "aeorian-note-ashvein",
       "name": "The Aeorian note — Thread B (Xyrrath's thread)",
-      "status": "simmering"
-    },
-    {
-      "id": "korvann-rune-disc",
-      "name": "Korvann — the original is in his pocket",
-      "status": "simmering"
-    },
-    {
-      "id": "ragnfridd-tradition-shadow",
-      "name": "Ragnfridd — the tradition speaks back",
-      "status": "simmering"
+      "status": "hot"
     },
     {
       "id": "xyrrath-phial-ashvein",
       "name": "Xyrrath — the phial was already home",
-      "status": "simmering"
+      "status": "hot"
     },
     {
       "id": "rowan-crow-karsac",
       "name": "Rowan — the Crow brought him here for a reason",
+      "status": "hot"
+    },
+    {
+      "id": "the-thinning-gradient",
+      "name": "The Thinning Gradient",
       "status": "simmering"
+    },
+    {
+      "id": "the-maw-network",
+      "name": "The Maw Network",
+      "status": "simmering"
+    },
+    {
+      "id": "xyrrathh-the-silence",
+      "name": "xyrrathh the silence",
+      "status": "simmering"
+    },
+    {
+      "id": "other-instruments",
+      "name": "Qathar and Sukaveth — the other Instruments",
+      "status": "simmering"
+    },
+    {
+      "id": "vishara-aftermath",
+      "name": "Is Vishara gone?",
+      "status": "simmering"
+    },
+    {
+      "id": "vigil-division",
+      "name": "False Walkers and the divided Vigil",
+      "status": "simmering"
+    },
+    {
+      "id": "the-five-offices",
+      "name": "The five offices",
+      "status": "simmering"
+    },
+    {
+      "id": "xyrrath-cube",
+      "name": "Xyrrath's cube",
+      "status": "simmering"
+    },
+    {
+      "id": "vushhir-libraries",
+      "name": "The libraries of Vushhir",
+      "status": "simmering"
+    },
+    {
+      "id": "rohan-ancestry",
+      "name": "Rohan and the Thornevale line",
+      "status": "simmering"
+    },
+    {
+      "id": "western-records",
+      "name": "Korvann's Western Records",
+      "status": "hot"
+    },
+    {
+      "id": "erik-prizober-lead",
+      "name": "Erik's Prizober lead",
+      "status": "simmering"
+    },
+    {
+      "id": "mathr-vane-trials",
+      "name": "The trials of Mathr and Vane",
+      "status": "dormant"
+    },
+    {
+      "id": "dugweb-visit-postponed",
+      "name": "Dugweb's postponed visit and his sword",
+      "status": "dormant"
+    },
+    {
+      "id": "the-smiling-village",
+      "name": "The smiling village on the north road",
+      "status": "dormant"
+    },
+    {
+      "id": "roadblock-paymaster",
+      "name": "The roadblock paymaster",
+      "status": "dormant"
+    },
+    {
+      "id": "annual-words",
+      "name": "Why the annual words matter",
+      "status": "dormant"
     }
   ],
   "unresolvedQuestions": [
     {
       "player": "korvann",
-      "question": "The bone disc markings are the original of the rune he has been hunting — he does not know this yet. The disc is in the party's pocket."
+      "question": "What exactly do the Western Records say about his home and the name he recognised? (He has not shared it.) Why did the Custodian's chamber feel familiar to his body?"
     },
     {
       "player": "korvann",
-      "question": "The rune appeared across Exandria and Wildemount in the wake of undead activity and a malevolent intelligence — connected to whatever the Shadow-Walkers ultimately serve."
+      "question": "Is Vishara destroyed, or only its bound avatar? What was Vishara searching for in Tal'Dorei, and what was the Air Ashari portal's part?"
     },
     {
       "player": "ragnfridd",
-      "question": "Verse of the Sea — spoken at the archive encounter. Xyrrath's whispers reacted in near-affirmation of the words themselves. The tradition was recognised by something that should not know it."
-    },
-    {
-      "player": "ragnfridd",
-      "question": "The Shadow-Walker markings correspond to the oldest sections of the Lösweg oral histories. Ragnfridd carries those histories. He may be able to read what Serris cannot."
+      "question": "Why do the annual words matter (the Truthspeaker never said)? How far did Vishara's dissipation damage the Tradition?"
     },
     {
       "player": "xyrrath",
-      "question": "The whispers reacted to Ragnfridd's Verse of the Sea — not to the damage reduction, to the words. Something Xyrrath carries knows the Löswegiann oral tradition."
+      "question": "Whose voices defended him (\"He is ours\")? What was the bigger voice in the void? Where is the cube, and the door it opens? Who were his mothers, and where did the phial come from?"
     },
     {
       "player": "xyrrath",
-      "question": "The phial — acid outside as protection, black goo inside as the real substance. The phial itself is Ashvein, mined only beneath Halvash. He was already there. He does not know this yet."
+      "question": "\"Not his. Taken.\" — what was taken, from whom?"
     },
     {
       "player": "rowan",
-      "question": "The Crow — has appeared to Rowan since boyhood, to him alone. It is a promise. The time for repayment is getting closer. Karsac is where that promise starts to be kept."
+      "question": "Is Rohan his ancestor? How did the line travel from Karsac to Tal'Dorei? What does the raven want, and what does \"Sacrifice\" demand?"
     },
     {
-      "player": "rowan",
-      "question": "His name. The mad king who died alone in Karsac was named Rowahn. Rowan does not know this. The name has been in the Thornevale line ever since the ancestor named her son after the man she lost."
+      "player": "thorlakk",
+      "question": "What has his transformed catch-pin become? What does the office of Oath ask of him now his charge is done?"
     },
     {
-      "player": "erwing_pc",
-      "question": "Carries the coded message from the Cobalt monk to Serris — does not know what it says, why it matters, or what it will set in motion when delivered."
-    },
-    {
-      "player": "erwing_pc",
-      "question": "Looking for Cumbria in Syrinlya — she is his gateway to Halvash. One step at a time. He is already further into this than he knows."
+      "player": "party",
+      "question": "Where are Qathar and Sukaveth? Where is the Pryzi key going (Pryz), and what does the Pryzi vault hold?"
     }
   ],
   "notYetRevealed": [
-    "scene-12-subscene-3-fact-1",
-    "scene-1-subscene-2-fact-1",
-    "scene-1-subscene-3-fact-1",
-    "fact-1",
-    "scene-2-subscene-2-fact-1",
-    "scene-2-subscene-4-fact-1",
-    "scene-2-subscene-3-fact-1",
-    "scene-3-subscene-4-fact-1"
+    "c4s1-03-fact-1",
+    "c4s1-03-fact-2",
+    "c4s1-03-fact-3",
+    "c4s1-03-fact-4",
+    "c4s1-03-fact-5",
+    "c4s1-04-fact-1",
+    "c4s1-04-fact-2",
+    "c4s1-05-fact-1",
+    "c4s1-05-fact-2",
+    "c4s1-08-fact-1",
+    "c4s1-08-fact-2",
+    "c4s1-09-fact-1",
+    "c4s1-09-fact-2",
+    "c4s1-09-fact-3",
+    "c4s1-09-fact-4",
+    "c4s1-10-fact-1",
+    "c4s1-10-fact-2"
   ],
   "source": [
-    "corpus/state/chapters/chapter-3/facts.json",
-    "corpus/state/chapters/chapter-3/handouts.json",
-    "corpus/state/chapters/chapter-3/beats.json",
+    "corpus/state/chapters/chapter-4/facts.json",
+    "corpus/state/chapters/chapter-4/handouts.json",
+    "corpus/state/chapters/chapter-4/beats.json",
     "corpus/state/world-threads.json",
     "corpus/state/party-state.json"
   ],

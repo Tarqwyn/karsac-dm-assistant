@@ -32,7 +32,8 @@ const CHAPTER_FILE_SCHEMAS = [
   ["triggers.json", "chapters/chapter-triggers.json"],
   ["radar.json", "chapters/chapter-radar.json"],
   ["seed.json", "chapters/chapter-seed.json"],
-  ["scenes.json", "chapters/chapter-scenes.json"]
+  ["scenes.json", "chapters/chapter-scenes.json"],
+  ["scene-pull-list.json", "chapters/scene-pull-list.json"]
 ];
 
 function loadJson(filePath) {

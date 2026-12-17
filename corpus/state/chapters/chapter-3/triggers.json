@@ -5,5 +5,54 @@
   "chapterId": "chapter-3",
   "source": "chapter-plan",
   "importStatus": "live",
-  "triggers": []
+  "triggers": [
+    {
+      "on": "beat",
+      "id": "scene-12-subscene-2-beat-1",
+      "threadId": "xyrrathh-the-silence",
+      "setStatus": "simmering"
+    },
+    {
+      "on": "beat",
+      "id": "scene-1-subscene-2-beat-1",
+      "threadId": "korvann-rune-disc",
+      "setStatus": "simmering"
+    },
+    {
+      "on": "beat",
+      "id": "scene-1-subscene-3-beat-1",
+      "threadId": "rowan-crow-karsac",
+      "setStatus": "simmering"
+    },
+    {
+      "on": "beat",
+      "id": "scene-1-subscene-2-beat-1",
+      "threadId": "the-thinning-gradient",
+      "setStatus": "hot"
+    },
+    {
+      "on": "beat",
+      "id": "scene-2-subscene-1-beat-1",
+      "threadId": "the-patrol-and-the-road",
+      "setStatus": "simmering"
+    },
+    {
+      "on": "beat",
+      "id": "scene-2-subscene-3-beat-1",
+      "threadId": "the-patrol-and-the-road",
+      "setStatus": "hot"
+    },
+    {
+      "on": "beat",
+      "id": "scene-2-subscene-2-beat-1",
+      "threadId": "the-maw-network",
+      "setStatus": "hot"
+    },
+    {
+      "on": "beat",
+      "id": "scene-3-subscene-2-beat-1",
+      "threadId": "the-patrol-and-the-road",
+      "setStatus": "hot"
+    }
+  ]
 }

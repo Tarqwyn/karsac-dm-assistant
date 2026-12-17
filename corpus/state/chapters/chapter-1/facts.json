@@ -1,0 +1,29 @@
+{
+  "id": "chapter-1-facts",
+  "type": "chapter-facts",
+  "campaign": "karsac",
+  "chapterId": "chapter-1",
+  "source": "Karsac Chp1.docx (The Edge of Everything) — reverse-engineered",
+  "importStatus": "reconstructed",
+  "facts": [
+    { "id": "scroll-case-margin", "label": "The scroll case margin is not Aeorian cosmology — it points northwest, beyond every known chart", "scene": "departure", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "buyer-offer", "label": "The Buyer arranges passage on the Windmere toward Halvash", "scene": "departure", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "glasswake-found", "label": "Cumbria finds the Glasswake current on day three", "scene": "glasswake-crossing", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "deepwhale-sighting", "label": "The Deepwhale keeps pace beneath the hull for an hour — unprecedented, unexplained", "scene": "glasswake-crossing", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "halvash-first-sight", "label": "Halvash: volcanic, split Issylran/Lösweg harbour, fewer Lösweg vessels than there should be", "scene": "arriving-halvash", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "losweg-quarter-quiet", "label": "The Lösweg quarter has gone quiet — third month running", "scene": "arriving-halvash", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "edvar-tip-off", "label": "Edvar points them to the Meridian Inn and flags the watcher on the dock (Davan)", "scene": "arriving-halvash", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "davan-employer-vague", "label": "Davan's employer: hooded, educated voice, smelled of salt and herbs — identity unknown", "scene": "davan-reish", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "two-watchers-not-one", "label": "Davan's employer and the archive thief's employer are two separate people", "scene": "davan-reish", "revealed": false, "knowledgeStatus": "dm-only" },
+    { "id": "threshold-dispute", "label": "The Threshold merchant dispute and how the party handled it", "scene": "meridian-meeting", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "floki-cargo-recipient-silent", "label": "The intended cargo recipient never arrived; the captain went to investigate and hasn't reported back", "scene": "meridian-meeting", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "maw-opened-three-months", "label": "A sealed Stormwatch Mountains location opened itself three months ago, two days before the autumn equinox", "scene": "meridian-meeting", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "matched-symbols", "label": "Serris's Greyback document and the Aeorian scroll case bear the same symbols", "scene": "meridian-meeting", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "yngondi-prophecy", "label": "Floki's grandmother's prophecy: arrival from the wrong direction means the thing under the Yngondi Wastes nears waking", "scene": "meridian-meeting", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "party-commits-to-sail", "label": "The party commits to sailing for Törweg aboard the Greyback at dawn", "scene": "decision", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "thief-hired-details", "label": "The thief was hired three days before the party's arrival by someone in the Issylran quarter — description doesn't match Davan's employer", "scene": "archive-shadowwalkers", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "shadow-walkers-appear", "label": "Three Yngondi Shadow-Walkers appear on Halvash for the first time in living memory", "scene": "archive-shadowwalkers", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "bone-disc-found", "label": "A bone disc is recovered from the fallen Shadow-Walker — Floki: 'Impossible'", "scene": "archive-shadowwalkers", "revealed": true, "knowledgeStatus": "party" },
+    { "id": "shadow-walkers-restraint", "label": "The Shadow-Walkers' restraint is discipline, not mercy — their objective was the thief alone", "scene": "archive-shadowwalkers", "revealed": false, "knowledgeStatus": "dm-only" }
+  ]
+}

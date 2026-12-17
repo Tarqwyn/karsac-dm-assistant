@@ -11,6 +11,9 @@ proposals/
   encounters/        Active encounter proposals
   npcs/              Active NPC proposals
   places/            Active place proposals
+  handouts/          Active handout proposals
+  facts/             Active fact proposals
+  beats/             Active beat proposals
   state-updates/     State-update proposals (no direct promotion)
   ...
 

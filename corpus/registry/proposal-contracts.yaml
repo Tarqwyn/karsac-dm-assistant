@@ -251,6 +251,14 @@ proposal_types:
     folder: handouts
     promote_target: corpus/planning/handouts
 
+  fact:
+    folder: facts
+    promote_target: corpus/planning/facts
+
+  beat:
+    folder: beats
+    promote_target: corpus/planning/beats
+
   faction:
     folder: factions
     promote_target: corpus/planning/factions

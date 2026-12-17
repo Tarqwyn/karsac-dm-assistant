@@ -1,0 +1,24 @@
+{
+  "id": "chapter-1-beats",
+  "type": "chapter-beats",
+  "campaign": "karsac",
+  "chapterId": "chapter-1",
+  "source": "Karsac Chp1.docx (The Edge of Everything) — reverse-engineered",
+  "importStatus": "reconstructed",
+  "beats": [
+    { "id": "beat-the-map", "label": "Beat One — The Map", "scene": "departure", "desc": "The Buyer sets the scroll case on the table and traces the anomalous margin.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "beat-the-silence", "label": "Beat Two — The Silence", "scene": "departure", "desc": "A long pause after the translated phrase. Let it land before anyone speaks.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "beat-the-offer", "label": "Beat Three — The Offer", "scene": "departure", "desc": "Passage on the Windmere offered; the party accepts.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "sailor-lines-dropped", "label": "Sailor lines dropped across the crossing", "scene": "glasswake-crossing", "desc": "One per quiet night, never explained.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "deepwhale-recognition", "label": "The Deepwhale 'recognises something aboard' — left unanswered", "scene": "glasswake-crossing", "desc": "Night three sighting. Cumbria increases speed the next morning without explanation.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "edvar-processed-arrival", "label": "Edvar processed their arrival and sent word ahead", "scene": "arriving-halvash", "desc": "Reads the Buyer's letter, sends a boy running to the Lösweg quarter.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "davan-cornered", "label": "Davan Reish cornered and questioned", "scene": "davan-reish", "desc": "Gives up his employer freely — no loyalty there to protect.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "meridian-situation", "label": "Beat One — The Situation", "scene": "meridian-meeting", "desc": "Floki: you came from the wrong direction.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "meridian-cargo", "label": "Beat Two — The Cargo", "scene": "meridian-meeting", "desc": "The intended recipient never came; the Maw opened itself three months ago.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "meridian-symbols", "label": "Beat Three — The Symbols", "scene": "meridian-meeting", "desc": "Serris's document matches the scroll case. Floki's prophecy line.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "decision-made", "label": "The party formally committed to the voyage", "scene": "decision", "desc": "Sailing at dawn for Törweg aboard the Greyback.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "thief-cornered", "label": "The archive thief cornered and questioned", "scene": "archive-shadowwalkers", "desc": "Hired three days before the party's arrival — description doesn't match Davan's employer.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "shadow-walkers-combat-resolved", "label": "Combat with the Shadow-Walkers resolved", "scene": "archive-shadowwalkers", "desc": "Per session-1-chapter-1 close: one Shadow-Walker killed, two escaped with the pouch/manifest.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" },
+    { "id": "bone-disc-shown-to-floki", "label": "The bone disc shown to Floki — his reaction", "scene": "archive-shadowwalkers", "desc": "One word in Lösweg. Edvar's translation: Impossible.", "completed": true, "type": "chapter-beat", "chapter": "chapter-1" }
+  ]
+}

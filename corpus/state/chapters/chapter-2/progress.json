@@ -3,18 +3,18 @@
   "type": "chapter-progress",
   "campaign": "karsac",
   "chapterId": "chapter-2",
-  "source": "corpus/state/session-progress/session-2.json",
-  "importStatus": "migrated",
+  "source": "corpus/state/session-progress/session-2.json — full rebuild, reconciled with actual play (sessions 1-4)",
+  "importStatus": "reconstructed",
   "currentCheckpoint": {
-    "id": "checkpoint-0",
-    "index": 0,
-    "label": "Prelude",
-    "pauseLabel": "Not a pause point yet",
-    "pauseClass": null,
+    "id": "checkpoint-7",
+    "index": 7,
+    "label": "Truthspeaker & Closing",
+    "pauseLabel": "Chapter end",
+    "pauseClass": "end",
     "recap": [
-      "The company has turned east and committed to Lösweg.",
-      "Halvash left them with the bone disc, the manifest, and a trail that points toward Torweg.",
-      "Floki, Sygna, Serris, and Ragnfridd are all meaningful going into the chapter."
+      "The operation belongs to Mathr, not Vane.",
+      "The Truthspeaker and the Ashvein pin widen the conspiracy beyond Torweg.",
+      "The next road is north to Valweg — the party travels as visible bait while the Truthspeaker and Brynja work covertly."
     ]
   },
   "checkpoints": [
@@ -98,8 +98,8 @@
       "pauseClass": null,
       "recap": [
         "Aldric Vane is a loyal servant, not the true architect of what is happening.",
-        "Vane arranged transit and cargo movement on Mathr's authority without understanding the full crime.",
-        "The confrontation should leave the table ready for the Truthspeaker and the real reveal."
+        "Vane's own housecarls turned out to answer to Mathr directly, not to him — and he fought them himself once he understood.",
+        "The confrontation left the table ready for the Truthspeaker and the real reveal."
       ]
     },
     {
@@ -111,23 +111,24 @@
       "recap": [
         "The operation belongs to Mathr, not Vane.",
         "The Truthspeaker and the Ashvein pin widen the conspiracy beyond Torweg.",
-        "The next road is north to Valweg before Dugweb's visit if they want any clean chance to expose this."
+        "The next road is north to Valweg — the party travels as visible bait while the Truthspeaker and Brynja work covertly."
       ]
     }
   ],
   "coverage": {
     "facts": {
-      "completed": 0,
-      "total": 44
+      "completed": 40,
+      "total": 40
     },
     "handouts": {
-      "completed": 0,
+      "completed": 11,
       "total": 12
     },
     "beats": {
-      "completed": 0,
-      "total": 14
+      "completed": 29,
+      "total": 29
     },
-    "percent": 0
-  }
+    "percent": 100
+  },
+  "notesMd": "Chapter 2 fully closed as of Session 4 ('Reckoning at the South Dock', reconstructed from merged-timeline.md). Coverage reflects the full rebuild: all scenes 1-6 plus threads A-D and support scenes now materialized in scenes.json. H5 (Coded Message) remains unposted — Erwing's player did not attend this arc; the thread holds per the BETA doc's own contingency note."
 }

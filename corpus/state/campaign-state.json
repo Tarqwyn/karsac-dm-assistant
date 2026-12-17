@@ -2,13 +2,18 @@
   "id": "campaign-state",
   "type": "campaign-state",
   "campaign": "karsac",
-  "currentSession": 1,
-  "currentChapter": 3,
+  "currentSession": 8,
+  "currentChapter": 4,
   "currentScene": null,
-  "currentLocation": null,
-  "lockedChapters": [],
+  "currentLocation": "Valweg",
+  "lockedChapters": [
+    "chapter-4",
+    "chapter-3",
+    "chapter-2",
+    "chapter-1"
+  ],
   "clock": {
-    "value": 0,
+    "value": 5,
     "max": 16,
     "tiers": {
       "low": "0–3",
@@ -16,16 +21,17 @@
       "high": "7–9",
       "critical": "10–16"
     },
-    "meaning": "Imported from tracker DEFAULT_STATE — 0 = start of session"
+    "meaning": "Imported from tracker DEFAULT_STATE — 0 = start of session. Chapter 2's Törweg clock is now closed with the chapter; value is the last known tick, not carried into Chapter 3. Clock not tracked during Chapter 3 Sessions 2–3 or Chapter 4.",
+    "reconstructionNote": "Exact final tick count for Session 4 not recoverable from the transcript — value retained from last known import rather than invented."
   },
   "progress": {
-    "session": 2,
+    "session": 8,
     "step": 0,
-    "steps": 8
+    "steps": 0
   },
   "storageKey": "karsac.campaign.v1",
-  "source": "KarsacTracker/karsac-app.js",
-  "importStatus": "imported",
+  "source": "KarsacTracker/karsac-app.js — reconciled with reconstructed Session 4 close (session-close/session-4-chapter-2.summary.json) | Volume One closed at Chapter 4 Session 8 (epilogue) — backfilled 2026-12-16 from session write-ups 08–15",
+  "importStatus": "reconstructed",
   "uiStateIgnored": [
     "mode",
     "drawerOpen",

@@ -492,6 +492,15 @@
         "completed": {
           "type": "boolean"
         },
+        "played": {
+          "type": "boolean"
+        },
+        "playedAt": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "materializationLocked": {
+          "type": "boolean"
+        },
         "artifactRef": {
           "type": ["string", "null"]
         },
@@ -615,6 +624,15 @@
               },
               "completed": {
                 "type": "boolean"
+              },
+              "played": {
+                "type": "boolean"
+              },
+              "playedAt": {
+                "$ref": "#/$defs/nullableString"
+              },
+              "materializationLocked": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -723,6 +741,15 @@
           "$ref": "#/$defs/stringArray"
         },
         "completed": {
+          "type": "boolean"
+        },
+        "played": {
+          "type": "boolean"
+        },
+        "playedAt": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "materializationLocked": {
           "type": "boolean"
         }
       },

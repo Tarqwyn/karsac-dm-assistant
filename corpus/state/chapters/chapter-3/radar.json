@@ -5,5 +5,159 @@
   "chapterId": "chapter-3",
   "source": "chapter-plan",
   "importStatus": "live",
-  "radar": []
+  "radar": [
+    {
+      "id": "bone-disc-1",
+      "nav": "bone-disc",
+      "worldThreadId": "bone-disc",
+      "title": "The bone disc — impossible",
+      "surface": "scene-8",
+      "relation": "The bone disc left by the dead Shadow-Walker matches nothing in Serris's archive. Floki said 'impossible.' Nobody has examined it closely yet.",
+      "hook": "The bone disc left by the dead Shadow-Walker matches nothing in Serris's archive. Floki said 'impossible.' Nobody has examined it closely yet.",
+      "cueScenes": [
+        "scene-8"
+      ],
+      "cueText": "scene-8",
+      "currentThreadStatus": "simmering",
+      "type": "chapter-radar-entry",
+      "chapter": "chapter-3"
+    },
+    {
+      "id": "ragnfridd-tradition-shadow-2",
+      "nav": "ragnfridd-tradition-shadow",
+      "worldThreadId": "ragnfridd-tradition-shadow",
+      "title": "Ragnfridd — the tradition speaks back",
+      "surface": "scene-8",
+      "relation": "The shrine encounters, the crow shrine network reveal, the waystone. Ragnfrid's Skald tradition is the instrument for reading what the land is telling them. Chapter 3 is his chapter in that register.",
+      "hook": "The shrine encounters, the crow shrine network reveal, the waystone. Ragnfrid's Skald tradition is the instrument for reading what the land is telling them. Chapter 3 is his chapter in that register.",
+      "cueScenes": [
+        "scene-8"
+      ],
+      "cueText": "scene-8",
+      "currentThreadStatus": "dormant",
+      "type": "chapter-radar-entry",
+      "chapter": "chapter-3"
+    },
+    {
+      "id": "the-truthspeaker-3",
+      "nav": "the-truthspeaker",
+      "worldThreadId": "the-truthspeaker",
+      "title": "The Truthspeaker",
+      "surface": "scene-1",
+      "relation": "Chapter thread",
+      "hook": "Chapter thread",
+      "cueScenes": [
+        "scene-1"
+      ],
+      "cueText": "scene-1",
+      "currentThreadStatus": "simmering",
+      "type": "chapter-radar-entry",
+      "chapter": "chapter-3"
+    },
+    {
+      "id": "the-thinning-gradient-4",
+      "nav": "the-thinning-gradient",
+      "worldThreadId": "the-thinning-gradient",
+      "title": "The Thinning Gradient",
+      "surface": "scene-2, scene-5, scene-6",
+      "relation": "Chapter thread",
+      "hook": "Chapter thread",
+      "cueScenes": [
+        "scene-2",
+        "scene-5",
+        "scene-6"
+      ],
+      "cueText": "scene-2, scene-5, scene-6",
+      "currentThreadStatus": "hot",
+      "type": "chapter-radar-entry",
+      "chapter": "chapter-3"
+    },
+    {
+      "id": "the-maw-network-5",
+      "nav": "the-maw-network",
+      "worldThreadId": "the-maw-network",
+      "title": "The Maw Network",
+      "surface": "scene-1, scene-2",
+      "relation": "Chapter thread",
+      "hook": "Chapter thread",
+      "cueScenes": [
+        "scene-1",
+        "scene-2"
+      ],
+      "cueText": "scene-1, scene-2",
+      "currentThreadStatus": "hot",
+      "type": "chapter-radar-entry",
+      "chapter": "chapter-3"
+    },
+    {
+      "id": "the-patrol-and-the-road-6",
+      "nav": "the-patrol-and-the-road",
+      "worldThreadId": "the-patrol-and-the-road",
+      "title": "The Patrol and the Road",
+      "surface": "scene-1, scene-2, scene-3, scene-4",
+      "relation": "Chapter thread",
+      "hook": "Chapter thread",
+      "cueScenes": [
+        "scene-1",
+        "scene-2",
+        "scene-3",
+        "scene-4"
+      ],
+      "cueText": "scene-1, scene-2, scene-3, scene-4",
+      "currentThreadStatus": "hot",
+      "type": "chapter-radar-entry",
+      "chapter": "chapter-3"
+    },
+    {
+      "id": "korvann-rune-disc-7",
+      "nav": "korvann-rune-disc",
+      "worldThreadId": "korvann-rune-disc",
+      "title": "Korvann — the original is in his pocket",
+      "surface": "scene-1, scene-2",
+      "relation": "Korvann has been following corrupted copies of the bone disc markings for ten years. The original is in the party's possession right now. The moment he sees it — really looks — will reframe a decade of his life.",
+      "hook": "Korvann has been following corrupted copies of the bone disc markings for ten years. The original is in the party's possession right now. The moment he sees it — really looks — will reframe a decade of his life.",
+      "cueScenes": [
+        "scene-1",
+        "scene-2"
+      ],
+      "cueText": "scene-1, scene-2",
+      "currentThreadStatus": "simmering",
+      "type": "chapter-radar-entry",
+      "chapter": "chapter-3"
+    },
+    {
+      "id": "xyrrathh-the-silence-8",
+      "nav": "xyrrathh-the-silence",
+      "worldThreadId": "xyrrathh-the-silence",
+      "title": "xyrrathh the silence",
+      "surface": "scene-12, scene-3",
+      "relation": "Chapter thread",
+      "hook": "Chapter thread",
+      "cueScenes": [
+        "scene-12",
+        "scene-3"
+      ],
+      "cueText": "scene-12, scene-3",
+      "currentThreadStatus": "simmering",
+      "type": "chapter-radar-entry",
+      "chapter": "chapter-3"
+    },
+    {
+      "id": "rowan-crow-karsac-9",
+      "nav": "rowan-crow-karsac",
+      "worldThreadId": "rowan-crow-karsac",
+      "title": "Rowan — the Crow brought him here for a reason",
+      "surface": "scene-1, scene-2",
+      "relation": "The Crow has appeared to Rowan since boyhood, to him alone. Karsac is where the debt begins to be paid. His ancestor Rowahn is in the history books of Khôràna. Rowan does not know the name Rowahn, does not know they share it, does not know his ancestor died here.",
+      "hook": "The Crow has appeared to Rowan since boyhood, to him alone. Karsac is where the debt begins to be paid. His ancestor Rowahn is in the history books of Khôràna. Rowan does not know the name Rowahn, does not know they share it, does not know his ancestor died here.",
+      "cueScenes": [
+        "scene-1",
+        "scene-2"
+      ],
+      "cueText": "scene-1, scene-2",
+      "currentThreadStatus": "simmering",
+      "type": "chapter-radar-entry",
+      "chapter": "chapter-3"
+    }
+  ]
 }

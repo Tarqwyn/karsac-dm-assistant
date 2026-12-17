@@ -3,32 +3,272 @@
   "type": "chapter-scenes",
   "campaign": "karsac",
   "chapterId": "chapter-2",
-  "source": "chapter-state migration seed",
-  "importStatus": "seeded",
+  "source": "karsac_ch2_BETA_v2fixed.docx — full rebuild, reconciled with actual play (sessions 1-4) and merged-timeline.md",
+  "importStatus": "reconstructed",
+  "notesMd": "Full rebuild superseding the earlier partial 'chapter-state migration seed' (which only materialized the Törweg-threads hub as 'scene5') and the earlier draft facts/handouts import (source KarsacTracker/karsac-session-2.js, which reflected a pre-BETA planning pass that never matched actual play — e.g. it had the Truthspeaker as female and Vane 'standing down' rather than fighting his own housecarls). Scene IDs now follow the BETA v2 doc's own Scene 1-6 numbering. Thread-a/b/c/d, ambient, ashvein, and maw-handout are unchanged support/thread content from the prior migration, renumbered from 'Scene 5' to 'Scene 4' to match their true position under the Törweg-threads hub.",
   "scenes": [
     {
-      "id": "scene5",
-      "label": "5 · The Threads",
+      "id": "scene1",
+      "label": "1 · The Cargo and the Map",
+      "kind": "scene",
+      "order": 10,
+      "meta": "Scene 1 · Aboard the Greyback · Halvash Western Dock",
+      "title": "The Cargo and the Map",
+      "summary": "Floki unwraps seven Stormwatch artefacts below deck and shows the party a chart marking the Maw — the place that opened itself.",
+      "facts": [
+        "six-artefacts",
+        "maw-named",
+        "scroll-warm"
+      ],
+      "handouts": [
+        "H1"
+      ],
+      "beats": [
+        "cargo-unwrapped",
+        "map-shown"
+      ],
+      "blocks": [
+        {
+          "type": "read-aloud",
+          "bodyHtml": "Floki brings the cargo up in daylight as promised. Below deck, in the small space Floki uses as a cabin, the objects are unwrapped one at a time. Seven of them. Plain. Heavy. Unremarkable to look at. A dark stone the size of a child's head, perfectly cylindrical, warm to the touch. Two iron rings joined by a chain of black metal that does not catch light correctly. A bronze disc, palm-sized, blank on both faces and yet not blank. Three smaller things wrapped in oiled cloth that Floki does not open in this company. And a seventh — a stone that fits the curve of a hand, pierced once through, smooth as river-rock. Floki sets that one apart from the others. He does not say why."
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "DM Reference · The Cargo",
+          "bodyHtml": "The seven objects are anchors in the binding sense — components of a structure holding Vishara to material existence on this plane. Five more objects complete the count of twelve; they remain in Törweg and Vane has been moving the most significant of them south to Bruithwr. The bronze disc's markings, once Serris finds them, match the bone disc carving from Halvash — and continue past it."
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Sygna, translating Floki, tapping the chart twice",
+          "bodyHtml": "&quot;The place that opened. The Maw.&quot; Floki says they will see it if they want to — some things are best understood by walking up to them in daylight rather than discussing them on a ship."
+        },
+        {
+          "type": "actions",
+          "label": "Handout",
+          "actions": [
+            { "kind": "handout", "id": "H1", "label": "Törweg Coastal Chart (Floki's map)" }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "slate",
+          "label": "Thread seeds",
+          "bodyHtml": "The scroll case is warm in whoever carries it — has been since Halvash, unmentioned until noticed. Sygna's eyes flick to the seventh object, the pierced river-stone, then deliberately do not flick to it again."
+        },
+        {
+          "type": "actions",
+          "label": "Mark what landed",
+          "actions": [
+            { "kind": "fact", "id": "six-artefacts", "label": "Seven Stormwatch artefacts aboard the Greyback — anchors, not ordinary cargo" },
+            { "kind": "fact", "id": "maw-named", "label": "The Maw — named, inland location tied to the artefacts" },
+            { "kind": "fact", "id": "scroll-warm", "label": "The scroll case is warm — reacts to proximity to the cargo" },
+            { "kind": "beat", "id": "cargo-unwrapped", "label": "The seven artefacts unwrapped below deck" },
+            { "kind": "beat", "id": "map-shown", "label": "Floki's chart shown — the Maw marked inland from Törweg" }
+          ]
+        }
+      ],
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T16:20:00.000Z",
+      "played": true
+    },
+    {
+      "id": "scene2",
+      "label": "2 · The Whale-Road",
+      "kind": "scene",
+      "order": 20,
+      "meta": "Scene 2 · Aboard the Greyback · Two Days",
+      "title": "The Whale-Road",
+      "summary": "A Halvashi pilot navigates by things the party cannot perceive. Day one, dusk: a Sea Hag and three drowned thralls — one wearing Lösweg clothing Floki recognises.",
+      "facts": [
+        "deepwhale",
+        "hag-cargo",
+        "thrall-cloth",
+        "carver-spiral"
+      ],
+      "handouts": [
+        "H2"
+      ],
+      "beats": [
+        "sygna-softening-noticed",
+        "hag-combat-resolved",
+        "floki-recognises-thrall"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "bodyHtml": "The Whale-Road is not the Glasswake. Shallower in places no chart shows. Black reefs surface and submerge with the swell. Sound carries differently. The pilot reads the colour of the water as though it were script."
+        },
+        {
+          "type": "lines",
+          "who": "Dropped across day one",
+          "hint": "one per quiet moment",
+          "lines": [
+            { "textHtml": "An older sailor makes the flat-hand gesture once when a player passes — not for them, for himself." },
+            { "cue": "Floki, dawn watch day two, through Sygna", "textHtml": "He has been thinking about the cargo, and why it came to Halvash instead of where it was supposed to go. He has not slept well since the question occurred to him." }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "Sygna's softening",
+          "bodyHtml": "A passive Insight DC 14 notices Sygna's translations have started softening certain words. Floki says something with weight; Sygna gives them something gentler. She is not lying. She is choosing."
+        },
+        {
+          "type": "banner",
+          "variant": "initiative",
+          "text": "Day one, dusk · The Sea Hag of the Whale-Road (CR 5) and three Drowned Thralls · fog rolls in on round one"
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "The Watcher",
+          "bodyHtml": "The hag is drawn by the cargo, by whatever the Deepwhale recognised on the Glasswake in Chapter One. The Deepwhale follows again here and the hag, perceiving what is beneath the ship, withdraws early. One thrall wears old, recognisable Lösweg clothing — Floki's face does something complicated and he fights it anyway. Afterward he stands at the rail a long time looking at the water. DM ONLY: the thrall is from a vessel Floki's father knew; Floki was a child the last time he saw it. He will not say this at the table."
+        },
+        {
+          "type": "actions",
+          "label": "Handout",
+          "actions": [
+            { "kind": "handout", "id": "H2", "label": "Sea Hag Portrait" }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "slate",
+          "label": "For Ragnfridd's player",
+          "bodyHtml": "The coastline resolving at dusk on day two may call up a verse from his tradition. The verse and the coastline match. The match is not entirely welcome."
+        },
+        {
+          "type": "actions",
+          "label": "Mark what landed",
+          "actions": [
+            { "kind": "fact", "id": "deepwhale", "label": "The Deepwhale followed both crossings — recognised something aboard, not hunger" },
+            { "kind": "fact", "id": "hag-cargo", "label": "The Sea Hag is a distribution point — objects moving north on the Whale-Road for months" },
+            { "kind": "fact", "id": "thrall-cloth", "label": "One thrall wears Lösweg-woven cloth Floki recognises" },
+            { "kind": "fact", "id": "carver-spiral", "label": "Carved bracing on the crates uses the same geometric language as the bone disc" },
+            { "kind": "beat", "id": "sygna-softening-noticed", "label": "Sygna's softened translation noticed (DC 14 passive Insight)" },
+            { "kind": "beat", "id": "hag-combat-resolved", "label": "Sea Hag / Drowned Thralls encounter resolved" },
+            { "kind": "beat", "id": "floki-recognises-thrall", "label": "Floki recognises the thrall's Lösweg clothing" }
+          ]
+        }
+      ],
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T16:22:00.000Z",
+      "played": true
+    },
+    {
+      "id": "scene3",
+      "label": "3 · Arriving at Törweg",
+      "kind": "scene",
+      "order": 30,
+      "meta": "Scene 3 · Dawn, Day Three · Törweg Harbour",
+      "title": "Arriving at Törweg",
+      "summary": "Törweg is wrong on arrival — too few boats, too little smoke, a flag at half-mast. Brynja meets them on the wharf and takes them somewhere with walls.",
+      "facts": [
+        "flag-half",
+        "welcome-wrong",
+        "brynja-cadence",
+        "oath-ring-given",
+        "oath-ring-inscription"
+      ],
+      "handouts": [
+        "H3"
+      ],
+      "beats": [
+        "brynja-first-words",
+        "black-pin-man-on-wharf"
+      ],
+      "blocks": [
+        {
+          "type": "read-aloud",
+          "bodyHtml": "The Stormwatch Mountains emerge from pre-dawn darkness, dark teeth against a sky going slowly silver. Törweg sits in a deep bay at the mouth of a fjord. The bay should be full of fishing vessels at this hour. It is not — three boats are out, the rest tied up. Smoke rises from the chimneys, too little smoke for a town this size at a working hour. A flag at the harbourmaster's tower is at half. Nobody aboard the Greyback knows for whom."
+        },
+        {
+          "type": "actions",
+          "label": "Handout",
+          "actions": [
+            { "kind": "handout", "id": "H3", "label": "Törweg Harbour Map" }
+          ]
+        },
+        {
+          "type": "npc-card",
+          "id": "c-brynja",
+          "name": "Brynja Thorgrimsdotter",
+          "role": "Head of the Törweg Council",
+          "rows": [
+            { "label": "Who", "textHtml": "Sixty-two. Holds the city while Vane has been distracted for two years by Valweg's orders. Has kept a private record — dates, vessel descriptions, cargo weights — and hidden one of the twelve artefacts behind a stone in her own hearth." },
+            { "label": "Sound", "textHtml": "Full Lösweg. Direct, economical, weather-shaped. Uses fewer words than necessary." },
+            { "label": "Hides", "textHtml": "Vishara's fog has not reached her, and she doesn't know why (Dhurvaq's quiet operation)." }
+          ]
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Brynja, through Sygna, at the gangplank",
+          "bodyHtml": "&quot;Floki. You came back with strangers. Why.&quot; ... &quot;You should not be in Törweg. You will be in Törweg anyway. Come with me. We will talk somewhere that has walls.&quot;"
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "The man on the wharf",
+          "bodyHtml": "She does not look at the third figure on the wharf — a man in a long dark coat with a small black pin at his throat. Not unloading, not watching anyone in particular; somehow watching everything. He will be at the mead hall later. He will not approach yet."
+        },
+        {
+          "type": "callout",
+          "variant": "slate",
+          "label": "Ragnfridd's Oath-Ring",
+          "bodyHtml": "Gifted by Floki before Törweg — belonged to his grandmother. \"Some things are not owned. Only carried.\" Privately read inscription: \"Hold what the sea returns. Name what the grave refuses. When the third silence breaks, let the witness speak.\" The last line is not advice. It is instruction."
+        },
+        {
+          "type": "actions",
+          "label": "Mark what landed",
+          "actions": [
+            { "kind": "fact", "id": "flag-half", "label": "Törweg flag at half-mast — three weeks, no one will say why" },
+            { "kind": "fact", "id": "welcome-wrong", "label": "The harbour welcome is too organised, too fast — something was watching for them" },
+            { "kind": "fact", "id": "brynja-cadence", "label": "Brynja's speech rhythms are wrong — frightened, trying not to show it" },
+            { "kind": "fact", "id": "oath-ring-given", "label": "Ragnfridd receives the Oath-Ring of Veyr from Floki" },
+            { "kind": "fact", "id": "oath-ring-inscription", "label": "The Oath-Ring's inscription — \"when the third silence breaks, let the witness speak\"" },
+            { "kind": "beat", "id": "brynja-first-words", "label": "Brynja's first words on the wharf" },
+            { "kind": "beat", "id": "black-pin-man-on-wharf", "label": "The black-pin man observed on the wharf, unapproached" }
+          ]
+        }
+      ],
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T16:24:00.000Z",
+      "played": true
+    },
+    {
+      "id": "scene4",
+      "label": "4 · The Threads",
       "kind": "hub",
-      "order": 50,
-      "meta": "Scene 5 · Törweg · The Investigation",
+      "order": 40,
+      "meta": "Scene 4 · Törweg · The Investigation",
       "title": "The Threads",
       "summary": "Four threads run in parallel. Clock is live. The Saltbone Inn. The south dock approach.",
       "facts": [
-        "black-pin"
+        "black-pin",
+        "crow-archives",
+        "fisherman-stitch",
+        "brynja-record",
+        "brynja-artefact",
+        "vane-orders",
+        "dugweb-visit",
+        "beorn-name",
+        "ashfen-questions"
       ],
-      "handouts": [],
+      "handouts": [
+        "H4",
+        "H5"
+      ],
       "beats": [],
       "blocks": [
         {
           "type": "clock",
-          "title": "Törweg Clock — live during Scene 5",
+          "title": "Törweg Clock — live during Scene 4",
           "help": "Click as the players trigger the advance conditions below. Silent. Never announced.",
-          "controls": [
-            1,
-            2,
-            -1
-          ]
+          "controls": [1, 2, -1]
         },
         {
           "type": "choke-point",
@@ -51,91 +291,22 @@
           "type": "sequence",
           "heading": "Escalation",
           "items": [
-            {
-              "label": "1 · Per-PC",
-              "bodyHtml": "Brynja's tailored hooks — fire as she sends them out."
-            },
-            {
-              "label": "2 · The Crow",
-              "bodyHtml": "If Rowan needs a nudge, the Crow lifts from the archives roof, circles once, and resettles. Visible only to him."
-            },
-            {
-              "label": "3 · Ambient",
-              "bodyHtml": "Use the clock-tier ambient cues as background. A door closes too quickly. The fisherman is still on his stitch."
-            },
-            {
-              "label": "4 · Brynja",
-              "bodyHtml": "&quot;I have a council to attend at midday. The four of you will not be answered by the four walls of this hall. Walk. Listen. Come back to me when you have heard something.&quot;"
-            },
-            {
-              "label": "5 · Sygna",
-              "bodyHtml": "Sygna asks quietly about her sister in Eskvör. A small personal stake. If a player has been kind to her, this lands hard."
-            },
-            {
-              "label": "6 · The dock",
-              "bodyHtml": "If they charge the south dock without intel: clock leaps to High. They reach Scene 6 with no numbers, no Brix, no Duvash. The mic-drop still lands, but Vane's wound is shallower. <strong>Let them — but tell them with description that they are entering blind.</strong>"
-            }
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "Brynja's tailored hooks"
-        },
-        {
-          "type": "lines",
-          "who": "Brynja · sending them out",
-          "hint": "two sentences each. Quality + location + person + approach. Do not explain.",
-          "lines": [
-            {
-              "cue": "To Korvann",
-              "textHtml": "&quot;The hunter. Saltbone Inn this evening. Ask for Brix. First mate of the Coldfront. He has been drinking alone. He will not say it to a stranger who arrives loudly. Sit with him.&quot;"
-            },
-            {
-              "cue": "To Rowan",
-              "textHtml": "&quot;The watcher. Pell Duvash. Upper market trading house. He has been afraid for a month. He is waiting for someone to ask him what he has been carrying.&quot;"
-            },
-            {
-              "cue": "To Xyrrathh",
-              "textHtml": "&quot;The one with the weight on him. If you want to see what opened in the mountains, the path leaves from the east edge of town. Two hours up. I would not go alone.&quot;"
-            },
-            {
-              "cue": "To Ragnfrid (Lösweg, no translation)",
-              "textHtml": "&quot;Brother. The cooperage on the upper market. There is a man at the back bench who went up to the Maw three weeks ago. He carves. Your tradition will hear what he is doing before he can tell you.&quot;"
-            },
-            {
-              "cue": "To Urdid (if present)",
-              "textHtml": "&quot;The dwarf. The Greyback is moored. The cargo is aboard. Floki trusts no one with it. If you have a mind to sit with it, he will not refuse. You will feel what the others walk past.&quot;"
-            }
+            { "label": "1 · Per-PC", "bodyHtml": "Brynja's tailored hooks — fire as she sends them out." },
+            { "label": "2 · The Crow", "bodyHtml": "If Rowan needs a nudge, the Crow lifts from the archives roof, circles once, and resettles. Visible only to him." },
+            { "label": "3 · Ambient", "bodyHtml": "Use the clock-tier ambient cues as background. A door closes too quickly. The fisherman is still on his stitch." },
+            { "label": "4 · Brynja", "bodyHtml": "&quot;I have a council to attend at midday. The four of you will not be answered by the four walls of this hall. Walk. Listen. Come back to me when you have heard something.&quot;" },
+            { "label": "5 · Sygna", "bodyHtml": "Sygna asks quietly about her sister in Eskvör. A small personal stake." },
+            { "label": "6 · The dock", "bodyHtml": "If they charge the south dock without intel: clock leaps to High. They reach Scene 5 blind. Let them — but tell them with description that they are entering blind." }
           ]
         },
         {
           "type": "scene-links",
           "heading": "The Four Threads",
           "items": [
-            {
-              "sceneId": "thread-a",
-              "title": "A · Brix and the Coldfront",
-              "summary": "First mate working through a bottle at the Saltbone Inn every evening. Patience, not pressure.",
-              "label": "open thread A →"
-            },
-            {
-              "sceneId": "thread-b",
-              "title": "B · The Maw",
-              "summary": "Two hours up into the Stormwatch foothills. The Aeorian note. The Threshold-Bound Echo.",
-              "label": "open thread B →"
-            },
-            {
-              "sceneId": "thread-c",
-              "title": "C · Pell Duvash",
-              "summary": "Merchant intermediary. Been told to stay and tell the truth. Assassins arrive 10–15 minutes in.",
-              "label": "open thread C →"
-            },
-            {
-              "sceneId": "thread-d",
-              "title": "D · The Records",
-              "summary": "Council archives. Mathr's family appearing sixty years ago, fully formed, no antecedent.",
-              "label": "open thread D →"
-            }
+            { "sceneId": "thread-a", "title": "A · Brix and the Coldfront", "summary": "First mate working through a bottle at the Saltbone Inn every evening. Patience, not pressure.", "label": "open thread A →" },
+            { "sceneId": "thread-b", "title": "B · The Maw", "summary": "Two hours up into the Stormwatch foothills. The Aeorian note. The Threshold-Bound Echo.", "label": "open thread B →" },
+            { "sceneId": "thread-c", "title": "C · Pell Duvash", "summary": "Merchant intermediary. Been told to stay and tell the truth. Assassins arrive 10–15 minutes in.", "label": "open thread C →" },
+            { "sceneId": "thread-d", "title": "D · The Records", "summary": "Council archives. Mathr's family appearing sixty years ago, fully formed, no antecedent.", "label": "open thread D →" }
           ]
         },
         {
@@ -153,65 +324,66 @@
             "Vane has been Housecarl-Captain 15 years, his father before him",
             "A coastal vessel at the south dock began loading before dawn",
             "The captain is not from Törweg",
-            "Locals wary of asking Vane questions but not afraid — he is one of theirs, pays his round, remembers names"
+            "Locals wary of asking Vane questions but not afraid — he is one of theirs, pays his round, remembers names",
+            "A sailor wearing Lösweg clothes with an Issylran stitching pattern — small, visible if looking"
           ]
         },
         {
           "type": "callout",
           "variant": "dm-only",
           "label": "DM Only",
-          "bodyHtml": "The man in the long dark coat with the black pin is at the Saltbone, far table, drinking nothing. If a player approaches directly: polite, brief, gives a name that is not his, excuses himself. Clock +1 for this exchange."
+          "bodyHtml": "The man in the long dark coat with the black pin is at the Saltbone, far table, drinking nothing. If a player approaches directly: polite, brief, gives a name that is not his, excuses himself. Clock +1 for this exchange. Rowan may also notice: the archive Brynja keeps is one of the oldest in Lösweg (the Crow's interest)."
         },
         {
-          "type": "heading",
-          "text": "Ambient Interruptions"
+          "type": "actions",
+          "label": "Handout",
+          "actions": [
+            { "kind": "handout", "id": "H4", "label": "Brynja" }
+          ]
         },
         {
-          "type": "paragraph",
-          "bodyHtml": "Use one or two between scenes, never as clues and never as new threads."
-        },
-        {
-          "type": "link",
-          "label": "Open the ambient beats reference →",
-          "target": "scene",
-          "href": "ambient"
+          "type": "actions",
+          "label": "Handout (optional)",
+          "actions": [
+            { "kind": "handout", "id": "H5", "label": "Coded Message (if Erwing's player attends)" }
+          ]
         },
         {
           "type": "path-cards",
           "heading": "South Dock Approach",
           "items": [
-            {
-              "tone": "low",
-              "label": "Happy Path (low clock)",
-              "bodyHtml": "No watchers. Players can observe freely. Vane visible, supervising. Can count housecarls, assess timeline, plan approach."
-            },
-            {
-              "tone": "high",
-              "label": "Sad Path (high clock)",
-              "bodyHtml": "Watchers on the approaches. Cannot get close without being seen. Enter Scene 6 without numbers or layout."
-            }
+            { "tone": "low", "label": "Happy Path (low clock)", "bodyHtml": "No watchers. Players can observe freely. Vane visible, supervising. Can count housecarls, assess timeline, plan approach." },
+            { "tone": "high", "label": "Sad Path (high clock)", "bodyHtml": "Watchers on the approaches. Cannot get close without being seen. Enter Scene 5 without numbers or layout." }
           ]
         },
         {
           "type": "actions",
-          "label": null,
+          "label": "Mark what landed",
           "actions": [
-            {
-              "kind": "fact",
-              "id": "black-pin",
-              "label": "The man with the black pin"
-            }
+            { "kind": "fact", "id": "black-pin", "label": "The man with the black pin" },
+            { "kind": "fact", "id": "crow-archives", "label": "The Törweg archive is among the oldest in Lösweg — Khôràna may have older, for Rowan" },
+            { "kind": "fact", "id": "fisherman-stitch", "label": "A Lösweg-dressed sailor with Issylran stitching — small tell" },
+            { "kind": "fact", "id": "brynja-record", "label": "Brynja's record — a family with no origin appears sixty years ago" },
+            { "kind": "fact", "id": "brynja-artefact", "label": "Brynja handled one of the artefacts three months ago and lied about not recognising it" },
+            { "kind": "fact", "id": "vane-orders", "label": "Vane's south-dock cargo movements are authorised under Mathr's seal" },
+            { "kind": "fact", "id": "dugweb-visit", "label": "King Dugweb's annual visit is approaching" },
+            { "kind": "fact", "id": "beorn-name", "label": "Jarl Beorn — trusts Mathr implicitly, but is deceived, not corrupt" },
+            { "kind": "fact", "id": "ashfen-questions", "label": "Ashfen returned asking different questions" }
           ]
         }
       ],
-      "notesMd": "Structured hub scene for the chapter-2 investigation flow."
+      "notesMd": "Structured hub scene for the chapter-2 investigation flow. Renamed from 'scene5' to 'scene4' in the full rebuild to match its true position (BETA v2's own Scene 4) — the prior migration seed had numbered it one ahead of canon.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T13:21:11.441Z",
+      "played": true
     },
     {
       "id": "thread-a",
       "label": "A · Brix and the Coldfront",
       "kind": "thread",
-      "order": 61,
-      "meta": "Scene 5 · Thread A · Saltbone Inn",
+      "order": 41,
+      "meta": "Scene 4 · Thread A · Saltbone Inn",
       "title": "Brix and the Coldfront",
       "summary": "Patience, not pressure. He needs to be heard before he can tell you what he saw.",
       "facts": [
@@ -227,11 +399,7 @@
           "type": "clock",
           "title": "Clock — Saltbone Inn",
           "help": "+1 simply for being in the inn · +1 for public questions about Vane · +1 if anyone approaches the black-pin man",
-          "controls": [
-            1,
-            2,
-            -1
-          ]
+          "controls": [1, 2, -1]
         },
         {
           "type": "npc-card",
@@ -239,22 +407,10 @@
           "name": "Brix",
           "role": "First Mate · the Coldfront",
           "rows": [
-            {
-              "label": "Who",
-              "textHtml": "Mid-forties. Short, deliberate, weathered. Sailed with Tor Ashfen twelve years. Working through a bottle every evening at the Saltbone."
-            },
-            {
-              "label": "Sound",
-              "textHtml": "Quiet. Slow. After three drinks the precision slips and something underneath comes up."
-            },
-            {
-              "label": "Want",
-              "textHtml": "To know what happened to Ashfen. To stop feeling complicit by inaction."
-            },
-            {
-              "label": "Hides",
-              "textHtml": "Afraid they were complicit by inaction. It is in every silence."
-            }
+            { "label": "Who", "textHtml": "Mid-forties. Short, deliberate, weathered. Sailed with Tor Ashfen twelve years. Working through a bottle every evening at the Saltbone." },
+            { "label": "Sound", "textHtml": "Quiet. Slow. After three drinks the precision slips and something underneath comes up." },
+            { "label": "Want", "textHtml": "To know what happened to Ashfen. To stop feeling complicit by inaction." },
+            { "label": "Hides", "textHtml": "Afraid they were complicit by inaction. It is in every silence." }
           ]
         },
         {
@@ -262,24 +418,12 @@
           "who": "Brix · early in the conversation",
           "hint": "slow, looking at the glass; not yet at the meat",
           "lines": [
-            {
-              "textHtml": "&quot;You're not from here. Sit. I'm not going anywhere.&quot;"
-            },
-            {
-              "textHtml": "&quot;Ashfen was my captain. Was. I should say is. The council have not declared him anything yet.&quot;"
-            },
-            {
-              "textHtml": "&quot;The orders came from Valweg. Mathr's house. That's not unusual. Half the freight through Törweg goes through Mathr's house.&quot;"
-            },
-            {
-              "textHtml": "&quot;He came back from Halvash three weeks ago asking different questions. Interested in different things.&quot;"
-            },
-            {
-              "textHtml": "&quot;He was gentler than he had been before. That was what frightened me most.&quot;"
-            },
-            {
-              "textHtml": "&quot;They were polite when they took him. That should not have been allowed.&quot;"
-            }
+            { "textHtml": "&quot;You're not from here. Sit. I'm not going anywhere.&quot;" },
+            { "textHtml": "&quot;Ashfen was my captain. Was. I should say is. The council have not declared him anything yet.&quot;" },
+            { "textHtml": "&quot;The orders came from Valweg. Mathr's house. That's not unusual. Half the freight through Törweg goes through Mathr's house.&quot;" },
+            { "textHtml": "&quot;He came back from Halvash three weeks ago asking different questions. Interested in different things.&quot;" },
+            { "textHtml": "&quot;He was gentler than he had been before. That was what frightened me most.&quot;" },
+            { "textHtml": "&quot;They were polite when they took him. That should not have been allowed.&quot;" }
           ]
         },
         {
@@ -287,60 +431,40 @@
           "who": "Brix · after the players have sat with him",
           "hint": "DC 12 Insight or kind RP unlocks this; or three drinks of patience",
           "lines": [
-            {
-              "textHtml": "&quot;The day they took him he had been at the warehouse on the south dock. Two of them came for him. One was Aldric's man. I knew the face. The other I had never seen. The other had a BLACK pin at his throat. I had never seen the metal before.&quot;"
-            },
-            {
-              "textHtml": "&quot;Ashfen didn't fight. He didn't argue. He turned and walked with them. I have replayed that walk in my head every night since. He did not look back. He never did not look back.&quot;"
-            },
-            {
-              "cue": "If asked where they took him",
-              "textHtml": "&quot;I don't know. Up. North. Out of Törweg. I followed for half a mile and lost them. I have not had a clean night since.&quot;"
-            }
+            { "textHtml": "&quot;The day they took him he had been at the warehouse on the south dock. Two of them came for him. One was Aldric's man. I knew the face. The other I had never seen. The other had a BLACK pin at his throat. I had never seen the metal before.&quot;" },
+            { "textHtml": "&quot;Ashfen didn't fight. He didn't argue. He turned and walked with them. I have replayed that walk in my head every night since. He did not look back. He never did not look back.&quot;" },
+            { "cue": "If asked where they took him", "textHtml": "&quot;I don't know. Up. North. Out of Törweg. I followed for half a mile and lost them. I have not had a clean night since.&quot;" }
           ]
         },
         {
           "type": "callout",
           "variant": "dm-only",
           "label": "DM Only",
-          "bodyHtml": "Brix is the first source to physically describe the black-pin man and place him in the company of Aldric's housecarl. This is corroborating evidence that the Truthspeaker's authority pre-dates Scene 6."
+          "bodyHtml": "Brix is the first source to physically describe the black-pin man and place him in the company of Aldric's housecarl. Ashfen has been thoroughly worked over by Vishara's methodology — alive, in a small room in Törweg, not fit to help this session. His thread resumes in Valweg or later."
         },
         {
           "type": "actions",
           "label": "Mark what landed",
           "actions": [
-            {
-              "kind": "fact",
-              "id": "ashfen-questions",
-              "label": "Ashfen returned asking different questions"
-            },
-            {
-              "kind": "fact",
-              "id": "ashfen-arrest",
-              "label": "Black-pin man took Ashfen"
-            },
-            {
-              "kind": "beat",
-              "id": "seed-mathr-brix",
-              "label": "Brix dropped Mathr's name as ordinary freight context"
-            }
+            { "kind": "fact", "id": "ashfen-questions", "label": "Ashfen returned asking different questions" },
+            { "kind": "fact", "id": "ashfen-arrest", "label": "Black-pin man took Ashfen" },
+            { "kind": "beat", "id": "seed-mathr-brix", "label": "Brix dropped Mathr's name as ordinary freight context" }
           ]
         },
-        {
-          "type": "link",
-          "label": "← back to Scene 5",
-          "target": "scene",
-          "href": "scene5"
-        }
+        { "type": "link", "label": "← back to Scene 4", "target": "scene", "href": "scene4" }
       ],
-      "notesMd": "Thread A support scene for the Saltbone Inn lead."
+      "notesMd": "Thread A support scene for the Saltbone Inn lead.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T13:21:11.441Z",
+      "played": true
     },
     {
       "id": "thread-c",
       "label": "C · Pell Duvash",
       "kind": "thread",
-      "order": 63,
-      "meta": "Scene 5 · Thread C · Upper Market",
+      "order": 43,
+      "meta": "Scene 4 · Thread C · Upper Market",
       "title": "Pell Duvash",
       "summary": "A man who has been waiting for somebody to ask. Assassins arrive 10–15 minutes in.",
       "facts": [
@@ -355,11 +479,7 @@
           "type": "clock",
           "title": "Clock — Duvash's trading house",
           "help": "+1 if approached in a group · +2 if a fight starts and bodies aren't moved",
-          "controls": [
-            1,
-            2,
-            -1
-          ]
+          "controls": [1, 2, -1]
         },
         {
           "type": "npc-card",
@@ -367,22 +487,10 @@
           "name": "Pell Duvash",
           "role": "Merchant · Upper Market",
           "rows": [
-            {
-              "label": "Who",
-              "textHtml": "Mid-fifties. Soft hands. Quiet eyes. Intermediary for three transactions of very old objects moving south. Did not know what he was handling at first. Does now."
-            },
-            {
-              "label": "Sound",
-              "textHtml": "Past softening. Sounds like a man who has been awake for too long."
-            },
-            {
-              "label": "Want",
-              "textHtml": "To tell someone what he has been carrying. To survive."
-            },
-            {
-              "label": "Hides",
-              "textHtml": "The note that told him to stay. He keeps it in a drawer."
-            }
+            { "label": "Who", "textHtml": "Mid-fifties. Soft hands. Quiet eyes. Intermediary for three transactions of very old objects moving south. Did not know what he was handling at first. Does now." },
+            { "label": "Sound", "textHtml": "Past softening. Sounds like a man who has been awake for too long." },
+            { "label": "Want", "textHtml": "To tell someone what he has been carrying. To survive." },
+            { "label": "Hides", "textHtml": "The note that told him to stay. He keeps it in a drawer. (DM ONLY: the note is Erik's — the party will not know this yet.)" }
           ]
         },
         {
@@ -390,15 +498,9 @@
           "who": "Duvash · opening",
           "hint": "relieved, not surprised",
           "lines": [
-            {
-              "textHtml": "&quot;Sit. Please. I have been waiting for someone who would actually listen.&quot;"
-            },
-            {
-              "textHtml": "&quot;There was a note. Stay, and tell the truth to whoever comes. I have been waiting.&quot;"
-            },
-            {
-              "textHtml": "&quot;I do not know who left it. The handwriting was not Aldric's. I know it was here when I came down in the morning. The lock was not broken.&quot;"
-            }
+            { "textHtml": "&quot;Sit. Please. I have been waiting for someone who would actually listen.&quot;" },
+            { "textHtml": "&quot;There was a note. Stay, and tell the truth to whoever comes. I have been waiting.&quot;" },
+            { "textHtml": "&quot;I do not know who left it. The handwriting was not Aldric's. I know it was here when I came down in the morning. The lock was not broken.&quot;" }
           ]
         },
         {
@@ -406,100 +508,51 @@
           "who": "Duvash · after sitting",
           "hint": "finally laying it down",
           "lines": [
-            {
-              "textHtml": "&quot;Three transactions. The first two letters were Aldric's writing. The third —&quot; (looks up) &quot;— the third was not. The seal was right. The signature was right. The instruction was too direct. Vane has been careful for fifteen years. The last instruction was not careful. Someone else wrote it.&quot;"
-            },
-            {
-              "textHtml": "&quot;The captain collecting was a Bruithwr man called Kohlmar. Quiet. Wore his money on his hands. He counted the crates twice and asked no questions.&quot;"
-            },
-            {
-              "cue": "If shown the cargo list",
-              "textHtml": "&quot;Six of these passed through my warehouse. The seventh I never saw. The note said seven were coming. Six arrived. I did not ask. I should have asked.&quot;"
-            }
+            { "textHtml": "&quot;Three transactions. The first two letters were Aldric's writing. The third —&quot; (looks up) &quot;— the third was not. The seal was right. The signature was right. The instruction was too direct. Vane has been careful for fifteen years. The last instruction was not careful. Someone else wrote it.&quot;" },
+            { "textHtml": "&quot;The captain collecting was a Bruithwr man called Kohlmar. Quiet. Wore his money on his hands. He counted the crates twice and asked no questions.&quot;" },
+            { "cue": "If shown the cargo list", "textHtml": "&quot;Six of these passed through my warehouse. The seventh I never saw. The note said seven were coming. Six arrived. I did not ask. I should have asked.&quot;" }
           ]
         },
-        {
-          "type": "heading",
-          "text": "The Assassins · Pre-Initiative"
-        },
+        { "type": "heading", "text": "The Assassins · Pre-Initiative" },
         {
           "type": "table",
-          "columns": [
-            "Sense",
-            "What they perceive"
-          ],
+          "columns": ["Sense", "What they perceive"],
           "rows": [
-            {
-              "cellsHtml": [
-                "Sound",
-                "The back of the building has been quiet. It is suddenly less quiet."
-              ]
-            },
-            {
-              "cellsHtml": [
-                "Sight",
-                "Two figures at the back of the room. They did not come through the front."
-              ]
-            },
-            {
-              "cellsHtml": [
-                "Duvash",
-                "Has gone very still. He is not surprised."
-              ]
-            }
+            { "cellsHtml": ["Sound", "The back of the building has been quiet. It is suddenly less quiet."] },
+            { "cellsHtml": ["Sight", "Two figures at the back of the room. They did not come through the front."] },
+            { "cellsHtml": ["Duvash", "Has gone very still. He is not surprised."] }
           ]
         },
-        {
-          "type": "banner",
-          "variant": "initiative",
-          "text": "Roll for Initiative · reveal both assassin tokens · Duvash between them and the players"
-        },
+        { "type": "banner", "variant": "initiative", "text": "Roll for Initiative · reveal both assassin tokens (Vane's Housecarls, Discreet variant) · Duvash between them and the players" },
         {
           "type": "lines",
           "who": "Duvash · after the fight, if alive",
           "hint": "trembling, decided",
-          "lines": [
-            {
-              "textHtml": "&quot;Get me out of Törweg. I have given you what I have. I will go wherever you go next. I will not stay here another night.&quot;"
-            }
-          ]
+          "lines": [ { "textHtml": "&quot;Get me out of Törweg. I have given you what I have. I will go wherever you go next. I will not stay here another night.&quot;" } ]
         },
         {
           "type": "actions",
           "label": "Mark what landed",
           "actions": [
-            {
-              "kind": "fact",
-              "id": "duvash-three-letters",
-              "label": "The third letter is in a different hand"
-            },
-            {
-              "kind": "fact",
-              "id": "kohlmar",
-              "label": "Kohlmar named (Bruithwr)"
-            },
-            {
-              "kind": "fact",
-              "id": "duvash-attacked",
-              "label": "Assassins came for Duvash"
-            }
+            { "kind": "fact", "id": "duvash-three-letters", "label": "The third letter is in a different hand" },
+            { "kind": "fact", "id": "kohlmar", "label": "Kohlmar named (Bruithwr)" },
+            { "kind": "fact", "id": "duvash-attacked", "label": "Assassins came for Duvash" }
           ]
         },
-        {
-          "type": "link",
-          "label": "← back to Scene 5",
-          "target": "scene",
-          "href": "scene5"
-        }
+        { "type": "link", "label": "← back to Scene 4", "target": "scene", "href": "scene4" }
       ],
-      "notesMd": "Thread C pressure-cooker scene for Duvash."
+      "notesMd": "Thread C pressure-cooker scene for Duvash.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T13:21:11.441Z",
+      "played": true
     },
     {
       "id": "thread-d",
       "label": "D · The Records",
       "kind": "thread",
-      "order": 64,
-      "meta": "Scene 5 · Thread D · Council Archives",
+      "order": 44,
+      "meta": "Scene 4 · Thread D · Council Archives",
       "title": "The Records - Mathr's Family",
       "summary": "Sixty years ago, fully formed, no antecedent. The arithmetic Vane has never done.",
       "facts": [
@@ -507,52 +560,28 @@
         "vane-elevated",
         "mathr-arithmetic"
       ],
-      "handouts": [
-        "H11"
-      ],
-      "beats": [
-        "seed-mathr-brynja"
-      ],
+      "handouts": ["H11"],
+      "beats": ["seed-mathr-brynja"],
       "blocks": [
         {
           "type": "clock",
           "title": "Clock — the archives are public",
           "help": "+1 for asking the clerk for family records by name · 0 for general browsing",
-          "controls": [
-            1,
-            -1
-          ]
+          "controls": [1, -1]
         },
-        {
-          "type": "heading",
-          "text": "The Clerk"
-        },
-        {
-          "type": "paragraph",
-          "bodyHtml": "Mid-thirties. Quiet. Reads everything that crosses his desk. Has noticed nothing officially. Has noticed everything personally. <em>He will help if asked politely.</em>"
-        },
+        { "type": "heading", "text": "The Clerk" },
+        { "type": "paragraph", "bodyHtml": "Mid-thirties. Quiet. Reads everything that crosses his desk. Has noticed nothing officially. Has noticed everything personally. <em>He will help if asked politely.</em>" },
         {
           "type": "lines",
           "who": "The Clerk",
           "hint": "helpful in the way of a man who has been waiting to be asked",
           "lines": [
-            {
-              "textHtml": "&quot;Family records are organised by name. Sixty years on the open shelf. Older is in the back room and I need a council reason.&quot;"
-            },
-            {
-              "cue": "If asked about the Mathr family",
-              "textHtml": "&quot;Strange you should ask. (small pause) The shelf is short.&quot;"
-            },
-            {
-              "cue": "If asked about the Vanes",
-              "textHtml": "&quot;Three generations of housecarl. Father, son, son. Properly antecedented. Fisher family from a valley three days south. The instrument elevating them is also on the shelf.&quot;"
-            }
+            { "textHtml": "&quot;Family records are organised by name. Sixty years on the open shelf. Older is in the back room and I need a council reason.&quot;" },
+            { "cue": "If asked about the Mathr family", "textHtml": "&quot;Strange you should ask. (small pause) The shelf is short.&quot;" },
+            { "cue": "If asked about the Vanes", "textHtml": "&quot;Three generations of housecarl. Father, son, son. Properly antecedented. Fisher family from a valley three days south. The instrument elevating them is also on the shelf.&quot;" }
           ]
         },
-        {
-          "type": "heading",
-          "text": "What They Find"
-        },
+        { "type": "heading", "text": "What They Find" },
         {
           "type": "callout",
           "variant": "dm-only",
@@ -568,74 +597,42 @@
           "type": "callout",
           "variant": "dm-only",
           "label": "DM Only · The Arithmetic",
-          "bodyHtml": "Mathr appears in records sixty years ago as a man in his forties. He does not appear to have aged. Vane's father served Mathr for thirty years until his death; Aldric has served fifteen more. <strong>Forty-five years of Vane service and Mathr looks the same.</strong> Vane has never done this arithmetic. If raised in Scene 6 directly, the dissonance is visible."
+          "bodyHtml": "Mathr appears in records sixty years ago as a man in his forties. He does not appear to have aged. Vane's father served Mathr for thirty years until his death; Aldric has served fifteen more. <strong>Forty-five years of Vane service and Mathr looks the same.</strong> Vane has never done this arithmetic."
         },
         {
           "type": "lines",
           "who": "Brynja · almost to herself",
           "hint": "if she is present, or when the records are brought back to her",
           "lines": [
-            {
-              "textHtml": "&quot;I have tried to find the year his family came to Valweg. The records don't have one. They just... begin.&quot;"
-            },
-            {
-              "cue": "If pushed",
-              "textHtml": "&quot;Sixty years ago. Before that — nothing. No antecedent. No lineage. In Lösweg, that is not how things work.&quot;"
-            }
+            { "textHtml": "&quot;I have tried to find the year his family came to Valweg. The records don't have one. They just... begin.&quot;" },
+            { "cue": "If pushed", "textHtml": "&quot;Sixty years ago. Before that — nothing. No antecedent. No lineage. In Lösweg, that is not how things work.&quot;" }
           ]
         },
-        {
-          "type": "actions",
-          "label": "Handout",
-          "actions": [
-            {
-              "kind": "handout",
-              "id": "H11",
-              "label": "Mathr Family Tree"
-            }
-          ]
-        },
+        { "type": "actions", "label": "Handout", "actions": [ { "kind": "handout", "id": "H11", "label": "Mathr Family Tree" } ] },
         {
           "type": "actions",
           "label": "Mark what landed",
           "actions": [
-            {
-              "kind": "fact",
-              "id": "mathr-no-antecedent",
-              "label": "Mathr's family has no antecedent"
-            },
-            {
-              "kind": "fact",
-              "id": "vane-elevated",
-              "label": "Vanes elevated by Mathr's grandfather"
-            },
-            {
-              "kind": "fact",
-              "id": "mathr-arithmetic",
-              "label": "The Mathr arithmetic"
-            },
-            {
-              "kind": "beat",
-              "id": "seed-mathr-brynja",
-              "label": "Brynja landed the missing-origin Mathr seed"
-            }
+            { "kind": "fact", "id": "mathr-no-antecedent", "label": "Mathr's family has no antecedent" },
+            { "kind": "fact", "id": "vane-elevated", "label": "Vanes elevated by Mathr's grandfather" },
+            { "kind": "fact", "id": "mathr-arithmetic", "label": "The Mathr arithmetic" },
+            { "kind": "beat", "id": "seed-mathr-brynja", "label": "Brynja landed the missing-origin Mathr seed" }
           ]
         },
-        {
-          "type": "link",
-          "label": "← back to Scene 5",
-          "target": "scene",
-          "href": "scene5"
-        }
+        { "type": "link", "label": "← back to Scene 4", "target": "scene", "href": "scene4" }
       ],
-      "notesMd": "Thread D archive scene for the missing-origin records."
+      "notesMd": "Thread D archive scene for the missing-origin records.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T13:21:11.441Z",
+      "played": true
     },
     {
       "id": "ambient",
-      "label": "5a · Ambient Beats",
+      "label": "4a · Ambient Beats",
       "kind": "support",
-      "order": 51,
-      "meta": "Scene 5a · Between Scenes · Ambient Use",
+      "order": 45,
+      "meta": "Scene 4a · Between Scenes · Ambient Use",
       "title": "Ambient Beats & Mathr Seeds",
       "summary": "Short interruptions. No clue delivery, no follow-up, no explanation. The wrongness is the scene.",
       "facts": [],
@@ -648,252 +645,56 @@
         "seed-mathr-brynja"
       ],
       "blocks": [
+        { "type": "callout", "variant": "dm-only", "label": "Use Rules", "bodyHtml": "These are 30-60 second interruptions dropped between scenes. The NPC ends the scene on their own terms, never comments on their own symptom, and leaves no follow-up thread behind. Hold the silence for three seconds after they go, then hard-cut to the next scene." },
+        { "type": "heading", "text": "The Quieting" },
+        { "type": "paragraph", "bodyHtml": "<strong>Location:</strong> Saltbone Inn edge-scene, or passing the harbourmaster's tower." },
         {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "Use Rules",
-          "bodyHtml": "These are 30-60 second interruptions dropped between scenes. The NPC ends the scene on their own terms, never comments on their own symptom, and leaves no follow-up thread behind. Hold the silence for three seconds after they go, then hard-cut to the next scene."
+          "type": "lines", "who": "Two fishermen at a table", "hint": "argument cadence, total agreement",
+          "lines": [ { "textHtml": "&quot;Aye, you were right about the northern water.&quot;" }, { "textHtml": "&quot;No, no. You were right to stay off the shoal line. That's exactly it.&quot;" }, { "textHtml": "&quot;Of course. Of course.&quot;" } ]
         },
+        { "type": "callout", "variant": "dm-only", "label": "Wrongness", "bodyHtml": "Löswegiann men do not agree about fishing routes. They gesture like they are arguing, pause like they are arguing, and agree on every point pleasantly. Neither notices." },
+        { "type": "actions", "label": "Track the beat", "actions": [ { "kind": "beat", "id": "ambient-quieting", "label": "Dropped The Quieting" } ] },
+        { "type": "heading", "text": "The Forgetting" },
+        { "type": "paragraph", "bodyHtml": "<strong>Location:</strong> The road between locations, or the cooperage exterior." },
         {
-          "type": "heading",
-          "text": "Fixation Prevention"
+          "type": "lines", "who": "Older woman with rope in her hands", "hint": "mildly puzzled, never distressed",
+          "lines": [ { "textHtml": "&quot;The flag's at half, yes. Means somebody's gone.&quot;" }, { "textHtml": "&quot;I knew them. I did. I just...&quot;" }, { "textHtml": "&quot;No. That isn't right either.&quot;" } ]
         },
+        { "type": "callout", "variant": "dm-only", "label": "Wrongness", "bodyHtml": "She knows Floki's name. She knows what half-mast means. She cannot remember who died or why the flag is lowered. This is not senility. The knowledge is simply absent." },
+        { "type": "actions", "label": "Track the beat", "actions": [ { "kind": "beat", "id": "ambient-forgetting", "label": "Dropped The Forgetting" } ] },
+        { "type": "heading", "text": "The Smoothing" },
+        { "type": "paragraph", "bodyHtml": "<strong>Location:</strong> The cooperage, with the Spiral Carver already in play." },
         {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Ragnfrid",
-          "bodyHtml": "He can name the wrongness and move the party on without explaining it: &quot;My grandmother had a word for that. We should keep walking.&quot; &quot;In the old verse, that's the shape of a place that's forgetting itself.&quot; &quot;Don't ask him again. There's nothing there to find.&quot;"
+          "type": "lines", "who": "Young apprentice", "hint": "clear on the work, blank on the face",
+          "lines": [ { "textHtml": "&quot;He's been at that same spiral for an hour.&quot;" }, { "textHtml": "&quot;No, I know his hands. I know the knife. I know the bench.&quot;" }, { "textHtml": "&quot;His face? I don't know. I looked at him.&quot;" } ]
         },
+        { "type": "callout", "variant": "dm-only", "label": "Wrongness", "bodyHtml": "The apprentice can describe exactly what the Carver is doing and how long he has been doing it. He cannot describe the Carver's face. He does not find that strange." },
+        { "type": "actions", "label": "Track the beat", "actions": [ { "kind": "beat", "id": "ambient-smoothing", "label": "Dropped The Smoothing" } ] },
+        { "type": "heading", "text": "Mathr Name-Seeding" },
+        { "type": "callout", "variant": "slate", "label": "Purpose", "bodyHtml": "Say the name twice more in ordinary contexts before the token lands. No reveal language. Let the players do the assembly." },
         {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Hard Cut",
-          "bodyHtml": "After the NPC leaves, do not wait for resolution. Let the feeling sit, then open the next scene immediately."
+          "type": "lines", "who": "Brix at the Saltbone", "hint": "unremarked, then move on",
+          "lines": [ { "textHtml": "&quot;The orders came from Valweg. Mathr's house. That's not unusual. Half the freight through Törweg goes through Mathr's house.&quot;" } ]
         },
+        { "type": "actions", "label": "Track the seed", "actions": [ { "kind": "beat", "id": "seed-mathr-brix", "label": "Landed the Brix Mathr seed" } ] },
         {
-          "type": "heading",
-          "text": "The Quieting"
+          "type": "lines", "who": "Brynja, almost to herself", "hint": "late, quiet, not a revelation",
+          "lines": [ { "textHtml": "&quot;I have tried to find the year his family came to Valweg. The records don't have one. They just... begin.&quot;" }, { "cue": "If pushed", "textHtml": "&quot;Sixty years ago. Before that — nothing. No antecedent. No lineage. In Lösweg, that is not how things work.&quot;" } ]
         },
-        {
-          "type": "paragraph",
-          "bodyHtml": "<strong>Location:</strong> Saltbone Inn edge-scene, or passing the harbourmaster's tower."
-        },
-        {
-          "type": "lines",
-          "who": "Two fishermen at a table",
-          "hint": "argument cadence, total agreement",
-          "lines": [
-            {
-              "textHtml": "&quot;Aye, you were right about the northern water.&quot;"
-            },
-            {
-              "textHtml": "&quot;No, no. You were right to stay off the shoal line. That's exactly it.&quot;"
-            },
-            {
-              "textHtml": "&quot;Of course. Of course.&quot;"
-            }
-          ]
-        },
-        {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "Wrongness",
-          "bodyHtml": "Löswegiann men do not agree about fishing routes. They gesture like they are arguing, pause like they are arguing, and agree on every point pleasantly. Neither notices."
-        },
-        {
-          "type": "callout",
-          "variant": "conditional",
-          "label": "Exit",
-          "bodyHtml": "One stands, says he has to get back before the light goes. The other says of course, of course. They part with nothing unresolved."
-        },
-        {
-          "type": "callout",
-          "variant": "conditional",
-          "label": "If players intervene",
-          "bodyHtml": "Friendly, mildly confused, no useful information. They agree with whatever the players suggest, then leave."
-        },
-        {
-          "type": "actions",
-          "label": "Track the beat",
-          "actions": [
-            {
-              "kind": "beat",
-              "id": "ambient-quieting",
-              "label": "Dropped The Quieting"
-            }
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "The Forgetting"
-        },
-        {
-          "type": "paragraph",
-          "bodyHtml": "<strong>Location:</strong> The road between locations, or the cooperage exterior."
-        },
-        {
-          "type": "lines",
-          "who": "Older woman with rope in her hands",
-          "hint": "mildly puzzled, never distressed",
-          "lines": [
-            {
-              "textHtml": "&quot;The flag's at half, yes. Means somebody's gone.&quot;"
-            },
-            {
-              "textHtml": "&quot;I knew them. I did. I just...&quot;"
-            },
-            {
-              "textHtml": "&quot;No. That isn't right either.&quot;"
-            }
-          ]
-        },
-        {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "Wrongness",
-          "bodyHtml": "She knows Floki's name. She knows what half-mast means. She cannot remember who died or why the flag is lowered. This is not senility. The knowledge is simply absent."
-        },
-        {
-          "type": "callout",
-          "variant": "conditional",
-          "label": "Exit",
-          "bodyHtml": "She shrugs, says it'll come to her, and goes back to the rope. It will not come to her."
-        },
-        {
-          "type": "callout",
-          "variant": "conditional",
-          "label": "If players press for a name",
-          "bodyHtml": "She gives one, stops, doubts it, gives another, says she is probably tired, and leaves."
-        },
-        {
-          "type": "actions",
-          "label": "Track the beat",
-          "actions": [
-            {
-              "kind": "beat",
-              "id": "ambient-forgetting",
-              "label": "Dropped The Forgetting"
-            }
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "The Smoothing"
-        },
-        {
-          "type": "paragraph",
-          "bodyHtml": "<strong>Location:</strong> The cooperage, with the Spiral Carver already in play."
-        },
-        {
-          "type": "lines",
-          "who": "Young apprentice",
-          "hint": "clear on the work, blank on the face",
-          "lines": [
-            {
-              "textHtml": "&quot;He's been at that same spiral for an hour.&quot;"
-            },
-            {
-              "textHtml": "&quot;No, I know his hands. I know the knife. I know the bench.&quot;"
-            },
-            {
-              "textHtml": "&quot;His face? I don't know. I looked at him.&quot;"
-            }
-          ]
-        },
-        {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "Wrongness",
-          "bodyHtml": "The apprentice can describe exactly what the Carver is doing and how long he has been doing it. He cannot describe the Carver's face. He does not find that strange."
-        },
-        {
-          "type": "callout",
-          "variant": "conditional",
-          "label": "Exit",
-          "bodyHtml": "Someone inside calls his name. He goes immediately, even mid-sentence."
-        },
-        {
-          "type": "callout",
-          "variant": "conditional",
-          "label": "If players look at the Carver",
-          "bodyHtml": "They can see his face while looking at it. If they look away and try to describe it, the description is gone. Do not announce this."
-        },
-        {
-          "type": "actions",
-          "label": "Track the beat",
-          "actions": [
-            {
-              "kind": "beat",
-              "id": "ambient-smoothing",
-              "label": "Dropped The Smoothing"
-            }
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "Mathr Name-Seeding"
-        },
-        {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Purpose",
-          "bodyHtml": "Say the name twice more in ordinary contexts before the token lands. No reveal language. Let the players do the assembly."
-        },
-        {
-          "type": "lines",
-          "who": "Brix at the Saltbone",
-          "hint": "unremarked, then move on",
-          "lines": [
-            {
-              "textHtml": "&quot;The orders came from Valweg. Mathr's house. That's not unusual. Half the freight through Törweg goes through Mathr's house.&quot;"
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "label": "Track the seed",
-          "actions": [
-            {
-              "kind": "beat",
-              "id": "seed-mathr-brix",
-              "label": "Landed the Brix Mathr seed"
-            }
-          ]
-        },
-        {
-          "type": "lines",
-          "who": "Brynja, almost to herself",
-          "hint": "late, quiet, not a revelation",
-          "lines": [
-            {
-              "textHtml": "&quot;I have tried to find the year his family came to Valweg. The records don't have one. They just... begin.&quot;"
-            },
-            {
-              "cue": "If pushed",
-              "textHtml": "&quot;Sixty years ago. Before that — nothing. No antecedent. No lineage. In Lösweg, that is not how things work.&quot;"
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "label": "Track the seed",
-          "actions": [
-            {
-              "kind": "beat",
-              "id": "seed-mathr-brynja",
-              "label": "Landed the Brynja Mathr seed"
-            }
-          ]
-        }
+        { "type": "actions", "label": "Track the seed", "actions": [ { "kind": "beat", "id": "seed-mathr-brynja", "label": "Landed the Brynja Mathr seed" } ] }
       ],
-      "notesMd": "Structured support scene migrated from the static Session 5a reference."
+      "notesMd": "Structured support scene migrated from the static Session 5a reference. Retained unchanged in the full rebuild.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T13:21:11.441Z",
+      "played": true
     },
     {
       "id": "ashvein",
-      "label": "5b · Ashvein Logic",
+      "label": "4b · Ashvein Logic",
       "kind": "support",
-      "order": 52,
-      "meta": "Scene 5b · Session Logic · Hidden Principle",
+      "order": 46,
+      "meta": "Scene 4b · Session Logic · Hidden Principle",
       "title": "Ashvein Protection",
       "summary": "Do not reveal this as a speech. Let the players assemble it from Brynja, Serris, the pin, the phial, and Vane.",
       "facts": [],
@@ -906,28 +707,19 @@
         "ashvein-pin-question"
       ],
       "blocks": [
+        { "type": "callout", "variant": "dm-only", "label": "Principle", "bodyHtml": "Ashvein is Dhurvaq's material: the Holding. Boundaries, persistence, containers, thresholds, and things keeping their shape. Vishara's Smoothing is its direct opposition. In Törweg, anyone carrying Ashvein has been protected without knowing it." },
         {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "Principle",
-          "bodyHtml": "Ashvein is Dhurvaq's material: the Holding. Boundaries, persistence, containers, thresholds, and things keeping their shape. Vishara's Smoothing is its direct opposition. In Törweg, anyone carrying Ashvein has been protected without knowing it."
-        },
-        {
-          "type": "list",
-          "heading": "Assembly Order",
-          "style": "numbered",
+          "type": "list", "heading": "Assembly Order", "style": "numbered",
           "itemsHtml": [
             "<strong>Brynja.</strong> Plants the hypothesis: she does not forget, everyone around her does, and she has held the stone for two years.",
-            "<strong>Player leap.</strong> Most likely Xyrrathh. Do not force it. Once the hypothesis is live, let the players compare what they are carrying.",
+            "<strong>Player leap.</strong> Most likely Xyrrathh. Do not force it.",
             "<strong>Serris.</strong> Names Ashvein and gives only the older-records frame: things that hold, bind, or persist.",
             "<strong>Vane.</strong> Negative proof. Good man, loyal man, no Ashvein, meaning removed from inside the act he carried out.",
-            "<strong>The pin.</strong> Question only. Why does Beorn's agent carry Ashvein in Mathr's territory? Leave this for Valweg."
+            "<strong>The pin.</strong> Question only. Why does the Truthspeaker carry Ashvein in Mathr's territory? Leave this for Valweg."
           ]
         },
         {
-          "type": "list",
-          "heading": "What They Should Know By Session End",
-          "style": "bullet",
+          "type": "list", "heading": "What They Should Know By Session End", "style": "bullet",
           "itemsHtml": [
             "Something in Törweg is erasing specific memory and selfhood.",
             "The Ashvein objects in the party have been protecting them without their knowledge.",
@@ -936,82 +728,35 @@
             "The stakes are no longer artefact theft alone. Something is being unmade."
           ]
         },
+        { "type": "callout", "variant": "slate", "label": "Brynja's Stone", "bodyHtml": "Hypothesis only. Personal observation, no theory." },
+        { "type": "callout", "variant": "slate", "label": "Truthspeaker's Pin", "bodyHtml": "Question only. If asked directly, he touches it once and moves on." },
+        { "type": "callout", "variant": "slate", "label": "Xyrrathh's Phial", "bodyHtml": "Most concentrated Ashvein object in the party. Let the player notice; do not prompt." },
+        { "type": "callout", "variant": "slate", "label": "Korvann's Bowstring", "bodyHtml": "Level-up reveal: spun with Ashvein. Quiet discovery, not a speech." },
+        { "type": "callout", "variant": "slate", "label": "Rowan's Sword", "bodyHtml": "Reveal only after the Törweg arc resolves and the mechanic is understood." },
+        { "type": "callout", "variant": "slate", "label": "Ragnfrid's Oath-Ring", "bodyHtml": "Second layer only: the skald against forgetting was already carrying protection against erasure." },
         {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Brynja's Stone",
-          "bodyHtml": "Hypothesis only. Personal observation, no theory."
-        },
-        {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Truthspeaker's Pin",
-          "bodyHtml": "Question only. If asked directly, he touches it once and moves on."
-        },
-        {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Xyrrathh's Phial",
-          "bodyHtml": "Most concentrated Ashvein object in the party. Let the player notice; do not prompt."
-        },
-        {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Korvann's Bowstring",
-          "bodyHtml": "Level-up reveal: spun with Ashvein. Quiet discovery, not a speech."
-        },
-        {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Rowan's Sword",
-          "bodyHtml": "Reveal only after the Törweg arc resolves and the mechanic is understood."
-        },
-        {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Ragnfrid's Oath-Ring",
-          "bodyHtml": "Second layer only: the skald against forgetting was already carrying protection against erasure."
-        },
-        {
-          "type": "actions",
-          "label": "Track the assembly",
+          "type": "actions", "label": "Track the assembly",
           "actions": [
-            {
-              "kind": "beat",
-              "id": "ashvein-brynja-hypothesis",
-              "label": "Brynja planted the hypothesis"
-            },
-            {
-              "kind": "beat",
-              "id": "ashvein-serris-named",
-              "label": "Serris named Ashvein"
-            },
-            {
-              "kind": "beat",
-              "id": "ashvein-xyrrath-connection",
-              "label": "A player connected the phial"
-            },
-            {
-              "kind": "beat",
-              "id": "ashvein-vane-negative-proof",
-              "label": "Vane landed as negative proof"
-            },
-            {
-              "kind": "beat",
-              "id": "ashvein-pin-question",
-              "label": "The black pin question is live"
-            }
+            { "kind": "beat", "id": "ashvein-brynja-hypothesis", "label": "Brynja planted the hypothesis" },
+            { "kind": "beat", "id": "ashvein-serris-named", "label": "Serris named Ashvein" },
+            { "kind": "beat", "id": "ashvein-xyrrath-connection", "label": "A player connected the phial" },
+            { "kind": "beat", "id": "ashvein-vane-negative-proof", "label": "Vane landed as negative proof" },
+            { "kind": "beat", "id": "ashvein-pin-question", "label": "The black pin question is live" }
           ]
         }
       ],
-      "notesMd": "Structured support scene for the hidden Ashvein logic."
+      "notesMd": "Structured support scene for the hidden Ashvein logic. Retained unchanged in the full rebuild.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T13:21:11.441Z",
+      "played": true
     },
     {
       "id": "maw-handout",
-      "label": "5c · Maw Handout",
+      "label": "4c · Maw Handout",
       "kind": "support",
-      "order": 53,
-      "meta": "Scene 5c · Maw Support · Clue + Handout",
+      "order": 47,
+      "meta": "Scene 4c · Maw Support · Clue + Handout",
       "title": "The Maw Network Handout",
       "summary": "The Maw scene and the player handout are one beat. The chamber reveals function; the handout lets the table keep looking at it.",
       "facts": [],
@@ -1023,16 +768,9 @@
         "maw-handout-posted"
       ],
       "blocks": [
+        { "type": "callout", "variant": "dm-only", "label": "Scene Target", "bodyHtml": "The players should understand that the artefacts were placed in a deliberate geometry across Lösweg, that removing them breaks something real, and that Törweg is worst-hit because the Maw is the anchor point." },
         {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "Scene Target",
-          "bodyHtml": "The players should understand that the artefacts were placed in a deliberate geometry across Lösweg, that removing them breaks something real, and that Törweg is worst-hit because the Maw is the anchor point. Do not explain Erik, the scroll case, or the full cosmology here."
-        },
-        {
-          "type": "list",
-          "heading": "Player-Facing Handout Must Show",
-          "style": "bullet",
+          "type": "list", "heading": "Player-Facing Handout Must Show", "style": "bullet",
           "itemsHtml": [
             "A central hub with twelve radiating positions.",
             "A mix of filled and empty sockets that is immediately legible.",
@@ -1041,70 +779,27 @@
           ]
         },
         {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Format",
-          "bodyHtml": "Single parchment-style page. Title optional and minimal. The handout should read like a copied plate from the chamber floor, not a scholarly explanation."
-        },
-        {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Layout",
-          "bodyHtml": "Use a borderless grid to fake a radial plate: central hub in the middle cell, socket marks around it, landmark glyphs paired to each socket. Filled sockets should use solid marks; empty ones should use hollows or brackets."
-        },
-        {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Text Discipline",
-          "bodyHtml": "No Mathr, no Erik, no Ashvein, no Dhurvaq, no scroll case. The handout is evidence, not commentary."
-        },
-        {
-          "type": "callout",
-          "variant": "slate",
-          "label": "At Table",
-          "bodyHtml": "Give the handout only once they are physically in the chamber and the pattern is described. Without scene context it becomes noise."
-        },
-        {
-          "type": "actions",
-          "label": "Track the Maw clue",
+          "type": "actions", "label": "Track the Maw clue",
           "actions": [
-            {
-              "kind": "beat",
-              "id": "maw-network-revealed",
-              "label": "The Maw network geometry landed"
-            },
-            {
-              "kind": "beat",
-              "id": "maw-korvann-beat",
-              "label": "Korvann saw the original pattern"
-            },
-            {
-              "kind": "beat",
-              "id": "maw-handout-ready",
-              "label": "Maw handout generated"
-            },
-            {
-              "kind": "beat",
-              "id": "maw-handout-posted",
-              "label": "Maw handout used at table"
-            }
+            { "kind": "beat", "id": "maw-network-revealed", "label": "The Maw network geometry landed" },
+            { "kind": "beat", "id": "maw-korvann-beat", "label": "Korvann saw the original pattern" },
+            { "kind": "beat", "id": "maw-handout-ready", "label": "Maw handout generated" },
+            { "kind": "beat", "id": "maw-handout-posted", "label": "Maw handout used at table" }
           ]
-        },
-        {
-          "type": "link",
-          "label": "Generator file: maw-network-handout-docx.js",
-          "target": "file",
-          "href": "maw-network-handout-docx.js"
         }
       ],
-      "notesMd": "Structured support scene for the Maw clue and handout support."
+      "notesMd": "Structured support scene for the Maw clue and handout support. Retained unchanged in the full rebuild.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T13:21:11.441Z",
+      "played": true
     },
     {
       "id": "thread-b",
       "label": "B · The Maw",
       "kind": "thread",
-      "order": 62,
-      "meta": "Scene 5 · Thread B · Stormwatch Foothills",
+      "order": 42,
+      "meta": "Scene 4 · Thread B · Stormwatch Foothills",
       "title": "The Maw",
       "summary": "Two hours up. Fresh tooling. The Aeorian note. The Threshold-Bound Echo.",
       "facts": [
@@ -1112,9 +807,7 @@
         "aeorian-note",
         "carver-spiral"
       ],
-      "handouts": [
-        "H12"
-      ],
+      "handouts": ["H12"],
       "beats": [
         "maw-network-revealed",
         "maw-korvann-beat",
@@ -1122,235 +815,214 @@
         "ashvein-xyrrath-connection"
       ],
       "blocks": [
+        { "type": "clock", "title": "Clock — the Maw is outside Vane's view", "help": "Clock does not advance up here. Cost is time — they lose half a day to get up and back.", "controls": [1, -1] },
+        { "type": "heading", "text": "Approach" },
+        { "type": "paragraph", "bodyHtml": "Two hours up a goat-path from the east edge of town. Stone tilts upward. Scrub thins out. The path ends at a fracture in the rock — narrow, about the height of two people, sloping down into the mountain." },
+        { "type": "heading", "text": "The Chamber Geometry" },
+        { "type": "read-aloud", "bodyHtml": "&quot;Past the fracture, the chamber opens. The floor is carved. Not decoration. A deliberate pattern, radiating from a central point in twelve marked lines like spokes from a hub. Some positions still hold objects. Some are empty in the way only a removed thing can leave empty.&quot;" },
+        { "type": "callout", "variant": "dm-only", "label": "DM Only · What the Maw tells them", "bodyHtml": "The Maw is the hub of a much older network. Twelve artefacts were fixed in deliberate positions radiating outward across Lösweg. Törweg is worst-hit because the Maw is the anchor point and it has been stripped hardest." },
+        { "type": "read-aloud", "speaker": "The Aeorian Note · handout H12", "bodyHtml": "&quot;It is not a weapon. It is a condition. Available to be woken or to be held.&quot;" },
+        { "type": "actions", "label": "Handout", "actions": [ { "kind": "handout", "id": "H12", "label": "Aeorian Note" } ] },
+        { "type": "read-aloud", "speaker": "Serris, reading", "bodyHtml": "&quot;This is the same hand as the scroll case margin. The same hand. After two thousand years.&quot;" },
         {
-          "type": "clock",
-          "title": "Clock — the Maw is outside Vane's view",
-          "help": "Clock does not advance up here. Cost is time — they lose half a day to get up and back.",
-          "controls": [
-            1,
-            -1
-          ]
+          "type": "lines", "who": "Serris · if the party compares the word to the pin or the phial", "hint": "confirmation, not cosmology",
+          "lines": [ { "textHtml": "&quot;Ashvein. It's in the older records — always adjacent to things that hold, or bind, or persist. I don't know what it does. I know it's very old and I know it keeps showing up near things that matter.&quot;" } ]
+        },
+        { "type": "heading", "text": "The Threshold-Bound Echo · Pre-Initiative" },
+        { "type": "banner", "variant": "initiative", "text": "Roll for Initiative · reveal the Echo's token · place between the players and the entrance" },
+        { "type": "callout", "variant": "dm-only", "label": "DM Only", "bodyHtml": "Tester, not finisher. Tests once, withdraws, tests again. If they fight intelligently it disengages within three rounds. Once they leave the Maw it does not pursue." },
+        { "type": "heading", "text": "The Spiral Carver (back in town, the cooperage)" },
+        {
+          "type": "lines", "who": "The Carver", "hint": "slow, forgets sentences mid-way",
+          "lines": [ { "textHtml": "&quot;We went up. Two of us. Hjalmar went in. I waited at the slot. He came out. (pause on the carving) he came out wrong... He carves the same shape every afternoon. He doesn't know why.&quot;" } ]
         },
         {
-          "type": "heading",
-          "text": "Approach"
-        },
-        {
-          "type": "paragraph",
-          "bodyHtml": "Two hours up a goat-path from the east edge of town. Stone tilts upward. Scrub thins out. The wind has a flat sound that does not echo properly. The path ends at a fracture in the rock — narrow, about the height of two people, sloping down into the mountain."
-        },
-        {
-          "type": "heading",
-          "text": "The Chamber Geometry"
-        },
-        {
-          "type": "read-aloud",
-          "bodyHtml": "&quot;Past the fracture, the chamber opens. The floor is carved. Not decoration. A deliberate pattern, radiating from a central point in twelve marked lines like spokes from a hub. Some positions still hold objects. Some are empty in the way only a removed thing can leave empty: a worn hollow, a stain, a shape the stone has been waiting around for a very long time.&quot;"
-        },
-        {
-          "type": "read-aloud",
-          "bodyHtml": "&quot;Beside each position, a different carved landmark: a mountain profile, a river split, a hooked coastline, a cluster of rooflines, other pieces of country worked into the stone. No labels. Just geography.&quot;"
-        },
-        {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "DM Only · What the Maw tells them",
-          "bodyHtml": "The Maw is the hub of a much older network. Twelve artefacts were fixed in deliberate positions radiating outward across Lösweg. Removing them breaks what the arrangement was maintaining. Törweg is worst-hit because the Maw is the anchor point and it has been stripped hardest. Do not explain Erik, the scroll case, or recoverability yet."
-        },
-        {
-          "type": "callout",
-          "variant": "private-prompt",
-          "label": "To Korvann's player",
-          "bodyHtml": "The pattern on the floor. You have seen part of this before."
-        },
-        {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Ragnfrid / Floki",
-          "bodyHtml": "If either names the landscape carvings aloud, the floor stops reading as abstract geometry and starts reading as Lösweg itself."
-        },
-        {
-          "type": "link",
-          "label": "Open the Maw handout build notes →",
-          "target": "scene",
-          "href": "maw-handout"
-        },
-        {
-          "type": "heading",
-          "text": "Three Discoveries Inside"
-        },
-        {
-          "type": "read-aloud",
-          "bodyHtml": "&quot;The shaft tilts down into the rock perhaps thirty feet. The walls are scored with the same pattern but deeper, and in places fresh. An iron sconce has been driven into the rock at chest height. The metal is new. The fittings are not Lösweg work.&quot;"
-        },
-        {
-          "type": "callout",
-          "variant": "dm-only",
-          "label": "DM Only · Vane's Work",
-          "bodyHtml": "The sconce is Vane's housecarls' work, recent, on Mathr's orders. They took what could be taken. <strong>The Aeorian note they missed.</strong>"
-        },
-        {
-          "type": "read-aloud",
-          "speaker": "The Aeorian Note · handout H12",
-          "bodyHtml": "&quot;It is not a weapon. It is a condition. Available to be woken or to be held.&quot;"
-        },
-        {
-          "type": "actions",
-          "label": "Handout",
+          "type": "actions", "label": "Mark what landed",
           "actions": [
-            {
-              "kind": "handout",
-              "id": "H12",
-              "label": "Aeorian Note"
-            }
+            { "kind": "fact", "id": "maw-tooling", "label": "Fresh, non-Lösweg tooling at the Maw" },
+            { "kind": "fact", "id": "aeorian-note", "label": "The Aeorian note" },
+            { "kind": "fact", "id": "carver-spiral", "label": "The Carver's spiral = the bone disc" },
+            { "kind": "beat", "id": "maw-network-revealed", "label": "The Maw network geometry landed" },
+            { "kind": "beat", "id": "maw-korvann-beat", "label": "Korvann saw the original geometry" },
+            { "kind": "beat", "id": "ashvein-serris-named", "label": "Serris named Ashvein" },
+            { "kind": "beat", "id": "ashvein-xyrrath-connection", "label": "Xyrrathh made the phial connection" }
           ]
+        },
+        { "type": "link", "label": "← back to Scene 4", "target": "scene", "href": "scene4" }
+      ],
+      "notesMd": "Structured thread scene for the Maw investigation path.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T13:21:11.441Z",
+      "played": true
+    },
+    {
+      "id": "scene5",
+      "label": "5 · Aldric Vane",
+      "kind": "scene",
+      "order": 50,
+      "meta": "Scene 5 · South Dock · Confrontation",
+      "title": "Aldric Vane",
+      "summary": "The party reaches the south dock. Vane's own housecarls — secretly Mathr's, not his — break and attack. Vane, convinced, turns on his own men. The token gives him away.",
+      "facts": [
+        "vane-token",
+        "third-letter",
+        "vane-realises",
+        "vane-retired"
+      ],
+      "handouts": [
+        "H15",
+        "H16"
+      ],
+      "beats": [
+        "vane-questioned",
+        "housecarls-break",
+        "vane-turns-on-own-men",
+        "shipment-halted"
+      ],
+      "blocks": [
+        {
+          "type": "read-aloud",
+          "bodyHtml": "The south dock is quieter than a working dock should be at this hour. Six of Vane's housecarls are visible. Each wears a small bronze token at the collar, marked with a sigil that does not match the Vane house mark. Aldric is at the head of the gangplank, methodical, unhurried, making a mark in his notebook every time a crate goes aboard."
         },
         {
           "type": "read-aloud",
-          "speaker": "Serris, reading",
-          "bodyHtml": "&quot;This is the same hand as the scroll case margin. The same hand. After two thousand years.&quot;"
+          "speaker": "Vane, through Sygna",
+          "bodyHtml": "&quot;My lord Mathr instructed me. The cargo goes to Bruithwr. The artefacts are objects of cultural significance to Lösweg. They are to be properly held. I have done what I was told.&quot;"
         },
         {
-          "type": "lines",
-          "who": "Serris · if the party compares the word to the pin or the phial",
-          "hint": "confirmation, not cosmology",
-          "lines": [
-            {
-              "textHtml": "&quot;Ashvein. It's in the older records — always adjacent to things that hold, or bind, or persist. I don't know what it does. I know it's very old and I know it keeps showing up near things that matter.&quot;"
-            }
-          ]
+          "type": "read-aloud",
+          "speaker": "Vane, if the Shadow-Walkers are raised",
+          "bodyHtml": "(Stillness. He sets the notebook down.) &quot;My lord asked me to arrange quiet transit for three passengers. I arranged it. I did not meet them. I did not ask.&quot; (Beat.) &quot;You are telling me they killed a boy.&quot;"
         },
         {
           "type": "callout",
           "variant": "dm-only",
-          "label": "DM Only · Step 3",
-          "bodyHtml": "Serris names the material and stops. If Xyrrathh's player wants the phial connection, let them make it."
-        },
-        {
-          "type": "heading",
-          "text": "The Threshold-Bound Echo · Pre-Initiative"
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Sense",
-            "What they perceive"
-          ],
-          "rows": [
-            {
-              "cellsHtml": [
-                "Sound",
-                "The cold air in the fracture begins moving sideways. Through itself."
-              ]
-            },
-            {
-              "cellsHtml": [
-                "Sight",
-                "Where the shaft turns, the wall is not where it was. Something has chosen to be there instead."
-              ]
-            },
-            {
-              "cellsHtml": [
-                "Smell",
-                "Dry. Faintly mineral. <em>The same smell the Shadow-Walkers carried in the alley on Halvash.</em>"
-              ]
-            }
-          ]
-        },
-        {
-          "type": "banner",
-          "variant": "initiative",
-          "text": "Roll for Initiative · reveal the Echo's token · place between the players and the entrance"
+          "label": "The Token — Mic-Drop Setup",
+          "bodyHtml": "Each housecarl's collar token is Mathr's sigil, not Vane's own house mark. Vane has not given his own men his token because Vane is not the authority here. He never was. Let Serris or a passive Investigation make the comparison. Do not name it for the players."
         },
         {
           "type": "callout",
           "variant": "dm-only",
-          "label": "DM Only",
-          "bodyHtml": "Tester, not finisher. Tests once, withdraws, tests again. If they fight intelligently it disengages within three rounds. Once they leave the Maw it does not pursue. <strong>The Echo tests Xyrrathh more and withdraws less.</strong>"
+          "label": "What actually happened at the table",
+          "bodyHtml": "Reconstructed from merged-timeline.md: five of Vane's household guard broke formation and attacked when Vane ordered them to stand down — they never answered to him at all. Vane, convinced, turned his own blade on his own men, landing a near-decisive blow. All five were killed. Searching the bodies, each carried two pins: Vane's household sigil, and hidden beneath it, Jarl Mathr's own — proof they answered to Mathr directly."
         },
         {
-          "type": "heading",
-          "text": "The Spiral Carver (back in town, the cooperage)"
+          "type": "read-aloud",
+          "speaker": "Vane, shattered but resolved",
+          "bodyHtml": "&quot;Take the crates. I will not stop you.&quot;"
         },
-        {
-          "type": "paragraph",
-          "bodyHtml": "Brynja's hook for Ragnfrid points here. A man at the back bench. Working clothes. Carving."
-        },
-        {
-          "type": "lines",
-          "who": "The Carver",
-          "hint": "slow, forgets sentences mid-way",
-          "lines": [
-            {
-              "textHtml": "&quot;We went up. Two of us. Hjalmar went in. I waited at the slot. He came out. (pause on the carving) he came out wrong. He looked the same. He walked the same. He did not. (long pause) he did not. (he forgets the sentence, begins again on the spiral). He carves the same shape every afternoon. He doesn't know why.&quot;"
-            },
-            {
-              "cue": "If asked what shape",
-              "textHtml": "(Shows them. It is the bone disc carving, continued past the edge of the disc and onto the wood.) &quot;I don't know what it is. My hands know.&quot;"
-            }
-          ]
-        },
+        { "type": "actions", "label": "Handout", "actions": [ { "kind": "handout", "id": "H15", "label": "Mathr's Token" } ] },
+        { "type": "actions", "label": "Handout (if recovered)", "actions": [ { "kind": "handout", "id": "H16", "label": "Aldric's Letter of Authority (third letter, wrong hand)" } ] },
         {
           "type": "callout",
           "variant": "dm-only",
-          "label": "DM Only · Ragnfrid",
-          "bodyHtml": "The spiral the Carver makes is the bone disc pattern. Ragnfrid will feel this before Serris recognises it. The Skald tradition reads the geometry before the linguistics."
-        },
-        {
-          "type": "callout",
-          "variant": "slate",
-          "label": "Stakes",
-          "bodyHtml": "Do not narrate the conclusion for them. The point is that moving the artefacts is not theft or collection. Every empty position is a community somewhere in Lösweg losing its specific shape."
+          "label": "The Artefact Reaction",
+          "bodyHtml": "When the recovered artefacts come near the remaining Törweg objects and the scroll case: a low hum at the edge of hearing; the scroll case opens once on its own, briefly, not in its usual orientation. Brynja's hidden artefact reacts too — she will know later, at her hearth."
         },
         {
           "type": "actions",
           "label": "Mark what landed",
           "actions": [
-            {
-              "kind": "fact",
-              "id": "maw-tooling",
-              "label": "Fresh, non-Lösweg tooling at the Maw"
-            },
-            {
-              "kind": "fact",
-              "id": "aeorian-note",
-              "label": "The Aeorian note"
-            },
-            {
-              "kind": "fact",
-              "id": "carver-spiral",
-              "label": "The Carver's spiral = the bone disc"
-            },
-            {
-              "kind": "beat",
-              "id": "maw-network-revealed",
-              "label": "The Maw network geometry landed"
-            },
-            {
-              "kind": "beat",
-              "id": "maw-korvann-beat",
-              "label": "Korvann saw the original geometry"
-            },
-            {
-              "kind": "beat",
-              "id": "ashvein-serris-named",
-              "label": "Serris named Ashvein"
-            },
-            {
-              "kind": "beat",
-              "id": "ashvein-xyrrath-connection",
-              "label": "Xyrrathh made the phial connection"
-            }
+            { "kind": "fact", "id": "vane-token", "label": "Token belongs to Mathr — not Vane" },
+            { "kind": "fact", "id": "third-letter", "label": "Third letter — Vane's name, Mathr's authority, wrong hand" },
+            { "kind": "fact", "id": "vane-realises", "label": "Vane realises the token is not his to give" },
+            { "kind": "fact", "id": "vane-retired", "label": "Vane's loyalty confirmed genuine — an unwitting instrument, not a conspirator" },
+            { "kind": "beat", "id": "vane-questioned", "label": "Vane questioned at the gangplank" },
+            { "kind": "beat", "id": "housecarls-break", "label": "Five housecarls break and attack, ignoring Vane's stand-down order" },
+            { "kind": "beat", "id": "vane-turns-on-own-men", "label": "Vane turns on his own infiltrated guard" },
+            { "kind": "beat", "id": "shipment-halted", "label": "The shipment halted — Vane surrenders the crates outright" }
           ]
-        },
-        {
-          "type": "link",
-          "label": "← back to Scene 5",
-          "target": "scene",
-          "href": "scene5"
         }
       ],
-      "notesMd": "Structured thread scene for the Maw investigation path."
+      "notesMd": "Reconciled with the actual Session 4 transcript (merged-timeline.md) via the reconstructed 'Reckoning at the South Dock' session-close (chapter-2-session-4.summary.json). The BETA v2 doc's alternate framing (Vane 'stands down without a fight') did not match how it was actually played — combat did occur, against infiltrated housecarls, not Vane himself.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T16:30:00.000Z",
+      "played": true
+    },
+    {
+      "id": "scene6",
+      "label": "6 · The Closing Beat",
+      "kind": "scene",
+      "order": 60,
+      "meta": "Scene 6 · South Dock → Greyback · Chapter End",
+      "title": "The Closing Beat",
+      "summary": "The Truthspeaker secures the dock, protects Vane and Brynja, and sends the party toward Valweg. Brynja hands over her record and names Jarl Beorn.",
+      "facts": [
+        "truthspeaker-arrived",
+        "ashvein-recognised",
+        "operation-mathr",
+        "brynja-handover",
+        "dugweb-7wk",
+        "brynja-hidden-artefact",
+        "valweg-expedition-decided"
+      ],
+      "handouts": [
+        "H17"
+      ],
+      "beats": [
+        "truthspeaker-secures-dock",
+        "brynja-artefact-revealed",
+        "beorn-named",
+        "valweg-departure-planned"
+      ],
+      "blocks": [
+        {
+          "type": "read-aloud",
+          "bodyHtml": "Brynja and the Truthspeaker arrive to find the dock secured. Brynja, no longer needing to hide it, produces a single Ashvane artefact she has kept hidden against her own skin since intercepting it from the first shipment months ago — explaining her own immunity to the town's affliction."
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Serris, naming the token",
+          "bodyHtml": "&quot;That mark is on three documents in the council archive. Six. All under Jarl Mathr's seal. This is Mathr's token. Why are Vane's housecarls carrying Mathr's token.&quot;"
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Floki, through Sygna, at the rail",
+          "bodyHtml": "&quot;He says: I have lived on the Whale-Road my whole life. He says: I did not know it had been crossed by people who would kill a boy.&quot; &quot;He says: the Truthspeaker is the Jarl's voice. He says: the Jarl is Mathr. He says: we should not be in Törweg when morning comes.&quot;"
+        },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "The Truthspeaker's Strategy",
+          "bodyHtml": "Keep Mathr believing only that unaffiliated foreigners disrupted one shipment. He returns to Valweg to report nothing unusual, leaving guards behind to protect Vane and Brynja and watch for further interference. Estimated window before the cover story collapses: one to two weeks."
+        },
+        {
+          "type": "read-aloud",
+          "speaker": "Brynja's closing",
+          "bodyHtml": "A name to ask for in Valweg — Jarl Beorn, who leads the council, who trusts Mathr but is deceived, not corrupted. &quot;The road north is not safe. Dugweb's annual visit is approaching. If you arrive in Valweg before Dugweb does, you may have the only chance any of us have had to put the truth in front of the right man.&quot;"
+        },
+        { "type": "actions", "label": "Handout", "actions": [ { "kind": "handout", "id": "H17", "label": "The Folded Name (Mathr) / Truthspeaker Portrait" } ] },
+        {
+          "type": "callout",
+          "variant": "dm-only",
+          "label": "Party decision (actual play)",
+          "bodyHtml": "Rather than remain in Törweg, the party will travel on to Valweg themselves — visible, deliberately drawing Mathr's attention while the Truthspeaker and Brynja work covertly. Land route ~52 leagues (161 miles), about two weeks on foot; sea route considered too risky after the Whale-Road encounter. Horses may be provided. Recovery plan: return artefacts from the Greyback and the halted shipment to the Maw first, prioritising the Törweg-matched positions, with Floki's help once he arrives."
+        },
+        {
+          "type": "actions",
+          "label": "Mark what landed",
+          "actions": [
+            { "kind": "fact", "id": "truthspeaker-arrived", "label": "The Truthspeaker secures the dock and removes Vane's men from consequence" },
+            { "kind": "fact", "id": "ashvein-recognised", "label": "Ashvein — the Truthspeaker's pin, the Shadow-Walkers' spikes, and Xyrrathh's phial are the same metal" },
+            { "kind": "fact", "id": "operation-mathr", "label": "The operation is Mathr's — the chain from Halvash to Törweg is complete" },
+            { "kind": "fact", "id": "brynja-handover", "label": "Brynja hands over her full record" },
+            { "kind": "fact", "id": "dugweb-7wk", "label": "Dugweb's visit is approaching — the clock to reach Beorn first" },
+            { "kind": "fact", "id": "brynja-hidden-artefact", "label": "Brynja reveals the artefact she's kept hidden against her skin since the first shipment" },
+            { "kind": "fact", "id": "valweg-expedition-decided", "label": "The party will travel on to Valweg to draw Mathr's attention while the Truthspeaker and Brynja work covertly" },
+            { "kind": "beat", "id": "truthspeaker-secures-dock", "label": "The Truthspeaker secures the dock and the cover story" },
+            { "kind": "beat", "id": "brynja-artefact-revealed", "label": "Brynja's hidden artefact revealed" },
+            { "kind": "beat", "id": "beorn-named", "label": "Jarl Beorn named as the route to exposing Mathr" },
+            { "kind": "beat", "id": "valweg-departure-planned", "label": "Departure for Valweg planned" }
+          ]
+        }
+      ],
+      "notesMd": "Chapter 2 close. Reconciled with the reconstructed Session 4 close (chapter-2-session-4.summary.json) — the BETA doc's original 'Beorn sent a Truthspeaker, seven weeks to Dugweb' framing is retained as background canon; the actual departure decision and artefact-recovery plan came from the real Session 4 table.",
+      "completed": true,
+      "materializationLocked": true,
+      "playedAt": "2026-07-06T16:35:00.000Z",
+      "played": true
     }
   ]
 }

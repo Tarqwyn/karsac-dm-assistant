@@ -1,0 +1,9 @@
+{
+  "id": "chapter-4-radar",
+  "type": "chapter-radar",
+  "campaign": "karsac",
+  "chapterId": "chapter-4",
+  "source": "chapter-plan",
+  "importStatus": "live",
+  "radar": []
+}

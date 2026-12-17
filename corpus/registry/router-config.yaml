@@ -22,6 +22,8 @@ rules_terms:
   - saving throw
   - ability check
   - attack roll
+  - surprise
+  - surprised
   - check
   - death save
   - opportunity attack
