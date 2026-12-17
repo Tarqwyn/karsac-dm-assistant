@@ -4,12 +4,22 @@ import { PROPOSAL_TYPES } from '@karsac/shared'
 import type { CorpusEntitySummary, LlmMode, ProposalDetail, ProposalType, ReadMode } from '@karsac/shared'
 import { fetchCorpusEntities } from './api'
 import { RelatedEntityPicker } from './RelatedEntityPicker'
+import { PredicateTagPicker } from './PredicateTagPicker'
 import { toBucketedRelated, fromBucketedRelated } from './relatedAdapter'
 
 export interface ProposalCreateShellProps {
   mode: 'create'
   onCancel: () => void
-  onCreate: (type: ProposalType, title: string, summary: string, body: string, corpusAnchorEntity?: string) => void
+  onCreate: (
+    type: ProposalType,
+    title: string,
+    summary: string,
+    body: string,
+    corpusAnchorEntity?: string,
+    visibility?: 'player-facing' | 'dm-only',
+    tags?: Record<string, string[]>,
+    related?: Record<string, string[]>,
+  ) => void
   onGenerate: (type: ProposalType, prompt: string, llmMode: LlmMode) => void
   isPending: boolean
   error: string
@@ -26,7 +36,14 @@ export interface ProposalEditShellProps {
   mode: 'edit'
   proposal: ProposalDetail
   onCancel: () => void
-  onSave: (title: string, summary: string, body: string, related?: Record<string, string[]>) => void
+  onSave: (
+    title: string,
+    summary: string,
+    body: string,
+    related?: Record<string, string[]>,
+    visibility?: 'player-facing' | 'dm-only',
+    tags?: Record<string, string[]>,
+  ) => void
   isPending: boolean
   error: string
   corpusEntities?: { id: string; type?: string; title?: string; summary?: string }[]
@@ -36,6 +53,22 @@ export type ProposalFormShellProps = ProposalCreateShellProps | ProposalEditShel
 
 function initialRelated(proposal: ProposalDetail): Record<string, string[]> {
   return toBucketedRelated(proposal.frontmatter.related as Record<string, string[]> | undefined)
+}
+
+function initialVisibility(proposal: ProposalDetail): 'player-facing' | 'dm-only' {
+  return proposal.frontmatter.visibility === 'player-facing' ? 'player-facing' : 'dm-only'
+}
+
+function initialTags(proposal: ProposalDetail): Record<string, string[]> {
+  const raw = proposal.frontmatter.tags
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
+  const result: Record<string, string[]> = {}
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (Array.isArray(value) && value.every((v) => typeof v === 'string')) {
+      result[key] = value
+    }
+  }
+  return result
 }
 
 export function ProposalFormShell(props: ProposalFormShellProps) {
@@ -58,6 +91,10 @@ export function ProposalFormShell(props: ProposalFormShellProps) {
   const [body, setBody] = useState(isEdit ? (props as ProposalEditShellProps).proposal.body : '')
   const [bodyTouched, setBodyTouched] = useState(false)
   const [related, setRelated] = useState<Record<string, string[]>>(isEdit ? initialRelated((props as ProposalEditShellProps).proposal) : {})
+  const [visibility, setVisibility] = useState<'player-facing' | 'dm-only'>(
+    isEdit ? initialVisibility((props as ProposalEditShellProps).proposal) : 'dm-only',
+  )
+  const [tags, setTags] = useState<Record<string, string[]>>(isEdit ? initialTags((props as ProposalEditShellProps).proposal) : {})
   const [corpusAnchorEntity, setCorpusAnchorEntity] = useState(initialCorpusAnchorEntity ?? '')
   const [baseSearch, setBaseSearch] = useState('')
   const [prompt, setPrompt] = useState('')
@@ -272,14 +309,14 @@ export function ProposalFormShell(props: ProposalFormShellProps) {
     e.preventDefault()
     if (isEdit) {
       const ep = props as ProposalEditShellProps
-      ep.onSave(title, summary, body, fromBucketedRelated(related))
+      ep.onSave(title, summary, body, fromBucketedRelated(related), visibility, tags)
     } else {
       const cp = props as ProposalCreateShellProps
       if (authMethod === 'ai') {
         localStorage.setItem('karsac-llm-mode', llmMode)
         cp.onGenerate(proposalType, prompt, llmMode)
       } else {
-        cp.onCreate(proposalType, title, summary, body, corpusAnchorEntity || undefined)
+        cp.onCreate(proposalType, title, summary, body, corpusAnchorEntity || undefined, visibility, tags, fromBucketedRelated(related))
       }
     }
   }
@@ -328,6 +365,28 @@ export function ProposalFormShell(props: ProposalFormShellProps) {
           </label>
         </div>
       )}
+
+      <div className="proposal-form-row">
+          <label>
+            <span>Visibility</span>
+            <select
+              value={visibility}
+              onChange={(e) => setVisibility(e.target.value as 'player-facing' | 'dm-only')}
+            >
+              <option value="dm-only">DM-only</option>
+              <option value="player-facing">Player-facing</option>
+            </select>
+          </label>
+        </div>
+
+      <div className="proposal-form-row proposal-form-row--related">
+          <label><span>Tags</span></label>
+          <PredicateTagPicker
+            tags={tags}
+            onChange={setTags}
+            corpusEntities={isEdit ? (props as ProposalEditShellProps).corpusEntities ?? [] : baseCollectionEntities}
+          />
+        </div>
 
       {!isEdit && authMethod === 'ai' ? (
         <>
@@ -447,28 +506,26 @@ export function ProposalFormShell(props: ProposalFormShellProps) {
             </div>
           )}
           {isEdit && (
-            <>
-              <div className="proposal-form-row">
-                <label>
-                  <span>Body</span>
-                  <textarea
-                    rows={14}
-                    value={body}
-                    onChange={(e) => setBody(e.target.value)}
-                    placeholder="Proposal body (Markdown)"
-                  />
-                </label>
-              </div>
-              <div className="proposal-form-row proposal-form-row--related">
-                <label><span>Related entities</span></label>
-                <RelatedEntityPicker
-                  related={related}
-                  onChange={setRelated}
-                  corpusEntities={(props as ProposalEditShellProps).corpusEntities ?? []}
+            <div className="proposal-form-row">
+              <label>
+                <span>Body</span>
+                <textarea
+                  rows={14}
+                  value={body}
+                  onChange={(e) => setBody(e.target.value)}
+                  placeholder="Proposal body (Markdown)"
                 />
-              </div>
-            </>
+              </label>
+            </div>
           )}
+          <div className="proposal-form-row proposal-form-row--related">
+            <label><span>Related entities</span></label>
+            <RelatedEntityPicker
+              related={related}
+              onChange={setRelated}
+              corpusEntities={isEdit ? (props as ProposalEditShellProps).corpusEntities ?? [] : baseCollectionEntities}
+            />
+          </div>
         </>
       )}
 

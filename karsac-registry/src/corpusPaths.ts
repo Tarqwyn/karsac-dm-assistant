@@ -2,12 +2,13 @@ import { existsSync } from 'fs'
 import { resolve } from 'path'
 import type { AliasMap, Entity, EntityMap } from './types.js'
 
-export type CorpusSource = 'collections' | 'planning'
+export type CorpusSource = 'collections' | 'planning' | 'adversary'
 export type CorpusReadMode = 'live' | 'planning'
 
 export const CORPUS_RUNTIME_PREFIXES: Record<CorpusSource, string> = {
   collections: 'openwebui-runtime-collections/',
   planning: 'openwebui-runtime-planning/',
+  adversary: 'openwebui-runtime-adversary/',
 }
 
 export function corpusRuntimePrefix(source: CorpusSource): string {
@@ -28,9 +29,11 @@ export function parseCorpusSourceFromAbsolutePath(
   absolutePath: string,
   collectionsRoot: string,
   planningRoot?: string,
+  adversaryRoot?: string,
 ): CorpusSource | null {
   if (absolutePath.startsWith(collectionsRoot + '/')) return 'collections'
   if (planningRoot && absolutePath.startsWith(planningRoot + '/')) return 'planning'
+  if (adversaryRoot && absolutePath.startsWith(adversaryRoot + '/')) return 'adversary'
   return null
 }
 
@@ -38,13 +41,17 @@ export function runtimePathForAbsolutePath(
   absolutePath: string,
   collectionsRoot: string,
   planningRoot?: string,
+  adversaryRoot?: string,
 ): string {
-  const source = parseCorpusSourceFromAbsolutePath(absolutePath, collectionsRoot, planningRoot)
+  const source = parseCorpusSourceFromAbsolutePath(absolutePath, collectionsRoot, planningRoot, adversaryRoot)
   if (source === 'collections') {
     return `${corpusRuntimePrefix(source)}${absolutePath.slice(collectionsRoot.length + 1)}`
   }
   if (source === 'planning' && planningRoot) {
     return `${corpusRuntimePrefix(source)}${absolutePath.slice(planningRoot.length + 1)}`
+  }
+  if (source === 'adversary' && adversaryRoot) {
+    return `${corpusRuntimePrefix(source)}${absolutePath.slice(adversaryRoot.length + 1)}`
   }
   return absolutePath
 }

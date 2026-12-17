@@ -1,7 +1,7 @@
 export interface Entity {
   id: string;
   type: string;
-  source?: 'collections' | 'planning';
+  source?: 'collections' | 'planning' | 'adversary';
   ruleset?: string;
   entityType?: string;
   entityId?: string;

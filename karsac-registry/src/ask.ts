@@ -187,60 +187,9 @@ function parseArgs(): {
 }
 
 // ── DM section filtering ──────────────────────────────────────────────────────
-
-export function isDmSectionTitle(title: string): boolean {
-  return /^(DM[\s_-]?Only|Secrets|Future|Spoilers)\b/i.test(title.trim());
-}
-
-/**
- * Strip a leading YAML frontmatter block (--- ... ---). Frontmatter fields
- * like `summary` routinely state DM-only reveals outright and sit before any
- * `##` heading, so the heading-based filter below never sees them — this
- * removes them from the player-mode prompt entirely rather than risk leaking
- * them. Title/id are already supplied to the model separately by the caller.
- */
-function stripFrontmatter(content: string): string {
-  const match = content.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
-  return match ? content.slice(match[0].length) : content;
-}
-
-/** Remove DM-only sections from Markdown for player-mode context. */
-export function filterPlayerContent(content: string): string {
-  const lines = stripFrontmatter(content).split('\n');
-  const out: string[] = [];
-  let dmLevel = 0; // 0 = not in a DM section; >0 = the ## level of the active DM section
-
-  for (const line of lines) {
-    const headingMatch = line.match(/^(#{1,6})\s+(.*\S)/);
-    if (headingMatch) {
-      const level = headingMatch[1].length;
-      const title = headingMatch[2];
-
-      if (dmLevel > 0) {
-        if (level <= dmLevel) {
-          // Exiting the DM section; check whether the new heading is also DM-only
-          if (isDmSectionTitle(title)) {
-            dmLevel = level; // another DM section at same level
-          } else {
-            dmLevel = 0;
-            out.push(line);
-          }
-        }
-        // else: nested heading inside DM section — skip
-      } else {
-        if (isDmSectionTitle(title)) {
-          dmLevel = level;
-        } else {
-          out.push(line);
-        }
-      }
-    } else {
-      if (dmLevel === 0) out.push(line);
-    }
-  }
-
-  return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd();
-}
+// Implementation lives in player/playerFilter.ts (shared with the player runtime).
+import { isDmSectionTitle, filterPlayerContent } from './player/playerFilter.js';
+export { isDmSectionTitle, filterPlayerContent };
 
 // ── Deep Lore related-file expansion ─────────────────────────────────────────
 

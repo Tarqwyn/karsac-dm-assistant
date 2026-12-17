@@ -71,6 +71,7 @@ const PARTY_ID_TO_PC_ENTITY_ID: Record<string, string> = {
   ragnfridd: 'pcs/ragnfrid',
   xyrrath: 'pcs/xyrrathh',
   rowan: 'pcs/rowan',
+  thorlakk: 'pcs/paladin', // played name of the guest paladin PC (planned as Mira Varek)
 };
 
 export function buildTriggerEdges(): PredicateEdge[] {

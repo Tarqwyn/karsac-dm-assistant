@@ -3,19 +3,20 @@ import { mkdirSync, renameSync, writeFileSync } from 'fs';
 import fg from 'fast-glob';
 import { parseFile, extractSections } from './parser.js';
 import type { EntityMap, AliasMap, RelationshipMap, SectionMap } from './types.js';
-import { COLLECTIONS_ROOT, INDEX_DIR, PLANNING_ROOT } from './paths.js';
+import { ADVERSARY_CORPUS_ROOT, COLLECTIONS_ROOT, INDEX_DIR, PLANNING_ROOT } from './paths.js';
 import { buildPredicates } from './predicates.js';
 import { stripCorpusRuntimePrefix, entityVisibleInReadMode } from './corpusPaths.js';
 
 type ScanRoot = {
   root: string;
-  source: 'collections' | 'planning';
+  source: 'collections' | 'planning' | 'adversary';
 };
 
 export async function buildIndex(): Promise<void> {
   const scans: ScanRoot[] = [
     { root: COLLECTIONS_ROOT, source: 'collections' },
     { root: PLANNING_ROOT, source: 'planning' },
+    { root: ADVERSARY_CORPUS_ROOT, source: 'adversary' },
   ];
 
   const entities: EntityMap = {};
@@ -38,7 +39,7 @@ export async function buildIndex(): Promise<void> {
     console.log(`Found ${files.length} Markdown files`);
 
     for (const filePath of files.sort()) {
-      const entity = parseFile(filePath, COLLECTIONS_ROOT, PLANNING_ROOT);
+      const entity = parseFile(filePath, COLLECTIONS_ROOT, PLANNING_ROOT, ADVERSARY_CORPUS_ROOT);
       if (!entity) {
         skipped++;
         continue;

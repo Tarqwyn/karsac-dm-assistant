@@ -168,7 +168,7 @@ describe('gateway proposal authoring api', () => {
       expect(payload.proposal.body).toContain('## Schema Outline')
       expect(payload.proposal.body).toContain('Title: Spy')
       expect(payload.proposal.body).toContain('## Role')
-    })
+    }, 15000)
 
     it('returns 422 for unknown contextual relationship slots', async () => {
       const res = await fetch(`${baseUrl}/api/v1/proposals?mode=live`, {

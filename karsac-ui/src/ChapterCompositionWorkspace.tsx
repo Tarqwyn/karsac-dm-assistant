@@ -539,22 +539,25 @@ function ProposalCard({ proposal }: { proposal: ProposalSummary }): JSX.Element 
 
 function SortableSceneCard({
   scene,
+  locked = false,
   children,
 }: {
   scene: ChapterPlanScene
+  locked?: boolean
   children: React.ReactNode
 }): JSX.Element {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: `scene:${scene.id}`,
     data: { kind: 'scene', sceneId: scene.id } satisfies DragData,
+    disabled: locked,
   })
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
   }
   return (
-    <article ref={setNodeRef} className={`${typeCardClassName('atelier-scene-card', scene.kind)} ${isDragging ? 'dragging' : ''}`} style={style}>
-      <button className="atelier-drag-handle" type="button" {...attributes} {...listeners} aria-label={`Reorder ${scene.label}`}>
+    <article ref={setNodeRef} className={`${typeCardClassName('atelier-scene-card', scene.kind)}${locked ? ' locked' : ''} ${isDragging ? 'dragging' : ''}`} style={style}>
+      <button className="atelier-drag-handle" type="button" disabled={locked} {...attributes} {...listeners} aria-label={`Reorder ${scene.label}`}>
         ::
       </button>
       {children}
@@ -883,6 +886,29 @@ export function ChapterCompositionWorkspace({
     setBeatProseGenerating(null)
   }, [chapterId, chapterPlanData, chapterPlanError, urlSegment])
 
+  const playedSceneIds = useMemo(() => {
+    const scenes = Array.isArray(chapterDetail?.scenes?.scenes) ? chapterDetail.scenes.scenes : []
+    return new Set(
+      scenes
+        .filter((scene) => scene.played === true || scene.materializationLocked === true || scene.completed === true)
+        .map((scene) => scene.id),
+    )
+  }, [chapterDetail])
+
+  useEffect(() => {
+    if (playedSceneIds.size === 0) return
+    setMaterializeSceneIds((current) => {
+      const next = new Set(current)
+      for (const sceneId of playedSceneIds) next.delete(sceneId)
+      return next.size === current.size ? current : next
+    })
+    setExpandedSceneIds((current) => {
+      const next = new Set(current)
+      for (const sceneId of playedSceneIds) next.delete(sceneId)
+      return next.size === current.size ? current : next
+    })
+  }, [playedSceneIds])
+
   const allProposals = useMemo(() => {
     const merged = new Map(proposals.map((proposal) => [proposal.id, proposal]))
     for (const proposal of localProposals) merged.set(proposal.id, proposal)
@@ -905,6 +931,8 @@ export function ChapterCompositionWorkspace({
   const itemProposals = useMemo(() => allProposals.filter((proposal) => proposal.proposalType === 'item'), [allProposals])
   const clueProposals = useMemo(() => allProposals.filter((proposal) => proposal.proposalType === 'clue'), [allProposals])
   const handoutRefProposals = useMemo(() => allProposals.filter((proposal) => proposal.proposalType === 'handout'), [allProposals])
+  const beatRefProposals = useMemo(() => allProposals.filter((proposal) => proposal.proposalType === 'beat'), [allProposals])
+  const factRefProposals = useMemo(() => allProposals.filter((proposal) => proposal.proposalType === 'fact'), [allProposals])
   const factionProposals = useMemo(() => allProposals.filter((proposal) => proposal.proposalType === 'faction'), [allProposals])
   const assignedArtifactIds = useMemo(
     () => new Set([
@@ -1398,6 +1426,7 @@ export function ChapterCompositionWorkspace({
   }
 
   function toggleMaterializeScene(sceneId: string): void {
+    if (playedSceneIds.has(sceneId)) return
     setMaterializeSceneIds((current) => {
       const next = new Set(current)
       if (next.has(sceneId)) next.delete(sceneId)
@@ -1530,6 +1559,45 @@ export function ChapterCompositionWorkspace({
     updateScene(sceneId, (scene) => {
       scene.handouts.push({ id: nextScopedItemId(scene.id, 'handout', scene.handouts), label: 'New handout', desc: '', artifactRef: null })
     })
+  }
+
+  function linkBeat(sceneId: string, proposalId: string, subsceneId?: string): void {
+    const proposal = proposalMap.get(proposalId)
+    if (!proposal) return
+    let newId = ''
+    updateScene(sceneId, (scene) => {
+      const target = subsceneId ? scene.subscenes.find((subscene) => subscene.id === subsceneId) : scene
+      if (!target) return
+      newId = nextScopedItemId(target.id, 'beat', target.beats)
+      target.beats.push({ id: newId, label: proposal.title, desc: proposal.summary || '', sourceRef: proposal.id })
+    })
+    if (newId) void loadLinkedBeatProse(sceneId, subsceneId, newId, proposal)
+  }
+
+  function linkFact(sceneId: string, proposalId: string, subsceneId?: string): void {
+    const proposal = proposalMap.get(proposalId)
+    if (!proposal) return
+    updateScene(sceneId, (scene) => {
+      const target = subsceneId ? scene.subscenes.find((subscene) => subscene.id === subsceneId) : scene
+      if (!target) return
+      const newId = nextScopedItemId(target.id, 'fact', target.facts)
+      target.facts.push({ id: newId, label: proposal.title, desc: proposal.summary || '', sourceRef: proposal.id })
+    })
+  }
+
+  async function loadLinkedBeatProse(sceneId: string, subsceneId: string | undefined, beatId: string, proposal: ProposalSummary): Promise<void> {
+    try {
+      const detail = await fetchProposal(proposal.id, 'planning')
+      const prose = detail.proposal?.body ?? ''
+      if (!prose) return
+      if (subsceneId) {
+        updateSubsceneNestedItem(sceneId, subsceneId, 'beats', beatId, { prose })
+      } else {
+        updateNestedItem(sceneId, 'beats', beatId, { prose })
+      }
+    } catch {
+      // leave prose empty; DM can write or generate it manually
+    }
   }
 
   function addSubscene(sceneId: string): void {
@@ -1922,11 +1990,11 @@ export function ChapterCompositionWorkspace({
     }
   }
 
-  async function createDrawerProposal(type: ProposalType, title: string, summary: string, body: string, corpusAnchorEntity?: string): Promise<void> {
+  async function createDrawerProposal(type: ProposalType, title: string, summary: string, body: string, corpusAnchorEntity?: string, visibility?: 'player-facing' | 'dm-only', tags?: Record<string, string[]>, related?: Record<string, string[]>): Promise<void> {
     setDrawerPending(true)
     setDrawerError('')
     try {
-      const result = await createProposal({ type, title, summary, body, corpusAnchorEntity }, 'planning')
+      const result = await createProposal({ type, title, summary, body, corpusAnchorEntity, visibility, tags, related }, 'planning')
       setLocalProposals((current) => [...current, result.proposal])
       ensureWorkingSet(result.proposal.id)
       setDrawerOpen(false)
@@ -2170,7 +2238,7 @@ export function ChapterCompositionWorkspace({
               <div className="atelier-materialize-selection">
                 <span>{materializeSceneIds.size} scene{materializeSceneIds.size === 1 ? '' : 's'} selected for tracker materialisation</span>
                 <div className="chapter-action-row">
-                  <button className="chapter-mini-btn" disabled={readOnly || plan.scenes.length === 0} onClick={() => setMaterializeSceneIds(new Set(plan.scenes.map((scene) => scene.id)))}>
+                  <button className="chapter-mini-btn" disabled={readOnly || plan.scenes.length === 0} onClick={() => setMaterializeSceneIds(new Set(plan.scenes.filter((scene) => !playedSceneIds.has(scene.id)).map((scene) => scene.id)))}>
                     Select all
                   </button>
                   <button className="chapter-mini-btn" disabled={readOnly || materializeSceneIds.size === 0} onClick={() => setMaterializeSceneIds(new Set())}>
@@ -2192,9 +2260,10 @@ export function ChapterCompositionWorkspace({
                     const readiness = sceneReadiness(scene)
                     const expanded = expandedSceneIds.has(scene.id)
                     const artifact = scene.artifactRef ? proposalMap.get(scene.artifactRef) : undefined
+                    const sceneLocked = playedSceneIds.has(scene.id)
                     return (
-                      <SortableSceneCard key={scene.id} scene={scene}>
-                        <div className="atelier-scene-content" onClick={() => setSelectedSceneId(scene.id)}>
+                      <SortableSceneCard key={scene.id} scene={scene} locked={sceneLocked}>
+                        <div className={`atelier-scene-content${sceneLocked ? ' locked' : ''}`} onClick={() => { if (!sceneLocked) setSelectedSceneId(scene.id) }}>
                           <div className="atelier-scene-top">
                             <div>
                               <span className="status-chip subtle">{scene.kind}</span>
@@ -2205,7 +2274,7 @@ export function ChapterCompositionWorkspace({
                               <label className="atelier-scene-select">
                                 <input
                                   type="checkbox"
-                                  disabled={readOnly}
+                                  disabled={readOnly || sceneLocked}
                                   checked={materializeSceneIds.has(scene.id)}
                                   onClick={(event) => event.stopPropagation()}
                                   onChange={() => toggleMaterializeScene(scene.id)}
@@ -2216,10 +2285,10 @@ export function ChapterCompositionWorkspace({
                               <span className={scene.checkpoint ? 'status-chip' : 'status-chip subtle'}>
                                 {scene.checkpoint ? 'Checkpoint' : 'No checkpoint'}
                               </span>
-                              <button className="chapter-mini-btn" onClick={(event) => { event.stopPropagation(); toggleExpanded(scene.id) }}>
+                              <button className="chapter-mini-btn" disabled={sceneLocked} onClick={(event) => { event.stopPropagation(); toggleExpanded(scene.id) }}>
                                 {expanded ? 'Collapse' : 'Expand'}
                               </button>
-                              <button className="chapter-mini-btn" disabled={readOnly} onClick={(event) => { event.stopPropagation(); removeScene(scene.id) }}>
+                              <button className="chapter-mini-btn" disabled={readOnly || sceneLocked} onClick={(event) => { event.stopPropagation(); removeScene(scene.id) }}>
                                 Remove
                               </button>
                             </div>
@@ -2410,6 +2479,16 @@ export function ChapterCompositionWorkspace({
                                 <div className="chapter-drill-head">
                                   <h4>Scene beats</h4>
                                   <button disabled={readOnly} className="chapter-mini-btn" onClick={() => addBeat(scene.id)}>Add beat</button>
+                                  <select
+                                    disabled={readOnly}
+                                    value=""
+                                    onChange={(event) => { if (event.target.value) linkBeat(scene.id, event.target.value) }}
+                                  >
+                                    <option value="">Link existing beat…</option>
+                                    {beatRefProposals.map((proposal) => (
+                                      <option key={proposal.id} value={proposal.id}>{proposal.title} ({proposal.id})</option>
+                                    ))}
+                                  </select>
                                 </div>
                                 {scene.beats.length === 0 && (
                                   <div className="placeholder-card">No beats are defined for this scene.</div>
@@ -2425,6 +2504,7 @@ export function ChapterCompositionWorkspace({
                                           <div className="beat-row">
                                             <input disabled={readOnly} value={beat.label} onChange={(event) => updateNestedItem(scene.id, 'beats', beat.id, { label: event.target.value })} />
                                             <span className="entity-id">{beat.id}</span>
+                                            {beat.sourceRef && <span className="entity-id" title={beat.sourceRef}>linked</span>}
                                             <button
                                               className="chapter-mini-btn beat-prose-btn"
                                               disabled={!!beatProseGenerating}
@@ -2512,7 +2592,8 @@ export function ChapterCompositionWorkspace({
                                                         [optionKey]: next,
                                                       }
                                                       setHandoutArtifactRefs((current) => ({ ...current, [optionKey]: next }))
-                                                      updateNestedItem(scene.id, 'handouts', handout.id, { artifactRef: next })
+                                                      const nextProposal = next ? proposalMap.get(next) : undefined
+                                                      updateNestedItem(scene.id, 'handouts', handout.id, { artifactRef: next, ...(nextProposal ? { label: nextProposal.title } : {}) })
                                                     }}
                                                   >
                                               <option value="">Not linked</option>
@@ -2647,6 +2728,16 @@ export function ChapterCompositionWorkspace({
                                                   <div className="chapter-drill-head">
                                                     <h5>Subscene beats</h5>
                                                     <button disabled={readOnly} className="chapter-mini-btn" onClick={() => addSubsceneItem(scene.id, subscene.id, 'beats')}>Add beat</button>
+                                                    <select
+                                                      disabled={readOnly}
+                                                      value=""
+                                                      onChange={(event) => { if (event.target.value) linkBeat(scene.id, event.target.value, subscene.id) }}
+                                                    >
+                                                      <option value="">Link existing beat…</option>
+                                                      {beatRefProposals.map((proposal) => (
+                                                        <option key={proposal.id} value={proposal.id}>{proposal.title} ({proposal.id})</option>
+                                                      ))}
+                                                    </select>
                                                   </div>
                                                   {subscene.beats.length === 0 && (
                                                     <div className="placeholder-card">No beats are defined for this subscene.</div>
@@ -2662,6 +2753,7 @@ export function ChapterCompositionWorkspace({
                                                             <div className="beat-row">
                                                               <input disabled={readOnly} value={beat.label} onChange={(event) => updateSubsceneNestedItem(scene.id, subscene.id, 'beats', beat.id, { label: event.target.value })} />
                                                               <span className="entity-id">{beat.id}</span>
+                                                              {beat.sourceRef && <span className="entity-id" title={beat.sourceRef}>linked</span>}
                                                               <button
                                                                 className="chapter-mini-btn beat-prose-btn"
                                                                 disabled={!!beatProseGenerating}
@@ -2715,11 +2807,22 @@ export function ChapterCompositionWorkspace({
                                                   <div className="chapter-drill-head">
                                                     <h5>Subscene facts</h5>
                                                     <button disabled={readOnly} className="chapter-mini-btn" onClick={() => addSubsceneItem(scene.id, subscene.id, 'facts')}>Add fact</button>
+                                                    <select
+                                                      disabled={readOnly}
+                                                      value=""
+                                                      onChange={(event) => { if (event.target.value) linkFact(scene.id, event.target.value, subscene.id) }}
+                                                    >
+                                                      <option value="">Link existing fact…</option>
+                                                      {factRefProposals.map((proposal) => (
+                                                        <option key={proposal.id} value={proposal.id}>{proposal.title} ({proposal.id})</option>
+                                                      ))}
+                                                    </select>
                                                   </div>
                                                   {subscene.facts.map((fact) => (
                                                     <div key={fact.id} className="chapter-drill-card type-card-fact">
                                                       <input disabled={readOnly} value={fact.label} onChange={(event) => updateSubsceneNestedItem(scene.id, subscene.id, 'facts', fact.id, { label: event.target.value })} />
                                                       <span className="entity-id">{fact.id}</span>
+                                                      {fact.sourceRef && <span className="entity-id" title={fact.sourceRef}>linked</span>}
                                                       <button disabled={readOnly} className="chapter-mini-btn" onClick={() => removeSubsceneNestedItem(scene.id, subscene.id, 'facts', fact.id)}>Remove</button>
                                                     </div>
                                                   ))}
@@ -2754,7 +2857,8 @@ export function ChapterCompositionWorkspace({
                                                                     [optionKey]: next,
                                                                   }
                                                                   setHandoutArtifactRefs((current) => ({ ...current, [optionKey]: next }))
-                                                                  updateSubsceneNestedItem(scene.id, subscene.id, 'handouts', handout.id, { artifactRef: next })
+                                                                  const nextProposal = next ? proposalMap.get(next) : undefined
+                                                                  updateSubsceneNestedItem(scene.id, subscene.id, 'handouts', handout.id, { artifactRef: next, ...(nextProposal ? { label: nextProposal.title } : {}) })
                                                                 }}
                                                               >
                                                                 <option value="">Not linked</option>
@@ -2926,7 +3030,7 @@ export function ChapterCompositionWorkspace({
               corpusEntities={corpusEntities}
               readMode={readMode}
               onCancel={() => setDrawerOpen(false)}
-              onCreate={(type, title, summary, body, corpusAnchorEntity) => void createDrawerProposal(type, title, summary, body, corpusAnchorEntity)}
+              onCreate={(type, title, summary, body, corpusAnchorEntity, visibility, tags, related) => void createDrawerProposal(type, title, summary, body, corpusAnchorEntity, visibility, tags, related)}
               onGenerate={(type, prompt) => void generateDrawerProposal(type, prompt)}
             />
           </div>

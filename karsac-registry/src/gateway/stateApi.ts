@@ -35,6 +35,17 @@ type ThreadMutationPayload = {
   status?: string
 }
 
+type ThreadCreatePayload = {
+  id?: string
+  name?: string
+  type?: string
+  origin?: string
+  defaultStatus?: string
+  summary?: string
+  pokeWhen?: string
+  closesWhen?: string
+}
+
 type CheckpointPayload = {
   chapterId?: string
   checkpointIndex?: number
@@ -61,6 +72,14 @@ type ArtifactSuggestionPayload = {
 type ChapterLockPayload = {
   chapterId?: string
   locked?: boolean
+}
+
+type SessionCloseReviewPayload = {
+  title?: string
+  tableSummary?: string
+  stateChanges?: string
+  dmNotes?: string
+  nextSession?: string
 }
 
 function getStateService(deps: Dependencies): StateService {
@@ -109,6 +128,19 @@ function isThreadMutationPayload(value: unknown): value is ThreadMutationPayload
   return typeof candidate.chapterId === 'string' && typeof candidate.threadId === 'string' && typeof candidate.status === 'string'
 }
 
+function isThreadCreatePayload(value: unknown): value is ThreadCreatePayload {
+  if (!value || typeof value !== 'object') return false
+  const candidate = value as ThreadCreatePayload
+  return typeof candidate.name === 'string'
+    && (candidate.id === undefined || typeof candidate.id === 'string')
+    && (candidate.type === undefined || typeof candidate.type === 'string')
+    && (candidate.origin === undefined || typeof candidate.origin === 'string')
+    && (candidate.defaultStatus === undefined || typeof candidate.defaultStatus === 'string')
+    && (candidate.summary === undefined || typeof candidate.summary === 'string')
+    && (candidate.pokeWhen === undefined || typeof candidate.pokeWhen === 'string')
+    && (candidate.closesWhen === undefined || typeof candidate.closesWhen === 'string')
+}
+
 function isCheckpointPayload(value: unknown): value is CheckpointPayload {
   if (!value || typeof value !== 'object') return false
   const candidate = value as CheckpointPayload
@@ -146,6 +178,17 @@ function isArtifactSuggestionPayload(value: unknown): value is ArtifactSuggestio
     && (candidate.sceneIds === undefined || (Array.isArray(candidate.sceneIds) && candidate.sceneIds.every((id) => typeof id === 'string')))
 }
 
+function isSessionCloseReviewPayload(value: unknown): value is SessionCloseReviewPayload {
+  if (value === undefined || value === null) return true
+  if (!value || typeof value !== 'object') return false
+  const candidate = value as SessionCloseReviewPayload
+  return (candidate.title === undefined || typeof candidate.title === 'string')
+    && (candidate.tableSummary === undefined || typeof candidate.tableSummary === 'string')
+    && (candidate.stateChanges === undefined || typeof candidate.stateChanges === 'string')
+    && (candidate.dmNotes === undefined || typeof candidate.dmNotes === 'string')
+    && (candidate.nextSession === undefined || typeof candidate.nextSession === 'string')
+}
+
 export async function handleStateApiRequest(
   req: IncomingMessage,
   res: ServerResponse,
@@ -173,7 +216,8 @@ export async function handleStateApiRequest(
     }
 
     if (req.method === 'GET' && path === '/api/v1/session/close/preview') {
-      sendJson(res, 200, stateService.previewSessionClose())
+      const chapterId = new URL(req.url, 'http://localhost').searchParams.get('chapterId') ?? undefined
+      sendJson(res, 200, stateService.previewSessionClose(chapterId))
       return true
     }
 
@@ -260,6 +304,20 @@ export async function handleStateApiRequest(
       return true
     }
 
+    if (req.method === 'POST' && isStatePath(path, '/scenes/seal')) {
+      const body = await readJsonBody(req)
+      const chapterId = typeof body?.chapterId === 'string'
+        ? body.chapterId
+        : new URL(req.url, 'http://localhost').searchParams.get('chapterId') ?? undefined
+      if (!chapterId) {
+        sendError(res, 400, 'Invalid scene seal payload.')
+        return true
+      }
+
+      sendJson(res, 200, stateService.sealCompletedScenes(chapterId))
+      return true
+    }
+
     const artifactSuggestionGenerateMatch = req.method === 'POST'
       ? path.match(/^\/api\/(?:v1\/)?state\/chapters\/(chapter-[A-Za-z0-9._-]+)\/artifact-suggestions\/generate$/)
       : null
@@ -283,6 +341,17 @@ export async function handleStateApiRequest(
 
       const result = stateService.setThreadStatus(body.chapterId!, body.threadId!, body.status!)
       sendJson(res, 200, result)
+      return true
+    }
+
+    if (req.method === 'POST' && isStatePath(path, '/threads/create')) {
+      const body = await readJsonBody(req)
+      if (!isThreadCreatePayload(body)) {
+        sendError(res, 400, 'Invalid thread create payload.')
+        return true
+      }
+
+      sendJson(res, 201, stateService.createWorldThread(body))
       return true
     }
 
@@ -342,7 +411,19 @@ export async function handleStateApiRequest(
     }
 
     if (req.method === 'POST' && path === '/api/v1/session/close') {
-      sendJson(res, 200, stateService.closeSession())
+      const body = await readJsonBody(req)
+      const chapterId = typeof body?.chapterId === 'string'
+        ? body.chapterId
+        : new URL(req.url, 'http://localhost').searchParams.get('chapterId') ?? undefined
+      const review = body && typeof body === 'object'
+        ? { ...body }
+        : body
+      if (review && typeof review === 'object') delete (review as { chapterId?: string }).chapterId
+      if (!isSessionCloseReviewPayload(review)) {
+        sendError(res, 400, 'Invalid session close review payload.')
+        return true
+      }
+      sendJson(res, 200, stateService.closeSession(review, chapterId))
       return true
     }
 

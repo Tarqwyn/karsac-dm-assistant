@@ -1063,6 +1063,391 @@ describe('state service', () => {
     expect(result.bundle.progress?.checkpoints?.[0]?.recap).toEqual(['Selected scene'])
   })
 
+  it('allows rematerialisation of a completed-but-unsealed tracker scene', () => {
+    const root = makeStateFixture()
+    cleanupRoots.push(root)
+    const service = createStateService(root)
+
+    service.writeChapterPlan('chapter-3', {
+      title: 'Completed but unsealed chapter',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'Checked-off scene',
+          kind: 'opening',
+          order: 10,
+          summary: 'This scene will be checked complete without being sealed.',
+          artifactRef: 'proposals/scenes/greybacks-departure',
+          beats: [],
+          facts: [],
+          handouts: [],
+          triggers: [],
+        },
+      ],
+      threads: [],
+      checkpoints: [],
+    })
+
+    service.materializeChapterPlan('chapter-3')
+    const completed = service.setSceneCompletion('chapter-3', 'scene-1', true)
+
+    expect(completed.scenes?.scenes[0]?.completed).toBe(true)
+    expect(completed.scenes?.scenes[0]?.played).toBeUndefined()
+    expect(completed.scenes?.scenes[0]?.materializationLocked).toBeUndefined()
+
+    // A bare tracker checkbox is not the same as a genuine seal — it must not
+    // block rematerialisation of the scene.
+    const rematerialized = service.materializeChapterPlan('chapter-3', { sceneIds: ['scene-1'] })
+    expect(rematerialized.bundle.scenes?.scenes[0]?.id).toBe('scene-1')
+  })
+
+  it('blocks rematerialisation of a scene that has actually been sealed', () => {
+    const root = makeStateFixture()
+    cleanupRoots.push(root)
+    const service = createStateService(root)
+
+    service.writeChapterPlan('chapter-3', {
+      title: 'Played lock chapter',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'Played scene',
+          kind: 'opening',
+          order: 10,
+          summary: 'This scene will be played.',
+          artifactRef: 'proposals/scenes/greybacks-departure',
+          beats: [],
+          facts: [],
+          handouts: [],
+          triggers: [],
+        },
+      ],
+      threads: [],
+      checkpoints: [],
+    })
+
+    service.materializeChapterPlan('chapter-3')
+    service.setSceneCompletion('chapter-3', 'scene-1', true)
+    service.sealCompletedScenes('chapter-3')
+
+    try {
+      service.materializeChapterPlan('chapter-3', { sceneIds: ['scene-1'] })
+      throw new Error('Expected sealed scene materialisation to fail.')
+    } catch (error) {
+      expect(error).toBeInstanceOf(StateServiceError)
+      expect((error as StateServiceError).statusCode).toBe(409)
+      expect((error as StateServiceError).issues).toContain(
+        'scene-1 is locked after play and cannot be rematerialised.',
+      )
+    }
+  })
+
+  it('seals completed scenes for immutable session summary state', () => {
+    const root = makeStateFixture()
+    cleanupRoots.push(root)
+    const service = createStateService(root)
+
+    service.writeChapterPlan('chapter-3', {
+      title: 'Seal chapter',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'First scene',
+          kind: 'opening',
+          order: 10,
+          summary: 'This scene will be sealed.',
+          artifactRef: 'proposals/scenes/greybacks-departure',
+          beats: [{ id: 'seal-beat', label: 'Seal beat', desc: 'A beat to seal.' }],
+          facts: [{ id: 'seal-fact', label: 'Seal fact', desc: 'A fact to seal.' }],
+          handouts: [{ id: 'seal-handout', label: 'Seal handout', desc: 'A handout to seal.' }],
+          triggers: [],
+        },
+      ],
+      threads: [],
+      checkpoints: [],
+    })
+
+    const materialized = service.materializeChapterPlan('chapter-3')
+    const factId = materialized.bundle.facts?.facts[0]?.id
+    const handoutId = materialized.bundle.handouts?.handouts[0]?.id
+    const beatId = materialized.bundle.beats?.beats[0]?.id
+    expect(factId).toEqual(expect.any(String))
+    expect(handoutId).toEqual(expect.any(String))
+    expect(beatId).toEqual(expect.any(String))
+
+    service.revealFact('chapter-3', factId!)
+    service.postHandout('chapter-3', handoutId!)
+    service.markBeat('chapter-3', beatId!)
+    service.setSceneCompletion('chapter-3', 'scene-1', true)
+    const sealed = service.sealCompletedScenes('chapter-3')
+    const scene = sealed.scenes?.scenes[0]
+
+    expect(scene?.completed).toBe(true)
+    expect(scene?.played).toBe(true)
+    expect(scene?.playedAt).toEqual(expect.any(String))
+    expect(scene?.materializationLocked).toBe(true)
+
+    try {
+      service.setSceneCompletion('chapter-3', 'scene-1', false)
+      throw new Error('Expected sealed scene mutation to fail.')
+    } catch (error) {
+      expect(error).toBeInstanceOf(StateServiceError)
+      expect((error as StateServiceError).statusCode).toBe(409)
+      expect((error as StateServiceError).issues).toContain('scene-1 is sealed for session summary.')
+    }
+
+    for (const [label, action, issue] of [
+      ['fact', () => service.hideFact('chapter-3', factId!), `${factId} is sealed for session summary.`],
+      ['handout', () => service.unpostHandout('chapter-3', handoutId!), `${handoutId} is sealed for session summary.`],
+      ['beat', () => service.unmarkBeat('chapter-3', beatId!), `${beatId} is sealed for session summary.`],
+    ] as const) {
+      try {
+        action()
+        throw new Error(`Expected sealed ${label} mutation to fail.`)
+      } catch (error) {
+        expect(error).toBeInstanceOf(StateServiceError)
+        expect((error as StateServiceError).statusCode).toBe(409)
+        expect((error as StateServiceError).issues).toContain(issue)
+      }
+    }
+  })
+
+  it('only seals scenes at or before the current checkpoint, leaving future scenes rematerialisable', () => {
+    const root = makeStateFixture()
+    cleanupRoots.push(root)
+    const service = createStateService(root)
+
+    service.writeChapterPlan('chapter-3', {
+      title: 'Checkpoint-scoped seal chapter',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'Reached scene',
+          kind: 'opening',
+          order: 10,
+          summary: 'The party has actually played this scene.',
+          artifactRef: 'proposals/scenes/greybacks-departure',
+          beats: [],
+          facts: [],
+          handouts: [],
+          triggers: [],
+        },
+        {
+          id: 'scene-2',
+          label: 'Unreached scene',
+          kind: 'encounter',
+          order: 20,
+          summary: 'The party has not reached this scene yet.',
+          artifactRef: 'proposals/scenes/greybacks-departure',
+          beats: [],
+          facts: [],
+          handouts: [],
+          triggers: [],
+        },
+      ],
+      threads: [],
+      checkpoints: [{ id: 'checkpoint-scene-1', index: 0, label: 'Reached scene', sceneIds: ['scene-1'] }],
+    })
+
+    service.materializeChapterPlan('chapter-3')
+    // Both scenes are checked off in the tracker, but only scene-1 is actually at the current checkpoint.
+    service.setSceneCompletion('chapter-3', 'scene-1', true)
+    service.setSceneCompletion('chapter-3', 'scene-2', true)
+
+    const sealed = service.sealCompletedScenes('chapter-3')
+    const scenesById = new Map(sealed.scenes?.scenes.map((scene) => [scene.id, scene]))
+
+    expect(scenesById.get('scene-1')?.played).toBe(true)
+    expect(scenesById.get('scene-1')?.materializationLocked).toBe(true)
+    expect(scenesById.get('scene-2')?.played).toBeUndefined()
+    expect(scenesById.get('scene-2')?.materializationLocked).toBeUndefined()
+
+    const rematerialized = service.materializeChapterPlan('chapter-3', { sceneIds: ['scene-2'] })
+    expect(rematerialized.bundle.scenes?.scenes.find((scene) => scene.id === 'scene-2')?.id).toBe('scene-2')
+  })
+
+  it('materialising a subset of scenes preserves tracked state for scenes outside the selection', () => {
+    const root = makeStateFixture()
+    cleanupRoots.push(root)
+    const service = createStateService(root)
+
+    service.writeChapterPlan('chapter-3', {
+      title: 'Additive materialize chapter',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'First scene',
+          kind: 'opening',
+          order: 10,
+          summary: 'The opening scene.',
+          beats: [{ id: 'beat-1', label: 'Beat one', desc: 'A beat.' }],
+          facts: [{ id: 'fact-1', label: 'Fact one', desc: 'A fact.' }],
+          handouts: [{ id: 'handout-1', label: 'Handout one', desc: 'A handout.' }],
+          triggers: [],
+        },
+        {
+          id: 'scene-2',
+          label: 'Second scene',
+          kind: 'middle',
+          order: 20,
+          summary: 'A middle scene.',
+          beats: [],
+          facts: [],
+          handouts: [],
+          triggers: [],
+        },
+      ],
+      threads: [],
+      checkpoints: [{ id: 'cp-1', index: 0, label: 'First', sceneIds: ['scene-1'] }],
+    })
+
+    const firstMaterialize = service.materializeChapterPlan('chapter-3')
+    const factId = firstMaterialize.bundle.facts?.facts.find((fact) => fact.scene === 'scene-1')?.id
+    const handoutId = firstMaterialize.bundle.handouts?.handouts.find((handout) => handout.scene === 'scene-1')?.id
+    const beatId = firstMaterialize.bundle.beats?.beats.find((beat) => beat.scene === 'scene-1')?.id
+
+    service.revealFact('chapter-3', factId!)
+    service.postHandout('chapter-3', handoutId!)
+    service.markBeat('chapter-3', beatId!)
+    service.setSceneCompletion('chapter-3', 'scene-1', true)
+    const sealed = service.sealCompletedScenes('chapter-3')
+    expect(sealed.scenes?.scenes.find((scene) => scene.id === 'scene-1')?.played).toBe(true)
+
+    // Author a new scene into the plan, as if adding to an already-partially-played chapter.
+    service.writeChapterPlan('chapter-3', {
+      title: 'Additive materialize chapter',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'First scene',
+          kind: 'opening',
+          order: 10,
+          summary: 'The opening scene.',
+          beats: [{ id: 'beat-1', label: 'Beat one', desc: 'A beat.' }],
+          facts: [{ id: 'fact-1', label: 'Fact one', desc: 'A fact.' }],
+          handouts: [{ id: 'handout-1', label: 'Handout one', desc: 'A handout.' }],
+          triggers: [],
+        },
+        {
+          id: 'scene-2',
+          label: 'Second scene',
+          kind: 'middle',
+          order: 20,
+          summary: 'A middle scene.',
+          beats: [],
+          facts: [],
+          handouts: [],
+          triggers: [],
+        },
+        {
+          id: 'scene-3',
+          label: 'New scene',
+          kind: 'middle',
+          order: 30,
+          summary: 'A newly authored scene.',
+          beats: [],
+          facts: [],
+          handouts: [],
+          triggers: [],
+        },
+      ],
+      threads: [],
+      checkpoints: [{ id: 'cp-1', index: 0, label: 'First', sceneIds: ['scene-1'] }],
+    })
+
+    const result = service.materializeChapterPlan('chapter-3', { sceneIds: ['scene-3'] })
+
+    expect(result.skippedLockedSceneIds).toEqual([])
+    expect(result.bundle.scenes?.scenes.map((scene) => scene.id).sort()).toEqual(['scene-1', 'scene-2', 'scene-3'])
+    const scene1 = result.bundle.scenes?.scenes.find((scene) => scene.id === 'scene-1')
+    expect(scene1?.played).toBe(true)
+    expect(scene1?.materializationLocked).toBe(true)
+    expect(result.bundle.facts?.facts.find((fact) => fact.id === factId)?.revealed).toBe(true)
+    expect(result.bundle.handouts?.handouts.find((handout) => handout.id === handoutId)?.posted).toBe(true)
+    expect(result.bundle.beats?.beats.find((beat) => beat.id === beatId)?.completed).toBe(true)
+    expect(result.bundle.progress?.currentCheckpoint?.id).toBe('cp-1')
+  })
+
+  it('materialising every scene again silently skips already-sealed scenes instead of blocking the whole request', () => {
+    const root = makeStateFixture()
+    cleanupRoots.push(root)
+    const service = createStateService(root)
+
+    service.writeChapterPlan('chapter-3', {
+      title: 'Full replan chapter',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'First scene',
+          kind: 'opening',
+          order: 10,
+          summary: 'The opening scene.',
+          beats: [],
+          facts: [],
+          handouts: [],
+          triggers: [],
+        },
+        {
+          id: 'scene-2',
+          label: 'Second scene',
+          kind: 'middle',
+          order: 20,
+          summary: 'A middle scene.',
+          beats: [],
+          facts: [],
+          handouts: [],
+          triggers: [],
+        },
+      ],
+      threads: [],
+      checkpoints: [{ id: 'cp-1', index: 0, label: 'First', sceneIds: ['scene-1'] }],
+    })
+
+    service.materializeChapterPlan('chapter-3')
+    service.setSceneCompletion('chapter-3', 'scene-1', true)
+    service.sealCompletedScenes('chapter-3')
+
+    const result = service.materializeChapterPlan('chapter-3')
+    expect(result.skippedLockedSceneIds).toEqual(['scene-1'])
+    const scene1 = result.bundle.scenes?.scenes.find((scene) => scene.id === 'scene-1')
+    expect(scene1?.played).toBe(true)
+    expect(scene1?.materializationLocked).toBe(true)
+  })
+
+  it('preserves sourceRef provenance on linked beats and facts through materialize', () => {
+    const root = makeStateFixture()
+    cleanupRoots.push(root)
+    const service = createStateService(root)
+
+    service.writeChapterPlan('chapter-3', {
+      title: 'Linked beat/fact chapter',
+      scenes: [
+        {
+          id: 'scene-1',
+          label: 'First scene',
+          kind: 'opening',
+          order: 10,
+          summary: 'The opening scene.',
+          beats: [{ id: 'scene-1-beat-1', label: 'Linked beat', desc: 'A linked beat', sourceRef: 'beats/some-beat' }],
+          facts: [{ id: 'scene-1-fact-1', label: 'Linked fact', desc: 'A linked fact', sourceRef: 'facts/some-fact' }],
+          handouts: [],
+          triggers: [],
+        },
+      ],
+      threads: [],
+      checkpoints: [],
+    })
+
+    const result = service.materializeChapterPlan('chapter-3')
+    const { plan } = service.readChapterPlan('chapter-3')
+    const scene = plan.scenes.find((entry) => entry.id === 'scene-1')
+    const allBeats = [...scene!.beats, ...scene!.subscenes.flatMap((subscene) => subscene.beats)]
+    const allFacts = [...scene!.facts, ...scene!.subscenes.flatMap((subscene) => subscene.facts)]
+    expect(allBeats.find((beat) => beat.id === 'scene-1-beat-1')?.sourceRef).toBe('beats/some-beat')
+    expect(allFacts.find((fact) => fact.id === 'scene-1-fact-1')?.sourceRef).toBe('facts/some-fact')
+    expect(result.bundle.facts?.facts.length).toBeGreaterThan(0)
+  })
+
   it('rejects duplicate item ids and triggers that do not target the same segment', () => {
     const root = makeStateFixture()
     cleanupRoots.push(root)

@@ -8,7 +8,7 @@ import {
 
 const STOP_WORDS = new Set(['a', 'an', 'the', 'of', 'in', 'at', 'and', 'or', 'to']);
 
-export function parseFile(absolutePath: string, collectionsRoot: string, planningRoot?: string): Entity | null {
+export function parseFile(absolutePath: string, collectionsRoot: string, planningRoot?: string, adversaryRoot?: string): Entity | null {
   const raw = readFileSync(absolutePath, { encoding: 'utf-8' });
   // Strip leading HTML comments (<!-- ... -->) so gray-matter can find the frontmatter
   const stripped = raw.replace(/^(\s*<!--[\s\S]*?-->\s*)+/, '')
@@ -18,8 +18,8 @@ export function parseFile(absolutePath: string, collectionsRoot: string, plannin
 
   const title = extractH1(content) ?? String(fm.id);
   const collection = extractCollection(absolutePath);
-  const source = parseCorpusSourceFromAbsolutePath(absolutePath, collectionsRoot, planningRoot);
-  const relativePath = runtimePathForAbsolutePath(absolutePath, collectionsRoot, planningRoot);
+  const source = parseCorpusSourceFromAbsolutePath(absolutePath, collectionsRoot, planningRoot, adversaryRoot);
+  const relativePath = runtimePathForAbsolutePath(absolutePath, collectionsRoot, planningRoot, adversaryRoot);
 
   const retrievalSummary = extractBodyField(content, 'Retrieval Summary') ?? undefined;
   const canonFileId = extractBodyFieldCode(content, 'Canon File ID') ?? undefined;

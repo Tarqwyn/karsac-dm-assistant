@@ -8,6 +8,33 @@ import { validateDesignObject } from '../designSchemaValidator.js'
 import { buildChapterSeedFromOutline } from '../state/chapterSeedFromOutline.js'
 import { mergeChapterPlanJoins } from './mergeChapterPlanJoins.js'
 
+// proposal_type (singular) -> canonical corpus id prefix (plural), per
+// corpus/registry/entity-taxonomy.yaml's entity_types section. Types not
+// listed here have no declared canonical prefix in the taxonomy yet, so
+// proposal_type is used as-is (unchanged legacy behaviour).
+const PROPOSAL_TYPE_TO_ID_PREFIX: Record<string, string> = {
+  npc: 'npcs',
+  pc: 'pcs',
+  place: 'places',
+  item: 'items',
+  faction: 'factions',
+  adversary: 'adversaries',
+  event: 'events',
+  concept: 'concepts',
+  force: 'forces',
+  mechanic: 'mechanics',
+  thread: 'threads',
+  scene: 'scenes',
+  rule: 'rules',
+  fact: 'facts',
+  beat: 'beats',
+}
+
+function corpusIdPrefixForProposalType(proposalType: unknown): string {
+  const key = String(proposalType ?? 'unknown')
+  return PROPOSAL_TYPE_TO_ID_PREFIX[key] ?? key
+}
+
 export interface PromoteResult {
   sourcePath: string
   targetPath: string
@@ -110,9 +137,14 @@ export async function promoteProposal(
   const relativeSource = relative(projectRoot, proposalPath)
   // Derive corpus entity ID: strip "proposals/" prefix and folder segment if present
   // e.g. "proposals/places/the-road-north" → "places/the-road-north"
+  // proposal_type is singular; corpus/registry/entity-taxonomy.yaml declares canonical
+  // id prefixes as plural, so it must be mapped rather than used directly (see
+  // entity_types section — types not listed here have no declared canonical prefix
+  // yet, so proposal_type is used as-is for those).
+  const idPrefixForProposalType = corpusIdPrefixForProposalType(fm.proposal_type)
   const rawId = String(fm.id ?? '')
   const corpusId = rawId.startsWith('proposals/')
-    ? rawId.replace(/^proposals\/([^/]+\/)?/, `${fm.proposal_type ?? 'unknown'}/`)
+    ? rawId.replace(/^proposals\/([^/]+\/)?/, `${idPrefixForProposalType}/`)
     : rawId
   const promotedFm: Record<string, unknown> = {
     ...fm,

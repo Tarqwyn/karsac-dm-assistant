@@ -13,17 +13,20 @@ type ChapterFileKey = 'progress' | 'facts' | 'handouts' | 'beats' | 'radar' | 't
 
 type FactRecord = {
   id: string
+  scene?: string
   knowledgeStatus: string
   revealed: boolean
 }
 
 type HandoutRecord = {
   id: string
+  scene?: string
   posted: boolean
 }
 
 type BeatRecord = {
   id: string
+  scene?: string
   completed: boolean
   prose?: string
 }
@@ -70,12 +73,14 @@ type ChapterPlanBeat = {
   label: string
   desc: string
   prose?: string
+  sourceRef?: string | null
 }
 
 type ChapterPlanFact = {
   id: string
   label: string
   desc?: string
+  sourceRef?: string | null
 }
 
 type ChapterPlanHandout = {
@@ -110,10 +115,16 @@ type ChapterPlanEncounter = ChapterPlanSubscene
 
 type ChapterSceneSubscene = ChapterPlanSubscene & {
   completed?: boolean
+  played?: boolean
+  playedAt?: string | null
+  materializationLocked?: boolean
 }
 
 type ChapterSceneEncounter = ChapterPlanEncounter & {
   completed?: boolean
+  played?: boolean
+  playedAt?: string | null
+  materializationLocked?: boolean
 }
 
 type ChapterArtifactSuggestion = {
@@ -164,6 +175,9 @@ type ChapterPlanScene = {
   order: number
   summary: string
   completed?: boolean
+  played?: boolean
+  playedAt?: string | null
+  materializationLocked?: boolean
   artifactRef?: string | null
   checkpoint?: {
     label?: string
@@ -187,10 +201,48 @@ type ChapterPlanScene = {
   triggers: ChapterPlanTrigger[]
 }
 
+function isSceneMaterializationLocked(scene: { played?: unknown; materializationLocked?: unknown }): boolean {
+  return scene.played === true || scene.materializationLocked === true || (scene as { completed?: unknown }).completed === true
+}
+
+function isSceneSealed(scene: { played?: unknown; materializationLocked?: unknown }): boolean {
+  return scene.played === true || scene.materializationLocked === true
+}
+
+function markScenePlayedLock(scene: Record<string, any>, playedAt: string, target?: Record<string, any>): void {
+  scene.materializationLocked = true
+  scene.playedAt = typeof scene.playedAt === 'string' && scene.playedAt.trim().length > 0 ? scene.playedAt : playedAt
+  if (target && target !== scene) {
+    target.played = true
+    target.materializationLocked = true
+    target.playedAt = typeof target.playedAt === 'string' && target.playedAt.trim().length > 0 ? target.playedAt : playedAt
+    return
+  }
+  scene.played = true
+}
+
+function findSealedSceneForTrackedItem(scenesState: any, sceneId: unknown): { id?: string } | null {
+  if (typeof sceneId !== 'string') return null
+  const scenes = Array.isArray(scenesState?.scenes) ? scenesState.scenes : []
+  const scene = scenes.find((entry: { id?: string }) => entry.id === sceneId)
+  return scene && isSceneSealed(scene) ? scene : null
+}
+
 type ChapterPlanThread = {
   threadId: string
   hook: string
   cueSceneIds?: string[]
+}
+
+type CreateWorldThreadInput = {
+  id?: string
+  name: string
+  type?: string
+  origin?: string
+  defaultStatus?: string
+  summary?: string
+  pokeWhen?: string
+  closesWhen?: string
 }
 
 type ChapterPlanCheckpoint = {
@@ -242,6 +294,7 @@ type ChapterPlanMaterializeResult = {
   chapterId: string
   bundle: ChapterStateBundle
   writtenFiles: string[]
+  skippedLockedSceneIds: string[]
 }
 
 type ChapterPlanMaterializeRequest = {
@@ -299,7 +352,23 @@ type SessionCloseSummary = {
     name: string
     status: string
   }>
+  review?: {
+    title?: string
+    tableSummary?: string
+    stateChanges?: string
+    dmNotes?: string
+    nextSession?: string
+  }
+  published?: boolean
   exportPaths: string[]
+}
+
+type SessionCloseReviewInput = {
+  title?: string
+  tableSummary?: string
+  stateChanges?: string
+  dmNotes?: string
+  nextSession?: string
 }
 
 type SessionCloseResult = {
@@ -519,12 +588,14 @@ export interface StateService {
   markBeat(chapterId: string, beatId: string): StateMutationResult
   unmarkBeat(chapterId: string, beatId: string): StateMutationResult
   setSceneCompletion(chapterId: string, sceneId: string, completed: boolean, subsceneId?: string, encounterId?: string): ChapterStateBundle
+  sealCompletedScenes(chapterId: string): ChapterStateBundle
+  createWorldThread(input: CreateWorldThreadInput): any
   setThreadStatus(chapterId: string, threadId: string, status: string): StateMutationResult
   setCheckpoint(chapterId: string, checkpointIndex: number): CheckpointMutationResult
   setClock(value: number): ClockMutationResult
   setCurrentSession(sessionId: number | null): { campaign: CampaignState }
-  previewSessionClose(): { summary: SessionCloseSummary }
-  closeSession(): SessionCloseResult
+  previewSessionClose(chapterId?: string): { summary: SessionCloseSummary }
+  closeSession(review?: SessionCloseReviewInput, chapterId?: string): SessionCloseResult
   setChapterLock(chapterId: string, locked: boolean): { campaign: CampaignState; chapterList: ChapterSummary[] }
   setCurrentChapter(chapterId: string, lockCurrent?: boolean): {
     campaign: CampaignState
@@ -611,9 +682,12 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
     }
   }
 
-  function buildSessionCloseSummary(): SessionCloseSummary {
+  function buildSessionCloseSummary(chapterIdOverride?: string): SessionCloseSummary {
     const campaign = readCampaignState()
-    const chapterId = currentChapterId(campaign)
+    const chapterId = chapterIdOverride || currentChapterId(campaign)
+    if (!readChapterIds().includes(chapterId)) {
+      throw new StateServiceError(404, `Unknown chapter "${chapterId}".`, 'not_found_error')
+    }
     const facts = readRequiredChapterFile(stateRoot, chapterId, 'facts') as ChapterFactsState
     const handouts = (readOptionalChapterFile(stateRoot, chapterId, 'handouts') ?? { handouts: [] }) as ChapterHandoutsState
     const beats = (readOptionalChapterFile(stateRoot, chapterId, 'beats') ?? { beats: [] }) as ChapterBeatsState
@@ -642,6 +716,7 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
       },
       coverage,
       openThreads,
+      published: existsSync(paths.jsonPath) || existsSync(paths.markdownPath),
       exportPaths: [
         relativeStatePath('session-close', `${paths.targetId}.summary.json`),
         relativeStatePath('session-close', `${paths.targetId}.summary.md`),
@@ -653,14 +728,32 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
     const threadLines = summary.openThreads.length
       ? summary.openThreads.map((thread) => `- ${thread.name} (\`${thread.id}\`) — ${thread.status}`).join('\n')
       : '- None'
+    const review = summary.review ?? {}
+    const title = review.title?.trim() || 'Session Close Summary'
 
     return [
-      `# Session Close Summary`,
+      `# ${title}`,
       '',
       `- Chapter: \`${summary.chapterId}\``,
       `- Session: \`${summary.sessionId ?? 'unknown'}\``,
       `- Clock: ${summary.clock.value}/${summary.clock.max}`,
       `- Coverage: ${summary.coverage.percent}%`,
+      '',
+      `## Table Summary`,
+      '',
+      review.tableSummary?.trim() || '_No table summary recorded._',
+      '',
+      `## State Changes`,
+      '',
+      review.stateChanges?.trim() || '_No state changes recorded._',
+      '',
+      `## DM Notes`,
+      '',
+      review.dmNotes?.trim() || '_No DM notes recorded._',
+      '',
+      `## Next Session`,
+      '',
+      review.nextSession?.trim() || '_No next-session notes recorded._',
       '',
       `## Coverage`,
       '',
@@ -946,6 +1039,7 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
       label: asString(value.label, `scenes[].beats[${index}].label`),
       desc: asOptionalString(value.desc) ?? '',
       prose: asOptionalString(value.prose),
+      sourceRef: value.sourceRef == null ? null : asString(value.sourceRef, `scenes[].beats[${index}].sourceRef`),
     }
   }
 
@@ -957,6 +1051,7 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
       id: asString(value.id, `scenes[].facts[${index}].id`),
       label: asString(value.label, `scenes[].facts[${index}].label`),
       desc: asOptionalString(value.desc),
+      sourceRef: value.sourceRef == null ? null : asString(value.sourceRef, `scenes[].facts[${index}].sourceRef`),
     }
   }
 
@@ -1575,7 +1670,7 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
     const selectedSceneIds = Array.isArray(request.sceneIds) && request.sceneIds.length > 0
       ? new Set(request.sceneIds.filter((sceneId): sceneId is string => typeof sceneId === 'string' && sceneId.trim().length > 0))
       : null
-    const selectedPlan = selectedSceneIds
+    let selectedPlan = selectedSceneIds
       ? Object.assign({}, plan, {
           scenes: plan.scenes.filter((scene) => selectedSceneIds.has(scene.id)),
         })
@@ -1611,6 +1706,54 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
       throw new StateServiceError(409, `Cannot materialise ${chapterId} until the plan is valid and all references are promoted.`, 'validation_error', issues)
     }
 
+    const existingScenesState = readOptionalChapterFile(stateRoot, chapterId, 'scenes')
+    const existingScenes = Array.isArray(existingScenesState?.scenes) ? existingScenesState.scenes : []
+
+    // Scenes already sealed (played) are never rebuilt, even if present in the request — their
+    // existing state is preserved untouched instead of blocking the whole materialize call.
+    const lockedSelectedScenes = selectedPlan.scenes
+      .map((planScene) => existingScenes.find((scene: { id?: string }) => scene.id === planScene.id))
+      .filter((scene: { played?: unknown; materializationLocked?: unknown } | undefined): scene is { id: string; label?: string; played?: unknown; materializationLocked?: unknown } => Boolean(scene && isSceneSealed(scene)))
+    const lockedSelectedIds = new Set(lockedSelectedScenes.map((scene) => scene.id))
+
+    if (selectedSceneIds && lockedSelectedIds.size > 0 && lockedSelectedIds.size === selectedPlan.scenes.length) {
+      throw new StateServiceError(
+        409,
+        `Cannot materialise ${chapterId} because the selected scene(s) have already been played.`,
+        'validation_error',
+        lockedSelectedScenes.map((scene) => `${scene.id} is locked after play and cannot be rematerialised.`),
+      )
+    }
+
+    if (lockedSelectedIds.size > 0) {
+      selectedPlan = Object.assign({}, selectedPlan, {
+        scenes: selectedPlan.scenes.filter((scene) => !lockedSelectedIds.has(scene.id)),
+      })
+    }
+
+    // Scenes not part of this materialize request (including the locked ones just excluded above)
+    // keep their existing facts/handouts/beats/scene/trigger state untouched.
+    const effectiveSelectedIds = new Set(selectedPlan.scenes.map((scene) => scene.id))
+    const existingFactsState = readOptionalChapterFile(stateRoot, chapterId, 'facts') as ChapterFactsState | null
+    const existingHandoutsState = readOptionalChapterFile(stateRoot, chapterId, 'handouts') as ChapterHandoutsState | null
+    const existingBeatsState = readOptionalChapterFile(stateRoot, chapterId, 'beats') as ChapterBeatsState | null
+    const existingProgressState = readOptionalChapterFile(stateRoot, chapterId, 'progress') as ChapterProgressState | null
+    const existingTriggersState = readOptionalChapterFile(stateRoot, chapterId, 'triggers') as { triggers?: unknown[] } | null
+    const preservedFacts = (existingFactsState?.facts ?? []).filter((fact) => !effectiveSelectedIds.has(fact.scene as string))
+    const preservedHandouts = (existingHandoutsState?.handouts ?? []).filter((handout) => !effectiveSelectedIds.has(handout.scene as string))
+    const preservedBeats = (existingBeatsState?.beats ?? []).filter((beat) => !effectiveSelectedIds.has(beat.scene as string))
+    const preservedScenes = existingScenes.filter((scene: { id?: string }) => !effectiveSelectedIds.has(scene.id as string))
+    const triggerSceneOwner = new Map<string, string>()
+    for (const scene of plan.scenes) {
+      for (const trigger of scene.triggers) {
+        triggerSceneOwner.set(JSON.stringify(trigger), scene.id)
+      }
+    }
+    const preservedTriggers = (existingTriggersState?.triggers ?? []).filter((trigger) => {
+      const owner = triggerSceneOwner.get(JSON.stringify(trigger))
+      return owner ? !effectiveSelectedIds.has(owner) : true
+    })
+
     const sceneLookup = new Map(selectedPlan.scenes.map((scene) => [scene.id, scene]))
     const worldThreads = readWorldThreads()
     const worldThreadById = new Map(
@@ -1642,18 +1785,22 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
       chapterId,
       source: 'chapter-plan',
       importStatus: 'live',
-      facts: sceneFacts.map((fact) => ({
-        id: fact.id,
-        label: fact.label,
-        scene: plan.scenes.find((scene) => scene.facts.includes(fact) || scene.subscenes.some((subscene) => subscene.facts.includes(fact)))?.id ?? chapterId,
-        desc: fact.desc || fact.label,
-        knowledgeStatus: 'available',
-        revealed: false,
-        type: 'chapter-fact',
-        chapter: chapterId,
-        source: 'chapter-plan',
-        importStatus: 'live',
-      })),
+      facts: [
+        ...preservedFacts,
+        ...sceneFacts.map((fact) => ({
+          id: fact.id,
+          label: fact.label,
+          scene: plan.scenes.find((scene) => scene.facts.includes(fact) || scene.subscenes.some((subscene) => subscene.facts.includes(fact)))?.id ?? chapterId,
+          desc: fact.desc || fact.label,
+          sourceRef: fact.sourceRef ?? null,
+          knowledgeStatus: 'available',
+          revealed: false,
+          type: 'chapter-fact',
+          chapter: chapterId,
+          source: 'chapter-plan',
+          importStatus: 'live',
+        })),
+      ],
     }
 
     const handouts = {
@@ -1663,19 +1810,22 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
       chapterId,
       source: 'chapter-plan',
       importStatus: 'live',
-      handouts: sceneHandouts.map((handout) => ({
-        id: handout.id,
-        label: handout.label,
-        scene: plan.scenes.find((scene) => scene.handouts.includes(handout) || scene.subscenes.some((subscene) => subscene.handouts.includes(handout)))?.id ?? chapterId,
-        desc: handout.desc || handout.label,
-        artifactRef: handout.artifactRef ?? null,
-        posted: false,
-        visibility: 'player-facing-when-posted',
-        type: 'chapter-handout',
-        chapter: chapterId,
-        source: 'chapter-plan',
-        importStatus: 'live',
-      })),
+      handouts: [
+        ...preservedHandouts,
+        ...sceneHandouts.map((handout) => ({
+          id: handout.id,
+          label: handout.label,
+          scene: plan.scenes.find((scene) => scene.handouts.includes(handout) || scene.subscenes.some((subscene) => subscene.handouts.includes(handout)))?.id ?? chapterId,
+          desc: handout.desc || handout.label,
+          artifactRef: handout.artifactRef ?? null,
+          posted: false,
+          visibility: 'player-facing-when-posted',
+          type: 'chapter-handout',
+          chapter: chapterId,
+          source: 'chapter-plan',
+          importStatus: 'live',
+        })),
+      ],
     }
 
     const beats = {
@@ -1685,28 +1835,25 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
       chapterId,
       source: 'chapter-plan',
       importStatus: 'live',
-      beats: sceneBeats.map((beat) => ({
-        id: beat.id,
-        label: beat.label,
-          scene: selectedPlan.scenes.find((scene) => scene.beats.includes(beat) || scene.subscenes.some((subscene) => subscene.beats.includes(beat)))?.id ?? chapterId,
-        desc: beat.desc || beat.label,
-        prose: beat.prose || '',
-        completed: false,
-        type: 'chapter-beat',
-        chapter: chapterId,
-        source: 'chapter-plan',
-        importStatus: 'live',
-      })),
+      beats: [
+        ...preservedBeats,
+        ...sceneBeats.map((beat) => ({
+          id: beat.id,
+          label: beat.label,
+          scene: plan.scenes.find((scene) => scene.beats.includes(beat) || scene.subscenes.some((subscene) => subscene.beats.includes(beat)))?.id ?? chapterId,
+          desc: beat.desc || beat.label,
+          prose: beat.prose || '',
+          sourceRef: beat.sourceRef ?? null,
+          completed: false,
+          type: 'chapter-beat',
+          chapter: chapterId,
+          source: 'chapter-plan',
+          importStatus: 'live',
+        })),
+      ],
     }
 
-    const scenes = {
-      id: `${chapterId}-scenes`,
-      type: 'chapter-scenes',
-      campaign: 'karsac',
-      chapterId,
-      source: 'chapter-plan',
-      importStatus: 'live',
-      scenes: selectedPlan.scenes.map((scene) => {
+    const freshScenes = selectedPlan.scenes.map((scene) => {
         const subsceneBeats = scene.subscenes.flatMap((subscene) => subscene.beats)
         const subsceneFacts = scene.subscenes.flatMap((subscene) => subscene.facts)
         const subsceneHandouts = scene.subscenes.flatMap((subscene) => subscene.handouts)
@@ -1799,16 +1946,31 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
           ].filter(Boolean).join('\n\n') || null,
         }
       })
+
+    const scenes = {
+      id: `${chapterId}-scenes`,
+      type: 'chapter-scenes',
+      campaign: 'karsac',
+      chapterId,
+      source: 'chapter-plan',
+      importStatus: 'live',
+      scenes: (() => {
+        const freshScenesById = new Map(freshScenes.map((scene) => [scene.id, scene]))
+        const preservedScenesById = new Map(preservedScenes.map((scene: { id?: string }) => [scene.id, scene]))
+        return plan.scenes
+          .map((planScene) => freshScenesById.get(planScene.id) ?? preservedScenesById.get(planScene.id))
+          .filter((scene): scene is NonNullable<typeof scene> => Boolean(scene))
+      })(),
     }
 
     const checkpointPlans = (
       selectedSceneIds
         ? (plan.checkpoints.length > 0 ? plan.checkpoints : derivePlanCheckpointsFromScenes(plan.scenes))
-            .filter((checkpoint) => checkpoint.sceneIds.some((sceneId) => selectedSceneIds.has(sceneId)))
+            .filter((checkpoint) => checkpoint.sceneIds.some((sceneId) => effectiveSelectedIds.has(sceneId)))
         : (plan.checkpoints.length > 0 ? plan.checkpoints : derivePlanCheckpointsFromScenes(plan.scenes))
     ).sort((a, b) => a.index - b.index)
 
-    const checkpoints = checkpointPlans.map((checkpoint) => ({
+    const freshCheckpoints: ChapterProgressState['checkpoints'] = checkpointPlans.map((checkpoint) => ({
       id: checkpoint.id,
       index: checkpoint.index,
       label: checkpoint.label,
@@ -1819,6 +1981,31 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
         .filter((label): label is string => Boolean(label)),
     }))
 
+    // Preserve checkpoints not touched by this materialize request instead of dropping them —
+    // but only ones the current authored plan still defines, not stale leftovers from an older plan.
+    const planCheckpointIds = new Set(
+      (plan.checkpoints.length > 0 ? plan.checkpoints : derivePlanCheckpointsFromScenes(plan.scenes)).map((checkpoint) => checkpoint.id),
+    )
+    const checkpointsById = new Map(freshCheckpoints.map((checkpoint) => [checkpoint.id, checkpoint]))
+    for (const checkpoint of existingProgressState?.checkpoints ?? []) {
+      if (!checkpointsById.has(checkpoint.id) && planCheckpointIds.has(checkpoint.id)) checkpointsById.set(checkpoint.id, checkpoint)
+    }
+    const checkpoints = Array.from(checkpointsById.values()).sort((a, b) => a.index - b.index)
+
+    const defaultCheckpoint = checkpoints[0] ?? {
+      id: 'checkpoint-0',
+      index: 0,
+      label: 'Opening',
+      pauseLabel: null,
+      pauseClass: null,
+      recap: [],
+    }
+    // Don't regress real party progress: keep the existing current checkpoint if it's still valid.
+    const currentCheckpoint =
+      existingProgressState?.currentCheckpoint && checkpointsById.has(existingProgressState.currentCheckpoint.id)
+        ? existingProgressState.currentCheckpoint
+        : defaultCheckpoint
+
     const progress = {
       id: `${chapterId}-progress`,
       type: 'chapter-progress',
@@ -1826,14 +2013,7 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
       chapterId,
       source: 'chapter-plan',
       importStatus: 'live',
-      currentCheckpoint: checkpoints[0] ?? {
-        id: 'checkpoint-0',
-        index: 0,
-        label: 'Opening',
-        pauseLabel: null,
-        pauseClass: null,
-        recap: [],
-      },
+      currentCheckpoint,
       checkpoints,
       coverage: buildCoverage(facts, handouts, beats),
     }
@@ -1872,7 +2052,7 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
       chapterId,
       source: 'chapter-plan',
       importStatus: 'live',
-      triggers: selectedPlan.scenes.flatMap((scene) => scene.triggers),
+      triggers: [...preservedTriggers, ...selectedPlan.scenes.flatMap((scene) => scene.triggers)],
     }
 
     const files: Array<[ChapterFileKey, unknown]> = [
@@ -1897,6 +2077,7 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
       targetId: chapterId,
       value: {
         writtenFiles,
+        skippedLockedSceneIds: Array.from(lockedSelectedIds),
       },
     })
 
@@ -1904,6 +2085,7 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
       chapterId,
       bundle: readChapterState(chapterId),
       writtenFiles,
+      skippedLockedSceneIds: Array.from(lockedSelectedIds),
     }
   }
 
@@ -2068,6 +2250,12 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
     if (!fact) {
       throw new StateServiceError(404, `Unknown fact "${factId}" in ${chapterId}.`, 'not_found_error')
     }
+    const sealedScene = findSealedSceneForTrackedItem(readOptionalChapterFile(stateRoot, chapterId, 'scenes'), fact.scene)
+    if (sealedScene) {
+      throw new StateServiceError(409, `Fact "${factId}" in ${chapterId} belongs to sealed scene "${sealedScene.id}" and cannot be changed.`, 'validation_error', [
+        `${factId} is sealed for session summary.`,
+      ])
+    }
 
     fact.knowledgeStatus = revealed ? 'revealed' : 'available'
     fact.revealed = revealed
@@ -2102,6 +2290,12 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
     if (!handout) {
       throw new StateServiceError(404, `Unknown handout "${handoutId}" in ${chapterId}.`, 'not_found_error')
     }
+    const sealedScene = findSealedSceneForTrackedItem(readOptionalChapterFile(stateRoot, chapterId, 'scenes'), handout.scene)
+    if (sealedScene) {
+      throw new StateServiceError(409, `Handout "${handoutId}" in ${chapterId} belongs to sealed scene "${sealedScene.id}" and cannot be changed.`, 'validation_error', [
+        `${handoutId} is sealed for session summary.`,
+      ])
+    }
 
     handout.posted = posted
     writeJsonAtomic(handoutsPath, handouts)
@@ -2134,6 +2328,12 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
     const beat = beats.beats.find((entry) => entry.id === beatId)
     if (!beat) {
       throw new StateServiceError(404, `Unknown beat "${beatId}" in ${chapterId}.`, 'not_found_error')
+    }
+    const sealedScene = findSealedSceneForTrackedItem(readOptionalChapterFile(stateRoot, chapterId, 'scenes'), beat.scene)
+    if (sealedScene) {
+      throw new StateServiceError(409, `Beat "${beatId}" in ${chapterId} belongs to sealed scene "${sealedScene.id}" and cannot be changed.`, 'validation_error', [
+        `${beatId} is sealed for session summary.`,
+      ])
     }
 
     beat.completed = completed
@@ -2174,6 +2374,11 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
     if (!scene) {
       throw new StateServiceError(404, `Unknown scene "${sceneId}" in ${chapterId}.`, 'not_found_error')
     }
+    if (isSceneSealed(scene)) {
+      throw new StateServiceError(409, `Scene "${sceneId}" in ${chapterId} is sealed and cannot be changed.`, 'validation_error', [
+        `${sceneId} is sealed for session summary.`,
+      ])
+    }
 
     if (subsceneId) {
       const subscene = Array.isArray(scene.subscenes) ? scene.subscenes.find((entry: { id: string }) => entry.id === subsceneId) : null
@@ -2203,6 +2408,140 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
     })
 
     return readChapterState(chapterId)
+  }
+
+  function resolveSealableSceneIds(chapterId: string): Set<string> | null {
+    const progress = readOptionalChapterFile(stateRoot, chapterId, 'progress') as ChapterProgressState | null
+    const currentIndex = progress?.currentCheckpoint?.index
+    if (typeof currentIndex !== 'number') return null
+
+    let plan: ChapterPlan
+    try {
+      plan = readChapterPlan(chapterId).plan
+    } catch {
+      return null
+    }
+
+    if (!Array.isArray(plan.checkpoints) || plan.checkpoints.length === 0) return null
+
+    const orderById = new Map(plan.scenes.map((scene) => [scene.id, scene.order]))
+    const reachedOrders = plan.checkpoints
+      .filter((checkpoint) => checkpoint.index <= currentIndex)
+      .flatMap((checkpoint) => checkpoint.sceneIds ?? [])
+      .map((sceneId) => orderById.get(sceneId))
+      .filter((order): order is number => typeof order === 'number')
+
+    if (reachedOrders.length === 0) return null
+    const maxReachedOrder = Math.max(...reachedOrders)
+
+    return new Set(
+      plan.scenes.filter((scene) => typeof scene.order === 'number' && scene.order <= maxReachedOrder).map((scene) => scene.id),
+    )
+  }
+
+  function sealCompletedScenes(chapterId: string): ChapterStateBundle {
+    assertChapterWritable(readCampaignState(), chapterId)
+    const scenesPath = chapterFilePath(stateRoot, chapterId, 'scenes')
+    const scenes = readRequiredChapterFile(stateRoot, chapterId, 'scenes')
+    const sceneList = Array.isArray(scenes?.scenes) ? scenes.scenes : []
+    if (!sceneList.length) {
+      throw new StateServiceError(409, `Cannot seal ${chapterId} because it has no materialised scenes.`, 'validation_error', [
+        'No materialised scenes found.',
+      ])
+    }
+
+    // Only scenes at or before the party's current checkpoint are eligible to be sealed —
+    // a scene marked "complete" ahead of actual progress (e.g. during content review) must
+    // not get locked alongside genuinely played scenes.
+    const sealableSceneIds = resolveSealableSceneIds(chapterId)
+    const sealableScenes = sceneList.filter(
+      (scene: { id?: string }) => sealableSceneIds === null || (typeof scene.id === 'string' && sealableSceneIds.has(scene.id)),
+    )
+
+    const incompleteScenes = sealableScenes.filter((scene: { completed?: unknown; played?: unknown; materializationLocked?: unknown }) => !isSceneMaterializationLocked(scene))
+    if (incompleteScenes.length > 0) {
+      throw new StateServiceError(
+        409,
+        `Cannot seal ${chapterId} until all materialised scenes up to the current checkpoint are complete.`,
+        'validation_error',
+        incompleteScenes.map((scene: { id?: string }) => `${scene.id || 'unknown-scene'} is not complete.`),
+      )
+    }
+
+    const playedAt = new Date().toISOString()
+    for (const scene of sealableScenes) {
+      markScenePlayedLock(scene, playedAt)
+    }
+
+    writeJsonAtomic(scenesPath, scenes)
+
+    appendLog(logPath, {
+      ts: new Date().toISOString(),
+      action: 'scenes.seal',
+      chapterId,
+      targetType: 'chapter',
+      targetId: chapterId,
+      value: sealableScenes.map((scene: { id?: string }) => scene.id).filter(Boolean),
+    })
+
+    return readChapterState(chapterId)
+  }
+
+  function slugifyThreadId(value: string): string {
+    return value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      || `thread-${randomUUID().slice(0, 8)}`
+  }
+
+  function createWorldThread(input: CreateWorldThreadInput): any {
+    const name = String(input.name ?? '').trim()
+    if (!name) {
+      throw new StateServiceError(400, 'Thread name is required.', 'invalid_request_error')
+    }
+
+    const validStatuses = new Set(['hot', 'simmering', 'dormant', 'closed', 'abandoned'])
+    const defaultStatus = input.defaultStatus && validStatuses.has(input.defaultStatus) ? input.defaultStatus : 'dormant'
+    const worldThreadsPath = join(stateRoot, 'world-threads.json')
+    const worldThreads = readJsonFile(worldThreadsPath)
+    const existingIds = new Set((worldThreads.threads ?? []).map((thread: { id: string }) => thread.id))
+    const baseId = slugifyThreadId(input.id || name)
+    let id = baseId
+    let counter = 2
+    while (existingIds.has(id)) {
+      id = `${baseId}-${counter}`
+      counter += 1
+    }
+
+    const thread = {
+      id,
+      name,
+      type: String(input.type || 'world').trim() || 'world',
+      origin: String(input.origin || 'authored').trim() || 'authored',
+      defaultStatus,
+      currentStatus: defaultStatus,
+      statusSource: 'manual',
+      summary: String(input.summary || 'New campaign thread.').trim() || 'New campaign thread.',
+      players: [],
+      npcs: [],
+      pokeWhen: String(input.pokeWhen || 'When this thread becomes relevant during play.').trim() || 'When this thread becomes relevant during play.',
+      closesWhen: String(input.closesWhen || 'When the thread is resolved at the table.').trim() || 'When the thread is resolved at the table.',
+      autoTriggers: [],
+    }
+
+    worldThreads.threads = [...(worldThreads.threads ?? []), thread]
+    writeJsonAtomic(worldThreadsPath, worldThreads)
+
+    appendLog(logPath, {
+      ts: new Date().toISOString(),
+      action: 'thread.create',
+      targetType: 'thread',
+      targetId: id,
+      value: thread.name,
+    })
+
+    return { thread, worldThreads }
   }
 
   function mutateThreadStatus(chapterId: string, threadId: string, status: string): StateMutationResult {
@@ -2279,6 +2618,8 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
     setSceneCompletion(chapterId: string, sceneId: string, completed: boolean, subsceneId?: string, encounterId?: string): ChapterStateBundle {
       return mutateSceneCompletion(chapterId, sceneId, completed, subsceneId, encounterId)
     },
+    sealCompletedScenes,
+    createWorldThread,
     setThreadStatus(chapterId: string, threadId: string, status: string): StateMutationResult {
       return mutateThreadStatus(chapterId, threadId, status)
     },
@@ -2327,11 +2668,20 @@ export function createStateService(stateRoot = STATE_ROOT): StateService {
 
       return { clock: campaign.clock }
     },
-    previewSessionClose() {
-      return { summary: buildSessionCloseSummary() }
+    previewSessionClose(chapterId?: string) {
+      return { summary: buildSessionCloseSummary(chapterId) }
     },
-    closeSession(): SessionCloseResult {
-      const summary = buildSessionCloseSummary()
+    closeSession(review?: SessionCloseReviewInput, chapterId?: string): SessionCloseResult {
+      const summary = buildSessionCloseSummary(chapterId)
+      if (review) {
+        summary.review = {
+          title: typeof review.title === 'string' ? review.title : '',
+          tableSummary: typeof review.tableSummary === 'string' ? review.tableSummary : '',
+          stateChanges: typeof review.stateChanges === 'string' ? review.stateChanges : '',
+          dmNotes: typeof review.dmNotes === 'string' ? review.dmNotes : '',
+          nextSession: typeof review.nextSession === 'string' ? review.nextSession : '',
+        }
+      }
       const paths = sessionClosePaths(summary.chapterId, summary.sessionId)
       const markdown = renderSessionCloseMarkdown(summary)
 

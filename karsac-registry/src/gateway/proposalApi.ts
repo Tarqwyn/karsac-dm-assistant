@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from '
 import { basename, dirname, join, resolve } from 'path'
 import fg from 'fast-glob'
 import matter from 'gray-matter'
-import { COLLECTIONS_ROOT, INDEX_DIR, MONOREPO_ROOT, PLANNING_ROOT, PROJECT_ROOT, PROPOSALS_ROOT } from '../paths.js'
+import { ADVERSARY_CORPUS_ROOT, COLLECTIONS_ROOT, INDEX_DIR, MONOREPO_ROOT, PLANNING_ROOT, PROJECT_ROOT, PROPOSALS_ROOT } from '../paths.js'
 import { filterEntityIndexByReadMode, resolveCorpusFilePath } from '../corpusPaths.js'
 import type { AliasMap, EntityMap } from '../types.js'
 import { getProposalFolder, getPromoteTarget } from '../proposals/proposalContractsLoader.js'
@@ -316,12 +316,14 @@ type ProposalContext = {
 }
 
 type ProposalGeneratePayload = { type: ProposalType; prompt: string; llmMode?: 'local' | 'edge'; context?: ProposalContext }
-type ProposalCreatePayload = { type: ProposalType; title: string; summary?: string; body?: string; related?: Record<string, string[]>; corpusAnchorEntity?: string; context?: ProposalContext }
+type ProposalCreatePayload = { type: ProposalType; title: string; summary?: string; body?: string; related?: Record<string, string[]>; corpusAnchorEntity?: string; visibility?: 'player-facing' | 'dm-only'; tags?: Record<string, string[]>; context?: ProposalContext }
 type ProposalUpdatePayload = {
   title?: string
   summary?: string
   body?: string
   related?: Record<string, string[]>
+  visibility?: 'player-facing' | 'dm-only'
+  tags?: Record<string, string[]>
 }
 
 function toContext(value: unknown): ProposalContext | undefined {
@@ -372,6 +374,14 @@ function toCreatePayload(value: unknown): ProposalCreatePayload | null {
   if (candidate.corpusAnchorEntity !== undefined) {
     if (typeof candidate.corpusAnchorEntity !== 'string' || !candidate.corpusAnchorEntity.trim()) return null
     payload.corpusAnchorEntity = candidate.corpusAnchorEntity.trim()
+  }
+  if (candidate.visibility !== undefined) {
+    if (candidate.visibility !== 'player-facing' && candidate.visibility !== 'dm-only') return null
+    payload.visibility = candidate.visibility
+  }
+  if (candidate.tags !== undefined) {
+    if (!isStringArrayRecord(candidate.tags)) return null
+    payload.tags = candidate.tags
   }
   payload.context = toContext(candidate.context)
   return payload
@@ -431,7 +441,7 @@ function loadCorpusAnchorEntity(id: string, readMode: 'live' | 'planning'): { id
   const entity = findEntityById(id, corpus.entities)
   if (!entity) return null
 
-  const sourceRoots = { collections: COLLECTIONS_ROOT, planning: PLANNING_ROOT } as const
+  const sourceRoots = { collections: COLLECTIONS_ROOT, planning: PLANNING_ROOT, adversary: ADVERSARY_CORPUS_ROOT } as const
   const contentPath = resolveCorpusFilePath(entity.path, sourceRoots)
   if (!existsSync(contentPath)) return null
 
@@ -633,6 +643,14 @@ function toUpdatePayload(value: unknown): ProposalUpdatePayload | null {
     if (!isStringArrayRecord(candidate.related)) return null
     payload.related = candidate.related
   }
+  if (candidate.visibility !== undefined) {
+    if (candidate.visibility !== 'player-facing' && candidate.visibility !== 'dm-only') return null
+    payload.visibility = candidate.visibility
+  }
+  if (candidate.tags !== undefined) {
+    if (!isStringArrayRecord(candidate.tags)) return null
+    payload.tags = candidate.tags
+  }
   return payload
 }
 
@@ -672,7 +690,7 @@ function scaffoldProposal(payload: ProposalCreatePayload, readMode: 'live' | 'pl
     title: payload.title,
     status: 'proposed',
     canonical: 'provisional',
-    visibility: 'dm-only',
+    visibility: payload.visibility ?? 'dm-only',
     created_at: new Date().toISOString(),
     promote_target: getPromoteTarget(payload.type) ?? '',
     summary: payload.summary ?? '',
@@ -681,6 +699,7 @@ function scaffoldProposal(payload: ProposalCreatePayload, readMode: 'live' | 'pl
       corpus_named: true,
     } : {}),
     ...(Object.keys(related).length ? { related } : {}),
+    ...(payload.tags && Object.keys(payload.tags).length ? { tags: payload.tags } : {}),
   }
 
   const body = buildManualProposalBodyWithOutline(payload.type, payload.title, base, payload.body)
@@ -831,6 +850,8 @@ export async function handleProposalApiRequest(
       if (payload.title !== undefined) nextFrontmatter.title = payload.title
       if (payload.summary !== undefined) nextFrontmatter.summary = payload.summary
       if (payload.related !== undefined) nextFrontmatter.related = payload.related
+      if (payload.visibility !== undefined) nextFrontmatter.visibility = payload.visibility
+      if (payload.tags !== undefined) nextFrontmatter.tags = payload.tags
       const nextBody = payload.body !== undefined ? payload.body : body
       writeProposalFrontmatter(filePath, nextFrontmatter, nextBody)
       sendJson(res, 200, {

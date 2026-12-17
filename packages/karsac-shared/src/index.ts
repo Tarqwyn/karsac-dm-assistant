@@ -140,6 +140,8 @@ export interface ProposalCreateRequest {
   body?: string
   related?: Record<string, string[]>
   corpusAnchorEntity?: string
+  visibility?: 'player-facing' | 'dm-only'
+  tags?: Record<string, string[]>
   context?: ProposalContextRequest
 }
 
@@ -148,6 +150,8 @@ export interface ProposalUpdateRequest {
   summary?: string
   body?: string
   related?: Record<string, string[]>
+  visibility?: 'player-facing' | 'dm-only'
+  tags?: Record<string, string[]>
 }
 
 export interface ProposalGenerateRequest {
@@ -259,8 +263,11 @@ export interface ChapterArtifactSuggestionsState {
 
 export interface ChapterFact {
   id: string
+  label?: string
+  desc?: string
   knowledgeStatus?: string
   revealed?: boolean
+  sourceRef?: string | null
   [key: string]: unknown
 }
 
@@ -280,6 +287,7 @@ export interface ChapterBeat {
   desc?: string
   completed?: boolean
   prose?: string
+  sourceRef?: string | null
   [key: string]: unknown
 }
 
@@ -368,12 +376,14 @@ export interface ChapterPlanBeat {
   label: string
   desc: string
   prose?: string
+  sourceRef?: string | null
 }
 
 export interface ChapterPlanFact {
   id: string
   label: string
   desc?: string
+  sourceRef?: string | null
 }
 
 export interface ChapterPlanHandout {
@@ -539,6 +549,7 @@ export interface ChapterPlanMaterializeResponse {
   chapterId: string
   bundle: ChapterBundle
   writtenFiles: string[]
+  skippedLockedSceneIds: string[]
 }
 
 export interface ChapterPlanMaterializeRequest {

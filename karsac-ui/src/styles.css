@@ -1178,7 +1178,7 @@ h4,
 
 .tracker-session-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -1232,6 +1232,29 @@ h4,
   display: block;
   font-size: var(--text-lg);
   line-height: 1.2;
+}
+
+.tracker-session-seal-cell {
+  display: grid;
+  gap: 4px;
+}
+
+.tracker-session-seal-cell .chapter-mini-btn {
+  justify-self: start;
+  min-height: 24px;
+  padding: 3px 7px;
+  font-size: 11px;
+}
+
+.tracker-session-seal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.state-review-form {
+  display: grid;
+  gap: 10px;
 }
 
 .tracker-recap {
@@ -1720,6 +1743,13 @@ h4,
   line-height: 1.45;
 }
 
+.tracker-scene-ref-list {
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
 .tracker-scene-strip {
   display: flex;
   flex-wrap: wrap;
@@ -1776,6 +1806,13 @@ h4,
   gap: 5px;
 }
 
+.tracker-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
 .tracker-check-main {
   display: flex;
   align-items: center;
@@ -1785,6 +1822,32 @@ h4,
 
 .tracker-check-main span {
   min-width: 0;
+}
+
+.tracker-subscene-tabs {
+  margin-bottom: 8px;
+}
+
+.tracker-subscene-tabs .action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tracker-subscene-detail {
+  display: grid;
+  gap: 6px;
+}
+
+.tracker-subscene-detail .tracker-card-head {
+  margin-bottom: 2px;
+}
+
+.tracker-subscene-detail h5 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  line-height: 1.25;
 }
 
 .tracker-thread-lane {
@@ -3387,13 +3450,6 @@ h4,
   gap: 8px;
 }
 
-.corpus-proposal-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
-}
-
 .corpus-card-hint {
   display: flex;
   align-items: center;
@@ -3407,6 +3463,62 @@ h4,
   border-radius: 6px;
   font-size: 0.72rem;
   color: var(--text-2);
+}
+
+.corpus-ask-panel {
+  display: grid;
+  gap: 10px;
+  margin: 0.5rem 0 0.75rem;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.corpus-ask-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.corpus-ask-head h4 {
+  margin: 0 0 2px;
+  font-size: 0.9rem;
+}
+
+.corpus-ask-head span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.corpus-ask-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+
+.corpus-ask-controls textarea {
+  width: 100%;
+  min-height: 74px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+
+.corpus-ask-answer {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 0.88rem;
+  line-height: 1.55;
 }
 
 .card-hint-link {
@@ -3709,6 +3821,11 @@ h4,
 }
 .related-result-title { font-weight: 500; flex-shrink: 0; }
 .related-result-id { font-size: 11px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.tag-predicate-group-label {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--text-3); margin-top: 4px;
+}
 
 /* ---- Atelier chapter composition workspace ---- */
 .atelier {
@@ -4467,6 +4584,10 @@ h4,
   background: linear-gradient(90deg, var(--type-card-bg, var(--surface)) 0%, var(--surface) 24%);
 }
 
+.atelier-scene-card.locked {
+  opacity: 0.55;
+}
+
 .atelier-drag-handle {
   border: 0;
   border-right: 1px solid var(--border);
@@ -4478,12 +4599,22 @@ h4,
   padding: 10px 0;
 }
 
+.atelier-drag-handle:disabled {
+  cursor: not-allowed;
+  color: var(--faint);
+}
+
 .atelier-scene-content h4 {
   margin: 0;
   color: var(--text);
   font-family: var(--font-title);
   font-size: 13px;
   font-weight: 700;
+}
+
+.atelier-scene-content.locked {
+  background: color-mix(in srgb, var(--surface-2) 70%, var(--surface));
+  cursor: not-allowed;
 }
 
 .atelier-scene-content > p {

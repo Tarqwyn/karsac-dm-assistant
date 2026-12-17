@@ -92,6 +92,18 @@ export function generateProse(payload: {
   return request('/api/v1/corpus/prose', { method: 'POST', body: JSON.stringify(payload) })
 }
 
+export function askCorpus(payload: {
+  entityId?: string
+  question: string
+  mode: ReadMode
+}): Promise<{ text: string; mode: ReadMode; profile?: string; entityId?: string | null; provider: 'local' }> {
+  const { mode, ...body } = payload
+  return request(`/api/v1/corpus/ask?mode=${encodeURIComponent(mode)}`, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  })
+}
+
 export function fetchCorpusEntity(id: string, mode: ReadMode): Promise<CorpusEntityResponse> {
   return request(`/api/v1/corpus/entities/${encodeURIComponent(id)}?mode=${encodeURIComponent(mode)}`)
 }
@@ -192,6 +204,13 @@ export function setSceneCompletion(
   return request('/api/v1/state/scenes/set', {
     method: 'POST',
     body: JSON.stringify({ chapterId, ...payload }),
+  })
+}
+
+export function sealCompletedScenes(chapterId: string): Promise<ChapterBundle> {
+  return request('/api/v1/state/scenes/seal', {
+    method: 'POST',
+    body: JSON.stringify({ chapterId }),
   })
 }
 
@@ -354,6 +373,22 @@ export function setThreadStatus(chapterId: string, threadId: string, status: str
   })
 }
 
+export function createWorldThread(payload: {
+  id?: string
+  name: string
+  type?: string
+  origin?: string
+  defaultStatus?: string
+  summary?: string
+  pokeWhen?: string
+  closesWhen?: string
+}): Promise<{ thread: WorldThreadsState['threads'][number]; worldThreads: WorldThreadsState }> {
+  return request('/api/v1/state/threads/create', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
 export function setCheckpoint(chapterId: string, checkpointIndex: number, mode: ReadMode): Promise<CheckpointMutationResult> {
   return request(`/api/v1/state/checkpoint/set?mode=${encodeURIComponent(mode)}`, {
     method: 'POST',
@@ -389,12 +424,25 @@ export function setChapterLock(chapterId: string, locked: boolean, mode: ReadMod
   })
 }
 
-export function previewSessionClose(mode: ReadMode): Promise<SessionClosePreviewResponse> {
-  return request(`/api/v1/session/close/preview?mode=${encodeURIComponent(mode)}`)
+export function previewSessionClose(mode: ReadMode, chapterId?: string): Promise<SessionClosePreviewResponse> {
+  const chapter = chapterId ? `&chapterId=${encodeURIComponent(chapterId)}` : ''
+  return request(`/api/v1/session/close/preview?mode=${encodeURIComponent(mode)}${chapter}`)
 }
 
-export function closeSession(mode: ReadMode): Promise<SessionCloseResponse> {
-  return request(`/api/v1/session/close?mode=${encodeURIComponent(mode)}`, {
+export function closeSession(
+  mode: ReadMode,
+  chapterId?: string,
+  review?: {
+    title?: string
+    tableSummary?: string
+    stateChanges?: string
+    dmNotes?: string
+    nextSession?: string
+  },
+): Promise<SessionCloseResponse> {
+  const chapter = chapterId ? `&chapterId=${encodeURIComponent(chapterId)}` : ''
+  return request(`/api/v1/session/close?mode=${encodeURIComponent(mode)}${chapter}`, {
     method: 'POST',
+    body: JSON.stringify({ ...(review ?? {}), chapterId }),
   })
 }

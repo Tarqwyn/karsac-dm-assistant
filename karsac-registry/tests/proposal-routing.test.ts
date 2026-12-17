@@ -115,7 +115,8 @@ describe('proposal routing precedence', () => {
     })
     expect(prompt).toContain('CORPUS-ANCHOR CONSTRAINT')
     expect(prompt).toContain('This npc is named in existing corpus.')
-    expect(prompt).toContain('Brynja')
+    expect(prompt).toContain('Jarl Beorn')
+    expect(prompt).toContain('Valweg')
   })
 
   it('canonical stub-level place proposals route through stub constraint injection', () => {

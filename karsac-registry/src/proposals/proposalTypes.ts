@@ -1,6 +1,6 @@
 export const PROPOSAL_TYPE_VALUES = [
   'adversary', 'encounter', 'chapter-outline', 'session-outline',
-  'scene', 'npc', 'place', 'item', 'clue', 'handout', 'faction', 'concept', 'state-update',
+  'scene', 'npc', 'place', 'item', 'clue', 'handout', 'fact', 'beat', 'faction', 'concept', 'state-update',
 ] as const
 
 export type ProposalType = typeof PROPOSAL_TYPE_VALUES[number]
@@ -58,6 +58,9 @@ export interface ProposalFrontmatter {
     adversaries?: string[]
     threads?: string[]
     events?: string[]
+    handouts?: string[]
+    facts?: string[]
+    beats?: string[]
   }
   promote_target: string
   summary: string

@@ -11,6 +11,7 @@ import {
   getRequiredStatBlockFields,
 } from './proposalContractsLoader.js'
 import { getAdversaryPromptSignals, getNpcPromptSignals } from '../routerConfigLoader.js'
+import { extractProposedSubscenes } from './sceneSubsceneStructure.js'
 
 export interface ProposalValidationResult {
   valid: boolean
@@ -201,6 +202,25 @@ export function validateProposalContent(
     }
     if (body.match(/^#\s+Place:/m) || body.includes('## Geography and Layout')) {
       fail('npc proposal contains place-style sections — check proposal_type routing')
+    }
+  }
+
+  if (proposalType === 'scene') {
+    const subscenes = extractProposedSubscenes(body)
+    const seenIds = new Set<string>()
+    const seenOrders = new Set<number>()
+    for (const subscene of subscenes) {
+      if (!subscene.label || subscene.label.trim() === '') {
+        fail(`scene proposal subscene "${subscene.id}" is missing a label`)
+      }
+      if (seenIds.has(subscene.id)) {
+        fail(`scene proposal has duplicate subscene id: ${subscene.id}`)
+      }
+      seenIds.add(subscene.id)
+      if (seenOrders.has(subscene.order)) {
+        warn(`scene proposal has duplicate subscene order: ${subscene.order}`)
+      }
+      seenOrders.add(subscene.order)
     }
   }
 

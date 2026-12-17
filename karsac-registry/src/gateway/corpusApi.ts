@@ -3,7 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'fs'
 import { resolve } from 'path'
 import matter from 'gray-matter'
 import type { AliasMap, Entity, EntityMap } from '../types.js'
-import { INDEX_DIR, COLLECTIONS_ROOT, PLANNING_ROOT } from '../paths.js'
+import { INDEX_DIR, COLLECTIONS_ROOT, PLANNING_ROOT, ADVERSARY_CORPUS_ROOT } from '../paths.js'
 import { buildRelatedIndex, type PredicateMap, type RelatedIndex } from '../predicates.js'
 import {
   filterEntityIndexByReadMode,
@@ -20,7 +20,7 @@ type CorpusEntitySummary = {
   type: string
   collection: string
   path: string
-  source: 'collections' | 'planning' | 'external'
+  source: 'collections' | 'planning' | 'adversary' | 'external'
   canonical?: string
   visibility?: string
   summary?: string
@@ -40,8 +40,8 @@ function parseReadMode(value: string | null): CorpusReadMode {
   return value === 'planning' ? 'planning' : 'live'
 }
 
-function corpusSourceForEntity(entity: Pick<Entity, 'path' | 'source'>): 'collections' | 'planning' | 'external' {
-  if (entity.source === 'collections' || entity.source === 'planning') return entity.source
+function corpusSourceForEntity(entity: Pick<Entity, 'path' | 'source'>): 'collections' | 'planning' | 'adversary' | 'external' {
+  if (entity.source === 'collections' || entity.source === 'planning' || entity.source === 'adversary') return entity.source
   const { source } = stripCorpusRuntimePrefix(entity.path)
   return source ?? 'external'
 }
@@ -185,7 +185,7 @@ export async function handleCorpusApiRequest(
         sendError(res, 404, `Corpus entity not found: ${id}`, 'not_found_error')
         return true
       }
-      const sourceRoots = { collections: COLLECTIONS_ROOT, planning: PLANNING_ROOT } as const
+      const sourceRoots = { collections: COLLECTIONS_ROOT, planning: PLANNING_ROOT, adversary: ADVERSARY_CORPUS_ROOT } as const
       const contentPath = resolveCorpusFilePath(entity.path, sourceRoots)
       if (!existsSync(contentPath)) {
         sendError(res, 404, `Corpus file not found on disk: ${entity.path}`, 'not_found_error')
@@ -236,6 +236,7 @@ export async function handleCorpusApiRequest(
       const sourceRoots = {
         collections: COLLECTIONS_ROOT,
         planning: PLANNING_ROOT,
+        adversary: ADVERSARY_CORPUS_ROOT,
       } as const
       const contentPath = resolveCorpusFilePath(entity.path, sourceRoots)
       if (!existsSync(contentPath)) {

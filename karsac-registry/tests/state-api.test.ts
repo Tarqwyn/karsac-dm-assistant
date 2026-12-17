@@ -424,6 +424,31 @@ describe('state API', () => {
     expect(body.threads[0].currentStatus).toBe('dormant')
   })
 
+  it('creates a world thread through the v1 API surface', async () => {
+    const response = await fetch(`${baseUrl}/api/v1/state/threads/create`, {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer local-karsac-dev-key',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name: 'The quiet knife',
+        summary: 'A new thread created from chapter planning.',
+        defaultStatus: 'simmering',
+        origin: 'chapter-3',
+      }),
+    })
+
+    expect(response.status).toBe(201)
+    const body = await response.json() as { thread: { id: string; currentStatus: string; summary: string } }
+    expect(body.thread.id).toBe('the-quiet-knife')
+    expect(body.thread.currentStatus).toBe('simmering')
+    expect(body.thread.summary).toBe('A new thread created from chapter planning.')
+
+    const persisted = JSON.parse(readFileSync(join(root, 'world-threads.json'), 'utf8')) as { threads: Array<{ id: string }> }
+    expect(persisted.threads.some((thread) => thread.id === 'the-quiet-knife')).toBe(true)
+  })
+
   it('reveals a fact through the API and returns refreshed derived state', async () => {
     const response = await fetch(`${baseUrl}/api/v1/state/facts/reveal`, {
       method: 'POST',

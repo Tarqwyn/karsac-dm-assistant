@@ -521,6 +521,8 @@ export default function App(): JSX.Element {
   const [query, setQuery] = useState('')
   const [entityType, setEntityType] = useState('all')
   const [expandedCorpusEntityIds, setExpandedCorpusEntityIds] = useState<string[]>([])
+  const [expandedTrackerFactIds, setExpandedTrackerFactIds] = useState<string[]>([])
+  const [expandedTrackerBeatIds, setExpandedTrackerBeatIds] = useState<string[]>([])
   const [proposalQuery, setProposalQuery] = useState('')
   const [selectedCorpusId, setSelectedCorpusId] = useState('')
   const [corpusEditRelated, setCorpusEditRelated] = useState<Record<string, string[]> | null>(null)
@@ -542,6 +544,7 @@ export default function App(): JSX.Element {
   const [trackerBusyKey, setTrackerBusyKey] = useState('')
   const [trackerView, setTrackerView] = useState<'scene' | 'threads'>('scene')
   const [trackerSceneIndex, setTrackerSceneIndex] = useState(0)
+  const [selectedTrackerSubsceneKey, setSelectedTrackerSubsceneKey] = useState('scene')
   const [trackerSessionDraft, setTrackerSessionDraft] = useState('')
   const [trackerReference, setTrackerReference] = useState<{ kind: 'proposal' | 'corpus'; id: string; label: string } | null>(null)
   const [sessionActionError, setSessionActionError] = useState('')
@@ -712,7 +715,7 @@ export default function App(): JSX.Element {
     }
     return map
   }, [proposals])
-  const proposalQueue = useMemo(() => proposals.filter((proposal) => proposalStatusFilter === ProposalStatus.PROMOTED ? proposal.status === ProposalStatus.PROMOTED : proposal.status !== ProposalStatus.PROMOTED), [proposals, proposalStatusFilter])
+  const proposalQueue = useMemo(() => proposals.filter((proposal) => proposalStatusFilter === 'all' ? true : proposal.status === proposalStatusFilter), [proposals, proposalStatusFilter])
   const chapters = chapterListQuery.data?.chapters || []
 
   useEffect(() => {
@@ -909,15 +912,18 @@ export default function App(): JSX.Element {
   })
 
   const createMutation = useMutation({
-    mutationFn: ({ type, title, summary, body, corpusAnchorEntity }: { type: ProposalType; title: string; summary: string; body: string; corpusAnchorEntity?: string }) => {
+    mutationFn: ({ type, title, summary, body, corpusAnchorEntity, visibility, tags, related }: { type: ProposalType; title: string; summary: string; body: string; corpusAnchorEntity?: string; visibility?: 'player-facing' | 'dm-only'; tags?: Record<string, string[]>; related?: Record<string, string[]> }) => {
       const context = proposalContextFromUrl()
+      const mergedRelated = related && Object.keys(related).length ? related : proposalCreateSeed?.related
       return createProposal({
         type,
         title,
         summary,
         body,
-        related: proposalCreateSeed?.related,
+        related: mergedRelated,
         corpusAnchorEntity: corpusAnchorEntity ?? proposalCreateSeed?.corpusAnchorEntity,
+        visibility,
+        tags,
         context,
       }, readMode)
     },
@@ -937,8 +943,8 @@ export default function App(): JSX.Element {
   })
 
   const updateMutation = useMutation({
-    mutationFn: ({ title, summary, body, related }: { title: string; summary: string; body: string; related?: Record<string, string[]> }) =>
-      updateProposal(selectedProposalId, { title, summary, body, related }, readMode),
+    mutationFn: ({ title, summary, body, related, visibility, tags }: { title: string; summary: string; body: string; related?: Record<string, string[]>; visibility?: 'player-facing' | 'dm-only'; tags?: Record<string, string[]> }) =>
+      updateProposal(selectedProposalId, { title, summary, body, related, visibility, tags }, readMode),
     onSuccess: async () => {
       setProposalFormMode('view')
       setProposalFormError('')
@@ -988,9 +994,14 @@ export default function App(): JSX.Element {
 
   const chapterPlanMaterializeMutation = useMutation({
     mutationFn: (sceneIds: string[]) => materializeChapterPlan(selectedChapterId, { sceneIds }),
-    onSuccess: async () => {
+    onSuccess: async (result) => {
       setChapterPlanActionError('')
-      setChapterPlanNotice(`Materialised ${selectedChapterId} into tracker-facing chapter state.`)
+      const skipped = result.skippedLockedSceneIds ?? []
+      setChapterPlanNotice(
+        skipped.length > 0
+          ? `Materialised ${selectedChapterId}. Already-played scene(s) kept as-is: ${skipped.join(', ')}.`
+          : `Materialised ${selectedChapterId} into tracker-facing chapter state.`,
+      )
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['chapter-plan', selectedChapterId] }),
         queryClient.invalidateQueries({ queryKey: ['chapter-detail', readMode, selectedChapterId] }),
@@ -1029,6 +1040,18 @@ export default function App(): JSX.Element {
   function toggleCorpusEntityExpanded(entityId: string): void {
     setExpandedCorpusEntityIds((ids) => (
       ids.includes(entityId) ? ids.filter((id) => id !== entityId) : [...ids, entityId]
+    ))
+  }
+
+  function toggleTrackerFactExpanded(factId: string): void {
+    setExpandedTrackerFactIds((ids) => (
+      ids.includes(factId) ? ids.filter((id) => id !== factId) : [...ids, factId]
+    ))
+  }
+
+  function toggleTrackerBeatExpanded(beatId: string): void {
+    setExpandedTrackerBeatIds((ids) => (
+      ids.includes(beatId) ? ids.filter((id) => id !== beatId) : [...ids, beatId]
     ))
   }
 
@@ -1107,6 +1130,52 @@ export default function App(): JSX.Element {
   const currentSceneHandouts = chapterHandouts.filter((handout) => (handout as { scene?: string }).scene === currentTrackerScene?.id)
   const currentSceneBeats = chapterBeats.filter((beat) => (beat as { scene?: string }).scene === currentTrackerScene?.id)
   const currentArtifactUnit = chapterArtifactSuggestions?.units?.find((unit) => unit.scopeType === 'scene' && unit.scopeId === currentTrackerScene?.id) || null
+  const trackerSubsceneEntries = [
+    ...currentTrackerSubscenes.map((subscene) => ({
+      key: subscene.id,
+      kind: 'subscene' as const,
+      label: subscene.label || subscene.id,
+      purpose: subscene.purpose || '',
+      location: subscene.location || '',
+      pressure: subscene.pressure || '',
+      choices: Array.isArray(subscene.choices) ? subscene.choices : [],
+      clues: Array.isArray(subscene.clues) ? subscene.clues : [],
+      failure: subscene.failure || '',
+      exitState: subscene.exitState || '',
+      completed: !!subscene.completed,
+      beats: Array.isArray(subscene.beats) ? subscene.beats : [],
+      facts: Array.isArray(subscene.facts) ? subscene.facts : [],
+      handouts: Array.isArray(subscene.handouts) ? subscene.handouts : [],
+    })),
+    ...currentTrackerEncounters.map((encounter) => ({
+      key: encounter.id,
+      kind: 'encounter' as const,
+      label: encounter.label || encounter.id,
+      purpose: encounter.purpose || '',
+      location: encounter.location || '',
+      pressure: encounter.pressure || '',
+      choices: Array.isArray(encounter.choices) ? encounter.choices : [],
+      clues: Array.isArray(encounter.clues) ? encounter.clues : [],
+      failure: encounter.failure || '',
+      exitState: encounter.exitState || '',
+      completed: !!encounter.completed,
+      beats: Array.isArray(encounter.beats) ? encounter.beats : [],
+      facts: Array.isArray(encounter.facts) ? encounter.facts : [],
+      handouts: Array.isArray(encounter.handouts) ? encounter.handouts : [],
+    })),
+  ]
+  const activeTrackerSubsceneEntry = trackerSubsceneEntries.find((entry) => entry.key === selectedTrackerSubsceneKey) || null
+  const trackerSubsceneScopedIds = new Set(trackerSubsceneEntries.flatMap((entry) => [...entry.beats, ...entry.facts, ...entry.handouts]))
+  const activeTrackerBeats = activeTrackerSubsceneEntry
+    ? currentSceneBeats.filter((beat) => activeTrackerSubsceneEntry.beats.includes(beat.id))
+    : currentSceneBeats.filter((beat) => !trackerSubsceneScopedIds.has(beat.id))
+  const activeTrackerFacts = activeTrackerSubsceneEntry
+    ? currentSceneFacts.filter((fact) => activeTrackerSubsceneEntry.facts.includes(fact.id))
+    : currentSceneFacts.filter((fact) => !trackerSubsceneScopedIds.has(fact.id))
+  const activeTrackerHandouts = activeTrackerSubsceneEntry
+    ? currentSceneHandouts.filter((handout) => activeTrackerSubsceneEntry.handouts.includes(handout.id))
+    : currentSceneHandouts.filter((handout) => !trackerSubsceneScopedIds.has(handout.id))
+  const activeTrackerClues = activeTrackerSubsceneEntry?.clues || []
   const currentSceneNpcs = Array.from(new Set([
     ...(currentTrackerScene?.npcs || []),
     ...(currentTrackerScene?.subscenes || []).flatMap((subscene) => (subscene.npcs || [])),
@@ -1143,6 +1212,10 @@ export default function App(): JSX.Element {
   useEffect(() => {
     setTrackerSceneIndex(0)
   }, [trackerChapterId])
+
+  useEffect(() => {
+    setSelectedTrackerSubsceneKey('scene')
+  }, [trackerChapterId, currentTrackerScene?.id])
 
   async function invalidateStateQueries(chapterId = trackerChapterId): Promise<void> {
     await Promise.all([
@@ -1677,7 +1750,7 @@ export default function App(): JSX.Element {
             <div className="panel">
               <p className="lede">{subtitle}</p>
               <div className="meta-row">
-                <span className="meta-pill">{proposalListQuery.isLoading ? 'Loading proposals' : `${visibleProposals.length} ${proposalStatusFilter === ProposalStatus.PROMOTED ? 'promoted' : 'active'} proposals`}</span>
+                <span className="meta-pill">{proposalListQuery.isLoading ? 'Loading proposals' : `${visibleProposals.length} ${proposalStatusFilter === 'all' ? '' : proposalStatusFilter + ' '}proposals`}</span>
                 <span className="meta-pill">{proposalDetail?.review?.review_status || 'pending review'}</span>
               </div>
               {(proposalListQuery.error || proposalDetailQuery.error || proposalActionError) && (
@@ -1769,7 +1842,7 @@ export default function App(): JSX.Element {
                       corpusEntities={corpusEntities}
                       readMode={readMode}
                       onCancel={() => { setProposalFormMode('view'); setProposalCreateSeed(null) }}
-                      onCreate={(type, title, summary, body, corpusAnchorEntity) => createMutation.mutate({ type, title, summary, body, corpusAnchorEntity })}
+                      onCreate={(type, title, summary, body, corpusAnchorEntity, visibility, tags, related) => createMutation.mutate({ type, title, summary, body, corpusAnchorEntity, visibility, tags, related })}
                       onGenerate={(type, prompt, llmMode) => generateMutation.mutate({ type, prompt, llmMode })}
                     />
                   ) : proposalFormMode === 'edit' && proposalDetail ? (
@@ -1779,7 +1852,7 @@ export default function App(): JSX.Element {
                       isPending={updateMutation.isPending}
                       error={proposalFormError}
                       onCancel={() => setProposalFormMode('view')}
-                      onSave={(title, summary, body, related) => updateMutation.mutate({ title, summary, body, related })}
+                      onSave={(title, summary, body, related, visibility, tags) => updateMutation.mutate({ title, summary, body, related, visibility, tags })}
                       corpusEntities={corpusEntities}
                       readMode={readMode}
                     />
@@ -1987,6 +2060,20 @@ export default function App(): JSX.Element {
                   {chapterPlanActionError || errorMessage(chapterListQuery.error || chapterDetailQuery.error || worldThreadsQuery.error, 'Failed to load chapters.')}
                 </div>
               )}
+              <div className="chapter-workspace-switch">
+                <button
+                  className={chapterWorkspaceMode === 'state' ? 'chapter-tab active' : 'chapter-tab'}
+                  onClick={() => setChapterWorkspaceMode('state')}
+                >
+                  Live State
+                </button>
+                <button
+                  className={chapterWorkspaceMode === 'planning' ? 'chapter-tab active' : 'chapter-tab'}
+                  onClick={() => setChapterWorkspaceMode('planning')}
+                >
+                  Composition Plan
+                </button>
+              </div>
               {chapterWorkspaceMode === 'planning' ? (
                 <div className="chapter-planning-workspace">
                   <ChapterCompositionWorkspace
@@ -2080,20 +2167,6 @@ export default function App(): JSX.Element {
                         <span><strong>Coverage</strong>{percentLabel(chapterDetail?.progress?.coverage?.percent)}</span>
                         <span><strong>Checkpoint</strong>{chapterCheckpoint?.label || 'none'}</span>
                       </div>
-                      <div className="chapter-workspace-switch">
-                        <button
-                          className={chapterWorkspaceMode === 'state' ? 'chapter-tab active' : 'chapter-tab'}
-                          onClick={() => setChapterWorkspaceMode('state')}
-                        >
-                          Live State
-                        </button>
-                        <button
-                          className={chapterWorkspaceMode === 'planning' ? 'chapter-tab active' : 'chapter-tab'}
-                          onClick={() => setChapterWorkspaceMode('planning')}
-                        >
-                          Composition Plan
-                        </button>
-                      </div>
                       <div className="chapter-tab-row">
                             {chapterViews.map((view) => (
                               <button
@@ -2110,7 +2183,7 @@ export default function App(): JSX.Element {
                           {chapterFacts.length ? chapterFacts.map((fact: ChapterFact) => (
                             <div key={fact.id} className="chapter-drill-card type-card-fact">
                               <div className="chapter-drill-head">
-                                <strong>{(fact as { label?: string; desc?: string }).label || (fact as { label?: string; desc?: string }).desc || fact.id}</strong>
+                                <strong>{renderInlineMarkdown((fact as { label?: string; desc?: string }).label || (fact as { label?: string; desc?: string }).desc || fact.id)}</strong>
                                 <span className={fact.revealed ? 'status-chip' : 'status-chip subtle'}>
                                   {fact.revealed ? 'Revealed' : 'Hidden'}
                                 </span>
@@ -2142,13 +2215,13 @@ export default function App(): JSX.Element {
                           {chapterBeats.length ? chapterBeats.map((beat: ChapterBeat) => (
                             <div key={beat.id} className="chapter-drill-card type-card-beat">
                               <div className="chapter-drill-head">
-                                <strong>{beat.label || beat.id}</strong>
+                                <strong>{renderInlineMarkdown(beat.label || beat.id)}</strong>
                                 <span className={beat.completed ? 'status-chip' : 'status-chip subtle'}>
                                   {beat.completed ? 'Complete' : 'Pending'}
                                 </span>
                               </div>
-                              <div className="chapter-drill-meta">{beat.desc || 'No description available.'}</div>
-                              {beat.prose && <div className="chapter-drill-body">{beat.prose}</div>}
+                              <div className="chapter-drill-meta">{renderInlineMarkdown(beat.desc || 'No description available.')}</div>
+                              {beat.prose && <div className="chapter-drill-body">{renderMarkdown(beat.prose)}</div>}
                             </div>
                           )) : <div className="placeholder-card">No beats are defined for this chapter.</div>}
                         </div>
@@ -2522,27 +2595,183 @@ export default function App(): JSX.Element {
                         </div>
                       </div>
 
+                      <div className="tracker-card tracker-subscene-focus">
+                        <div className="tracker-card-head">
+                          <h4>Subscene focus</h4>
+                          <span className="status-chip subtle">{trackerSubsceneEntries.length} sub / {trackerSubsceneEntries.filter((entry) => entry.completed).length} done</span>
+                        </div>
+                        <div className="tracker-chip-row tracker-subscene-tabs">
+                          <button
+                            type="button"
+                            className={selectedTrackerSubsceneKey === 'scene' ? 'action-btn active' : 'action-btn'}
+                            onClick={() => setSelectedTrackerSubsceneKey('scene')}
+                          >
+                            Scene
+                          </button>
+                          {trackerSubsceneEntries.map((entry) => (
+                            <button
+                              key={entry.key}
+                              type="button"
+                              className={selectedTrackerSubsceneKey === entry.key ? 'action-btn active' : 'action-btn'}
+                              onClick={() => setSelectedTrackerSubsceneKey(entry.key)}
+                            >
+                              {entry.label}
+                              <span className={entry.completed ? 'status-chip' : 'status-chip subtle'}>{entry.completed ? '✓' : entry.kind === 'encounter' ? 'enc' : 'open'}</span>
+                            </button>
+                          ))}
+                        </div>
+
+                        {activeTrackerSubsceneEntry ? (
+                          <div className="tracker-scene-block tracker-subscene-detail">
+                            <div className="tracker-card-head">
+                              <h5>{activeTrackerSubsceneEntry.label}</h5>
+                              <label className="tracker-complete-toggle">
+                                <input
+                                  type="checkbox"
+                                  checked={activeTrackerSubsceneEntry.completed}
+                                  disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
+                                  onChange={(event) => toggleTrackerViewCompletion(event.target.checked, activeTrackerSubsceneEntry.kind === 'encounter' ? { encounterId: activeTrackerSubsceneEntry.key } : { subsceneId: activeTrackerSubsceneEntry.key })}
+                                />
+                                <span>{activeTrackerSubsceneEntry.completed ? 'Completed' : 'Mark complete'}</span>
+                              </label>
+                            </div>
+                            {activeTrackerSubsceneEntry.purpose ? <div className="tracker-scene-ref"><strong>Purpose</strong><span>{renderInlineMarkdown(activeTrackerSubsceneEntry.purpose)}</span></div> : null}
+                            {activeTrackerSubsceneEntry.location ? <div className="tracker-scene-ref"><strong>Location</strong><span>{renderInlineMarkdown(activeTrackerSubsceneEntry.location)}</span></div> : null}
+                            {activeTrackerSubsceneEntry.pressure ? <div className="tracker-scene-ref"><strong>Pressure</strong><span>{renderInlineMarkdown(activeTrackerSubsceneEntry.pressure)}</span></div> : null}
+                            {activeTrackerSubsceneEntry.choices.length ? (
+                              <div className="tracker-scene-ref">
+                                <strong>Choices</strong>
+                                <ul className="tracker-scene-ref-list">
+                                  {activeTrackerSubsceneEntry.choices.map((choice, index) => (
+                                    <li key={`choice-${index}`}>{renderInlineMarkdown(choice)}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ) : null}
+                            {activeTrackerSubsceneEntry.failure ? <div className="tracker-scene-ref"><strong>Failure</strong><span>{renderInlineMarkdown(activeTrackerSubsceneEntry.failure)}</span></div> : null}
+                            {activeTrackerSubsceneEntry.exitState ? <div className="tracker-scene-ref"><strong>Exit state</strong><span>{renderInlineMarkdown(activeTrackerSubsceneEntry.exitState)}</span></div> : null}
+                          </div>
+                        ) : (
+                          <div className="placeholder-card">Scene-direct items not scoped to a subscene or encounter.</div>
+                        )}
+                      </div>
+
+                      <div className="tracker-card type-card-beat">
+                        <div className="tracker-card-head">
+                          <h4>Beats</h4>
+                          <span className="status-chip subtle">{activeTrackerBeats.length}</span>
+                        </div>
+                        {activeTrackerBeats.length ? (
+                          <div className="tracker-list">
+                            {activeTrackerBeats.map((beat) => {
+                              const beatLabel = beat.label || beat.id
+                              const beatProse = (beat as { prose?: string }).prose
+                              const beatSourceRef = (beat as { sourceRef?: string | null }).sourceRef
+                              const beatExpanded = expandedTrackerBeatIds.includes(beat.id)
+                              return (
+                                <div key={beat.id} className={`tracker-list-item tracker-list-item-stack tracker-check-item${beatExpanded ? ' expanded' : ''}`}>
+                                  <div className="tracker-check-row">
+                                    <label className="tracker-check-main">
+                                      <input
+                                        type="checkbox"
+                                        checked={!!beat.completed}
+                                        disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
+                                        onChange={(event) => void runTrackerAction(`beat-${beat.id}`, () => (event.target.checked ? markBeat(activeTrackerChapterId, beat.id, trackerMode) : unmarkBeat(activeTrackerChapterId, beat.id, trackerMode)))}
+                                      />
+                                      <span>{renderInlineMarkdown(beatLabel)}</span>
+                                    </label>
+                                    {beatProse || beatSourceRef ? (
+                                      <button
+                                        type="button"
+                                        className="entity-disclosure-btn"
+                                        onClick={() => toggleTrackerBeatExpanded(beat.id)}
+                                        aria-expanded={beatExpanded}
+                                        aria-label={`${beatExpanded ? 'Collapse' : 'Expand'} beat`}
+                                      >
+                                        <span aria-hidden="true">›</span>
+                                      </button>
+                                    ) : null}
+                                  </div>
+                                  {beatExpanded ? (
+                                    <div className="tracker-item-body">
+                                      {beatProse ? renderMarkdown(beatProse) : null}
+                                      {beatSourceRef ? (
+                                        <button type="button" className="chapter-mini-btn" onClick={() => openTrackerReference(beatSourceRef)}>View full text</button>
+                                      ) : null}
+                                    </div>
+                                  ) : null}
+                                  <div className={beat.completed ? 'status-chip' : 'status-chip subtle'}>{beat.completed ? 'Played' : 'Pending'}</div>
+                                </div>
+                              )
+                            })}
+                          </div>
+                        ) : <div className="placeholder-card">No beats in this focus.</div>}
+                      </div>
+
+                      <div className="tracker-card">
+                        <div className="tracker-card-head">
+                          <h4>Clues</h4>
+                          <span className="status-chip subtle">{activeTrackerClues.length}</span>
+                        </div>
+                        {activeTrackerClues.length ? (
+                          <div className="tracker-list">
+                            {activeTrackerClues.map((clue, index) => (
+                              <div key={`${activeTrackerSubsceneEntry?.key || 'scene'}-clue-${index}`} className="tracker-list-item">
+                                {renderInlineMarkdown(clue)}
+                              </div>
+                            ))}
+                          </div>
+                        ) : <div className="placeholder-card">No clues recorded for this focus.</div>}
+                      </div>
+
                       <div className="tracker-card type-card-fact">
                         <div className="tracker-card-head">
                           <h4>Facts</h4>
-                          <span className="status-chip subtle">{currentSceneFacts.length}</span>
+                          <span className="status-chip subtle">{activeTrackerFacts.length}</span>
                         </div>
-                        {currentSceneFacts.length ? (
+                        {activeTrackerFacts.length ? (
                           <div className="tracker-list">
-                            {currentSceneFacts.map((fact) => (
-                              <label key={fact.id} className="tracker-list-item tracker-check-item">
-                                <div className="tracker-check-main">
-                                  <input
-                                    type="checkbox"
-                                    checked={!!fact.revealed}
-                                    disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
-                                    onChange={(event) => void runTrackerAction(`fact-${fact.id}`, () => (event.target.checked ? revealFact(activeTrackerChapterId, fact.id, trackerMode) : hideFact(activeTrackerChapterId, fact.id, trackerMode)))}
-                                  />
-                                  <span>{(fact as { label?: string; desc?: string }).label || (fact as { label?: string; desc?: string }).desc || fact.id}</span>
+                            {activeTrackerFacts.map((fact) => {
+                              const factLabel = (fact as { label?: string; desc?: string }).label || (fact as { label?: string; desc?: string }).desc || fact.id
+                              const factDesc = (fact as { desc?: string }).desc
+                              const factSourceRef = (fact as { sourceRef?: string | null }).sourceRef
+                              const factExpanded = expandedTrackerFactIds.includes(fact.id)
+                              return (
+                                <div key={fact.id} className={`tracker-list-item tracker-list-item-stack tracker-check-item${factExpanded ? ' expanded' : ''}`}>
+                                  <div className="tracker-check-row">
+                                    <label className="tracker-check-main">
+                                      <input
+                                        type="checkbox"
+                                        checked={!!fact.revealed}
+                                        disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
+                                        onChange={(event) => void runTrackerAction(`fact-${fact.id}`, () => (event.target.checked ? revealFact(activeTrackerChapterId, fact.id, trackerMode) : hideFact(activeTrackerChapterId, fact.id, trackerMode)))}
+                                      />
+                                      <span>{renderInlineMarkdown(factLabel)}</span>
+                                    </label>
+                                    {(factDesc && factDesc !== factLabel) || factSourceRef ? (
+                                      <button
+                                        type="button"
+                                        className="entity-disclosure-btn"
+                                        onClick={() => toggleTrackerFactExpanded(fact.id)}
+                                        aria-expanded={factExpanded}
+                                        aria-label={`${factExpanded ? 'Collapse' : 'Expand'} fact`}
+                                      >
+                                        <span aria-hidden="true">›</span>
+                                      </button>
+                                    ) : null}
+                                  </div>
+                                  {factExpanded ? (
+                                    <div className="tracker-item-body">
+                                      {factDesc && factDesc !== factLabel ? renderInlineMarkdown(factDesc) : null}
+                                      {factSourceRef ? (
+                                        <button type="button" className="chapter-mini-btn" onClick={() => openTrackerReference(factSourceRef)}>View full text</button>
+                                      ) : null}
+                                    </div>
+                                  ) : null}
+                                  <div className={fact.revealed ? 'status-chip' : 'status-chip subtle'}>{fact.revealed ? 'Revealed' : 'Hidden'}</div>
                                 </div>
-                                <div className={fact.revealed ? 'status-chip' : 'status-chip subtle'}>{fact.revealed ? 'Revealed' : 'Hidden'}</div>
-                              </label>
-                            ))}
+                              )
+                            })}
                           </div>
                         ) : <div className="placeholder-card">No facts in this scene.</div>}
                       </div>
@@ -2550,11 +2779,11 @@ export default function App(): JSX.Element {
                       <div className="tracker-card type-card-handout">
                         <div className="tracker-card-head">
                           <h4>Handouts</h4>
-                          <span className="status-chip subtle">{currentSceneHandouts.length}</span>
+                          <span className="status-chip subtle">{activeTrackerHandouts.length}</span>
                         </div>
-                        {currentSceneHandouts.length ? (
+                        {activeTrackerHandouts.length ? (
                           <div className="tracker-list">
-                            {currentSceneHandouts.map((handout) => (
+                            {activeTrackerHandouts.map((handout) => (
                               <div key={handout.id} className="tracker-list-item tracker-check-item">
                                 <label className="tracker-check-main">
                                   <input
@@ -2575,32 +2804,6 @@ export default function App(): JSX.Element {
                             ))}
                           </div>
                         ) : <div className="placeholder-card">No handouts in this scene.</div>}
-                      </div>
-
-                      <div className="tracker-card type-card-beat">
-                        <div className="tracker-card-head">
-                          <h4>Beats</h4>
-                          <span className="status-chip subtle">{currentSceneBeats.length}</span>
-                        </div>
-                        {currentSceneBeats.length ? (
-                          <div className="tracker-list">
-                            {currentSceneBeats.map((beat) => (
-                              <label key={beat.id} className="tracker-list-item tracker-list-item-stack tracker-check-item">
-                                <div className="tracker-check-main">
-                                  <input
-                                    type="checkbox"
-                                    checked={!!beat.completed}
-                                    disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
-                                    onChange={(event) => void runTrackerAction(`beat-${beat.id}`, () => (event.target.checked ? markBeat(activeTrackerChapterId, beat.id, trackerMode) : unmarkBeat(activeTrackerChapterId, beat.id, trackerMode)))}
-                                  />
-                                  <span>{beat.label || beat.id}</span>
-                                </div>
-                                {beat.prose ? <div className="tracker-item-body">{beat.prose}</div> : null}
-                                <div className={beat.completed ? 'status-chip' : 'status-chip subtle'}>{beat.completed ? 'Played' : 'Pending'}</div>
-                              </label>
-                            ))}
-                          </div>
-                        ) : <div className="placeholder-card">No beats in this scene.</div>}
                       </div>
 
                       <div className="tracker-card">
@@ -2689,46 +2892,6 @@ export default function App(): JSX.Element {
                         ) : (
                           <div className="placeholder-card">Click an NPC or adversary pill to inspect its record.</div>
                         )}
-                      </div>
-
-                      <div className="tracker-card">
-                        <div className="tracker-card-head">
-                          <h4>Subscenes and encounters</h4>
-                          <span className="status-chip subtle">{currentTrackerSubscenes.length + currentTrackerEncounters.length}</span>
-                        </div>
-                        <div className="tracker-list">
-                          {currentTrackerSubscenes.map((subscene) => (
-                            <label key={subscene.id} className="tracker-list-item tracker-list-item-stack tracker-check-item">
-                              <div className="tracker-check-main">
-                                <input
-                                  type="checkbox"
-                                  checked={!!subscene.completed}
-                                  disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
-                                  onChange={(event) => toggleTrackerViewCompletion(event.target.checked, { subsceneId: subscene.id })}
-                                />
-                                <span>{subscene.label}</span>
-                              </div>
-                              <div className="tracker-item-body">{subscene.purpose}</div>
-                              <div className={subscene.completed ? 'status-chip' : 'status-chip subtle'}>{subscene.completed ? 'Complete' : 'Open'}</div>
-                            </label>
-                          ))}
-                          {currentTrackerEncounters.map((encounter) => (
-                            <label key={encounter.id} className="tracker-list-item tracker-list-item-stack tracker-check-item">
-                              <div className="tracker-check-main">
-                                <input
-                                  type="checkbox"
-                                  checked={!!encounter.completed}
-                                  disabled={trackerBusyKey !== '' || currentTrackerSceneSealed}
-                                  onChange={(event) => toggleTrackerViewCompletion(event.target.checked, { encounterId: encounter.id })}
-                                />
-                                <span>{encounter.label}</span>
-                              </div>
-                              <div className="tracker-item-body">{encounter.purpose}</div>
-                              <div className={encounter.completed ? 'status-chip' : 'status-chip subtle'}>{encounter.completed ? 'Complete' : 'Open'}</div>
-                            </label>
-                          ))}
-                          {!currentTrackerSubscenes.length && !currentTrackerEncounters.length ? <div className="placeholder-card">No subscenes or encounters in this scene.</div> : null}
-                        </div>
                       </div>
 
                       <div className="tracker-card">

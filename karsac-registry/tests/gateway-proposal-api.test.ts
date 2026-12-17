@@ -13,8 +13,7 @@ describe('gateway proposal api', () => {
   let server: import('http').Server | undefined
   let port = 0
   let baseUrl = ''
-  const generatedCorpusRoot = resolve(process.cwd(), 'karsac-registry/corpus')
-  const promotedPath = resolve(generatedCorpusRoot, 'planning/npcs/gateway-ui-warden.md')
+  let promotedPath = ''
 
   beforeAll(async () => {
     root = mkdtempSync(join(tmpdir(), 'karsac-proposal-api-'))
@@ -22,6 +21,7 @@ describe('gateway proposal api', () => {
     process.env.KARSAC_COLLECTIONS_DIR = resolve(root, 'corpus/collections')
     process.env.KARSAC_PLANNING_DIR = resolve(root, 'corpus/planning')
     process.env.KARSAC_INDEX_DIR = resolve(root, '.karsac-index')
+    promotedPath = resolve(root, 'corpus/planning/npcs/gateway-ui-warden.md')
 
     mkdirSync(resolve(root, 'corpus/proposals/npcs'), { recursive: true })
     mkdirSync(resolve(root, 'corpus/collections'), { recursive: true })
@@ -29,7 +29,7 @@ describe('gateway proposal api', () => {
 
     writeFileSync(
       resolve(root, 'corpus/proposals/npcs/gateway-ui-warden.proposed.md'),
-      `---\nid: proposals/gateway-ui-warden\nproposal_type: npc\ntitle: Gateway UI Warden\nstatus: proposed\ncanonical: provisional\nvisibility: dm-only\ncreated_at: '2026-06-22T00:00:00.000Z'\nsource_prompt: propose an npc\nroute_profile: npc-design\nrelated:\n  chapters: []\n  sessions: []\n  factions: []\n  places: []\n  npcs: []\n  items: []\npromote_target: corpus/planning/npcs\nsummary: A gateway UI test warden proposal.\nvalidation:\n  status: pass\n  issues: []\n---\n\n# NPC: Gateway UI Warden\n\n## Role\nTown warden and gatekeeper for a border post.\n\n## Physical Bearing\nBroad-shouldered, weathered cloak, watchful eyes.\n\n## What They Want\nTo keep the gate calm and the toll ledger balanced.\n\n## What They Hide\nA private debt to a distant noble house.\n\n## can_know\n- The old road still sees smugglers after dark.\n\n## must_not_know\n- The noble house plans to replace them.\n\n## Lines to Inhabit\n- \"State your business and keep moving.\"\n- \"I only need your name for the record.\"\n\n## Dramatic Utility\nA reliable authority figure who can become a pressure point.\n\n## player_safe\nThey are brusque but not hostile.\n\n## dm_only\nUse them to control access to the bridge and make the town feel watched.\n`,
+      `---\nid: proposals/gateway-ui-warden\nproposal_type: npc\ntitle: Gateway UI Warden\nstatus: proposed\ncanonical: provisional\nvisibility: dm-only\ncreated_at: '2026-06-22T00:00:00.000Z'\nsource_prompt: propose an npc\nroute_profile: npc-design\nrelated:\n  chapters: []\n  sessions: []\n  factions: []\n  places: []\n  npcs: []\n  items: []\npromote_target: ${resolve(root, 'corpus/planning/npcs')}\nsummary: A gateway UI test warden proposal.\nvalidation:\n  status: pass\n  issues: []\n---\n\n# NPC: Gateway UI Warden\n\n## Role\nTown warden and gatekeeper for a border post.\n\n## Physical Bearing\nBroad-shouldered, weathered cloak, watchful eyes.\n\n## What They Want\nTo keep the gate calm and the toll ledger balanced.\n\n## What They Hide\nA private debt to a distant noble house.\n\n## can_know\n- The old road still sees smugglers after dark.\n\n## must_not_know\n- The noble house plans to replace them.\n\n## Lines to Inhabit\n- \"State your business and keep moving.\"\n- \"I only need your name for the record.\"\n\n## Dramatic Utility\nA reliable authority figure who can become a pressure point.\n\n## player_safe\nThey are brusque but not hostile.\n\n## dm_only\nUse them to control access to the bridge and make the town feel watched.\n`,
       'utf-8',
     )
 
@@ -49,9 +49,9 @@ describe('gateway proposal api', () => {
   afterAll(() => {
     server?.close()
     rmSync(promotedPath, { force: true })
-    for (const dir of ['planning/npcs', 'planning', '']) {
+    for (const dir of ['corpus/planning/npcs', 'corpus/planning', 'corpus']) {
       try {
-        rmdirSync(resolve(generatedCorpusRoot, dir))
+        rmdirSync(resolve(root, dir))
       } catch {
         // Leave non-empty directories alone.
       }
@@ -94,7 +94,7 @@ describe('gateway proposal api', () => {
     expect(promoteResponse.status).toBe(200)
     const promotePayload = await promoteResponse.json() as { result: { success: boolean; targetPath: string } }
     expect(promotePayload.result.success).toBe(true)
-    expect(promotePayload.result.targetPath).toContain('corpus/planning/npcs/gateway-ui-warden.md')
+    expect(promotePayload.result.targetPath).toBe(promotedPath)
   })
 
   it('deletes an unpromoted proposal', async () => {
