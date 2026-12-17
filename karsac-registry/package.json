@@ -5,6 +5,12 @@
   "type": "module",
   "scripts": {
     "karsac:index": "tsx src/build-index.ts",
+    "karsac:player-bundle": "tsx src/commands/buildPlayerBundle.ts",
+    "karsac:player-scenes": "tsx src/commands/buildPlayerScenes.ts",
+    "karsac:player-state": "tsx src/commands/buildPlayerState.ts",
+    "karsac:player-api": "tsx src/commands/playerApiLocal.ts",
+    "karsac:player-invite": "tsx src/commands/issueInvites.ts",
+    "karsac:player-overlaps": "tsx src/commands/playerOverlapReport.ts",
     "karsac:enrich": "tsx src/commands/enrich-proposals.ts",
     "karsac:lookup": "tsx src/lookup.ts",
     "karsac:show": "tsx src/show.ts",
